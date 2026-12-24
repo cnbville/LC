@@ -1,0 +1,105 @@
+"""Offline mode: dictionary, reader and practice, with no model at all."""
+
+from fastapi.testclient import TestClient
+
+from polyglot.api import create_app
+from polyglot.config import Settings
+from polyglot.dictionary import load_dictionary
+from polyglot.langpack import load_pack
+
+
+class NoModel:
+    """Any call to the model fails: offline features must never need one."""
+
+    def __getattr__(self, name):
+        raise AssertionError("offline mode called the model")
+
+
+def client(tmp_path):
+    cfg = Settings(database_url=f"sqlite:///{tmp_path / 't.db'}")
+    return TestClient(create_app(cfg, llm=NoModel()))
+
+
+def test_dictionary_lookups():
+    d = load_dictionary("papiamentu_cw")
+    assert d.stats()["translated"] > 4000 and d.stats()["with_english"] > 900
+    assert d.resolve("kas") == ("kas", "exact")
+    assert d.resolve("cas")[0] == "kas"  # Aruban spelling finds the Curaçao word
+    assert d.resolve("amigonan") == ("amigu", "plural")
+    assert d.resolve("manan")[0] == "mañan"  # typed without the tilde
+    assert d.resolve("pagá")[0] == "paga"
+    e = d.lookup("kas")
+    assert "house" in e["en"][0] and e["examples"] and e["aruba"] == "cas"
+    assert d.search("house")[0]["word"] == "kas"
+    assert d.search("to eat")[0]["word"] == "kome"
+    toks = [t for t in d.read("Mi ta bai cas.") if t.get("key")]
+    assert [t["key"] for t in toks] == ["mi", "ta", "bai", "kas"] and toks[-1]["aruban"]
+
+
+def test_dictionary_api_and_saved_words(tmp_path):
+    c = client(tmp_path)
+    assert c.get("/api/health").json()["offline"]["headwords"] > 15000
+    assert c.get("/api/dictionary/search", params={"q": "kas"}).json()[0]["word"] == "kas"
+    assert c.get("/api/dictionary/word/cas").json()["word"] == "kas"
+    assert c.get("/api/dictionary/word/zzzqqq").status_code == 404
+    b = c.get("/api/dictionary/browse", params={"letter": "k"}).json()
+    assert b["total"] > 200 and all(r["word"].lower().startswith("k") for r in b["rows"])
+    lid = c.post("/api/learners", json={"name": "Cain"}).json()["id"]
+    c.post(f"/api/learners/{lid}/words", json={"word": "dushi"})
+    assert c.get(f"/api/learners/{lid}/words").json()[0]["word"] == "dushi"
+    c.delete(f"/api/learners/{lid}/words/dushi")
+    assert c.get(f"/api/learners/{lid}/words").json() == []
+    r = c.post("/api/read", json={"text": "Bon dia, kon ta bai?", "learner_id": lid}).json()
+    assert any(t.get("key") == "dia" for t in r["tokens"])
+
+
+def _right_answer(task, pack):
+    it = pack.items[task["item"]]
+    form = it.form.split("/")[0].strip().strip("?!").lower()
+    if task["type"] == "spot":
+        return {"token": form.split()[0]}
+    if task["type"] == "meaning":
+        return {"answer": f"I think it means {it.gloss.split(',')[0]} because of the rest"}
+    return {"answer": form}
+
+
+def test_practice_each_kind_counts_in_the_profile(tmp_path):
+    c = client(tmp_path)
+    pack = load_pack("papiamentu_cw")
+    lid = c.post("/api/learners", json={"name": "Cain"}).json()["id"]
+    for kind in ("spot", "meaning", "gap"):
+        t = c.post(f"/api/learners/{lid}/practice", params={"kind": kind}).json()["task"]
+        assert t["type"] == kind and t["tokens"]
+        if kind == "gap":
+            assert any(x.get("gap") for x in t["tokens"]) and not any(x.get("target") for x in t["tokens"])
+        if kind == "meaning":
+            assert any(x.get("target") for x in t["tokens"])
+        r = c.post(f"/api/practice/{t['id']}/answer", json=_right_answer(t, pack)).json()
+        assert r["done"] and r["success"], (kind, t, r)
+        assert r["entry"] and r["full"]["tokens"]
+    p = c.get(f"/api/learners/{lid}/profile").json()
+    assert p["in_progress_count"] >= 1 and p["skills"]["reading"] > 0 and p["skills"]["writing"] > 0
+    assert p["sessions"] == 1  # offline work is grouped into one session for time spent
+    assert c.get(f"/api/learners/{lid}/open-session").json()["session"] is None  # never resumed as a tutor chat
+
+
+def test_hint_ladder_ends_in_the_answer_and_claim(tmp_path):
+    c = client(tmp_path)
+    lid = c.post("/api/learners", json={"name": "Cain"}).json()["id"]
+    t = c.post(f"/api/learners/{lid}/practice", params={"kind": "meaning"}).json()["task"]
+    steps = []
+    for _ in range(t["max_rungs"]):
+        h = c.post(f"/api/practice/{t['id']}/hint").json()["hint"]
+        steps.append(h["step"])
+        if h["step"] == "options":
+            assert len(h["options"]) >= 2
+    assert steps[-1] == "reveal" and h["done"] and not h["success"] and h["can_claim"]
+    assert c.post(f"/api/practice/{t['id']}/claim").json()["ok"]
+    assert not c.post(f"/api/practice/{t['id']}/claim").json()["ok"]  # only once
+    t2 = c.post(f"/api/learners/{lid}/practice", params={"kind": "spot"}).json()["task"]
+    forms = {f.strip().lower() for f in load_pack("papiamentu_cw").items[t2["item"]].form.replace("/", " ").split()}
+    d = load_dictionary("papiamentu_cw")
+    wrong = next(x["t"] for x in t2["tokens"] if x["t"].isalpha() and x["t"].lower() not in forms
+                 and d.resolve(x["t"])[0] not in forms)
+    r = c.post(f"/api/practice/{t2['id']}/answer", json={"token": wrong}).json()
+    assert r["done"] is False and r["verdict"] == "not_yet"

@@ -1,0 +1,71 @@
+# How to find each grammar pattern of items.yaml in a sentence, for the offline lessons.
+# The token language is described at the top of polyglot/engine/patterns.py.
+# [brackets] mark the key: the part that is highlighted, and blanked in fill-in exercises.
+# note: one line the lesson shows AFTER the learner has worked the pattern out (never before).
+# Written by Claude on 24 December 2026; check matches with scripts/check_patterns.py.
+patterns:
+  pronouns: {find: ["^ [mi|bo|e|nos|boso|nan] ta|a|tin|ke|no|por|sa|mester|gusta|tabata"], note: "mi, bo, e, nos, boso, nan: the same word for I / me / my, and so on."}
+  ta_be_adj: {find: ["S|N [ta] AJ", "S|N [ta] hopi|masha|muchu AJ"], note: "ta joins a person or thing to a description: e kas ta grandi = the house is big."}
+  adj_after_noun: {find: ["un|e N [AJ]"], exclude: [hopi, masha, promé, mas], note: "The describing word comes after the noun: un kas grandi = a big house."}
+  ke_verb: {find: ["S [ke|por|mester|sa] V", "S no [ke|por|mester|sa] V"], exclude: [awa, kòfi, pan, serbes], note: "ke, por, mester, sa go straight before the verb, with no ta and no 'to': mi ke kome."}
+  tin_have: {find: ["S [tin] *", "^ [tin] N", "^ no [tin] N"], note: "tin = have; with no person in front, tin = there is."}
+  questions: {find: ["^ [kiko|ken|kon|pakiko|kuantu|kua|dikon] *", "^ [unda] *", "^ [ki] ora|dia|kos"], note: "The question word goes first; the rest stays as in a normal sentence."}
+  ban_lets: {find: ["^ [ban] V", "^ [ban] bai", "^ [ban] $"], note: "ban + verb = let's ...: ban kome."}
+  mi_nomber_ta: {find: ["mi [nòmber] ta"], note: "Mi nòmber ta ... = my name is ..."}
+  e_the: {find: ["[e] N"], note: "e before a noun is 'the': e kas = the house."}
+  ta_present: {find: ["S [ta] V"], note: "ta before a verb: it's happening now, or it's what someone does. It never changes with the person."}
+  a_past: {find: ["S [a] V", "S no [a] V"], note: "a before a verb: it happened, it's done. Mi a kome = I ate."}
+  lo_future: {find: ["[lo] S V", "[lo] S no V"], note: "lo comes before the person: lo mi bai = I will go."}
+  no_negation: {find: ["S [no] ta|a|tin|ke|por|sa|gusta|mester|tabata"], note: "no goes before ta, a or the verb: mi no ta traha."}
+  el_a: {find: ["[el] a V", "[el] a no V"], note: "e becomes el right before a: el a bai = he went."}
+  plural_nan: {find: ["e [PL]", "[PL] ta|a|tabata", "mi|bo|su|nos|nan [PL]"], note: "-nan on the end makes the plural: e muchanan = the kids."}
+  number_no_nan: {find: ["[#] N"], note: "After a number the noun stays bare: dos mucha, not dos muchanan."}
+  di_possession: {find: ["N [di] mi|bo|su|nos|boso|nan|e N", "N [di] S"], note: "The owner comes after di: e kas di mi mama = my mum's house."}
+  tabata: {find: ["S [tabata] V", "S no [tabata] V"], note: "tabata + verb: was doing, or used to do."}
+  ya_kaba: {find: ["[ya] ~ [kaba]"], note: "ya ... kaba wraps a finished action: ya mi a kome kaba = I've already eaten."}
+  ora_when: {find: ["^ [ora] S", "[ora] S ta|a|tabata|tin|no|V"], not_after: [ki, e, un, kada, tur, dos, tres, mesun], note: "ora + a whole clause = when ..."}
+  si_if: {find: ["^ [si] S ta|a|tabata|tin|no|ke|por|V", "^ [si] tin"], comma_after_key: false, note: "si at the start of a clause = if."}
+  pa_clause: {find: ["[pa] mi|bo|e|nos|boso|nan V"], exclude: [mes], note: "pa + person + verb: so that someone does it, or for someone to do it."}
+  mas_ku: {find: ["[mas] A [ku]"], note: "mas + adjective + ku = more ... than: mas grandi ku mi."}
+  esun_di_mas: {find: ["[di] [mas] A"], note: "di mas after the noun = the most: e kas di mas bunita."}
+  object_after_verb: {find: ["S ta|a|por|mester V [mi|bo|nos|nan|boso] $", "S ta|a|por|mester V [mi|bo|nos|nan|boso] un|e|ku|na|pa|riba|awe|mañan|ayera|tambe|algu|nada|kiko|kon|unda|ora|si|mas", "^ yuda|duna|bisa|yama|laga|skucha|wak|mira|tende|warda|bishitá|siña [mi|nos]"], note: "The person it's done to comes right after the verb: yuda mi = help me."}
+  verb_e_contraction: {find: ["['E]"], note: "é glued onto the verb is 'it / him / her': bis'é = tell him."}
+  relative_ku: {find: ["N [ku] S ta|a|tabata|V", "N [ku] ta|a|tabata V"], note: "ku after a noun starts 'that / who ...': e hende ku mi a mira."}
+  gerund_ndo: {find: ["ta|tabata [NDO]"], note: "ta + verb-ndo: right in the middle of doing it."}
+  kaba_di: {find: ["a [kaba] [di] V"], note: "a kaba di + verb = have just done it."}
+  phase_verbs: {find: ["[kuminsá|sigui|stòp] di V", "a|ta [kuminsá|sigui] V"], note: "kuminsá / sigui / stòp (di) + verb = start / keep / stop doing."}
+  asina_adj: {find: ["[asina] A"], note: "asina + adjective = so ...: asina bunita."}
+  hopi_mas: {find: ["[muchu|hopi] [mas]"], note: "muchu mas / hopi mas = much more."}
+  participle: {find: ["ta|a|keda|wòrdu|tabata [P]"], note: "Stress moved to the end makes 'done': skirbí = written, pèrdí = lost."}
+  wordu_passive: {find: ["a [wòrdu] P", "ta [wòrdu] P"], note: "a wòrdu + participle = was ...-ed: e kas a wòrdu bende."}
+  keda_passive: {find: ["a [keda] P"], note: "a keda + participle = got / ended up ...-ed."}
+  ta_focus: {find: ["^ [ta] * ~ S ta|a|tabata|V"], note: "Ta at the very start puts the spotlight on one thing: Ta awe mi ta bai = it's today I'm going."}
+  directional_serial: {find: ["kore|kana|bula|subi|baha|hala|tira|hiba|trese|bolbe|bai|landa [bai|bini]"], note: "bai / bini after a verb says which way: kore bini = come running."}
+  bolbe_verb: {find: ["[bolbe] V"], note: "bolbe + verb = do it again."}
+  laga_causative: {find: ["[laga] mi|bo|e|nos|nan|boso V", "[laga] e N V"], note: "laga + person + verb = let (or make) someone do it."}
+  no_mas: {find: ["[no] ~ [mas] $"], note: "no ... mas at the end = not any more."}
+  nunka_no: {find: ["[nunka] ~ [no] $"], note: "nunka ... no: a second no at the end, for 'never'."}
+  sin_verb: {find: ["[sin] V"], note: "sin + verb = without doing."}
+  tin_ku: {find: ["[tin] [ku] V"], note: "tin ku + verb = have to."}
+  bai_verb: {find: ["ta|a|lo|ban [bai] V", "S ta [bai] V"], exclude: [kaba, kas, aki, aya, awor, tambe, mañan, awe], note: "bai + verb = go and do, or be going to do."}
+  otro_reciprocal: {find: ["V [otro] $", "V ku [otro]"], note: "verb + otro = each other: nan ta yuda otro."}
+  lo_ta: {find: ["[lo] S [ta|tabata] V|NDO"], note: "lo + ta: will be (doing)."}
+  si_lo: {find: ["[si] ~ [lo]"], note: "si ..., lo ...: if this, then that would / will happen."}
+  ounke: {find: ["[ounke]"], note: "ounke = although."}
+  maske: {find: ["[maske]"], note: "maske = even if, even though."}
+  mientras_ku: {find: ["[miéntras] [ku]"], note: "miéntras ku = while, as long as."}
+  komo_ku: {find: ["^ [komo] [ku]", "[komo] [ku] S"], note: "komo ku = since, because."}
+  sin_ku: {find: ["[sin] [ku]"], note: "sin ku + clause = without that happening."}
+  asina_ku: {find: ["[asina] [ku] S"], note: "asina ku = as soon as."}
+  kada_biaha_ku: {find: ["[kada] [biaha|bes] [ku]"], note: "kada biaha ku / kada bes ku = every time that."}
+  kuantu_mas: {find: ["[kuantu] [mas] ~ [mas]"], note: "kuantu mas ..., mas ... = the more ..., the more ..."}
+  no_solamente: {find: ["[no] [solamente] ~ [sino]"], note: "no solamente ... sino tambe = not only ... but also."}
+  sea_of: {find: ["[sea] ~ [òf]"], note: "sea ... òf ... = either ... or ..., whether ... or ..."}
+  ni_ni: {find: ["[ni] ~ [ni]"], note: "ni ... ni ... = neither ... nor ..."}
+  dje_forms: {find: ["riba|di|den|banda|kontra|bou [dje]", "[pa] e $"], note: "After riba, di, den ... 'it / him' becomes dje: riba dje = on it."}
+  lo_mi_a: {find: ["[lo] S [a] V"], note: "lo + person + a = would have: lo mi a bai = I would have gone."}
+  verb_fronting: {find: ["^ [ta] V S ta V"], note: "Ta + verb at the start, then the verb again: it really is so."}
+  n_contraction: {find: ["S [n] sa|por|ke|tin|ta"], note: "In fast speech no shrinks to n': mi n' sa = I dunno."}
+  t_contraction: {find: ["[T']"], note: "ta glued onto the next word: t'asina = it's like that."}
+  reduplication: {find: ["[*] [=]"], note: "Saying a word twice makes it stronger: chikí chikí = really tiny."}
+  ku_wish: {find: ["^ [ku] S V", "^ [ku] dios V"], note: "Ku + person + verb at the start = may ...: ku Dios bendishoná bo."}
