@@ -1,0 +1,73 @@
+# Seed items: words, chunks and patterns. The tutor never shows this list to the learner.
+# difficulty: 1 (first day) to 10 (near native). requires: items that should be known first,
+# so a scene built around this item can be solved from context.
+# Glosses are for the engine and the support language only. Needs a native check.
+items:
+  # --- level 1: greetings and survival chunks
+  - {id: bon_dia, form: "bon dia", kind: chunk, gloss: "good morning", difficulty: 1}
+  - {id: bon_tardi, form: "bon tardi", kind: chunk, gloss: "good afternoon", difficulty: 1}
+  - {id: bon_nochi, form: "bon nochi", kind: chunk, gloss: "good evening / good night", difficulty: 1}
+  - {id: danki, form: "danki", kind: word, gloss: "thanks", difficulty: 1}
+  - {id: si_no, form: "si / no", kind: word, gloss: "yes / no", difficulty: 1}
+  - {id: mi, form: "mi", kind: word, gloss: "I, me, my", difficulty: 1}
+  - {id: bo, form: "bo", kind: word, gloss: "you (singular), your", difficulty: 1}
+  - {id: bon_bini, form: "bon bini", kind: chunk, gloss: "welcome", difficulty: 1}
+  - {id: ayo, form: "ayó", kind: word, gloss: "bye", difficulty: 1}
+  # --- level 2: core verbs and everyday nouns
+  - {id: kon_ta_bai, form: "kon ta bai?", kind: chunk, gloss: "how are you? / how's it going?", difficulty: 2, requires: [bon_dia]}
+  - {id: mi_ta_bon, form: "mi ta bon", kind: chunk, gloss: "I'm fine", difficulty: 2, requires: [mi]}
+  - {id: bai, form: "bai", kind: word, gloss: "go", difficulty: 2}
+  - {id: kome, form: "kome", kind: word, gloss: "eat", difficulty: 2}
+  - {id: bebe, form: "bebe", kind: word, gloss: "drink", difficulty: 2}
+  - {id: traha, form: "traha", kind: word, gloss: "work, make", difficulty: 2}
+  - {id: kas, form: "kas", kind: word, gloss: "house, home", difficulty: 2}
+  - {id: playa, form: "playa", kind: word, gloss: "beach", difficulty: 2}
+  - {id: awa, form: "awa", kind: word, gloss: "water", difficulty: 2}
+  - {id: por_fabor, form: "por fabor", kind: chunk, gloss: "please", difficulty: 2}
+  # --- level 3: time words and the time markers
+  - {id: awe, form: "awe", kind: word, gloss: "today", difficulty: 3}
+  - {id: ayera, form: "ayera", kind: word, gloss: "yesterday", difficulty: 3}
+  - {id: manan, form: "mañan", kind: word, gloss: "tomorrow", difficulty: 3}
+  - {id: awor, form: "awor", kind: word, gloss: "now", difficulty: 3}
+  - {id: ta_present, form: "ta + verb", kind: pattern, gloss: "present / ongoing action (mi ta traha)", difficulty: 3, requires: [mi, traha, awe]}
+  - {id: a_past, form: "a + verb", kind: pattern, gloss: "completed past action (mi a bai)", difficulty: 3, requires: [mi, bai, ayera]}
+  - {id: lo_future, form: "lo + subject + verb", kind: pattern, gloss: "future (lo mi bai)", difficulty: 3, requires: [mi, bai, manan]}
+  # --- level 4: people, questions, negation
+  - {id: e_he_she, form: "e", kind: word, gloss: "he, she, it; also 'the'", difficulty: 4}
+  - {id: nos, form: "nos", kind: word, gloss: "we, us, our", difficulty: 4}
+  - {id: nan, form: "nan", kind: word, gloss: "they, them", difficulty: 4}
+  - {id: no_negation, form: "no + ta/a + verb", kind: pattern, gloss: "negation goes before the marker (mi no ta traha)", difficulty: 4, requires: [ta_present]}
+  - {id: kiko, form: "kiko", kind: word, gloss: "what", difficulty: 4}
+  - {id: unda, form: "unda", kind: word, gloss: "where", difficulty: 4}
+  - {id: ken, form: "ken", kind: word, gloss: "who", difficulty: 4}
+  - {id: ki_ora, form: "ki ora", kind: chunk, gloss: "what time, when", difficulty: 4}
+  - {id: mucha, form: "mucha", kind: word, gloss: "child, kid", difficulty: 4}
+  # --- level 5: wanting, being able, having
+  - {id: ke, form: "ke", kind: word, gloss: "want", difficulty: 5}
+  - {id: por, form: "por", kind: word, gloss: "can, be able to", difficulty: 5}
+  - {id: tin, form: "tin", kind: word, gloss: "have; there is", difficulty: 5}
+  - {id: mester, form: "mester", kind: word, gloss: "must, need", difficulty: 5}
+  - {id: sa, form: "sa", kind: word, gloss: "know (a fact, how to)", difficulty: 5}
+  - {id: mi_no_sa, form: "mi no sa", kind: chunk, gloss: "I don't know", difficulty: 5, requires: [sa, no_negation]}
+  - {id: kuantu, form: "kuantu e ta kosta?", kind: chunk, gloss: "how much does it cost?", difficulty: 5}
+  # --- level 6: plural, possession, prepositions
+  - {id: plural_nan, form: "noun + -nan", kind: pattern, gloss: "plural (e muchanan = the kids)", difficulty: 6, requires: [mucha, nan]}
+  - {id: su, form: "su", kind: word, gloss: "his, her, its", difficulty: 6}
+  - {id: na, form: "na", kind: word, gloss: "at, in, to (a place)", difficulty: 6}
+  - {id: ku, form: "ku", kind: word, gloss: "with; also 'that' (conjunction)", difficulty: 6}
+  - {id: pa, form: "pa", kind: word, gloss: "for, to, in order to", difficulty: 6}
+  - {id: di, form: "di", kind: word, gloss: "of, from", difficulty: 6}
+  # --- level 7: past continuous, feelings, flavour words
+  - {id: tabata, form: "tabata + verb", kind: pattern, gloss: "was doing / used to (mi tabata traha)", difficulty: 7, requires: [ta_present, a_past]}
+  - {id: dushi, form: "dushi", kind: word, gloss: "sweet, lovely, delicious; darling", difficulty: 7}
+  - {id: sabroso, form: "sabroso", kind: word, gloss: "tasty, enjoyable", difficulty: 7}
+  - {id: kansa, form: "kansá", kind: word, gloss: "tired", difficulty: 7}
+  - {id: kontentu, form: "kontentu", kind: word, gloss: "happy, glad", difficulty: 7}
+  # --- level 8: linking ideas
+  - {id: pasobra, form: "pasobra", kind: word, gloss: "because", difficulty: 8}
+  - {id: ma, form: "ma", kind: word, gloss: "but", difficulty: 8}
+  - {id: anto, form: "anto", kind: word, gloss: "so, then, and so", difficulty: 8}
+  - {id: ya, form: "ya", kind: word, gloss: "already", difficulty: 8}
+  - {id: ainda, form: "ainda", kind: word, gloss: "still, yet", difficulty: 8}
+  # --- level 9-10: native flavour (expand with real material and native input)
+  - {id: lo_mi_a, form: "lo mi a + verb", kind: pattern, gloss: "would have (lo mi a bai = I would have gone)", difficulty: 10, requires: [lo_future, a_past]}

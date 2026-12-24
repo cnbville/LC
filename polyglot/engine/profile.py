@@ -1,0 +1,132 @@
+"""The learner profile: per-item mastery, scheduling, hint dependence, and the success band.
+Performance alone sets the level; there is no age or level setting."""
+
+from __future__ import annotations
+
+from datetime import timedelta
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from ..config import Settings
+from ..db import Learner, LearnerItem, utcnow
+from .strategy import SPACING_DAYS
+
+# How much each kind of evidence counts. Picking from a list never counts on its own.
+CREDIT = {
+    "unprompted_use": 1.0,  # used it in a later task where it was needed but not given
+    "transfer": 0.9,  # understood it in a new context with no hints
+    "explained": 0.7,  # explained or paraphrased it in their own words
+}
+
+
+def puzzle_credit(rungs_needed: int, reasoning_shown: bool) -> float:
+    """Working an item out: full credit only with reasoning, less for each hint rung."""
+    base = 0.8 if reasoning_shown else 0.5
+    return max(0.1, base - 0.12 * rungs_needed)
+
+
+class Profile:
+    def __init__(self, db: Session, settings: Settings):
+        self.db = db
+        self.s = settings
+
+    def get(self, learner: Learner, item_id: str, create: bool = True) -> LearnerItem | None:
+        li = self.db.scalars(
+            select(LearnerItem).where(LearnerItem.learner_id == learner.id, LearnerItem.item_id == item_id)
+        ).first()
+        if li is None and create:
+            li = LearnerItem(learner_id=learner.id, item_id=item_id)
+            self.db.add(li)
+            self.db.flush()
+        return li
+
+    def known(self, learner: Learner, threshold: float = 0.5) -> list[LearnerItem]:
+        return list(
+            self.db.scalars(
+                select(LearnerItem).where(LearnerItem.learner_id == learner.id, LearnerItem.mastery >= threshold)
+            )
+        )
+
+    def all(self, learner: Learner) -> list[LearnerItem]:
+        return list(self.db.scalars(select(LearnerItem).where(LearnerItem.learner_id == learner.id)))
+
+    def due(self, learner: Learner) -> list[LearnerItem]:
+        now = utcnow()
+        rows = self.db.scalars(
+            select(LearnerItem).where(
+                LearnerItem.learner_id == learner.id,
+                LearnerItem.next_due.is_not(None),
+                LearnerItem.next_due <= now,
+            )
+        ).all()
+        return sorted(rows, key=lambda r: r.next_due)
+
+    def record(
+        self,
+        learner: Learner,
+        item_id: str,
+        *,
+        credit: float,
+        context: str,
+        rungs: int,
+        spacing: str,
+        success: bool,
+        error_tag: str | None = None,
+    ) -> LearnerItem:
+        li = self.get(learner, item_id)
+        li.mastery = round(li.mastery + 0.45 * (credit - li.mastery), 4)
+        li.hint_history = ([rungs] + list(li.hint_history))[:10]
+        if success:
+            ctxs = set(li.contexts) | {context}
+            li.contexts = sorted(ctxs)
+            day = utcnow().date().isoformat()
+            if day not in li.days_correct:
+                li.days_correct = list(li.days_correct) + [day]
+            li.spacing_stage = min(li.spacing_stage + 1, len(SPACING_DAYS[spacing]) - 1)
+        else:
+            li.spacing_stage = 0
+        if error_tag:
+            counts = dict(li.error_counts)
+            counts[error_tag] = counts.get(error_tag, 0) + 1
+            li.error_counts = counts
+        gap = SPACING_DAYS[spacing][max(0, li.spacing_stage - 1) if success else 0]
+        li.next_due = utcnow() + timedelta(days=gap)
+        li.mastered = (
+            len(li.contexts) >= self.s.mastery_contexts
+            and len(li.days_correct) >= self.s.mastery_days
+            and li.mastery >= 0.7
+        )
+        self.push_result(learner, success)
+        return li
+
+    def push_result(self, learner: Learner, success: bool) -> None:
+        learner.recent_results = (list(learner.recent_results) + [bool(success)])[-20:]
+
+    def success_rate(self, learner: Learner) -> float | None:
+        r = learner.recent_results
+        if len(r) < 5:
+            return None
+        return sum(r) / len(r)
+
+    def difficulty_offset(self, learner: Learner) -> int:
+        """Keep the learner in the 70-85% band: harder above it, easier below it."""
+        rate = self.success_rate(learner)
+        if rate is None:
+            return 0
+        if rate > self.s.success_band_high:
+            return 1
+        if rate < self.s.success_band_low:
+            return -1
+        return 0
+
+    def hint_dependence(self, learner: Learner) -> float:
+        rows = [h for li in self.all(learner) for h in li.hint_history[:3]]
+        return round(sum(rows) / len(rows), 2) if rows else 0.0
+
+    def grammar_due(self, li: LearnerItem) -> str | None:
+        """An error tag that repeated often enough to earn one short contrast."""
+        for tag, n in li.error_counts.items():
+            if n >= self.s.grammar_trigger_errors:
+                return tag
+        return None

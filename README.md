@@ -1,0 +1,98 @@
+# Interactive Polyglot
+
+A one-on-one AI language tutor that never hands over what you could work out yourself.
+Every new word or pattern shows up inside a real scene; you figure it out, say how you know,
+then use it with a character. The system measures how much help you needed and learns, per
+learner, which ways of teaching actually make things stick.
+
+The first language is **Papiamentu as written on Curaçao** (not Aruban Papiamento).
+The design doc is the source of truth for the method; this repo is phase 1 of its build order.
+
+## What is in phase 1
+
+| Part | Where |
+|---|---|
+| The six-step teaching loop (scene, gist, puzzle with hint ladder, transfer, use with a character, delayed check) | `polyglot/engine/loop.py` |
+| Learner profile: mastery per item, skills, hint dependence, spacing, 70-85% success band | `polyglot/engine/profile.py` |
+| Placement from zero or from fluent (staircase, settles in 10-15 exchanges) | `polyglot/engine/placement.py` |
+| Strategy learner: 7 dials, Thompson sampling, 1 in 5 explore, 1-2 dials at a time, starts after 14 days of data, rewarded by the delayed check | `polyglot/engine/strategy.py` |
+| Prompts and structured-output schemas for the live tutor | `polyglot/engine/prompts.py` |
+| Swappable model adapter (Claude, plus an offline scripted one) | `polyglot/adapters/llm.py` |
+| Language pack: 59 starter items, characters, hint ladder, Curaçao spelling gate | `polyglot/language_packs/papiamentu_cw/` |
+| Weekly review that writes each learner's teaching notes (Batch API, half price) | `polyglot/review.py` |
+| Papiamentu quality audit + sample sheet for a native speaker | `polyglot/audit.py` |
+| Installable web app (phone and laptop) | `polyglot/web/` |
+
+Not in phase 1 (as planned): voice, accent work, multiple languages in the UI, accounts.
+
+## Run it
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"
+
+# Without an API key: the offline demo responder (exercises the app, does not really teach)
+POLYGLOT_LLM_PROVIDER=scripted uvicorn polyglot.api:app --reload
+
+# With Claude
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+uvicorn polyglot.api:app --reload
+```
+
+Open http://localhost:8000, add a learner, and start a session. The first session is the
+placement. On a phone on the same network, run with `--host 0.0.0.0`, open the address and
+use "Add to Home Screen". If the server is reachable by anyone else, set
+`POLYGLOT_ACCESS_TOKEN` and open the app once with `?token=...`.
+
+Check the real API once (a few cents): `python scripts/live_smoke.py`
+
+Weekly teaching notes, e.g. from cron on Sunday night: `python -m polyglot.review`
+Papiamentu audit for a native speaker: `python -m polyglot.audit --sample 30`
+
+Tests: `pytest`
+
+## Settings
+
+Every setting in `polyglot/config.py` can be set with an environment variable
+`POLYGLOT_<NAME>`. The ones you are most likely to touch:
+
+| Setting | Default | Notes |
+|---|---|---|
+| `LIVE_MODEL` | `claude-opus-5-6` | Week-one comparison model. `claude-sonnet-5-6` costs about half. |
+| `LIVE_EFFORT` | `medium` | `low` is cheaper and faster; test before switching. |
+| `REVIEW_MODEL` | `claude-opus-5-6` | Weekly notes, through the Batch API. |
+| `SUCCESS_BAND_LOW/HIGH` | 0.70 / 0.85 | The sweet spot the planner aims for. |
+| `REWARD_RETENTION/ENGAGEMENT/RATING` | 0.60 / 0.25 / 0.15 | What "working" means to the strategy learner. |
+| `EXPLORE_RATE` | 0.20 | Share of teaching decisions that try an alternative. |
+| `STRATEGY_START_AFTER_DAYS` | 14 | Experiments start once there is data. Logging starts on day one. |
+| `DATABASE_URL` | SQLite file | Any SQLAlchemy URL, e.g. Postgres, when it outgrows SQLite. |
+
+Set a monthly spending cap in the Claude Console before daily use.
+
+## Adding real material
+
+The Material tab takes song lyrics, clip transcripts or stories with a link. When the
+strategy learner picks "song" or "clip" for an item, the tutor builds the scene from a piece
+of material that contains the item. If none does, it falls back to a character chat and logs
+that, so it never invents a fake song.
+
+## Fine-tuning a learner
+
+The Profile tab shows the level, success rate, hints needed, every item's mastery, what the
+strategy learner currently thinks works, and the model cost so far. Pinned notes there go into
+every session and are never overwritten; the weekly notes are rewritten by the review.
+
+## Adding a language
+
+Copy `polyglot/language_packs/papiamentu_cw/`, change `pack.yaml` (spelling rules,
+characters, support languages, hint ladder) and `items.yaml`, and set
+`POLYGLOT_LANGUAGE_PACK`. The engine does not change.
+
+## Known limits
+
+- All Papiamentu in the pack and in the tutor's lines is written by Claude and has not been
+  checked by a native speaker. Run the audit and get the sample checked.
+- The spelling gate catches known Aruban spellings; it cannot judge whether a phrase is
+  natural. That needs a native speaker.
+- With one learner the strategy learner learns slowly, because each reward arrives at the
+  delayed check days later. It needs weeks of sessions before its leanings mean much.

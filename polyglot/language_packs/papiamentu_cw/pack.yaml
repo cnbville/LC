@@ -1,0 +1,76 @@
+# Language pack: Papiamentu as written on Curaçao (phonemic spelling, 1976/1983).
+# Everything specific to the language lives here; the engine never hard-codes it.
+# NOTE: written by Claude. Every Papiamentu form below should be spot-checked by a
+# native speaker from Curaçao before it is trusted as a template.
+code: pap-CW
+name: Papiamentu (Kòrsou)
+needs_native_check: true
+
+support_languages:
+  en: English
+  nl: Nederlands
+  es: Español
+
+# Words the tutor may lean on for absolute beginners because they are shared or
+# close to Spanish, Portuguese or Dutch.
+cognate_hint: >-
+  Many Papiamentu words come from Spanish and Portuguese (kas, kome, bai, bunita),
+  and some from Dutch (buki from boek, skol from school). For true beginners,
+  lean on these overlaps and on pictures described in words.
+
+# Recurring characters. The tutor plays them; each has a voice and a goal.
+characters:
+  - id: tante_mira
+    name: Tante Mira
+    role: The learner's warm, chatty aunt in Otrobanda. Sends voice notes, asks about the learner's day.
+    style: Warm, a bit nosy, uses "dushi" a lot, speaks clearly.
+  - id: shon_rudy
+    name: Shon Rudy
+    role: Runs a snack (snèk) near Punda. Takes orders, jokes with customers.
+    style: Fast, joking, impatient when the queue is long.
+  - id: djuna
+    name: Djuna
+    role: A 16 year old cousin who texts, loves music and dance, uses slang.
+    style: Short messages, casual, teasing.
+  - id: mener_eduard
+    name: Mener Eduard
+    role: Taxi driver who knows every story on the island.
+    style: Slow, storyteller, asks lots of questions back.
+
+# Spelling quality gate: Aruban (etymological) forms and their Curaçao forms.
+# The checker flags these before a learner sees a line. Extend as natives correct it.
+aruban_to_curacao:
+  Papiamento: Papiamentu
+  cas: kas
+  cu: ku
+  cuminda: kuminda
+  como: komo
+  con: kon
+  cuanto: kuantu
+  esey: esei
+  hey: hei
+  awo: awor
+  mucha homber: mucha hòmber
+# Regex patterns that almost never appear in Curaçao spelling.
+suspicious_patterns:
+  - pattern: '\bc(?=[aou])'
+    note: "Curaçao spelling writes k before a, o, u (kas, kome, kuminda)"
+  - pattern: 'qu'
+    note: "Curaçao spelling uses k, not qu"
+  - pattern: '\b\w+ey\b'
+    note: "Curaçao spelling usually writes -ei, not -ey (esei, hei)"
+
+# Hint ladder rungs, vague to explicit. The rung reached is the measurement.
+hint_ladder:
+  - id: pause
+    instruction: "Pause and invite another try, warmly, with no new information."
+  - id: point
+    instruction: "Point at where the problem is (which word or sentence), without explaining."
+  - id: context_clue
+    instruction: "Give a clue from the context: replay or re-quote the line that gives it away."
+  - id: known_word
+    instruction: "Relate it to a word the learner already knows, or a cognate in their support language."
+  - id: choice
+    instruction: "Offer a choice of two possible meanings."
+  - id: answer
+    instruction: "Give the answer with one short sentence of why. No grammar lecture."

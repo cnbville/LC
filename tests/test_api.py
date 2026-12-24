@@ -1,0 +1,56 @@
+from fastapi.testclient import TestClient
+
+from polyglot.adapters.demo import demo_responder
+from polyglot.adapters.llm import ScriptedLLM
+from polyglot.api import create_app
+from polyglot.config import Settings
+
+
+def client(tmp_path, **kw):
+    cfg = Settings(database_url=f"sqlite:///{tmp_path / 't.db'}", llm_provider="scripted", **kw)
+    return TestClient(create_app(cfg, llm=ScriptedLLM(demo_responder)))
+
+
+def test_placement_then_lesson(tmp_path):
+    c = client(tmp_path)
+    assert c.get("/").status_code == 200
+    lid = c.post("/api/learners", json={"name": "Cain", "support_language": "en", "interests": ["music"]}).json()["id"]
+    r = c.post(f"/api/learners/{lid}/sessions").json()
+    assert r["step"] == "probe" and r["messages"]
+    sid = r["session_id"]
+    for _ in range(20):  # a total beginner: "no idea" three times places them at zero
+        r = c.post(f"/api/sessions/{sid}/messages", json={"text": "no idea"}).json()
+        if r["session_over"]:
+            break
+    assert r["session_over"]
+    assert c.post(f"/api/sessions/{sid}/end", json={"difficulty": "about_right", "fun": True}).json()["ok"]
+    p = c.get(f"/api/learners/{lid}/profile").json()
+    assert p["placed"] and p["level"] == 0.0
+
+    r = c.post(f"/api/learners/{lid}/sessions").json()
+    assert r["step"] == "gist"
+    sid = r["session_id"]
+    r = c.post(f"/api/sessions/{sid}/hint").json()
+    assert r["messages"]
+    first_episode = r["episode_id"]
+    for text in ["she greets me", "it means bye, because she is leaving", "ok", "hm", "again", "last try"]:
+        r = c.post(f"/api/sessions/{sid}/messages", json={"text": text}).json()
+    assert r["episode_id"] != first_episode and len(r["messages"]) == 2
+    p = c.get(f"/api/learners/{lid}/profile").json()
+    assert any(i["mastery"] > 0 for i in p["items"])
+    assert "presentation" in p["strategy"]
+
+
+def test_notes_and_content(tmp_path):
+    c = client(tmp_path)
+    lid = c.post("/api/learners", json={"name": "A"}).json()["id"]
+    assert c.patch(f"/api/learners/{lid}", json={"pinned_notes": "Loves tumba", "teaching_notes": "x"}).json()["ok"]
+    assert c.get(f"/api/learners/{lid}/profile").json()["pinned_notes"] == "Loves tumba"
+    assert c.post("/api/content", json={"title": "Song", "kind": "song", "text": "mi ta stima bo"}).status_code == 200
+    assert len(c.get("/api/content").json()) == 1
+
+
+def test_access_token(tmp_path):
+    c = client(tmp_path, access_token="s3cret")
+    assert c.get("/api/learners").status_code == 401
+    assert c.get("/api/learners", headers={"X-Access-Token": "s3cret"}).status_code == 200

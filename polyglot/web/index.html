@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f6b6b">
+  <title>Interactive Polyglot</title>
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Polyglot <span id="lang">Papiamentu</span></h1>
+    <nav>
+      <button data-view="chat" class="active">Tutor</button>
+      <button data-view="profile">Profile</button>
+      <button data-view="content">Material</button>
+    </nav>
+  </header>
+
+  <section id="pick" class="view">
+    <h2>Who is learning?</h2>
+    <ul id="learners"></ul>
+    <form id="new-learner">
+      <input name="name" placeholder="Name" required maxlength="80">
+      <select name="support_language">
+        <option value="en">English</option>
+        <option value="nl">Nederlands</option>
+        <option value="es">Español</option>
+      </select>
+      <input name="interests" placeholder="Interests (music, football, cooking...)">
+      <button>Add learner</button>
+    </form>
+  </section>
+
+  <section id="chat" class="view hidden">
+    <div id="log" aria-live="polite"></div>
+    <div id="controls">
+      <button id="start">Start session</button>
+      <form id="say" class="hidden">
+        <textarea name="text" rows="2" placeholder="Type your answer… say how you know" required></textarea>
+        <div class="row">
+          <button type="button" id="hint" title="Ask for a nudge">Hint</button>
+          <button type="submit">Send</button>
+        </div>
+      </form>
+      <div id="break" class="hidden row">
+        <button id="continue">Continue</button>
+        <button id="stop" class="secondary">Stop here</button>
+      </div>
+      <button id="end" class="secondary hidden">End session</button>
+    </div>
+  </section>
+
+  <dialog id="rate">
+    <form method="dialog">
+      <h3>How was that?</h3>
+      <div class="row">
+        <label><input type="radio" name="difficulty" value="too_easy"> Too easy</label>
+        <label><input type="radio" name="difficulty" value="about_right" checked> About right</label>
+        <label><input type="radio" name="difficulty" value="too_hard"> Too hard</label>
+      </div>
+      <label><input type="checkbox" name="fun" checked> It was fun</label>
+      <button value="ok">Done</button>
+    </form>
+  </dialog>
+
+  <section id="profile" class="view hidden">
+    <div id="stats"></div>
+    <h3>Teaching notes</h3>
+    <p class="muted">Written by the weekly review. Pinned notes are never overwritten.</p>
+    <label>Pinned notes<textarea id="pinned" rows="3"></textarea></label>
+    <label>Weekly notes<textarea id="notes" rows="8"></textarea></label>
+    <button id="save-notes">Save notes</button>
+    <h3>Items</h3>
+    <table id="items"><thead><tr><th>Item</th><th>Meaning</th><th>Mastery</th><th>Next</th></tr></thead><tbody></tbody></table>
+    <h3>What the strategy learner thinks works</h3>
+    <div id="strategy"></div>
+  </section>
+
+  <section id="content" class="view hidden">
+    <p class="muted">Add real material (song lyrics, clip transcripts, stories). When the tutor tries a song or clip, it uses these; it never invents one.</p>
+    <form id="new-content">
+      <input name="title" placeholder="Title (e.g. artist – song)" required>
+      <select name="kind"><option>song</option><option>clip</option><option>story</option><option>news</option></select>
+      <input name="url" placeholder="Link (YouTube, Spotify…)">
+      <textarea name="text" rows="6" placeholder="Lyrics or transcript" required></textarea>
+      <button>Add</button>
+    </form>
+    <ul id="content-list"></ul>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

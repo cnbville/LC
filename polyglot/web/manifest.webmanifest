@@ -1,0 +1,9 @@
+{
+  "name": "Interactive Polyglot",
+  "short_name": "Polyglot",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#0f6b6b",
+  "icons": [{ "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
