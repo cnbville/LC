@@ -32,5 +32,5 @@ misses a shade of meaning. News and government text is also more formal than eve
 | [SIB-200](https://huggingface.co/datasets/Davlan/sib200) | word counts only | CC BY-SA 4.0. No text is stored here. |
 | [GATITOS](https://huggingface.co/datasets/google/smol), Google | checking glosses | CC BY 4.0 |
 | [Papiamento Open Data](https://github.com/ARUBAGOV33/papiamento) | `aruban_forms.yaml`, checking glosses | CC BY 4.0. "Papiamento Open Data contributors" |
-| [APiCS, Papiamentu](https://apics-online.info/surveys/47) | grammar patterns | CC BY 3.0 |
+| [APiCS, Papiamentu](https://apics-online.info/surveys/47) | grammar patterns | CC BY 4.0 |
 | A collection of sayings on [DBNL, text lauf001mile01](https://www.dbnl.org/tekst/lauf001mile01_01/), [palabricks.nl](https://palabricks.nl/blog/antilliaanse-spreekwoorden-en-uitdrukkingen), [HubPages](https://discover.hubpages.com/education/weird-and-popular-sayings-in-papiamentu-translated-into-english-language-of-the-abc-islands) | which sayings and proverbs exist | Traditional sayings; glosses are our own words |
