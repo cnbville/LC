@@ -1355,7 +1355,7 @@ aseptá	adjective, verb	accept	course	accepteren; aanvaarden	aceptar		acepta	ase
 aseptabel	adjective	acceptable	aruba	aanvaardbaar; acceptabel	aceptable		aceptabel			39	yes
 aseptando										0	yes
 aseptashon	noun	acceptance	aruba	acceptatie; aanvaarding	aceptación		aceptacion			28	yes
-asera	noun	steel	claude							47	yes
+asera	noun	pavement, sidewalk	claude							47	yes
 aseranan						asera				0	yes
 aserk'é										9	
 aserka	adverb	to approach; near	aruba	naderen; dichtbij	acercarse; cerca		acerca			88	yes
@@ -1889,8 +1889,7 @@ band'i										12
 banda	noun, verb	side; band	gatitos	kant; zijde	lado					1413	yes
 bandá	adjective	side	aruba	kant; zijde	lado		banda			0	yes
 banda di	phrase	next to; around (a time); beside	course,gatitos					banda_di	5	0	
-Bándabou	noun									54	yes
-bandabou		the western, rural side of the island	course					bandabou	9	14	
+Bándabou	noun	the western, rural side of the island	course					bandabou	9	54	yes
 bandanan						banda				23	yes
 Bándariba	noun									24	yes
 bandera	noun	flag	gatitos	vlag	bandera					201	yes
@@ -2531,7 +2530,7 @@ bisénan						bisé				0	yes
 bisentenario	noun									0	yes
 bisèps	noun									0	yes
 bisèpsnan						bisèps				0	yes
-bishé		tell him / her (bisa e)	claude							178	
+bishé	noun	calf (young cow)	claude							178	
 bishénan						bishé				24	
 bishita		to visit	aruba	bezoeken; bezoek	visitar; visita					956	yes
 bishitá	adjective, verb	visit	course	bezoeken; bezoek	visitar; visita		bishita	bishita	5	567	yes
@@ -8902,7 +8901,7 @@ influenshamentu										0	yes
 influenshanan						influensha				0	yes
 influenshando										0	yes
 influensia	noun	influence	aruba	invloed; beïnvloeden	influencia; influir		influencia			64	yes
-influensiá	adjective, verb	influence	course	invloed; beïnvloeden	influencia; influir		influencia	influensia	8	27	yes
+influensiá	verb	to influence	course	invloed; beïnvloeden	influencia; influir		influencia	influensia	8	27	yes
 influensiamentu	noun									0	yes
 influensianan						influensia				0	yes
 influensiando										0	yes
@@ -12487,8 +12486,8 @@ kurvanan						kurva				0	yes
 kushi	verb									0	yes
 kushí	adjective									0	yes
 kushiendo										0	yes
-kushina	noun	kitchen; to cook	aruba,course	keuken; koken	cocina; cocinar		cushina	kushina	4	47	yes
-kushiná	adjective, verb	to cook; kitchen	aruba,course	keuken; koken	cocina; cocinar		cushina	kushina_verb	4	20	yes
+kushina	noun, verb	to cook; kitchen	aruba,course	keuken; koken	cocina; cocinar		cushina	kushina_verb	4	47	yes
+kushiná	adjective	cooked	aruba,course	gekookt	cocinado		cushina		4	20	yes
 kushinamentu	noun	cooking	aruba	koken; kookkunst	cocina		cushinamento			3	yes
 kushinanan						kushina				3	yes
 kushinando		cooking	gatitos							0	yes
@@ -14853,8 +14852,7 @@ nazi	noun	Nazi	aruba	nazi	nazi					0	yes
 nazinan						nazi				0	yes
 ne		him; her; it	aruba							14	
 neblina	noun	haze; mist; fog	gatitos							4	yes
-nechi	noun	nut; nice; neat; pretty	aruba,gatitos	netjes; mooi	bonito; elegante					10	yes
-nèchi		pretty, lovely; nice; neat	aruba,course	netjes; mooi	bonito; elegante		nechi	nechi	6	5	
+nechi	adjective	nice, neat, pretty	aruba,gatitos	netjes; mooi	bonito; elegante			nechi	6	10	yes
 nechinan						nechi				0	yes
 neerlandes	noun									0	yes
 negashon	noun	negation	aruba	ontkenning	negación		negacion			0	yes

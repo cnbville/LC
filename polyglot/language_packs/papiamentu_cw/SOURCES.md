@@ -35,6 +35,40 @@ misses a shade of meaning. News and government text is also more formal than eve
 | [APiCS, Papiamentu](https://apics-online.info/surveys/47) | grammar patterns | CC BY 4.0 |
 | A collection of sayings on [DBNL, text lauf001mile01](https://www.dbnl.org/tekst/lauf001mile01_01/), [palabricks.nl](https://palabricks.nl/blog/antilliaanse-spreekwoorden-en-uitdrukkingen), [HubPages](https://discover.hubpages.com/education/weird-and-popular-sayings-in-papiamentu-translated-into-english-language-of-the-abc-islands) | which sayings and proverbs exist | Traditional sayings; glosses are our own words |
 
+## Second check of the course sentences (24 December 2026)
+
+The first check only proved that each word exists in the official or attested list. That misses a real word
+used wrongly, an accent that turns one valid word into another, and phrasing nobody uses. So every line of
+`course_sentences.txt` and the word items was checked again against:
+
+- about 1 million words of Curaçao text: the government news (gobiernu.cw), Èxtra articles, Curaçao-spelling
+  pages of pap.wikipedia.org and the 1997 Bible in its revised official spelling (word and word-pair counts only;
+  no text is stored here);
+- [Dushi Papiamentu](https://github.com/GoldMineY-hub/DushiPapiamentu), a free course whose 445 phrases were
+  written and checked by two people from Curaçao: used to check everyday phrasing only, nothing copied;
+- the spelling rules in the decree annex above.
+
+What was wrong, and fixed:
+
+| Kind of error | Lines |
+|---|---|
+| `e a` before the past marker: Curaçao writes `el a` (el a bai) | 10 |
+| "it hurts" written `ta duele` (duele is grief); now `mi kabes ta hasi mi doló` | 7 |
+| verb written with the participle accent: `kushiná` for `kushina` (to cook) | 6 + item |
+| `si` for "yes": yes is `sí`, `si` means "if" | 5 |
+| contractions: `hasi'é` → `hasié`, `p'e`/`pa e` → `p'é`, `bisa e` → `bis'é` | 7 + 2 items |
+| `Bandabou` → `Bándabou` (official list) | 4 + item |
+| weather: `tin kalor` / `ta kayente` → `ta hasi kalor` | 2 |
+| `nèchi` (not in the official list, which has `nechi`) | 2 + item |
+| `kon ta bo nòmber?` → `ki bo nòmber ta?`, as the locals write it | 2 + item |
+| single phrasing fixes (`mi a pèrdè kaminda`, `awa ta kai`, `hopi wega`, `kontestá`, a proverb line) | 5 |
+
+In `dictionary_additions.tsv` two glosses were wrong: `bishé` is a calf (not "tell him"), `asera` is a pavement
+(not steel). `kushiná` (cooked) and `kushina` (to cook) had swapped meanings in `dictionary.tsv`.
+
+What this still cannot prove: that every line sounds natural. The real text is mostly formal (news, Bible), so
+everyday lines are checked against far less evidence.
+
 ## The offline dictionary and sentence bank
 
 `dictionary.tsv` and `sentences.tsv` are built by `scripts/build_dictionary.py` (24 December 2026).
