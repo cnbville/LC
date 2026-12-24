@@ -203,7 +203,7 @@ def compose_instruction(
     target_gloss: str,
     dials: dict,
     content: dict | None,
-    known_forms: list[str],
+    learned_now: list[str],
     grammar_tag: str | None,
     placement_level: int | None = None,
     real_example: str = "",
@@ -219,6 +219,8 @@ def compose_instruction(
 Placement probe at difficulty {placement_level}/10. Write ONE natural Papiamentu sentence or short exchange that features "{target_form}" ({target_gloss}), as a line from a character, then ask in the support language what it means or what is going on. Make it feel like a normal friendly start, not a test. If this is the first probe, greet the learner first and say they can answer "no idea" any time.{example}
 Fill the transfer and use fields briefly; they will not be used.
 </engine>"""
+    if learned_now:
+        example += f"\nLearned earlier in this session, so also on the known list now: {', '.join(learned_now)}."
     pres = dials.get("presentation", "character_chat")
     pres_text = PRESENTATION_TEXT[pres]
     content_block = ""

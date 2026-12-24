@@ -21,6 +21,7 @@ CREDIT = {
 }
 
 
+USABLE = 0.25  # mastery after one successful first meeting; a failed first check drops below it
 LEVEL_REACHED = 0.8  # share of a level's items that must be known before the level counts
 
 
@@ -51,6 +52,12 @@ class Profile:
                 select(LearnerItem).where(LearnerItem.learner_id == learner.id, LearnerItem.mastery >= threshold)
             )
         )
+
+    def usable(self, learner: Learner) -> list[LearnerItem]:
+        """Items worked out at least once and not failed since. Scenes may use them and later items
+        may build on them. `known` is stricter: it also needs a passed check on a later day, and
+        only that counts for the level."""
+        return self.known(learner, USABLE)
 
     def all(self, learner: Learner) -> list[LearnerItem]:
         return list(self.db.scalars(select(LearnerItem).where(LearnerItem.learner_id == learner.id)))

@@ -25,8 +25,8 @@ misses a shade of meaning. News and government text is also more formal than eve
 
 | Source | Used for | Terms |
 |---|---|---|
-| [Landsbesluit schrijfwijze Papiamentu en Nederlands](https://gobiernu.cw/wp-content/uploads/2025/12/196-GT.-Lb-schrijfwijze-Papiamentu-en-Nederlands.pdf), annexes: spelling rules and "Lista di palabra" (FPI, 2007) | `official_words.txt`, spelling rules | A government decree. Article 11 of Curaçao's [copyright ordinance](https://gobiernu.cw/wp-content/uploads/2025/12/194-GT-Auteursverordening-1913.pdf) puts no copyright on decrees, but the annex itself prints "© FPI". Get this confirmed before selling. |
-| [Government of Curaçao news](https://gobiernu.cw/) (about 4,400 posts) | frequency, `examples.yaml` | © Gobièrnu di Kòrsou. Short quotations, each with its link. Confirm or replace before selling. |
+| [Landsbesluit schrijfwijze Papiamentu en Nederlands](https://gobiernu.cw/wp-content/uploads/2025/12/196-GT.-Lb-schrijfwijze-Papiamentu-en-Nederlands.pdf), annexes: spelling rules and "Lista di palabra" (FPI, 2007) | `official_words.txt`, spelling rules | A government decree. Article 11 of Curaçao's [copyright ordinance](https://gobiernu.cw/wp-content/uploads/2025/12/194-GT-Auteursverordening-1913.pdf) puts no copyright on decrees, but the annex itself prints "© FPI". |
+| [Government of Curaçao news](https://gobiernu.cw/) (about 4,400 posts) | frequency, `examples.yaml` | © Gobièrnu di Kòrsou. Short quotations, each with its link. |
 | [Èxtra](https://extra.cw/) (about 540 articles) | word counts only | No text is stored here. |
 | Bible, 1997 translation | word counts only | No text is stored here. |
 | [SIB-200](https://huggingface.co/datasets/Davlan/sib200) | word counts only | CC BY-SA 4.0. No text is stored here. |

@@ -147,6 +147,59 @@ def test_level_rises_as_items_become_known(db):
     assert lr.level == 6.0
 
 
+def finish_new_item(db, t, r, sess, lr):
+    """Answer one new item right at every step."""
+    for step in ("gist", "puzzle", "transfer", "use"):
+        assert r.step == step
+        r = t.respond(lr, sess, "x")
+    return r
+
+
+def test_words_from_the_first_day_can_be_used_at_once(db):
+    lr = placed_learner(db, level=0.0, known=())
+    llm = ScriptedLLM(lambda s, m, sc: scene() if "scene_lines" in sc["properties"] else turn(used=True))
+    t = Tutor(db, llm, PACK, Settings(), rng=random.Random(1))
+    r = t.start_session(lr, {"items_per_session": "10"})
+    sess = db.get(StudySession, r.session_id)
+    order = [p["item"] for p in sess.planned_items]
+    assert order.index("mi") < order.index("mi_ta_bon")  # built on a word from the same session
+    r = finish_new_item(db, t, r, sess, lr)
+    assert "Learned earlier in this session, so also on the known list now: bon dia." in llm.calls[-1]["messages"][-1]["content"]
+    t.end_session(sess, None, None)
+    r = t.start_session(lr)
+    assert "Already knows (use freely, anything else counts as unknown): bon dia" in llm.calls[-1]["system"]
+    assert lr.level == 0.0  # usable is not yet known: that takes a check on a later day
+
+
+def test_item_waits_when_what_it_builds_on_did_not_land(db):
+    lr = placed_learner(db, level=0.0, known=())
+    t = Tutor(db, ScriptedLLM(Queue([])), PACK, Settings(), rng=random.Random(1))
+    sess = StudySession(learner_id=lr.id, planned_items=[{"item": "mi_ta_bon", "kind": "new"}, {"item": "bo", "kind": "new"}])
+    db.add(sess)
+    db.flush()
+    assert t._next_episode(lr, sess).item_id == "bo"
+
+
+@pytest.mark.parametrize("n_due, n_checks, n_new", [(0, 0, 10), (4, 4, 10), (16, 16, 8), (200, 31, 3)])
+def test_new_items_make_room_when_checks_pile_up(db, n_due, n_checks, n_new):
+    lr = placed_learner(db, level=5.0, known=())
+    for i in PACK.items_by_difficulty()[:n_due]:
+        db.add(LearnerItem(learner_id=lr.id, item_id=i.id, mastery=0.6, next_due=utcnow() - timedelta(hours=1)))
+    db.flush()
+    t = Tutor(db, ScriptedLLM(Queue([])), PACK, Settings(), rng=random.Random(1))
+    plan = t._plan(lr, StudySession(learner_id=lr.id, dial_settings={"items_per_session": "10"}))
+    kinds = [p["kind"] for p in plan]
+    assert (kinds.count("check"), kinds.count("new")) == (n_checks, n_new)
+    assert len({p["item"] for p in plan}) == len(plan)
+    if n_due:
+        assert kinds[0] == "check"
+
+
+def test_a_beginner_meets_the_tenses_in_the_first_50_items():
+    first = [i.id for i in PACK.items_by_difficulty()[:50]]
+    assert {"ta_present", "a_past", "lo_future", "no_negation"} <= set(first)
+
+
 def test_placement_from_zero_settles_fast():
     s = Settings()
     p = Placement(PACK, s)

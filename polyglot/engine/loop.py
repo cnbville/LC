@@ -32,6 +32,7 @@ log = logging.getLogger(__name__)
 
 HINT_TOKEN = "[hint]"
 SUCCESS = {"correct", "partial"}
+CHECKS_PER_NEW = 3  # how many due checks replace one new item when checks pile up
 HISTORY_MESSAGES = 40  # recent API messages kept in context
 
 
@@ -135,29 +136,49 @@ class Tutor:
 
     # ------------------------------------------------------------------ planning
     def _known_forms(self, learner: Learner) -> list[str]:
-        ids = {li.item_id for li in self.profile.known(learner)}
+        ids = {li.item_id for li in self.profile.usable(learner)}
         return [self.pack.items[i].form for i in sorted(ids) if i in self.pack.items]
 
+    def _learned_now(self, sess: StudySession) -> list[str]:
+        """Forms learned in this session. The system prompt is frozen, so its list misses them."""
+        eps = self.db.scalars(
+            select(Episode).where(Episode.session_id == sess.id, Episode.kind == "new", Episode.finished.is_(True)).order_by(Episode.id)
+        )
+        return [self.pack.items[e.item_id].form for e in eps if e.outcome.get("success") and e.item_id in self.pack.items]
+
     def _plan(self, learner: Learner, sess: StudySession) -> list[dict]:
-        """Due checks first (at most a third of the session), then new items at the frontier."""
+        """New items at the frontier, with the due checks spread between them. A check takes about
+        one reply and a new item about four, so when checks pile up, new items make room for them."""
         n_new = int(sess.dial_settings.get("items_per_session", "10"))
-        plan: list[dict] = []
-        for li in self.profile.due(learner)[: max(2, n_new // 2)]:
-            if li.item_id in self.pack.items:
-                plan.append({"item": li.item_id, "kind": "check"})
-        known = {li.item_id for li in self.profile.known(learner)}
+        due = [li.item_id for li in self.profile.due(learner) if li.item_id in self.pack.items]
+        n_checks = min(len(due), n_new)
+        swap = min((len(due) - n_checks) // CHECKS_PER_NEW, n_new - max(1, n_new // 3))
+        n_checks += swap * CHECKS_PER_NEW
+        n_new -= swap
+
+        offset = self.profile.difficulty_offset(learner)
+        ceiling = max(1, learner.level + 1 + offset)
         seen = {li.item_id for li in self.profile.all(learner)}
-        ceiling = learner.level + 1 + self.profile.difficulty_offset(learner)
-        candidates = [
-            it
-            for it in self.pack.items_by_difficulty()
-            if it.id not in seen and all(r in known for r in it.requires)
-        ]
-        in_reach = [it for it in candidates if it.difficulty <= max(1, ceiling)]
-        pool = in_reach or candidates[:n_new]
-        for it in pool[:n_new]:
-            plan.append({"item": it.id, "kind": "new"})
-        return plan
+        ready = {li.item_id for li in self.profile.usable(learner)}
+        new: list[str] = []
+        for it in self.pack.items_by_difficulty():
+            if len(new) == n_new:
+                break
+            # Easiest first, so going past the ceiling only happens when the level is used up.
+            # Someone who is struggling gets a shorter session instead of harder items.
+            if it.difficulty > ceiling and offset < 0 and new:
+                break
+            if it.id not in seen and all(r in ready for r in it.requires):
+                new.append(it.id)
+                ready.add(it.id)  # a later item in this session may build on it
+
+        plan: list[dict] = []
+        checks = due[:n_checks]
+        for i, item_id in enumerate(new):
+            upto = -(-len(checks) * (i + 1) // len(new))  # rounded up, so checks lean early
+            plan += [{"item": c, "kind": "check"} for c in checks[len(plan) - i : upto]]
+            plan.append({"item": item_id, "kind": "new"})
+        return plan or [{"item": c, "kind": "check"} for c in checks]
 
     def _next_episode(self, learner: Learner, sess: StudySession) -> Episode | None:
         if sess.mode == "placement":
@@ -172,9 +193,12 @@ class Tutor:
             (e.item_id, e.kind)
             for e in self.db.scalars(select(Episode).where(Episode.session_id == sess.id))
         }
+        ready = {li.item_id for li in self.profile.usable(learner)}
         for p in sess.planned_items:
             if (p["item"], p["kind"]) in done:
                 continue
+            if p["kind"] == "new" and not all(r in ready for r in self.pack.item(p["item"]).requires):
+                continue  # it builds on something that did not land today; it comes back later
             origin = None
             if p["kind"] == "check":
                 origin = self.db.scalars(
@@ -253,7 +277,7 @@ class Tutor:
             target_gloss=item.gloss,
             dials=ep.dial_settings,
             content=content,
-            known_forms=self._known_forms(learner),
+            learned_now=self._learned_now(sess),
             grammar_tag=self.profile.grammar_due(li) if li else None,
             placement_level=self.placement.current_level(learner) if ep.kind == "probe" else None,
             real_example=item.example,
