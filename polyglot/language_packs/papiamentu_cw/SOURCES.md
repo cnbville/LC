@@ -85,3 +85,13 @@ everyday lines are checked against far less evidence.
   [SIB-200](https://huggingface.co/datasets/Davlan/sib200) (from FLORES-200, CC BY-SA 4.0; the `sib-*` rows of
   `sentences.tsv` are shared under the same licence). FLORES sentences are translated from English news and
   travel writing, so they read more formal than everyday speech.
+
+## Grammar explanations (grammar.yaml)
+
+One short rule per sentence pattern (65), written by Claude from published descriptions of Papiamentu grammar
+(APiCS survey chapter 47 on Papiamentu, and the official Curaçao spelling rules) and checked against the real
+sentences the pattern matcher finds. They are shown in the "How it works" lessons only after the learner has
+had a go at working the pattern out from examples, and in each unit's guidebook once the pattern has been met.
+The tense changes and the wrong versions used in "Change it" and "Which is right" are made by
+`engine/grammar.py` from real and course sentences; it only works on short, simple sentences and leaves out
+ones where a change would break the meaning (time words like ayera, or no ... mas). Not checked by a native speaker.

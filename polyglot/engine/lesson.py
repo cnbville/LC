@@ -28,6 +28,7 @@ PASS = 0.8
 JUMP_ITEMS = 15
 REVIEWS_PER_LESSON = 3  # more when a lot is due, up to MAX_REVIEWS
 MAX_REVIEWS = 6
+STRUCTURE_PER_LESSON = 2  # grammar patterns practised (changed, judged, built) in every ordinary lesson
 REFRESH_SIZE = 12
 DAILY_XP = 30
 
@@ -57,7 +58,7 @@ class Path:
         runs = self._runs(learner)
         finished: dict[str, int] = {}
         for r in runs:
-            if r.finished_at and (r.kind in ("lesson", "review") or r.passed):
+            if r.finished_at and (r.kind in ("lesson", "review", "grammar") or r.passed):
                 finished[r.node_id] = finished.get(r.node_id, 0) + 1
         tested = set((learner.preferences or {}).get("tested_out", []))
         usable = {li.item_id for li in self.profile.usable(learner)}
@@ -87,7 +88,7 @@ class Path:
                     idx = self.course.order.index(nd.id)
                     state = "done" if nd.id in done else "current" if nd.id == cur else "open" if idx < cur_idx else "locked"
                     nodes.append({"id": nd.id, "kind": nd.kind, "title": nd.title, "state": state, "times": finished.get(nd.id, 0),
-                                  "items": [self._item_brief(i, lis) for i in nd.items] if nd.kind == "lesson" else [],
+                                  "items": [self._item_brief(i, lis) for i in nd.items] if nd.kind in ("lesson", "grammar") else [],
                                   "size": len(nd.items)})
                 learned = sum(1 for i in u.items if i in lis and lis[i].mastery >= USABLE)
                 units.append({
@@ -105,9 +106,10 @@ class Path:
                              "state": "done" if all(u["state"] == "done" for u in units) else
                                       "locked" if all(u["state"] == "locked" for u in units) else "current"})
         return {"current": cur, "sections": sections, "stats": self.stats(learner), "due": len(self.due_in_path(learner)),
-                "totals": {"sections": len(sections), "units": len(self.course.units), "lessons": sum(1 for n in self.course.nodes.values() if n.kind == "lesson"),
+                "totals": {"sections": len(sections), "units": len(self.course.units), "lessons": sum(1 for n in self.course.nodes.values() if n.kind in ("lesson", "grammar")),
+                           "grammar": sum(1 for n in self.course.nodes.values() if n.kind == "grammar"),
                            "items": sum(len(u.items) for u in self.course.units.values()),
-                           "done_lessons": sum(1 for n in done if n in self.course.nodes and self.course.nodes[n].kind == "lesson")}}
+                           "done_lessons": sum(1 for n in done if n in self.course.nodes and self.course.nodes[n].kind in ("lesson", "grammar"))}}
 
     def _item_brief(self, item_id: str, lis: dict) -> dict:
         it = self.pack.items[item_id]
@@ -131,7 +133,7 @@ class Path:
             day -= timedelta(days=1)
         week = [{"day": (d - timedelta(days=i)).isoformat(), "xp": by_day.get((d - timedelta(days=i)).isoformat(), 0)} for i in range(6, -1, -1)]
         return {"xp_today": by_day.get(d.isoformat(), 0), "goal": goal, "streak": streak, "xp_total": sum(by_day.values()),
-                "lessons": sum(1 for r in runs if r.kind == "lesson"), "week": week,
+                "lessons": sum(1 for r in runs if r.kind in ("lesson", "grammar")), "week": week,
                 "streak_alive": bool(by_day.get(d.isoformat())), "best_streak": _best_streak(by_day)}
 
     # ------------------------------------------------------------------ starting
@@ -143,6 +145,8 @@ class Path:
         nd = self.course.nodes[node_id]
         if nd.kind == "lesson":
             queue = self._lesson_queue(learner, nd)
+        elif nd.kind == "grammar":
+            queue = self._grammar_queue(learner, nd)
         elif nd.kind == "review":
             queue = self._review_queue(learner, nd)
         else:
@@ -189,7 +193,42 @@ class Path:
                     q.append({"item": reviews.pop(0), "mode": "review"})
         q.append({"item": new[-1], "mode": "use"})
         q += [{"item": r, "mode": "review"} for r in reviews]
+        # Every lesson also works with sentence structure: two patterns already taught, changed or built.
+        for i, p in enumerate(self._structure_items(learner, nd, STRUCTURE_PER_LESSON)):
+            q.insert(min(len(q), 3 + i * 4), {"item": p, "mode": "use"})
         return q
+
+    def _grammar_queue(self, learner: Learner, nd: Node) -> list[dict]:
+        """How it works: work it out from an example, then the rule, then use it in more and more of your own words."""
+        q: list[dict] = []
+        for p in nd.items:
+            q += [{"item": p, "mode": "intro", "kind": "notice"},
+                  {"item": p, "mode": "intro", "kind": "rule"},
+                  {"item": p, "mode": "use", "kind": "judge"},
+                  {"item": p, "mode": "use", "kind": "transform"},
+                  {"item": p, "mode": "use", "kind": "build"},
+                  {"item": p, "mode": "use", "kind": "pfill"},
+                  {"item": p, "mode": "use", "kind": "build"},
+                  {"item": p, "mode": "use", "kind": "write"}]
+        # One or two earlier patterns, so the rules keep building on each other.
+        q += [{"item": r, "mode": "review"} for r in self._structure_items(learner, nd, 2)]
+        return q
+
+    def _structure_items(self, learner: Learner, nd: Node, n: int) -> list[str]:
+        """Grammar patterns taught before this node: due first, then the weakest."""
+        before: list[str] = []
+        for nid in self.course.order:
+            if nid == nd.id:
+                break
+            node = self.course.nodes[nid]
+            if node.kind == "grammar":
+                before += [p for p in node.items if p not in nd.items]
+        if not before:
+            return []
+        lis = {li.item_id: li for li in self.profile.all(learner)}
+        now = utcnow()
+        key = lambda p: (not (p in lis and lis[p].next_due and lis[p].next_due <= now), lis[p].mastery if p in lis else 0.0, self.rng.random())
+        return sorted(dict.fromkeys(before), key=key)[:n]
 
     def _review_items(self, learner: Learner, nd: Node, n: int) -> list[str]:
         """Older items for a lesson: due ones first, then the weakest from earlier in the path."""
@@ -248,7 +287,8 @@ class Path:
             entry = run.queue[len(ids)]
             used = self._used_sentences(ids)
             mates = [q["item"] for q in run.queue if q["item"] != entry["item"]]
-            ep = self.ex.make(learner, entry["item"], entry["mode"], self._known(learner), used, {"mode": entry["mode"], "mates": mates})
+            ep = self.ex.make(learner, entry["item"], entry["mode"], self._known(learner), used,
+                              {"mode": entry["mode"], "mates": mates, "kind": entry.get("kind")})
             if ep is None:  # nothing to build it from: drop it from this run
                 q = list(run.queue)
                 q.pop(len(ids))
@@ -279,7 +319,7 @@ class Path:
         if ep is None:
             return {"error": "no exercise"}
         out = self.ex.answer(learner, ep, **kw)
-        if out.get("done") and not out.get("already"):
+        if out.get("done") and not out.get("already") and not out.get("rule"):
             self._note(run, ep, out)
         return {**out, "run": self._run_json(run)}
 
@@ -300,7 +340,7 @@ class Path:
                     "rungs": ep.max_rung})
         run.results = res
         retried = {q["item"] for q in run.queue if q["mode"] == "retry"}
-        if not out.get("success") and run.kind in ("lesson", "review") and entry["mode"] != "retry" and ep.item_id not in retried:
+        if not out.get("success") and run.kind in ("lesson", "review", "grammar") and entry["mode"] != "retry" and ep.item_id not in retried:
             run.queue = list(run.queue) + [{"item": ep.item_id, "mode": "retry"}]
         self.db.flush()
 
@@ -349,14 +389,18 @@ class Path:
                 continue
             it = self.pack.items[item_id]
             met.append({"id": it.id, "form": it.form, "gloss": it.gloss, "kind": it.kind, "mastery": round(li.mastery, 2),
-                        "note": self.ex.patterns.note(item_id) if it.kind == "pattern" else ""})
+                        "note": self.ex.patterns.note(item_id) if it.kind == "pattern" else "",
+                        "rule": self.ex.grammar.get(item_id, {}).get("rule", "") if it.kind == "pattern" else "",
+                        "rule_title": self.ex.grammar.get(item_id, {}).get("title", "") if it.kind == "pattern" else ""})
         return {"id": u.id, "title": u.title, "goal": u.goal, "phrases": phrases[:12], "met": met,
                 "coming": len(u.items) - len(met),
                 "tutor_items": [{"id": i, "form": self.pack.items[i].form} for i in u.tutor_items]}
 
     def advance(self, learner: Learner, run: LessonRun) -> dict:
         ep = self._episode(run)
-        if ep is not None and not ep.finished:
+        if ep is not None and not ep.finished and ep.scene.get("type") == "rule":
+            self.ex.seen_rule(ep)
+        elif ep is not None and not ep.finished:
             # Skipping counts as not knowing it this time.
             out = self.ex._reveal(learner, ep, dict(ep.scene), credit=0.0, success=False, verdict="skipped")
             self._note(run, ep, out)
@@ -372,7 +416,7 @@ class Path:
             share = right / len(firsts) if firsts else 0.0
             if run.kind in ("check", "jump"):
                 run.passed = share >= PASS
-            xp = {"lesson": 10, "review": 10, "check": 15, "jump": 10}[run.kind]
+            xp = {"lesson": 10, "grammar": 12, "review": 10, "check": 15, "jump": 10}[run.kind]
             xp += min(5, right // 2)
             if firsts and right == len(firsts):
                 xp += 5

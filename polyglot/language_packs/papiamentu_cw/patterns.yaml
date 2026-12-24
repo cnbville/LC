@@ -4,6 +4,13 @@
 # note: one line the lesson shows AFTER the learner has worked the pattern out (never before).
 # Written by Claude on 24 December 2026; check matches with scripts/check_patterns.py.
 patterns:
+  pronouns: {find: ["^ [mi|bo|e|nos|boso|nan] ta|a|tin|ke|no|por|sa|mester|gusta|tabata"], note: "mi, bo, e, nos, boso, nan: the same word for I / me / my, and so on."}
+  ta_be_adj: {find: ["S|N [ta] AJ", "S|N [ta] hopi|masha|muchu AJ"], note: "ta joins a person or thing to a description: e kas ta grandi = the house is big."}
+  adj_after_noun: {find: ["un|e N [AJ]"], exclude: [hopi, masha, promé, mas], note: "The describing word comes after the noun: un kas grandi = a big house."}
+  ke_verb: {find: ["S [ke|por|mester|sa] V", "S no [ke|por|mester|sa] V"], exclude: [awa, kòfi, pan, serbes], note: "ke, por, mester, sa go straight before the verb, with no ta and no 'to': mi ke kome."}
+  tin_have: {find: ["S [tin] *", "^ [tin] N", "^ no [tin] N"], note: "tin = have; with no person in front, tin = there is."}
+  questions: {find: ["^ [kiko|ken|kon|pakiko|kuantu|kua|dikon] *", "^ [unda] *", "^ [ki] ora|dia|kos"], note: "The question word goes first; the rest stays as in a normal sentence."}
+  ban_lets: {find: ["^ [ban] V", "^ [ban] bai", "^ [ban] $"], note: "ban + verb = let's ...: ban kome."}
   mi_nomber_ta: {find: ["mi [nòmber] ta"], note: "Mi nòmber ta ... = my name is ..."}
   e_the: {find: ["[e] N"], note: "e before a noun is 'the': e kas = the house."}
   ta_present: {find: ["S [ta] V"], note: "ta before a verb: it's happening now, or it's what someone does. It never changes with the person."}

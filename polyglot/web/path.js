@@ -3,6 +3,7 @@
 const KIND_LABEL = {
   spot: "Find the word", meaning: "What does it mean", gap: "Write the word", pick: "What does it mean",
   translate: "Read it", fill: "Fill the gap", build: "Say it", notice: "Spot the pattern", pfill: "Use the pattern",
+  rule: "How it works", judge: "Which is right", transform: "Change it", write: "Your own sentence",
 };
 const pathState = { data: null, pop: null };
 
@@ -103,7 +104,7 @@ function renderUnit(s, u) {
     b.style.setProperty("--x", String(Math.round(Math.sin(i * 0.95) * 100) / 100));
     b.dataset.id = n.id;
     b.title = n.title;
-    const icon = n.kind === "lesson" ? String(n.id.split(".l")[1]) : n.kind === "review" ? "↻" : "★";
+    const icon = n.kind === "lesson" ? String(n.id.split(".l")[1]) : n.kind === "grammar" ? "Aa" : n.kind === "review" ? "↻" : "★";
     b.append(el("span", "node-face", icon));
     if (n.state === "current") b.append(el("span", "node-tag", "Start"));
     if (n.times > 1) b.append(el("span", "node-times", `×${n.times}`));
@@ -116,9 +117,11 @@ function renderUnit(s, u) {
 
 function openPop(anchor, s, u, n) {
   const pop = $("#pa-pop"); pop.innerHTML = "";
-  const what = n.kind === "lesson" ? `Lesson ${n.id.split(".l")[1]} of unit ${u.index}` : n.kind === "review" ? "Unit review" : "Unit check";
-  pop.append(el("div", "st-label", what), el("h3", "", u.title));
-  const desc = n.kind === "lesson"
+  const what = n.kind === "lesson" ? `Lesson ${n.id.split(".l")[1]} of unit ${u.index}` : n.kind === "grammar" ? `How it works · unit ${u.index}` : n.kind === "review" ? "Unit review" : "Unit check";
+  pop.append(el("div", "st-label", what), el("h3", "", n.kind === "grammar" ? n.title.replace(/^How it works: /, "") : u.title));
+  const desc = n.kind === "grammar"
+    ? "How the sentence is put together. Work it out from examples first, then read the rule, then change and build sentences with it, and write one of your own."
+    : n.kind === "lesson"
     ? (n.state === "done" ? "Done. Go again for practice: new sentences each time." : `${n.size} new ${n.size === 1 ? "thing" : "things"} to work out, plus a few from before.`)
     : n.kind === "review" ? "Everything in this unit, weakest first. Mistakes come back at the end."
     : "Every item in the unit once, no second chances. 80% to pass.";
@@ -211,8 +214,9 @@ async function openGuide(unitId) {
     const ul = el("ul", "met");
     g.met.forEach((m) => {
       const li = el("li");
-      const top = el("div"); top.append(el("b", "", m.form), el("span", "", " " + m.gloss)); li.append(top);
-      if (m.note) li.append(el("small", "", m.note));
+      const top = el("div"); top.append(el("b", "", m.rule_title || m.form), el("span", "", m.rule_title ? "" : " " + m.gloss)); li.append(top);
+      if (m.rule) li.append(el("small", "", m.rule));
+      else if (m.note) li.append(el("small", "", m.note));
       const bar = el("span", "mbar"); const i = el("i"); i.style.width = `${Math.round(m.mastery * 100)}%`; bar.append(i); li.append(bar);
       ul.append(li);
     });
@@ -277,12 +281,22 @@ function renderExercise() {
   $("#ls-src").textContent = x.authored ? "Sentence written for the course (not yet checked by a native speaker)." : x.source?.startsWith("http") ? "Real sentence from gobiernu.cw." : x.source === "sib200" ? "Real sentence from SIB-200 / FLORES (CC BY-SA 4.0)." : "";
   // interaction
   $("#ls-choices").hidden = !x.options; $("#ls-bank").hidden = !x.tiles; $("#ls-line").hidden = !x.tiles;
-  $("#ls-form").hidden = !(x.type === "gap" || x.type === "meaning");
+  $("#ls-form").hidden = !(x.type === "gap" || x.type === "meaning" || x.type === "write");
+  const from = $("#ls-from"); from.innerHTML = ""; from.hidden = true;
+  if (x.type === "transform") {
+    // the sentence to change is shown on its own line; the learner builds the changed one below it
+    from.append(el("span", "st-label", "Change this"), document.createElement("br"));
+    x.tokens.forEach((t) => from.append(lessonToken(t)));
+    from.hidden = false; sent.hidden = true;
+  }
+  renderRule(x);
+  const footLeft = x.type === "rule";
+  $("#ls-hint").hidden = footLeft; $("#ls-skip").hidden = footLeft;
   if (x.options) renderChoices();
   if (x.tiles) renderTiles();
   if (!$("#ls-form").hidden) {
     const inp = $("#ls-form").answer; inp.value = "";
-    inp.placeholder = x.type === "gap" ? "Type the missing word…" : "What it means here, and how you worked it out…";
+    inp.placeholder = x.type === "gap" ? "Type the missing word…" : x.type === "write" ? "Write a sentence of your own in Papiamentu…" : "What it means here, and how you worked it out…";
     setTimeout(() => inp.focus(), 30);
   }
   // footer
@@ -291,8 +305,31 @@ function renderExercise() {
   $("#ls-check").textContent = ""; $("#ls-check").append("Check ", el("kbd", "", "↵"));
   $("#ls-check").disabled = true;
   if (x.type === "spot") $("#ls-check").textContent = "Tap the word";
+  if (x.type === "rule") { $("#ls-check").disabled = false; $("#ls-check").textContent = ""; $("#ls-check").append("Got it ", el("kbd", "", "↵")); setTimeout(() => $("#ls-check").focus(), 30); }
   $("#ls-entry").innerHTML = '<p class="st-muted small">Tap a word in the sentence to see it in the dictionary. The marked one is yours to work out.</p>';
   updateBar(lesson.run);
+}
+
+function renderRule(x) {
+  const box = $("#ls-rule"); box.innerHTML = "";
+  box.hidden = x.type !== "rule";
+  if (x.type !== "rule" || !x.rule) return;
+  const r = x.rule;
+  box.append(el("p", "rule-text", r.text));
+  if (r.table?.length) {
+    const t = el("div", "rule-table");
+    r.table.forEach(([pap, en]) => { const row = el("div", "rule-row"); row.append(el("span", "pap", pap), el("span", "st-muted", en)); t.append(row); });
+    box.append(t);
+  }
+  if (r.examples?.length) {
+    box.append(el("div", "st-label", "In real sentences"));
+    r.examples.forEach((e) => {
+      const ex = el("div", "rule-ex"); const p = el("p", "sentence small-s"); p.lang = "pap";
+      e.tokens.forEach((t) => p.append(lessonToken(t)));
+      ex.append(p, el("p", "st-muted small", e.en)); box.append(ex);
+    });
+  }
+  if (r.mistake) { const m = el("p", "rule-mistake"); m.append(el("b", "", "Watch out: "), r.mistake); box.append(m); }
 }
 
 function lessonToken(tok) {
@@ -303,7 +340,7 @@ function lessonToken(tok) {
   b.onclick = async () => {
     const x = lesson.ex;
     if (!lesson.result && x.type === "spot") return answerLesson({ token: tok.t }, b);
-    if (!lesson.result && tok.target) { toast(["That one's yours to work out."]); return; }
+    if (!lesson.result && tok.target && x.type !== "rule") { toast(["That one's yours to work out."]); return; }
     renderEntry($("#ls-entry"), await lookup(tok.t), { missing: tok.t });
   };
   return b;
@@ -349,12 +386,23 @@ $("#ls-form").onsubmit = (e) => { e.preventDefault(); checkLesson(); };
 function checkLesson() {
   if (lesson.result) return nextLesson();
   const x = lesson.ex; if (!x) return;
+  if (x.type === "rule") return readRule();
   if (x.options) { if (lesson.picked != null) answerLesson({ option: lesson.picked }); return; }
   if (x.tiles) { if (lesson.order.length) answerLesson({ order: lesson.order }); return; }
   const a = $("#ls-form").answer.value.trim();
   if (a) answerLesson({ answer: a });
 }
 $("#ls-check").onclick = checkLesson;
+
+async function readRule() {
+  if (state.busy) return;
+  state.busy = true;
+  try {
+    await api(`/api/lessons/${lesson.run.id}/answer`, { method: "POST", body: {} });
+    applyStep(await api(`/api/lessons/${lesson.run.id}/next`, { method: "POST" }));
+  } catch (e) { toast(["Could not go on: " + e.message]); }
+  finally { state.busy = false; }
+}
 
 async function answerLesson(body, btn) {
   if (state.busy || lesson.result) return;
@@ -364,7 +412,9 @@ async function answerLesson(body, btn) {
     lesson.run = r.run;
     if (!r.done) {
       if (btn) { btn.classList.add("miss"); setTimeout(() => btn.classList.remove("miss"), 900); }
-      $("#ls-hints").append(el("p", "hint miss", r.text));
+      const h = el("div", "hint miss"); h.append(el("p", "", r.text));
+      if (r.tokens) { const p = el("p", "sentence small-s"); r.tokens.forEach((t) => p.append(lessonToken(t))); h.append(p); }
+      $("#ls-hints").append(h);
       if (lesson.ex.tiles) { $("#ls-line").classList.add("shake"); setTimeout(() => $("#ls-line").classList.remove("shake"), 500); }
     } else showLessonResult(r, body);
   } catch (e) { toast(["Could not check: " + e.message]); }
@@ -387,6 +437,7 @@ async function hintLesson() {
   }
   const hint = el("div", "hint");
   if (h.text) hint.append(el("p", "", h.text));
+  if (h.example && !h.text) hint.append(el("p", "", h.example));
   if (h.sentence) { const p = el("p", "sentence small-s"); h.sentence.tokens.forEach((t) => p.append(lessonToken(t))); hint.append(p); }
   $("#ls-hints").append(hint);
 }
@@ -403,17 +454,22 @@ function showLessonResult(r, body) {
   $("#ls-vtitle").textContent = ok ? praise[Math.floor(Math.random() * praise.length)] + " " : r.verdict === "wrong" ? "Not this time. " : "Here it is. ";
   let txt = "";
   const x = lesson.ex;
-  if (x.pattern) txt = r.note || r.answer.gloss;
+  if (x.type === "write") txt = ok ? r.text : `${r.text} One that works: ${r.correct}`;
+  else if (x.type === "transform") txt = ok ? r.correct : `It goes: ${r.correct}`;
+  else if (x.type === "judge") txt = (ok ? "" : `It's “${r.correct}”. `) + (r.note || "");
+  else if (x.pattern) txt = r.note || r.answer.gloss;
   else if (x.type === "translate") txt = `“${r.full.en}”`;
   else if (x.type === "build") txt = ok ? r.full.pap : `It goes: ${r.full.pap}`;
   else txt = `${r.answer.form} = ${r.answer.gloss}.`;
-  if (!ok && r.verdict !== "skipped") txt += " It comes back at the end, in another sentence.";
+  if (!ok && r.verdict !== "skipped" && x.type !== "write") txt += " It comes back at the end, in another sentence.";
   if (r.note && !x.pattern) txt += " " + r.note;
   $("#ls-vtext").textContent = txt;
   // show the full sentence with the answer in place
   const sent = $("#ls-sentence"); sent.innerHTML = ""; sent.hidden = false;
-  (r.full?.tokens || []).forEach((t) => sent.append(lessonToken(t)));
-  if (r.full?.en) { $("#ls-en").textContent = r.full.en; $("#ls-en").hidden = false; }
+  (x.type === "write" && r.yours_tokens ? r.yours_tokens : r.full?.tokens || []).forEach((t) => sent.append(lessonToken(t)));
+  if (x.type === "write" && ok) $("#ls-hints").innerHTML = "";
+  if (x.type === "write") { $("#ls-en").textContent = ""; $("#ls-en").hidden = true; }
+  else if (r.full?.en) { $("#ls-en").textContent = r.full.en; $("#ls-en").hidden = false; }
   if (x.options) $$("#ls-choices .choice").forEach((c) => { c.classList.toggle("right", c.dataset.v === r.correct); c.classList.toggle("wrong", c.dataset.v === lesson.picked && c.dataset.v !== r.correct); c.disabled = true; });
   if (x.tiles) { $("#ls-line").classList.add(ok ? "good" : "bad"); $("#ls-bank").hidden = true; }
   $("#ls-form").hidden = true;

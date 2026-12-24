@@ -19,10 +19,14 @@ items:
   - {id: amigu, form: "amigu", kind: word, gloss: "friend", difficulty: 1, evidence: text}
   - {id: nomber, form: "nòmber", kind: word, gloss: "name", difficulty: 1, evidence: text}
   - {id: mi_nomber_ta, form: "mi nòmber ta + name", kind: pattern, gloss: "my name is ...", difficulty: 1, requires: [mi, ta_be, nomber], evidence: text}
+  - {id: pronouns, form: "mi, bo, e, nos, boso, nan", kind: pattern, gloss: "person words: one form for I / me / my", difficulty: 1, evidence: grammar}
+  - {id: ta_be_adj, form: "ta + describing word", kind: pattern, gloss: "is, am, are (e kas ta grandi)", difficulty: 1, evidence: grammar}
   - {id: dushi, form: "dushi", kind: word, gloss: "sweet, tasty, lovely; darling", difficulty: 1, evidence: text}
   - {id: e_he_she, form: "e", kind: word, gloss: "he, she, it; also 'the'", difficulty: 1, evidence: text}
   - {id: kas, form: "kas", kind: word, gloss: "house, home", difficulty: 1, evidence: text}
   - {id: e_the, form: "e + noun", kind: pattern, gloss: "the (e kas = the house)", difficulty: 1, requires: [e_he_she, kas], evidence: text}
+  - {id: adj_after_noun, form: "noun + describing word", kind: pattern, gloss: "the describing word comes after the noun (un kas grandi)", difficulty: 1, evidence: grammar}
+  - {id: ke_verb, form: "ke / por / mester / sa + verb", kind: pattern, gloss: "want to, can, must, know how to (mi ke kome)", difficulty: 1, evidence: grammar}
   - {id: mama, form: "mama", kind: word, gloss: "mum, mother", difficulty: 1, evidence: text}
   - {id: tata, form: "tata", kind: word, gloss: "dad, father", difficulty: 1, evidence: text}
   - {id: kofi, form: "kòfi", kind: word, gloss: "coffee", difficulty: 1, evidence: text}
@@ -57,6 +61,9 @@ items:
   - {id: manan, form: "mañan", kind: word, gloss: "tomorrow", difficulty: 2, evidence: text}
   - {id: lo_future, form: "lo + subject + verb", kind: pattern, gloss: "future (lo mi bai)", difficulty: 2, requires: [mi, bai, manan], evidence: text}
   - {id: no_negation, form: "no + ta/a/tin + verb", kind: pattern, gloss: "negation goes before the marker (mi no ta traha)", difficulty: 2, requires: [ta_present], evidence: text}
+  - {id: tin_have, form: "tin", kind: pattern, gloss: "have; with no person: there is (tin awa)", difficulty: 2, evidence: grammar}
+  - {id: questions, form: "kiko / unda / ken ... first", kind: pattern, gloss: "questions: the question word goes first", difficulty: 2, evidence: grammar}
+  - {id: ban_lets, form: "ban + verb", kind: pattern, gloss: "let's ... (ban kome)", difficulty: 3, evidence: grammar}
   - {id: bini, form: "bini", kind: word, gloss: "come", difficulty: 2, evidence: text}
   - {id: ku, form: "ku", kind: word, gloss: "with; also 'that' (conjunction)", difficulty: 2, evidence: text}
   - {id: na, form: "na", kind: word, gloss: "at, in, to (a place)", difficulty: 2, evidence: text}

@@ -195,8 +195,8 @@ def test_new_items_make_room_when_checks_pile_up(db, n_due, n_checks, n_new):
         assert kinds[0] == "check"
 
 
-def test_a_beginner_meets_the_tenses_in_the_first_50_items():
-    first = [i.id for i in PACK.items_by_difficulty()[:50]]
+def test_a_beginner_meets_the_tenses_in_the_first_60_items():
+    first = [i.id for i in PACK.items_by_difficulty()[:60]]
     assert {"ta_present", "a_past", "lo_future", "no_negation"} <= set(first)
 
 

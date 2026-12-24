@@ -13,6 +13,7 @@ sections:
     - danki
     - mi
     - ta_be
+    - ta_be_adj
     - bon
     - mi_ta_bon
     - bo
@@ -25,6 +26,7 @@ sections:
     goal: Name people and things around the house
     items:
     - mi_nomber_ta
+    - pronouns
     - dushi
     - e_he_she
     - kas
@@ -42,6 +44,7 @@ sections:
     - pan
     - awa
     - ke
+    - ke_verb
     - un
     - hopi
     - hende
@@ -57,6 +60,7 @@ sections:
     - ta_present
     - laman
     - grandi
+    - adj_after_noun
     - chiki
     - bon_tardi
     - bon_nochi
@@ -67,7 +71,8 @@ sections:
     - di_nada
 - n: 2
   title: Yesterday and tomorrow
-  goal: Talk about what happened and what will happen, say no, count, talk about food and family.
+  goal: Talk about what happened and what will happen, say no, count, talk about food
+    and family.
   units:
   - id: s2u1
     title: Yesterday, tomorrow, no
@@ -82,6 +87,7 @@ sections:
     - ku
     - na
     - tin
+    - tin_have
     - kiko
     - nos
     - papia
@@ -89,6 +95,7 @@ sections:
     title: This and that
     goal: Point at things and people
     items:
+    - questions
     - di
     - esaki
     - esei
@@ -209,6 +216,7 @@ sections:
     - skucha
     - tambe
     - ban
+    - ban_lets
     - gusta
     - tende
     - aki
@@ -491,7 +499,8 @@ sections:
     - mi_tin_dolo_di_kabes
 - n: 6
   title: Everyday detail
-  goal: Join ideas with 'that', 'after', 'until'; the kitchen, shopping, feelings and opinions.
+  goal: Join ideas with 'that', 'after', 'until'; the kitchen, shopping, feelings
+    and opinions.
   units:
   - id: s6u1
     title: The one that ...
@@ -685,7 +694,8 @@ sections:
     - avion
 - n: 7
   title: Island life
-  goal: Passives, focus, 'let', 'never', 'have to'; family, celebrations and island life.
+  goal: Passives, focus, 'let', 'never', 'have to'; family, celebrations and island
+    life.
   units:
   - id: s7u1
     title: It was done
@@ -1043,7 +1053,8 @@ sections:
     - hustisia
 - n: 9
   title: Like a local
-  goal: Fast speech, emphasis, culture, history and the words you only hear on the island.
+  goal: Fast speech, emphasis, culture, history and the words you only hear on the
+    island.
   units:
   - id: s9u1
     title: Would have

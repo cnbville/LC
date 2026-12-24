@@ -22,8 +22,8 @@ LESSON_SIZE = 4  # new items per lesson
 
 @dataclass
 class Node:
-    id: str  # "s1u2.l3", "s1u2.review", "s1u2.check"
-    kind: str  # lesson | review | check
+    id: str  # "s1u2.l3", "s1u2.g1", "s1u2.review", "s1u2.check"
+    kind: str  # lesson | grammar | review | check
     unit: str
     n: int  # lesson number in the unit (0 for review/check)
     items: list[str]
@@ -107,11 +107,30 @@ def load_course(pack_name: str) -> Course:
         for x in u.items:
             item_unit[x] = u.id
             (u.teachable if teachable(pack, x, pack_name) else u.tutor_items).append(x)
-        chunks = [u.teachable[i:i + LESSON_SIZE] for i in range(0, len(u.teachable), LESSON_SIZE)]
+        # Grammar patterns get a "How it works" node of their own, placed just before the lesson
+        # where the pattern would have come; the ordinary lessons then teach words and practise structure.
+        words = [x for x in u.teachable if pack.items[x].kind != "pattern"]
+        chunks = [words[i:i + LESSON_SIZE] for i in range(0, len(words), LESSON_SIZE)]
         if len(chunks) > 1 and len(chunks[-1]) < 2:
-            chunks[-2] += chunks.pop()
-        for n, ch in enumerate(chunks, 1):
-            u.nodes.append(Node(f"{u.id}.l{n}", "lesson", u.id, n, ch, f"Lesson {n}"))
+            last = chunks.pop()
+            chunks[-1] = chunks[-1] + last
+        before: dict[int, list[str]] = {}
+        seen_words, last = 0, -1
+        for x in u.teachable:
+            if pack.items[x].kind == "pattern":
+                # One "How it works" between two lessons at most, so new rules don't pile up.
+                at = min(len(chunks), max(seen_words // LESSON_SIZE, last + 1)) if chunks else 0
+                before.setdefault(at, []).append(x)
+                last = at
+            else:
+                seen_words += 1
+        g = 0
+        for n in range(len(chunks) + 1):
+            for p in before.get(n, []):
+                g += 1
+                u.nodes.append(Node(f"{u.id}.g{g}", "grammar", u.id, g, [p], "How it works: " + pack.items[p].form))
+            if n < len(chunks):
+                u.nodes.append(Node(f"{u.id}.l{n + 1}", "lesson", u.id, n + 1, chunks[n], f"Lesson {n + 1}"))
         if u.teachable:
             u.nodes.append(Node(f"{u.id}.review", "review", u.id, 0, list(u.teachable), "Review"))
             u.nodes.append(Node(f"{u.id}.check", "check", u.id, 0, list(u.teachable), "Unit check"))

@@ -6,6 +6,7 @@ patterns.yaml, written as a row of tokens:
 
   word         that word (lower case); alternatives with |, e.g.  bai|bini
   V N A        a verb, noun or adjective, going by the dictionary's part of speech
+  AJ           an adjective that is not also a verb (grandi, kansá; not ofresé)
   P            a participle: a verb with the stress moved to the end (skirbí, hasí, pèrdí)
   S            a subject: mi bo e el nos boso nan, or a capitalised name
   #            a number word or digits
@@ -52,7 +53,7 @@ class Match:
     keys: list[int]  # word indices of the key tokens
 
 
-_CLASSES = {"V": "V", "N": "N", "A": "A", "P": "P", "S": "S", "#": "#", "PL": "PL", "NDO": "NDO"}
+_CLASSES = {"V": "V", "N": "N", "A": "A", "AJ": "AJ", "P": "P", "S": "S", "#": "#", "PL": "PL", "NDO": "NDO"}
 
 
 def _pos_set(pos: str) -> set[str]:
@@ -64,7 +65,7 @@ def parse(spec: str) -> list[Tok]:
     for raw in spec.split():
         key = raw.startswith("[") and raw.endswith("]")
         t = raw.strip("[]")
-        kind = {"V": "V", "N": "N", "A": "A", "P": "P", "S": "S", "#": "#", "PL": "PL", "NDO": "NDO", "'E": "E",
+        kind = {"V": "V", "N": "N", "A": "A", "AJ": "AJ", "P": "P", "S": "S", "#": "#", "PL": "PL", "NDO": "NDO", "'E": "E",
                 "T'": "T", "=": "=", "*": "*", "~": "~", "^": "^", "$": "$"}.get(t)
         if kind:
             out.append(Tok(kind, key=key))
@@ -107,6 +108,8 @@ class PatternBank:
             return self._pos(w, "noun")
         if k == "A":
             return self._pos(w, "adjective")
+        if k == "AJ":
+            return self._pos(w, "adjective") and w not in self._verbs
         if k == "P":
             if len(w) < 4 or w[-1] not in "áéíó":
                 return False
@@ -156,7 +159,7 @@ class PatternBank:
         if i >= len(words):
             return None
         prev = words[i - 1] if i > 0 else None
-        if i > 0 and origs[i][:1].isupper() and t.kind in ("V", "N", "A", "P"):
+        if i > 0 and origs[i][:1].isupper() and t.kind in ("V", "N", "A", "AJ", "P"):
             return None  # a name in the middle of a sentence (Mira, Rudy) is not a verb
         if not self._is(t, words[i], prev, origs[i]):
             return None
