@@ -54,3 +54,19 @@ def test_access_token(tmp_path):
     c = client(tmp_path, access_token="s3cret")
     assert c.get("/api/learners").status_code == 401
     assert c.get("/api/learners", headers={"X-Access-Token": "s3cret"}).status_code == 200
+
+
+def test_old_database_gets_new_columns(tmp_path):
+    import sqlite3
+
+    from polyglot.db import make_session_factory
+
+    path = tmp_path / "old.db"
+    con = sqlite3.connect(path)
+    con.execute("CREATE TABLE learners (id INTEGER PRIMARY KEY, name VARCHAR(80))")
+    con.execute("INSERT INTO learners (name) VALUES ('Cain')")
+    con.commit()
+    con.close()
+    make_session_factory(f"sqlite:///{path}")
+    cols = {r[1] for r in sqlite3.connect(path).execute("PRAGMA table_info(learners)")}
+    assert {"preferences", "skills", "teaching_notes", "level"} <= cols

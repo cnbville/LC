@@ -3,93 +3,198 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0f6b6b">
+  <meta name="theme-color" content="#07080b">
   <title>Interactive Polyglot</title>
   <link rel="manifest" href="/static/manifest.webmanifest">
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="/static/icon.svg">
+  <link rel="stylesheet" href="/static/fonts/archivo.css">
+  <link rel="stylesheet" href="/static/vendor/showtime.css">
+  <link rel="stylesheet" href="/static/app.css">
 </head>
-<body>
-  <header>
-    <h1>Polyglot <span id="lang">Papiamentu</span></h1>
-    <nav>
-      <button data-view="chat" class="active">Tutor</button>
-      <button data-view="profile">Profile</button>
-      <button data-view="content">Material</button>
-    </nav>
+<body class="st">
+  <header class="st-top st-wrap app-top">
+    <span class="st-brand">Polyglot <span id="lang">Papiamentu</span></span>
+    <div class="st-tabs" role="tablist" id="tabs">
+      <button role="tab" data-view="learn" aria-selected="true">Learn</button>
+      <button role="tab" data-view="progress">Progress</button>
+      <button role="tab" data-view="material">Material</button>
+    </div>
+    <button class="st-btn glass small" id="who" hidden><span id="who-name"></span><span class="st-pill" id="who-level"></span></button>
   </header>
 
-  <section id="pick" class="view">
-    <h2>Who is learning?</h2>
-    <ul id="learners"></ul>
-    <form id="new-learner">
-      <input name="name" placeholder="Name" required maxlength="80">
-      <select name="support_language">
-        <option value="en">English</option>
-        <option value="nl">Nederlands</option>
-        <option value="es">Español</option>
-      </select>
-      <input name="interests" placeholder="Interests (music, football, cooking...)">
-      <button>Add learner</button>
-    </form>
-  </section>
-
-  <section id="chat" class="view hidden">
-    <div id="log" aria-live="polite"></div>
-    <div id="controls">
-      <button id="start">Start session</button>
-      <form id="say" class="hidden">
-        <textarea name="text" rows="2" placeholder="Type your answer… say how you know" required></textarea>
-        <div class="row">
-          <button type="button" id="hint" title="Ask for a nudge">Hint</button>
-          <button type="submit">Send</button>
+  <main>
+    <!-- Who is learning -->
+    <section id="view-pick" class="view st-room pick" hidden>
+      <i></i><i></i><i></i>
+      <div class="st-wrap pick-grid">
+        <div class="pick-copy">
+          <span class="st-label">Bon bini</span>
+          <h1 class="st-wide">Who's learning?</h1>
+          <p class="lede">No level test and no age setting. Your first session finds your level on its own.</p>
+          <div class="st-rows" id="learners"></div>
         </div>
-      </form>
-      <div id="break" class="hidden row">
-        <button id="continue">Continue</button>
-        <button id="stop" class="secondary">Stop here</button>
+        <form class="st-glass st-panel pick-form" id="new-learner">
+          <h2>New learner <small>takes 10 seconds</small></h2>
+          <label class="field"><span class="st-label">Name</span><input name="name" required maxlength="80" autocomplete="off"></label>
+          <label class="field"><span class="st-label">Explanations in</span>
+            <select name="support_language"><option value="en">English</option><option value="nl">Nederlands</option><option value="es">Español</option></select>
+          </label>
+          <label class="field"><span class="st-label">Into</span><input name="interests" placeholder="music, football, cooking…"></label>
+          <button class="st-btn primary block">Add and start</button>
+        </form>
       </div>
-      <button id="end" class="secondary hidden">End session</button>
+    </section>
+
+    <!-- Learn: home -->
+    <section id="view-home" class="view" hidden>
+      <section class="st-hero home-hero">
+        <div class="st-hero-art"></div><span class="st-outline" id="home-num">0</span>
+        <div class="st-hero-copy st-wrap">
+          <div class="st-hero-meta"><span class="st-pill" id="home-pill">New</span><span id="home-meta"></span></div>
+          <h1 id="home-name"></h1>
+          <p class="st-hero-line" id="home-line"></p>
+          <div class="st-actions">
+            <button class="st-btn primary" id="start"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="start-label">Start session</span></button>
+            <button class="st-btn glass" data-go="progress">See progress</button>
+          </div>
+        </div>
+      </section>
+      <div class="st-wrap home-grid">
+        <div class="st-tiles" id="home-tiles"></div>
+        <div class="home-cols">
+          <div class="st-panel card">
+            <h2>Recently worked on <small id="recent-note"></small></h2>
+            <ol class="st-feed" id="home-recent"></ol>
+            <p class="st-muted" id="home-recent-empty">Words you work out will show up here, with how well they stuck.</p>
+          </div>
+          <div class="st-panel card">
+            <h2>How you learn best <small>so far</small></h2>
+            <div class="st-meters" id="home-strategy"></div>
+            <p class="st-muted small" id="home-strategy-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learn: live session -->
+    <section id="view-session" class="view st-room session" hidden>
+      <i></i><i></i><i></i>
+      <div class="session-grid st-wrap">
+        <div class="st-glass convo">
+          <div class="log" id="log" aria-live="polite"></div>
+          <div class="st-banner break-banner" id="break" hidden>
+            <span class="st-mark">☀</span>
+            <span><b>Good moment for a break</b><small>You just got one right. Keep going or stop here.</small></span>
+            <span class="break-actions"><button class="st-btn glass small" id="stop">Stop here</button><button class="st-btn primary small" id="continue">Continue</button></span>
+          </div>
+          <form class="composer" id="say">
+            <textarea name="text" rows="2" placeholder="Answer, and say how you know…" required></textarea>
+            <div class="composer-actions">
+              <button type="button" class="st-btn glass small" id="hint" title="Ask for a nudge (⌘H)">Hint</button>
+              <button type="submit" class="st-btn primary small">Send <kbd>↵</kbd></button>
+            </div>
+          </form>
+        </div>
+        <aside class="side">
+          <div class="st-glass st-panel">
+            <h2><span id="ep-title">This word</span> <small id="ep-kind"></small></h2>
+            <ol class="st-feed steps" id="steps"></ol>
+            <div>
+              <div class="st-label">Hints while working it out</div>
+              <div class="rungs" id="rungs"></div>
+            </div>
+          </div>
+          <div class="st-glass st-panel">
+            <h2>This session <small id="sess-mode"></small></h2>
+            <div class="st-timer"><b id="clock">0:00</b><span class="st-bar"><i id="clock-bar" style="width:0%"></i></span></div>
+            <div class="st-tiles mini"><div><b id="s-done">0</b><small>Done</small></div><div><b id="s-right">–</b><small>Got it</small></div><div><b id="s-hints">0</b><small>Hints</small></div></div>
+            <button class="st-btn glass block" id="end">End session</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Progress -->
+    <section id="view-progress" class="view st-wrap page" hidden>
+      <div class="page-head"><span class="st-label">Progress</span><h1 class="st-wide" id="p-title">Progress</h1></div>
+      <div class="st-tiles" id="p-tiles"></div>
+      <div class="progress-grid">
+        <div class="stack">
+        <div class="st-panel card wide">
+          <h2>Everything you've met <small id="p-count"></small></h2>
+          <div class="st-chips" id="p-filter">
+            <button aria-pressed="true" data-f="all">All</button><button data-f="learning">Learning</button><button data-f="due">Check due</button><button data-f="mastered">Mastered</button>
+          </div>
+          <div class="st-table dense"><table>
+            <thead><tr><th>Word or pattern</th><th>Means</th><th>Mastery</th><th class="r">Hints</th><th class="r">Next check</th></tr></thead>
+            <tbody id="p-items"></tbody>
+          </table></div>
+        </div>
+          <div class="st-panel card">
+            <h2>What the tutor is learning about you <small id="p-strat-note"></small></h2>
+            <div id="p-strategy" class="dials"></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="st-panel card">
+            <h2>Skills</h2>
+            <div class="st-meters" id="p-skills"></div>
+          </div>
+          <div class="st-panel card">
+            <h2>Teaching notes <small>you can edit these</small></h2>
+            <label class="field"><span class="st-label">Pinned, never overwritten</span><textarea id="pinned" rows="3"></textarea></label>
+            <label class="field"><span class="st-label">From the weekly review</span><textarea id="notes" rows="7"></textarea></label>
+            <button class="st-btn glass small" id="save-notes">Save notes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Material -->
+    <section id="view-material" class="view st-wrap page" hidden>
+      <div class="page-head"><span class="st-label">Material</span><h1 class="st-wide">Real Papiamentu</h1>
+        <p class="lede">Songs, clips and stories the tutor can build scenes from. It only uses a song or clip when there's real material here, so it never invents one.</p></div>
+      <div class="material-grid">
+        <form class="st-panel card" id="new-content">
+          <h2>Add material</h2>
+          <label class="field"><span class="st-label">Title</span><input name="title" placeholder="Artist – song" required></label>
+          <div class="st-chips" id="kind-chips"><button type="button" aria-pressed="true" data-k="song">Song</button><button type="button" data-k="clip">Clip</button><button type="button" data-k="story">Story</button><button type="button" data-k="news">News</button></div>
+          <label class="field"><span class="st-label">Link</span><input name="url" placeholder="YouTube, Spotify…"></label>
+          <label class="field"><span class="st-label">Lyrics or transcript</span><textarea name="text" rows="9" required></textarea></label>
+          <button class="st-btn primary">Add</button>
+        </form>
+        <div class="st-panel card">
+          <h2>Library <small id="m-count"></small></h2>
+          <div class="st-rows" id="content-list"></div>
+          <p class="st-muted small" id="m-empty">Nothing yet. A song you like is the best place to start.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- End-of-session sheet -->
+  <div class="st-scrim" id="scrim" hidden></div>
+  <form class="st-sheet" id="rate" hidden>
+    <span class="st-grab"></span>
+    <h3>How was that?</h3>
+    <div class="st-chips" id="diff-chips">
+      <button type="button" data-d="too_easy">Too easy</button><button type="button" data-d="about_right" aria-pressed="true">About right</button><button type="button" data-d="too_hard">Too hard</button>
     </div>
-  </section>
+    <div class="st-chips" id="fun-chips"><button type="button" data-fun="1" aria-pressed="true">It was fun</button><button type="button" data-fun="0">Not really</button></div>
+    <div class="st-actions"><button class="st-btn primary">Save session</button></div>
+  </form>
 
-  <dialog id="rate">
-    <form method="dialog">
-      <h3>How was that?</h3>
-      <div class="row">
-        <label><input type="radio" name="difficulty" value="too_easy"> Too easy</label>
-        <label><input type="radio" name="difficulty" value="about_right" checked> About right</label>
-        <label><input type="radio" name="difficulty" value="too_hard"> Too hard</label>
-      </div>
-      <label><input type="checkbox" name="fun" checked> It was fun</label>
-      <button value="ok">Done</button>
-    </form>
-  </dialog>
+  <!-- The one big moment: an item mastered -->
+  <div class="st-moment fixed" id="moment" hidden>
+    <div class="st-reveal">
+      <span class="st-kicker">Mastered</span><span class="st-outline" id="m-num">1</span>
+      <span class="st-reveal-sub">Used right in three places, on two different days</span><h2 id="m-form"></h2>
+      <div class="st-verdict"><b>✓</b><span id="m-gloss"></span></div>
+      <button class="st-btn glass" id="m-close">Keep going</button>
+    </div>
+  </div>
 
-  <section id="profile" class="view hidden">
-    <div id="stats"></div>
-    <h3>Teaching notes</h3>
-    <p class="muted">Written by the weekly review. Pinned notes are never overwritten.</p>
-    <label>Pinned notes<textarea id="pinned" rows="3"></textarea></label>
-    <label>Weekly notes<textarea id="notes" rows="8"></textarea></label>
-    <button id="save-notes">Save notes</button>
-    <h3>Items</h3>
-    <table id="items"><thead><tr><th>Item</th><th>Meaning</th><th>Mastery</th><th>Next</th></tr></thead><tbody></tbody></table>
-    <h3>What the strategy learner thinks works</h3>
-    <div id="strategy"></div>
-  </section>
-
-  <section id="content" class="view hidden">
-    <p class="muted">Add real material (song lyrics, clip transcripts, stories). When the tutor tries a song or clip, it uses these; it never invents one.</p>
-    <form id="new-content">
-      <input name="title" placeholder="Title (e.g. artist – song)" required>
-      <select name="kind"><option>song</option><option>clip</option><option>story</option><option>news</option></select>
-      <input name="url" placeholder="Link (YouTube, Spotify…)">
-      <textarea name="text" rows="6" placeholder="Lyrics or transcript" required></textarea>
-      <button>Add</button>
-    </form>
-    <ul id="content-list"></ul>
-  </section>
-
+  <div class="toasts" id="toasts"></div>
   <script src="/static/app.js"></script>
 </body>
 </html>

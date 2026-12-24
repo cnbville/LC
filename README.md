@@ -21,11 +21,27 @@ The design doc is the source of truth for the method; this repo is phase 1 of it
 | Language pack: 59 starter items, characters, hint ladder, Curaçao spelling gate | `polyglot/language_packs/papiamentu_cw/` |
 | Weekly review that writes each learner's teaching notes (Batch API, half price) | `polyglot/review.py` |
 | Papiamentu quality audit + sample sheet for a native speaker | `polyglot/audit.py` |
-| Installable web app (phone and laptop) | `polyglot/web/` |
+| The interface, in the Showtime design system | `polyglot/web/` |
+| Mac app: native window around the same app, built by GitHub Actions | `polyglot/desktop.py`, `packaging/`, `.github/workflows/mac-app.yml` |
 
 Left out on purpose: voice (Cain decided the tutor stays text only), accounts, a second language pack.
 
-## Run it
+## The Mac app
+
+GitHub builds a Mac app (Apple silicon) on every push to `main`.
+
+1. Open the repo's **Releases** and download `Interactive-Polyglot-mac.zip` from "Mac app (latest build)".
+2. Unzip it and drag **Interactive Polyglot** into Applications.
+3. The first time, right-click it and choose **Open**, then **Open** again. macOS asks because the app
+   is not signed with a paid Apple developer ID. After that it opens normally.
+
+The app uses the same Claude sign-in as Terminal (`ant auth login`). Your learner data lives in
+`~/Library/Application Support/Interactive Polyglot/`. On first launch the app copies in the
+`polyglot.db` from a Terminal install it finds in your home folder (for example `~/lc`), so your
+profile carries over. To point it at a specific file, start it once with
+`POLYGLOT_IMPORT_DB=/path/to/polyglot.db open -a "Interactive Polyglot"`.
+
+## Run it from Terminal
 
 ```bash
 python -m venv .venv && . .venv/bin/activate

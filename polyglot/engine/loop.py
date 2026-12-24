@@ -44,6 +44,9 @@ class TutorReply:
     session_over: bool = False
     break_offered: bool = False
     spelling_flags: list[dict] = field(default_factory=list)
+    kind: str = ""  # new | check | probe, for the current episode
+    hint_rung: int = 0
+    finished_item: dict | None = None  # revealed only once an item is done
 
 
 class Tutor:
@@ -96,7 +99,10 @@ class Tutor:
         if ep is None:
             msgs = [self._nothing_to_do_message(learner)]
         self.db.commit()
-        return TutorReply(msgs, sess.id, ep.id if ep else None, ep.step if ep else "done", ep is None, spelling_flags=flags)
+        return TutorReply(
+            msgs, sess.id, ep.id if ep else None, ep.step if ep else "done", ep is None,
+            spelling_flags=flags, kind=ep.kind if ep else "",
+        )
 
     def end_session(self, sess: StudySession, rating_difficulty: str | None, rating_fun: bool | None) -> None:
         sess.rating_difficulty = rating_difficulty
@@ -308,6 +314,18 @@ class Tutor:
         messages = [msg]
         session_over = False
         break_offered = False
+        finished_item = None
+        if finished and ep.kind != "probe":
+            li = self.profile.get(learner, ep.item_id, create=False)
+            finished_item = {
+                "form": item.form,
+                "gloss": item.gloss,
+                "kind": ep.kind,
+                "success": bool(ep.outcome.get("success")),
+                "credit": round(float(ep.outcome.get("credit", 0.0)), 2),
+                "hints": ep.max_rung,
+                "mastered": bool(li and li.mastered),
+            }
         if finished:
             if will_offer_break and ep.outcome.get("success"):
                 sess.last_break_offer = utcnow()
@@ -325,7 +343,10 @@ class Tutor:
             else:
                 ep = nxt  # composed when the learner says they want to continue
         self.db.commit()
-        return TutorReply(messages, sess.id, ep.id, ep.step, session_over, break_offered, flags)
+        return TutorReply(
+            messages, sess.id, ep.id, ep.step, session_over, break_offered, flags,
+            kind=ep.kind, hint_rung=ep.hint_rung, finished_item=finished_item,
+        )
 
     def continue_after_break(self, learner: Learner, sess: StudySession) -> TutorReply:
         ep = self.db.scalars(
@@ -337,7 +358,7 @@ class Tutor:
             return TutorReply([self._nothing_to_do_message(learner)], sess.id, None, "done", True)
         msgs, flags = self._compose(learner, sess, ep) if not ep.scene else ([ep.scene.get("message", "")], [])
         self.db.commit()
-        return TutorReply(msgs, sess.id, ep.id, ep.step, spelling_flags=flags)
+        return TutorReply(msgs, sess.id, ep.id, ep.step, spelling_flags=flags, kind=ep.kind, hint_rung=ep.hint_rung)
 
     @staticmethod
     def _skill(step: str) -> str:

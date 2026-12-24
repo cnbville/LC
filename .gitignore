@@ -4,3 +4,7 @@ __pycache__/
 *.egg-info/
 audit_sample.md
 .env
+packaging/icon.icns
+build/
+dist/
+icon.iconset/

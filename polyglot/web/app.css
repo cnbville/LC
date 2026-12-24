@@ -1,0 +1,121 @@
+/* Interactive Polyglot on top of Showtime. Only layout and app-specific pieces live here;
+   colours, type, radii and components all come from showtime.css tokens. */
+
+:root { --accent: #0b3d91; --accent-2: #e8c21b; --top-h: 64px; } /* Curaçao blue and yellow */
+html, body { margin: 0; min-height: 100%; }
+body.st { min-height: 100vh; }
+[hidden] { display: none !important; }
+.small { font-size: 13px; }
+kbd { font: inherit; font-size: 12px; opacity: .55; margin-left: 2px; }
+
+/* ---------- chrome */
+.app-top { position: sticky; top: 0; z-index: 30; height: var(--top-h); box-sizing: border-box; }
+.app-top .st-tabs { margin-left: 12px; }
+#who { margin-left: auto; gap: 10px; }
+#who .st-pill { font-size: 11px; }
+.view { min-height: calc(100vh - var(--top-h)); box-sizing: border-box; }
+
+/* ---------- form fields in Showtime's language */
+.field { display: grid; gap: 6px; }
+.st input, .st select, .st textarea {
+  font: inherit; color: var(--fg); background: var(--fill-1); border: 0; border-radius: var(--radius-sm);
+  box-shadow: inset 0 0 0 1px var(--hair); padding: 11px 14px; width: 100%; box-sizing: border-box;
+  transition: box-shadow .2s var(--ease), background .2s;
+}
+.st textarea { resize: vertical; line-height: 1.45; }
+.st input:focus, .st select:focus, .st textarea:focus { outline: none; background: var(--fill-2); box-shadow: inset 0 0 0 1px var(--fg2); }
+.st ::placeholder { color: var(--fg3); }
+.st select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--fg2) 50%), linear-gradient(135deg, var(--fg2) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+.card { background: var(--raised); border-radius: var(--radius-xl); box-shadow: inset 0 0 0 1px var(--hair); }
+
+/* ---------- who is learning */
+.pick { display: flex; align-items: center; }
+.pick-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, 440px); gap: clamp(28px, 5vw, 80px); align-items: center; padding-block: 56px; }
+.pick-copy { display: grid; gap: 18px; align-content: center; }
+.pick-copy h1 { font-size: clamp(44px, 6.4vw, 96px); line-height: .9; letter-spacing: -.02em; }
+.lede { color: var(--fg2); font-size: clamp(16px, 1.4vw, 19px); max-width: 48ch; }
+.pick-copy .st-rows { margin-top: 10px; max-width: 640px; }
+.st-row-num { font-stretch: 68%; font-weight: 900; font-size: 40px; text-align: center; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.5); }
+.st-row-thumb { background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+
+/* ---------- home */
+.home-hero { min-height: clamp(360px, 52vh, 560px); --accent: #0b3d91; --accent-2: #e8c21b; }
+.home-grid { display: grid; gap: var(--space-5); padding-block: 28px 56px; }
+.home-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+#home-tiles { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+#home-tiles b { font-size: 44px; }
+
+/* ---------- live session: conversation fills the screen, the side panel tracks the loop */
+.session { height: calc(100vh - var(--top-h)); overflow: hidden; }
+.session-grid { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 380px); gap: var(--space-5); padding-block: var(--space-5); box-sizing: border-box; }
+.convo { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; min-height: 0; overflow: hidden; }
+.log { overflow-y: auto; padding: clamp(18px, 3vw, 40px) clamp(18px, 4vw, 64px); display: flex; flex-direction: column; gap: 14px; scroll-behavior: smooth; }
+.msg { max-width: min(68ch, 82%); padding: 14px 18px; border-radius: var(--radius-lg); white-space: pre-wrap; font-size: 17px; line-height: 1.5; animation: st-rise .5s var(--ease) both; }
+.msg.tutor { align-self: flex-start; background: var(--fill-2); box-shadow: inset 0 0 0 1px var(--edge); border-bottom-left-radius: 8px; }
+.msg.tutor:first-child, .msg.scene { font-size: 19px; }
+.msg.me { align-self: flex-end; background: var(--fg); color: var(--on-fg); border-bottom-right-radius: 8px; }
+.msg.note { align-self: center; background: none; color: var(--fg3); font-size: 13px; padding: 4px; }
+.msg.typing { color: var(--fg2); }
+.msg.typing::after { content: "…"; display: inline-block; animation: st-fade 1s ease-in-out infinite alternate; }
+.msg q { quotes: none; font-weight: 700; color: #fff; }
+.composer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; padding: 14px clamp(14px, 3vw, 40px) 18px; box-shadow: 0 -1px 0 var(--hair); }
+.composer textarea { font-size: 17px; min-height: 54px; max-height: 30vh; background: rgba(0,0,0,.25); }
+.composer-actions { display: flex; gap: 8px; }
+.break-banner { width: auto; margin: 0 clamp(14px, 3vw, 40px) 8px; }
+.break-banner > span:nth-child(2) { flex: 1; }
+.break-banner b { display: block; } .break-banner small { color: var(--fg2); }
+.break-actions { display: flex; gap: 8px; }
+.side { display: grid; gap: var(--space-5); align-content: start; overflow-y: auto; min-height: 0; }
+.steps li { grid-template-columns: 24px minmax(0, 1fr) auto; }
+.steps li.done .n { color: var(--good); }
+.rungs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 8px; }
+.rungs i { height: 6px; border-radius: 9px; background: var(--fill-2); transition: background .4s var(--ease); }
+.rungs i.on { background: linear-gradient(90deg, var(--accent-2), var(--fg)); }
+.side .st-timer { justify-items: start; }
+.side .st-timer b { font-size: 64px; }
+.side .st-bar { width: 100%; }
+.st-tiles.mini { grid-template-columns: repeat(3, 1fr); }
+.st-tiles.mini b { font-size: 28px; }
+.toasts { position: fixed; left: 50%; top: calc(var(--top-h) + 18px); transform: translateX(-50%); display: grid; gap: 8px; justify-items: center; z-index: 60; pointer-events: none; }
+.toasts .st-toast { animation: st-rise .5s var(--ease) both; }
+.toasts .st-toast b { color: #fff; }
+
+/* ---------- pages */
+.page { padding-block: 36px 64px; display: grid; gap: var(--space-6); align-content: start; }
+.page-head { display: grid; gap: 8px; }
+.page-head h1 { font-size: clamp(36px, 4.6vw, 64px); line-height: .95; }
+#p-tiles b { font-size: 40px; }
+.progress-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); gap: var(--space-5); align-items: start; }
+.stack { display: grid; gap: var(--space-5); }
+.st-table { max-height: 62vh; overflow: auto; }
+.st-table td.r, .st-table th.r { text-align: right; }
+.mbar { display: block; width: 120px; height: 5px; border-radius: 9px; background: var(--fill-2); overflow: hidden; }
+.mbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--fg)); }
+.dials { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 28px; }
+.dial { display: grid; gap: 8px; align-content: start; }
+.dial-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.dial-head b { font-size: 15px; text-transform: capitalize; }
+.dial small { font-size: 12px; line-height: 1.4; }
+.mbar.wide { width: 100%; }
+#home-strategy .st-meter { grid-template-columns: 120px minmax(60px, 1fr) minmax(130px, auto); }
+#home-strategy .st-meter b { text-align: right; white-space: nowrap; text-transform: capitalize; }
+.material-grid { display: grid; grid-template-columns: minmax(320px, 520px) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+
+/* ---------- sheet + moment */
+.st-sheet { display: grid; gap: 18px; }
+#moment .st-btn { margin-top: 10px; animation: st-rise .8s 1.3s both; }
+
+/* ---------- smaller windows */
+@media (max-width: 1000px) {
+  .session-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .side { grid-auto-flow: column; grid-auto-columns: minmax(260px, 1fr); overflow-x: auto; order: -1; }
+  .side .st-timer b { font-size: 40px; }
+  .progress-grid, .material-grid, .pick-grid, .home-cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .app-top .st-tabs { margin-left: 0; }
+  .st-brand { display: none; }
+  .side { display: none; }
+  .msg { max-width: 92%; font-size: 16px; }
+}

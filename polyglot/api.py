@@ -13,7 +13,7 @@ from sqlalchemy import select
 
 from .adapters.llm import LLM, LLMError, make_llm
 from .config import Settings, settings as default_settings
-from .db import ContentItem, Learner, StudySession, make_session_factory
+from .db import ContentItem, Episode, Learner, StudySession, Turn, make_session_factory
 from .engine.loop import HINT_TOKEN, Tutor, TutorReply
 from .engine.profile import Profile
 from .engine.strategy import StrategyLearner
@@ -63,6 +63,9 @@ def reply_json(r: TutorReply) -> dict:
         "session_over": r.session_over,
         "break_offered": r.break_offered,
         "spelling_flags": r.spelling_flags,
+        "kind": r.kind,
+        "hint_rung": r.hint_rung,
+        "finished_item": r.finished_item,
     }
 
 
@@ -184,6 +187,10 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
             "items": items,
             "strategy": StrategyLearner(s, cfg).summary(lr),
             "sessions": len(sessions),
+            "due_count": len(p.due(lr)),
+            "mastered_count": sum(1 for i in items if i["mastered"]),
+            "in_progress_count": sum(1 for i in items if not i["mastered"] and i["mastery"] > 0),
+            "minutes_total": round(sum(((x.ended_at or x.started_at) - x.started_at).total_seconds() for x in sessions) / 60),
             "model_cost_usd": round(sum(x.cost_usd or 0 for x in sessions), 4),
         }
         s.commit()
@@ -193,6 +200,32 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     def start(learner_id: int, s=Depends(db)):
         lr = learner_or_404(s, learner_id)
         return reply_json(model_call(lambda: tutor(s).start_session(lr)))
+
+    @app.get("/api/learners/{learner_id}/open-session")
+    def open_session(learner_id: int, s=Depends(db)):
+        """The learner's unfinished session, with its conversation, so the app can pick up after a reload."""
+        ss = s.scalars(
+            select(StudySession)
+            .where(StudySession.learner_id == learner_id, StudySession.ended_at.is_(None))
+            .order_by(StudySession.id.desc())
+        ).first()
+        if not ss:
+            return {"session": None}
+        turns = s.scalars(select(Turn).where(Turn.session_id == ss.id).order_by(Turn.id)).all()
+        ep = s.scalars(
+            select(Episode).where(Episode.session_id == ss.id, Episode.finished.is_(False)).order_by(Episode.id.desc())
+        ).first()
+        return {
+            "session": {
+                "id": ss.id,
+                "mode": ss.mode,
+                "started_at": ss.started_at.isoformat(),
+                "step": ep.step if ep else "done",
+                "kind": ep.kind if ep else "",
+                "hint_rung": ep.hint_rung if ep else 0,
+                "turns": [{"role": t.role, "text": t.text} for t in turns],
+            }
+        }
 
     @app.post("/api/sessions/{session_id}/messages")
     def say(session_id: int, body: Say, s=Depends(db)):
