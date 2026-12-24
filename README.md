@@ -21,10 +21,31 @@ The design doc is the source of truth for the method; this repo is phase 1 of it
 | Language pack: 891 items over 10 levels with real example sentences, characters, hint ladder, and a spelling gate built on the official Curaçao word list ([sources](polyglot/language_packs/papiamentu_cw/SOURCES.md)) | `polyglot/language_packs/papiamentu_cw/` |
 | Weekly review that writes each learner's teaching notes (Batch API, half price) | `polyglot/review.py` |
 | Papiamentu quality audit + sample sheet for a native speaker | `polyglot/audit.py` |
+| Offline mode: dictionary, reader and practice with no model and no internet (below) | `polyglot/dictionary.py`, `polyglot/engine/offline.py` |
 | The interface, in the Showtime design system | `polyglot/web/` |
 | Mac app: native window around the same app, built by GitHub Actions | `polyglot/desktop.py`, `packaging/`, `.github/workflows/mac-app.yml` |
 
 Left out on purpose: voice (Cain decided the tutor stays text only), accounts, a second language pack.
+
+## Offline mode
+
+Everything except the live tutor works with no internet and no API key.
+
+- **Dictionary**: 17,600 words from the official Curaçao list plus words in common use, about 4,900 with
+  English (most also Dutch and Spanish), word class, how common it is, the Aruban spelling, and real example
+  sentences. Search in Papiamentu or English; Aruban spellings (cas, amigo) and missing accents (manan) find the
+  Curaçao word. Save words to My words.
+- **Read**: open a song, clip transcript or story from your library, or paste any text, and tap a word to look
+  it up. Words you haven't learned yet are underlined, and the side panel lists them.
+- **Practice**: real sentences with no model behind them, and still no drilling. "Find the word" shows a
+  sentence with its English translation and asks which word means X; "What does it mean" marks one word and
+  asks you to work it out from the rest; "Fill the gap" takes a word you've met out of a new sentence. Each has
+  a short hint ladder that ends in the answer. Results go into the same profile and review schedule as the
+  tutor's. 658 of the 891 course items have a sentence to practise with; patterns and the rest are tutor-only.
+
+The data is two files in the language pack, `dictionary.tsv` and `sentences.tsv`, rebuilt with
+`scripts/build_dictionary.py` (sources and licences in [SOURCES.md](polyglot/language_packs/papiamentu_cw/SOURCES.md)).
+Translations marked "unchecked" are Claude's own; the rest come from published lists.
 
 ## The Mac app
 
@@ -49,7 +70,7 @@ profile carries over. To point it at a specific file, start it once with
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 
-# Without an API key: the offline demo responder (exercises the app, does not really teach)
+# Without an API key: dictionary, reader and practice work fully; the tutor tab runs a scripted demo
 POLYGLOT_LLM_PROVIDER=scripted uvicorn polyglot.api:app --reload
 
 # With Claude

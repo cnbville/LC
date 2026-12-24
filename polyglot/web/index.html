@@ -15,9 +15,11 @@
   <header class="st-top st-wrap app-top">
     <span class="st-brand">Polyglot <span id="lang">Papiamentu</span></span>
     <div class="st-tabs" role="tablist" id="tabs">
-      <button role="tab" data-view="learn" aria-selected="true">Learn</button>
+      <button role="tab" data-view="learn" aria-selected="true">Tutor</button>
+      <button role="tab" data-view="practice">Practice <span class="tab-note">offline</span></button>
+      <button role="tab" data-view="dictionary">Dictionary</button>
+      <button role="tab" data-view="material">Read</button>
       <button role="tab" data-view="progress">Progress</button>
-      <button role="tab" data-view="material">Material</button>
     </div>
     <button class="st-btn glass small" id="who" hidden><span id="who-name"></span><span class="st-pill" id="who-level"></span></button>
   </header>
@@ -55,7 +57,8 @@
           <p class="st-hero-line" id="home-line"></p>
           <div class="st-actions">
             <button class="st-btn primary" id="start"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="start-label">Start session</span></button>
-            <button class="st-btn glass" data-go="progress">See progress</button>
+            <button class="st-btn glass" data-go="practice">Practise offline</button>
+            <button class="st-btn glass" data-go="dictionary">Dictionary</button>
           </div>
         </div>
       </section>
@@ -114,6 +117,86 @@
       </div>
     </section>
 
+    <!-- Practice: offline, no model -->
+    <section id="view-practice" class="view st-room practice" hidden>
+      <i></i><i></i><i></i>
+      <div class="practice-grid st-wrap">
+        <div class="st-glass task" id="task">
+          <div class="task-head">
+            <span class="st-pill" id="t-kind">Work it out</span>
+            <span class="st-muted small" id="t-meta"></span>
+            <div class="st-chips task-kinds" id="t-kinds">
+              <button aria-pressed="true" data-k="">Mixed</button><button data-k="spot">Find the word</button><button data-k="meaning">What does it mean</button><button data-k="gap">Fill the gap</button>
+            </div>
+          </div>
+          <p class="task-prompt" id="t-prompt"></p>
+          <p class="sentence" id="t-sentence" lang="pap"></p>
+          <p class="sentence-en" id="t-english"></p>
+          <p class="st-muted" id="t-clue"></p>
+          <div class="hints" id="t-hints"></div>
+          <div class="options" id="t-options"></div>
+          <form class="composer task-answer" id="t-form">
+            <input name="answer" autocomplete="off" spellcheck="false" placeholder="Your answer, and how you worked it out…">
+            <div class="composer-actions">
+              <button type="submit" class="st-btn primary small">Check <kbd>↵</kbd></button>
+            </div>
+          </form>
+          <div class="task-actions" id="t-actions"><button type="button" class="st-btn glass small" id="t-hint" title="A nudge (⌘H)">Hint <kbd>⌘H</kbd></button><button type="button" class="st-btn glass small" id="t-skip">Skip</button></div>
+          <div class="reveal" id="t-reveal" hidden>
+            <div class="st-verdict" id="t-verdict"><b>✓</b><span id="t-verdict-text"></span></div>
+            <div class="st-actions">
+              <button class="st-btn primary" id="t-next">Next <kbd>↵</kbd></button>
+              <button class="st-btn glass" id="t-claim" hidden>That's what I meant</button>
+              <button class="st-btn glass" id="t-save">Save word</button>
+            </div>
+          </div>
+          <p class="st-muted small source" id="t-source"></p>
+        </div>
+        <aside class="side">
+          <div class="st-glass st-panel">
+            <h2>This word <small id="t-new"></small></h2>
+            <div class="st-label">Hints</div>
+            <div class="rungs" id="t-rungs"></div>
+            <div id="t-entry" class="entry compact"><p class="st-muted small">Tap any word in the sentence to look it up. Looking up the other words is fine; the marked one is yours to work out.</p></div>
+          </div>
+          <div class="st-glass st-panel">
+            <h2>This run <small>no internet needed</small></h2>
+            <div class="st-tiles mini"><div><b id="o-done">0</b><small>Done</small></div><div><b id="o-right">–</b><small>Worked out</small></div><div><b id="o-hints">0</b><small>Hints</small></div></div>
+            <p class="st-muted small">Words you get here count the same as in the tutor, and come back on the same schedule.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Dictionary -->
+    <section id="view-dictionary" class="view st-wrap page" hidden>
+      <div class="page-head"><span class="st-label">Dictionary · works offline</span><h1 class="st-wide">Papiamentu, Curaçao spelling</h1>
+        <p class="lede" id="d-stats"></p></div>
+      <div class="dict-grid">
+        <div class="st-panel card">
+          <form id="d-form" class="d-search"><input name="q" id="d-q" placeholder="Search Papiamentu or English: kas, house, cas…" autocomplete="off" spellcheck="false"></form>
+          <div class="st-chips letters" id="d-letters"></div>
+          <div class="st-chips" id="d-modes"><button aria-pressed="true" data-m="az">A–Z</button><button data-m="common">Most used first</button><button data-m="saved">My words</button></div>
+          <ol class="d-results" id="d-results"></ol>
+          <button class="st-btn glass small" id="d-more" hidden>More</button>
+        </div>
+        <div class="st-panel card entry sticky" id="d-entry"><p class="st-muted">Pick a word to see what it means, how it's used in real sentences, and the Aruban spelling.</p></div>
+      </div>
+    </section>
+
+    <!-- Reader -->
+    <section id="view-reader" class="view st-wrap page" hidden>
+      <div class="page-head"><span class="st-label"><button class="linkish" id="r-back">← Read</button></span><h1 class="st-wide" id="r-title">Reader</h1>
+        <p class="lede">Tap a word to look it up. <span class="key known">known</span> <span class="key new">not learned yet</span> <span class="key none">not in the dictionary</span></p></div>
+      <div class="dict-grid">
+        <div class="st-panel card"><div class="reader-text" id="r-text" lang="pap"></div></div>
+        <div class="stack sticky">
+          <div class="st-panel card entry" id="r-entry"><p class="st-muted">Tap any word.</p></div>
+          <div class="st-panel card"><h2>New to you here <small id="r-count"></small></h2><div class="st-tags" id="r-new"></div></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Progress -->
     <section id="view-progress" class="view st-wrap page" hidden>
       <div class="page-head"><span class="st-label">Progress</span><h1 class="st-wide" id="p-title">Progress</h1></div>
@@ -152,8 +235,8 @@
 
     <!-- Material -->
     <section id="view-material" class="view st-wrap page" hidden>
-      <div class="page-head"><span class="st-label">Material</span><h1 class="st-wide">Real Papiamentu</h1>
-        <p class="lede">Songs, clips and stories the tutor can build scenes from. It only uses a song or clip when there's real material here, so it never invents one.</p></div>
+      <div class="page-head"><span class="st-label">Read</span><h1 class="st-wide">Real Papiamentu</h1>
+        <p class="lede">Songs, clips and stories. Open one in the reader to look up any word, offline. The tutor also builds scenes from them, and never invents a song or clip.</p></div>
       <div class="material-grid">
         <form class="st-panel card" id="new-content">
           <h2>Add material</h2>
@@ -161,7 +244,7 @@
           <div class="st-chips" id="kind-chips"><button type="button" aria-pressed="true" data-k="song">Song</button><button type="button" data-k="clip">Clip</button><button type="button" data-k="story">Story</button><button type="button" data-k="news">News</button></div>
           <label class="field"><span class="st-label">Link</span><input name="url" placeholder="YouTube, Spotify…"></label>
           <label class="field"><span class="st-label">Lyrics or transcript</span><textarea name="text" rows="9" required></textarea></label>
-          <button class="st-btn primary">Add</button>
+          <div class="st-actions"><button class="st-btn primary">Add</button><button type="button" class="st-btn glass" id="read-now">Just read it</button></div>
         </form>
         <div class="st-panel card">
           <h2>Library <small id="m-count"></small></h2>

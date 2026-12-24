@@ -22,7 +22,7 @@ dev = ["pytest>=8", "httpx>=0.27"]
 include = ["polyglot*"]
 
 [tool.setuptools.package-data]
-polyglot = ["web/*", "language_packs/*/*.yaml", "language_packs/*/*.txt"]
+polyglot = ["web/*", "web/*/*", "language_packs/*/*.yaml", "language_packs/*/*.txt", "language_packs/*/*.tsv", "language_packs/*/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

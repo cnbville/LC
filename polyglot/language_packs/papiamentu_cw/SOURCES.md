@@ -34,3 +34,20 @@ misses a shade of meaning. News and government text is also more formal than eve
 | [Papiamento Open Data](https://github.com/ARUBAGOV33/papiamento) | `aruban_forms.yaml`, checking glosses | CC BY 4.0. "Papiamento Open Data contributors" |
 | [APiCS, Papiamentu](https://apics-online.info/surveys/47) | grammar patterns | CC BY 4.0 |
 | A collection of sayings on [DBNL, text lauf001mile01](https://www.dbnl.org/tekst/lauf001mile01_01/), [palabricks.nl](https://palabricks.nl/blog/antilliaanse-spreekwoorden-en-uitdrukkingen), [HubPages](https://discover.hubpages.com/education/weird-and-popular-sayings-in-papiamentu-translated-into-english-language-of-the-abc-islands) | which sayings and proverbs exist | Traditional sayings; glosses are our own words |
+
+## The offline dictionary and sentence bank
+
+`dictionary.tsv` and `sentences.tsv` are built by `scripts/build_dictionary.py` (24 December 2026).
+
+- Headwords: `official_words.txt` and `attested_words.txt`, plus every course item. Word classes and plurals come
+  from the same official list as imported in [acesuares/papiamentu](https://github.com/acesuares/papiamentu).
+- English, in this order: the course's own glosses; Google's [GATITOS](https://huggingface.co/datasets/google/smol)
+  list (CC BY 4.0); the Aruban AB 2018 list in [Papiamento Open Data](https://github.com/ARUBAGOV33/papiamento)
+  (CC BY 4.0), matched through its Curaçao-to-Aruba table or a spelling key. That list's own English is machine
+  translated, and it also gives the Dutch and Spanish. `dictionary_additions.tsv` holds Claude's English for
+  about 580 common words no list covers, marked "unchecked" in the app.
+- How common: the word counts behind the course (government news, Èxtra, translated sentences, the Bible).
+- Sentences: the 589 quotations in `examples.yaml`, and the Papiamentu and English sides of
+  [SIB-200](https://huggingface.co/datasets/Davlan/sib200) (from FLORES-200, CC BY-SA 4.0; the `sib-*` rows of
+  `sentences.tsv` are shared under the same licence). FLORES sentences are translated from English news and
+  travel writing, so they read more formal than everyday speech.
