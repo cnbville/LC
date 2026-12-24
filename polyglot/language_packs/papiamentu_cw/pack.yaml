@@ -1,7 +1,7 @@
 # Language pack: Papiamentu as written on Curaçao (phonemic spelling, 1976/1983).
 # Everything specific to the language lives here; the engine never hard-codes it.
-# NOTE: written by Claude. Every Papiamentu form below should be spot-checked by a
-# native speaker from Curaçao before it is trusted as a template.
+# The course was checked against official and real Curaçao sources, see SOURCES.md. No native
+# speaker has reviewed it yet.
 code: pap-CW
 name: Papiamentu (Kòrsou)
 needs_native_check: true

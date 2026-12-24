@@ -40,6 +40,9 @@ function show(view) {
   }
   if (view === "progress") { $("#view-progress").hidden = false; loadProgress(); }
   if (view === "material") { $("#view-material").hidden = false; loadContent(); }
+  if (view === "practice") { $("#view-practice").hidden = false; if (!practice.task || practice.task.learner !== state.learner.id) nextTask(); }
+  if (view === "dictionary") { $("#view-dictionary").hidden = false; loadDictionary(); }
+  if (view === "reader") { $("#view-reader").hidden = false; $$("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === "material"))); }
 }
 $$("#tabs button").forEach((b) => (b.onclick = () => show(b.dataset.view)));
 $$("[data-go]").forEach((b) => (b.onclick = () => show(b.dataset.go)));
@@ -223,7 +226,14 @@ async function call(fn) {
   const typing = addMsg("", "tutor typing");
   $$("#view-session button").forEach((b) => (b.disabled = true));
   try { applyReply(await fn()); }
-  catch (e) { addMsg("Something went wrong: " + e.message, "note"); }
+  catch (e) {
+    addMsg("Something went wrong: " + e.message, "note");
+    if (/model|tutor|connect|network|fetch|key|auth/i.test(e.message)) {
+      const n = addMsg("The tutor needs the internet and an API key. Practice, the dictionary and the reader work without them.", "note");
+      const b = el("button", "st-btn glass small", "Practise offline instead"); b.onclick = () => { state.session = null; state.startedAt = null; show("practice"); };
+      n.append(" ", b);
+    }
+  }
   finally {
     typing.remove(); state.busy = false;
     $$("#view-session button").forEach((b) => (b.disabled = false));
@@ -362,10 +372,11 @@ async function loadContent() {
   $("#m-count").textContent = list.length ? String(list.length) : "";
   $("#m-empty").hidden = list.length > 0;
   list.forEach((c, i) => {
-    const r = el(c.url ? "a" : "div", "st-row"); if (c.url) { r.href = c.url; r.target = "_blank"; r.rel = "noopener"; }
+    const r = el("button", "st-row");
     r.append(el("span", "st-row-num", String(i + 1)), el("span", "st-row-thumb"));
-    const t = el("span"); t.append(el("b", "", c.title), el("small", "", c.kind + (c.url ? " · opens the link" : ""))); r.append(t);
-    r.append(el("span", "st-row-col", ""));
+    const t = el("span"); t.append(el("b", "", c.title), el("small", "", c.kind)); r.append(t);
+    const col = el("span", "st-row-col"); col.append("Read ", el("b", "", "→")); r.append(col);
+    r.onclick = async () => { const full = await api(`/api/content/${c.id}`); openReader(full.title, full.text, full.url); };
     box.appendChild(r);
   });
 }
@@ -377,6 +388,310 @@ $("#new-content").onsubmit = async (e) => {
   f.reset(); loadContent(); toast(["Added to the library"]);
 };
 
+// ------------------------------------------------------------------ dictionary entries (shared)
+const lookupCache = new Map();
+async function lookup(word) {
+  const k = word.toLowerCase();
+  if (!lookupCache.has(k)) lookupCache.set(k, api(`/api/dictionary/word/${encodeURIComponent(word)}`).catch(() => null));
+  return lookupCache.get(k);
+}
+
+async function saveWord(word) {
+  if (!state.learner) return;
+  await api(`/api/learners/${state.learner.id}/words`, { method: "POST", body: { word } });
+  toast(["Saved ", el("b", "", word), " to My words"]);
+}
+
+function renderEntry(box, e, opts = {}) {
+  box.innerHTML = "";
+  if (!e) { box.append(el("p", "st-muted", opts.missing ? `“${opts.missing}” isn't in the dictionary. It may be a name, a typo, or a word the lists don't have yet.` : "Not found.")); return; }
+  const head = el("div", "entry-head");
+  head.append(el("h2", "entry-word", e.word));
+  const pills = el("div", "entry-pills");
+  if (e.pos) pills.append(el("span", "st-pill", e.pos));
+  if (e.level) pills.append(el("span", "st-pill gold", `Course level ${e.level}`));
+  pills.append(el("span", "st-pill", e.frequency));
+  head.append(pills);
+  box.append(head);
+  if (e.note) box.append(el("p", "st-flag", e.note));
+  const lang = state.profile?.support_language || "en";
+  const main = (lang === "nl" && e.nl.length ? e.nl : lang === "es" && e.es.length ? e.es : e.en);
+  if (main.length) {
+    const ol = el("ol", "senses"); main.slice(0, 6).forEach((g) => ol.append(el("li", "", g))); box.append(ol);
+  } else box.append(el("p", "st-muted", "No translation yet. The examples below show how it's used."));
+  const other = [];
+  if (lang !== "en" && e.en.length && main !== e.en) other.push(["English", e.en]);
+  if (lang !== "nl" && e.nl.length) other.push(["Dutch", e.nl]);
+  if (lang !== "es" && e.es.length) other.push(["Spanish", e.es]);
+  if (other.length) {
+    const d = el("div", "entry-other");
+    other.forEach(([k, v]) => { const p = el("p", "small"); p.append(el("span", "st-label", k + " "), v.slice(0, 3).join("; ")); d.append(p); });
+    box.append(d);
+  }
+  const facts = el("div", "entry-facts");
+  if (e.aruba) { const f = el("span", "st-fact", "Aruban spelling: "); f.append(el("b", "", e.aruba)); facts.append(f); }
+  if (e.official) facts.append(el("span", "st-fact", "Official spelling"));
+  if (e.sources?.length) facts.append(el("span", "st-fact" + (e.unchecked ? " warn" : ""), "From: " + e.sources.join(", ")));
+  box.append(facts);
+  if (e.examples?.length && !opts.noExamples) {
+    box.append(el("div", "st-label", "In real sentences"));
+    const ul = el("ul", "examples");
+    e.examples.forEach((x) => {
+      const li = el("li");
+      li.append(highlight(x.pap, e.word));
+      if (x.en) li.append(el("small", "", x.en));
+      if (x.source && x.source.startsWith("http")) { const a = el("a", "src", "source"); a.href = x.source; a.target = "_blank"; a.rel = "noopener"; li.append(a); }
+      ul.append(li);
+    });
+    box.append(ul);
+  }
+  if (e.related?.length) {
+    box.append(el("div", "st-label", "Phrases with it"));
+    const t = el("div", "st-tags");
+    e.related.forEach((r) => { const b = el("button", "", r.word); b.title = r.en; b.onclick = () => lookup(r.word).then((x) => renderEntry(box, x, opts)); t.append(b); });
+    box.append(t);
+  }
+  if (state.learner && !opts.noSave) {
+    const b = el("button", "st-btn glass small", "Save to My words"); b.onclick = () => saveWord(e.word);
+    box.append(el("div", "st-actions")); box.lastChild.append(b);
+  }
+}
+
+function highlight(text, word) {
+  const p = el("span", "ex");
+  const re = new RegExp(`(^|[^\\p{L}])(${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:nan)?)(?=$|[^\\p{L}])`, "iu");
+  const m = text.match(re);
+  if (!m) { p.textContent = text; return p; }
+  const at = m.index + m[1].length;
+  p.append(text.slice(0, at), el("mark", "", m[2]), text.slice(at + m[2].length));
+  return p;
+}
+
+// ------------------------------------------------------------------ practice (offline)
+const practice = { task: null, kind: "", stats: { done: 0, right: 0, hints: 0 }, result: null };
+const KIND_NAMES = { spot: "Find the word", meaning: "What does it mean", gap: "Fill the gap" };
+$$("#t-kinds button").forEach((b) => (b.onclick = () => {
+  $$("#t-kinds button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  practice.kind = b.dataset.k; nextTask();
+}));
+
+async function nextTask() {
+  practice.result = null;
+  $("#t-reveal").hidden = true; $("#t-hints").innerHTML = ""; $("#t-options").innerHTML = "";
+  $("#t-form").hidden = false; $("#t-form").answer.value = ""; $("#t-actions").hidden = false;
+  $("#t-entry").innerHTML = '<p class="st-muted small">Tap any word in the sentence to look it up. The marked one is yours to work out.</p>';
+  let r;
+  try { r = await api(`/api/learners/${state.learner.id}/practice${practice.kind ? "?kind=" + practice.kind : ""}`, { method: "POST" }); }
+  catch (e) { $("#t-prompt").textContent = "Could not get a task: " + e.message; return; }
+  if (!r.task) { practice.task = null; $("#t-prompt").textContent = r.message; $("#t-sentence").innerHTML = ""; $("#t-english").textContent = ""; $("#t-form").hidden = true; $("#t-actions").hidden = true; return; }
+  practice.task = { ...r.task, learner: state.learner.id };
+  renderTask();
+}
+
+function renderTask() {
+  const t = practice.task;
+  $("#t-kind").textContent = KIND_NAMES[t.type];
+  $("#t-meta").textContent = `level ${t.level}`;
+  $("#t-new").textContent = t.new ? "new to you" : "seen before";
+  $("#t-prompt").textContent = t.prompt;
+  const box = $("#t-sentence"); box.innerHTML = "";
+  t.tokens.forEach((tok) => box.append(tokenNode(tok, t.type)));
+  $("#t-english").textContent = t.english ? t.english : "";
+  $("#t-english").hidden = !t.english;
+  $("#t-clue").textContent = t.clue || "";
+  $("#t-source").textContent = t.source === "sib200" ? "Sentence from SIB-200 / FLORES (CC BY-SA 4.0)" : t.source?.startsWith("http") ? "Sentence from gobiernu.cw" : "";
+  $("#t-form").hidden = t.type === "spot";
+  $("#t-form").answer.placeholder = t.type === "gap" ? "The missing word…" : "What it means, and how you worked it out…";
+  renderRungs();
+  if (t.type !== "spot") $("#t-form").answer.focus();
+}
+
+function tokenNode(tok, type) {
+  if (tok.gap) return el("span", "gap", "_____");
+  if (!/\p{L}/u.test(tok.t)) return document.createTextNode(tok.t);
+  const b = el("button", "w" + (tok.target ? " target" : ""), tok.t);
+  b.type = "button";
+  b.onclick = async () => {
+    if (practice.result) { renderEntry($("#t-entry"), await lookup(tok.t), { missing: tok.t }); return; }
+    if (type === "spot") return answerTask({ token: tok.t }, b);
+    if (tok.target) { toast(["That one's yours to work out. A hint can help."]); return; }
+    renderEntry($("#t-entry"), await lookup(tok.t), { missing: tok.t, noSave: false });
+  };
+  return b;
+}
+
+function renderRungs() {
+  const t = practice.task; const r = $("#t-rungs"); r.innerHTML = "";
+  r.style.gridTemplateColumns = `repeat(${t.max_rungs}, 1fr)`;
+  for (let i = 0; i < t.max_rungs; i++) r.append(el("i", i < t.rung ? "on" : ""));
+}
+
+async function answerTask(body, btn) {
+  if (!practice.task || practice.result || state.busy) return;
+  state.busy = true;
+  try {
+    const r = await api(`/api/practice/${practice.task.id}/answer`, { method: "POST", body });
+    if (!r.done) {
+      if (btn) { btn.classList.add("miss"); setTimeout(() => btn.classList.remove("miss"), 900); }
+      $("#t-hints").append(el("p", "hint miss", r.text));
+    } else showResult(r);
+  } catch (e) { toast(["Could not check: " + e.message]); }
+  finally { state.busy = false; }
+}
+$("#t-form").onsubmit = (e) => {
+  e.preventDefault();
+  const a = e.target.answer.value.trim(); if (!a) return;
+  answerTask({ answer: a });
+};
+
+async function hintTask() {
+  if (!practice.task || practice.result) return;
+  const { hint: h } = await api(`/api/practice/${practice.task.id}/hint`, { method: "POST" });
+  if (!h) return;
+  practice.task.rung = h.rung; practice.stats.hints += 1; renderRungs();
+  if (h.step === "reveal") return showResult(h);
+  const box = el("div", "hint");
+  if (h.text) box.append(el("p", "", h.text));
+  if (h.sentence) { const p = el("p", "sentence small-s"); h.sentence.tokens.forEach((t) => p.append(tokenNode(t, "meaning"))); box.append(p); }
+  if (h.narrow) $$("#t-sentence .w").forEach((b) => b.classList.toggle("dim", !h.narrow.includes(b.textContent.toLowerCase())));
+  if (h.options) {
+    const o = $("#t-options"); o.innerHTML = "";
+    h.options.forEach((opt) => { const b = el("button", "st-btn glass", opt); b.onclick = () => answerTask({ option: opt }, b); o.append(b); });
+  }
+  $("#t-hints").append(box);
+}
+$("#t-hint").onclick = hintTask;
+$("#t-skip").onclick = nextTask;
+
+function showResult(r) {
+  practice.result = r;
+  practice.stats.done += 1; if (r.success) practice.stats.right += 1;
+  $("#o-done").textContent = practice.stats.done;
+  $("#o-right").textContent = Math.round((100 * practice.stats.right) / practice.stats.done) + "%";
+  $("#o-hints").textContent = practice.stats.hints;
+  $("#t-form").hidden = true; $("#t-actions").hidden = true; $("#t-options").innerHTML = "";
+  const v = { right: "✓", right_with_options: "≈", wrong: "✕", shown: "→" }[r.verdict] || "→";
+  $("#t-verdict").firstChild.textContent = v;
+  $("#t-verdict").className = "st-verdict " + (r.success ? "ok" : "no");
+  const msg = r.verdict === "right" ? `Worked out. ${r.answer.form} means ${r.answer.gloss}.`
+    : r.verdict === "right_with_options" ? `Right pick. ${r.answer.form} means ${r.answer.gloss}. It comes back soon so you can get it without the list.`
+    : `${r.answer.form} means ${r.answer.gloss}. It comes back soon in another sentence.`;
+  $("#t-verdict-text").textContent = msg + (r.note ? " " + r.note : "");
+  const top = $("#t-sentence"); top.innerHTML = "";
+  r.full.tokens.forEach((t) => top.append(tokenNode(t, "meaning")));
+  $("#t-english").textContent = r.full.en || ""; $("#t-english").hidden = !r.full.en;
+  $("#t-claim").hidden = !r.can_claim;
+  $("#t-reveal").hidden = false;
+  renderEntry($("#t-entry"), r.entry, { noExamples: false });
+  if (r.mastered) moment({ form: r.answer.form, gloss: r.answer.gloss });
+  $("#t-next").focus();
+}
+$("#t-next").onclick = nextTask;
+$("#t-claim").onclick = async () => {
+  await api(`/api/practice/${practice.task.id}/claim`, { method: "POST" });
+  practice.stats.right += 1;
+  $("#o-right").textContent = Math.round((100 * practice.stats.right) / practice.stats.done) + "%";
+  $("#t-claim").hidden = true; toast(["Counted. It still comes back to check."]);
+};
+$("#t-save").onclick = () => practice.result && saveWord(practice.result.answer.word);
+document.addEventListener("keydown", (e) => {
+  if (state.view !== "practice") return;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "h") { e.preventDefault(); hintTask(); }
+  if (e.key === "Enter" && practice.result && document.activeElement?.tagName !== "INPUT") { e.preventDefault(); nextTask(); }
+});
+
+// ------------------------------------------------------------------ dictionary view
+const dict = { mode: "az", letter: "a", offset: 0, q: "", stats: null };
+async function loadDictionary() {
+  if (!dict.stats) {
+    dict.stats = await api("/api/dictionary");
+    const s = dict.stats;
+    $("#d-stats").textContent = `${s.headwords.toLocaleString()} words in the official Curaçao list and in common use, ${s.translated.toLocaleString()} of them translated, and ${s.sentences.toLocaleString()} real sentences. Type the Aruban spelling and it finds the Curaçao one.`;
+    const box = $("#d-letters");
+    "abcdefghijklmnopqrstuvwyz".split("").forEach((l) => {
+      const b = el("button", "", l.toUpperCase()); b.setAttribute("aria-pressed", String(l === dict.letter));
+      b.onclick = () => { dict.letter = l; dict.q = ""; $("#d-q").value = ""; if (dict.mode === "saved") setMode("az"); $$("#d-letters button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); browse(true); };
+      box.append(b);
+    });
+    browse(true);
+  }
+  $("#d-q").focus();
+}
+function setMode(m) { dict.mode = m; $$("#d-modes button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.m === m))); }
+$$("#d-modes button").forEach((b) => (b.onclick = () => { setMode(b.dataset.m); dict.q = ""; $("#d-q").value = ""; browse(true); }));
+
+function resultRow(r, onclick) {
+  const li = el("li");
+  const b = el("button", "d-row");
+  const w = el("span", "d-word"); w.append(el("b", "", r.word)); if (r.pos) w.append(el("small", "", r.pos));
+  b.append(w, el("span", "d-brief" + (r.brief ? "" : " st-muted"), r.brief || "no translation yet"));
+  const tags = el("span", "d-tags");
+  if (r.level) tags.append(el("span", "st-pill gold", "L" + r.level));
+  if (r.unchecked) tags.append(el("span", "st-pill", "unchecked"));
+  b.append(tags);
+  b.onclick = onclick || (async () => { $$("#d-results .d-row").forEach((x) => x.classList.toggle("on", x === b)); renderEntry($("#d-entry"), await lookup(r.word)); });
+  li.append(b); return li;
+}
+
+async function browse(reset) {
+  if (reset) { dict.offset = 0; $("#d-results").innerHTML = ""; }
+  $("#d-letters").hidden = dict.mode === "saved";
+  if (dict.mode === "saved") {
+    const words = state.learner ? await api(`/api/learners/${state.learner.id}/words`) : [];
+    $("#d-results").innerHTML = "";
+    if (!words.length) $("#d-results").append(el("li", "st-muted", "Nothing saved yet. Save words from the dictionary, the reader or practice."));
+    words.forEach((w) => $("#d-results").append(resultRow({ word: w.word, brief: w.brief })));
+    $("#d-more").hidden = true; return;
+  }
+  const r = await api(`/api/dictionary/browse?letter=${dict.mode === "common" ? "" : dict.letter}&sort=${dict.mode}&offset=${dict.offset}`);
+  r.rows.forEach((x) => $("#d-results").append(resultRow(x)));
+  dict.offset += r.rows.length;
+  $("#d-more").hidden = dict.offset >= r.total;
+}
+$("#d-more").onclick = () => browse(false);
+let searchTimer;
+$("#d-q").addEventListener("input", (e) => {
+  clearTimeout(searchTimer);
+  const q = e.target.value.trim();
+  searchTimer = setTimeout(async () => {
+    if (!q) return browse(true);
+    const rows = await api(`/api/dictionary/search?q=${encodeURIComponent(q)}`);
+    $("#d-results").innerHTML = ""; $("#d-more").hidden = true;
+    if (!rows.length) $("#d-results").append(el("li", "st-muted", "Nothing found."));
+    rows.forEach((x) => $("#d-results").append(resultRow(x)));
+  }, 180);
+});
+$("#d-form").onsubmit = async (e) => {
+  e.preventDefault();
+  const first = $("#d-results .d-row"); if (first) first.click();
+};
+
+// ------------------------------------------------------------------ reader
+async function openReader(title, text) {
+  show("reader");
+  $("#r-title").textContent = title || "Reader";
+  const box = $("#r-text"); box.innerHTML = ""; box.append(el("p", "st-muted", "Reading…"));
+  const { tokens } = await api("/api/read", { method: "POST", body: { text, learner_id: state.learner?.id } });
+  box.innerHTML = "";
+  const fresh = new Map();
+  tokens.forEach((t) => {
+    if (!t.key && !/\p{L}/u.test(t.t)) { box.append(document.createTextNode(t.t)); return; }
+    const b = el("button", "w " + (!t.key ? "none" : t.known ? "known" : "new") + (t.aruban ? " aruban" : ""), t.t);
+    b.type = "button"; b.title = t.aruban ? `Aruban spelling of ${t.key}: ${t.brief}` : t.brief || "";
+    b.onclick = async () => { $$("#r-text .w.on").forEach((x) => x.classList.remove("on")); b.classList.add("on"); renderEntry($("#r-entry"), t.key ? await lookup(t.key) : await lookup(t.t), { missing: t.t }); };
+    box.append(b);
+    if (t.key && !t.known && !fresh.has(t.key)) fresh.set(t.key, t.brief);
+  });
+  const nb = $("#r-new"); nb.innerHTML = "";
+  $("#r-count").textContent = fresh.size ? String(fresh.size) : "";
+  [...fresh].slice(0, 80).forEach(([k, brief]) => { const b = el("button", "", k); b.title = brief; b.onclick = async () => renderEntry($("#r-entry"), await lookup(k)); nb.append(b); });
+}
+$("#r-back").onclick = () => show("material");
+$("#read-now").onclick = () => {
+  const f = $("#new-content");
+  if (!f.text.value.trim()) { f.text.focus(); return; }
+  openReader(f.title.value || "Pasted text", f.text.value);
+};
 // ------------------------------------------------------------------ boot
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js");
 api("/api/health").then((h) => ($("#lang").textContent = h.provider === "scripted" ? "Papiamentu · demo" : "Papiamentu")).catch(() => {});
