@@ -1,0 +1,452 @@
+"""The course path as the learner walks it: what is done, what is next, and the lessons themselves.
+
+A lesson is a short queue of exercises (about a dozen): each new item is met once in a sentence
+(intro), then used again a few exercises later (use), with a few older items mixed in (review).
+An item that goes wrong comes back at the end of the lesson in a different sentence (retry), once.
+A unit check asks every item of the unit once with no second chances; 80% passes it.
+A jump-ahead test does the same with a sample of everything before a unit; passing it opens the
+path up to there, as performance alone sets the level.
+"""
+
+from __future__ import annotations
+
+import random
+from datetime import date, datetime, timedelta
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from ..config import Settings
+from ..db import Episode, Learner, LessonRun, StudySession, utcnow
+from ..dictionary import Dictionary
+from ..langpack import LanguagePack
+from .course import Course, Node
+from .exercises import Exercises
+from .profile import USABLE, Profile
+
+PASS = 0.8
+JUMP_ITEMS = 15
+REVIEWS_PER_LESSON = 3  # more when a lot is due, up to MAX_REVIEWS
+MAX_REVIEWS = 6
+REFRESH_SIZE = 12
+DAILY_XP = 30
+
+
+def today() -> str:
+    """The learner's own date: the app runs on their computer, so local time is theirs."""
+    return datetime.now().date().isoformat()
+
+
+class Path:
+    def __init__(self, db: Session, pack: LanguagePack, d: Dictionary, course: Course, settings: Settings,
+                 rng: random.Random | None = None, pack_name: str = "papiamentu_cw"):
+        self.db = db
+        self.pack = pack
+        self.course = course
+        self.s = settings
+        self.rng = rng or random.Random()
+        self.ex = Exercises(db, pack, d, settings, self.rng, pack_name)
+        self.profile = Profile(db, settings)
+
+    # ------------------------------------------------------------------ where the learner is
+    def _runs(self, learner: Learner) -> list[LessonRun]:
+        return list(self.db.scalars(select(LessonRun).where(LessonRun.learner_id == learner.id).order_by(LessonRun.id)))
+
+    def _done(self, learner: Learner) -> tuple[set[str], set[str], dict[str, int]]:
+        """Nodes finished, units tested out, and how often each node was finished."""
+        runs = self._runs(learner)
+        finished: dict[str, int] = {}
+        for r in runs:
+            if r.finished_at and (r.kind in ("lesson", "review") or r.passed):
+                finished[r.node_id] = finished.get(r.node_id, 0) + 1
+        tested = set((learner.preferences or {}).get("tested_out", []))
+        usable = {li.item_id for li in self.profile.usable(learner)}
+        done = set(finished)
+        for u in self.course.units_in_order():
+            for nd in u.nodes:
+                if u.id in tested or (nd.kind == "lesson" and nd.items and all(i in usable for i in nd.items)):
+                    done.add(nd.id)
+        return done, tested, finished
+
+    def current(self, learner: Learner) -> str | None:
+        done, _, _ = self._done(learner)
+        return next((n for n in self.course.order if n not in done), None)
+
+    def status(self, learner: Learner) -> dict:
+        done, tested, finished = self._done(learner)
+        cur = next((n for n in self.course.order if n not in done), None)
+        cur_idx = self.course.order.index(cur) if cur else len(self.course.order)
+        lis = {li.item_id: li for li in self.profile.all(learner)}
+        due = {li.item_id for li in self.profile.due(learner)}
+        sections = []
+        for s in self.course.sections:
+            units = []
+            for u in s.units:
+                nodes = []
+                for nd in u.nodes:
+                    idx = self.course.order.index(nd.id)
+                    state = "done" if nd.id in done else "current" if nd.id == cur else "open" if idx < cur_idx else "locked"
+                    nodes.append({"id": nd.id, "kind": nd.kind, "title": nd.title, "state": state, "times": finished.get(nd.id, 0),
+                                  "items": [self._item_brief(i, lis) for i in nd.items] if nd.kind == "lesson" else [],
+                                  "size": len(nd.items)})
+                learned = sum(1 for i in u.items if i in lis and lis[i].mastery >= USABLE)
+                units.append({
+                    "id": u.id, "index": u.index, "title": u.title, "goal": u.goal, "nodes": nodes,
+                    "items": len(u.items), "learned": learned, "due": sum(1 for i in u.items if i in due),
+                    "tested_out": u.id in tested, "checked": finished.get(f"{u.id}.check", 0) > 0,
+                    "tutor_items": [self._item_brief(i, lis) for i in u.tutor_items],
+                    "state": "done" if all(n["state"] == "done" for n in nodes) else
+                             "current" if any(n["state"] == "current" for n in nodes) else
+                             "locked" if all(n["state"] == "locked" for n in nodes) else "open",
+                })
+            n_items = sum(len(u.items) for u in s.units)
+            sections.append({"n": s.n, "title": s.title, "goal": s.goal, "units": units, "items": n_items,
+                             "learned": sum(u["learned"] for u in units),
+                             "state": "done" if all(u["state"] == "done" for u in units) else
+                                      "locked" if all(u["state"] == "locked" for u in units) else "current"})
+        return {"current": cur, "sections": sections, "stats": self.stats(learner), "due": len(self.due_in_path(learner)),
+                "totals": {"sections": len(sections), "units": len(self.course.units), "lessons": sum(1 for n in self.course.nodes.values() if n.kind == "lesson"),
+                           "items": sum(len(u.items) for u in self.course.units.values()),
+                           "done_lessons": sum(1 for n in done if n in self.course.nodes and self.course.nodes[n].kind == "lesson")}}
+
+    def _item_brief(self, item_id: str, lis: dict) -> dict:
+        it = self.pack.items[item_id]
+        li = lis.get(item_id)
+        return {"id": it.id, "form": it.form, "kind": it.kind, "mastery": round(li.mastery, 2) if li else None,
+                "mastered": bool(li and li.mastered)}
+
+    def stats(self, learner: Learner) -> dict:
+        runs = [r for r in self._runs(learner) if r.finished_at]
+        by_day: dict[str, int] = {}
+        for r in runs:
+            by_day[r.day] = by_day.get(r.day, 0) + r.xp
+        goal = int((learner.preferences or {}).get("daily_xp", DAILY_XP))
+        d = date.fromisoformat(today())
+        streak = 0
+        if by_day.get(d.isoformat()):
+            streak = 1
+        day = d - timedelta(days=1)
+        while by_day.get(day.isoformat()):
+            streak += 1
+            day -= timedelta(days=1)
+        week = [{"day": (d - timedelta(days=i)).isoformat(), "xp": by_day.get((d - timedelta(days=i)).isoformat(), 0)} for i in range(6, -1, -1)]
+        return {"xp_today": by_day.get(d.isoformat(), 0), "goal": goal, "streak": streak, "xp_total": sum(by_day.values()),
+                "lessons": sum(1 for r in runs if r.kind == "lesson"), "week": week,
+                "streak_alive": bool(by_day.get(d.isoformat())), "best_streak": _best_streak(by_day)}
+
+    # ------------------------------------------------------------------ starting
+    def start(self, learner: Learner, node_id: str) -> LessonRun:
+        if node_id == "refresh":
+            return self._new_run(learner, "refresh", "review", self._refresh_queue(learner))
+        if node_id.startswith("jump:"):
+            return self._start_jump(learner, node_id.split(":", 1)[1])
+        nd = self.course.nodes[node_id]
+        if nd.kind == "lesson":
+            queue = self._lesson_queue(learner, nd)
+        elif nd.kind == "review":
+            queue = self._review_queue(learner, nd)
+        else:
+            queue = [{"item": i, "mode": "check"} for i in self.rng.sample(nd.items, len(nd.items))]
+        return self._new_run(learner, node_id, nd.kind, queue)
+
+    def _new_run(self, learner: Learner, node_id: str, kind: str, queue: list[dict]) -> LessonRun:
+        ss = StudySession(learner_id=learner.id, mode="path", started_at=utcnow(), ended_at=utcnow())
+        self.db.add(ss)
+        self.db.flush()
+        run = LessonRun(learner_id=learner.id, session_id=ss.id, node_id=node_id, kind=kind, queue=queue, pos=0,
+                        episode_ids=[], results=[])
+        self.db.add(run)
+        self.db.flush()
+        return run
+
+    def due_in_path(self, learner: Learner) -> list[str]:
+        return [li.item_id for li in self.profile.due(learner) if li.item_id in self.course.item_unit
+                and li.item_id in self.course.units[self.course.item_unit[li.item_id]].teachable]
+
+    def _refresh_queue(self, learner: Learner) -> list[dict]:
+        """Words due for a check, oldest first: the way to keep reviews from piling up."""
+        due = self.due_in_path(learner)[:REFRESH_SIZE]
+        if len(due) < REFRESH_SIZE:
+            weak = sorted((li for li in self.profile.all(learner) if li.item_id not in due and li.item_id in self.course.item_unit
+                           and li.item_id in self.course.units[self.course.item_unit[li.item_id]].teachable),
+                          key=lambda li: li.mastery)
+            due += [li.item_id for li in weak][: REFRESH_SIZE - len(due)]
+        self.rng.shuffle(due)
+        return [{"item": i, "mode": "review"} for i in due]
+
+    def _lesson_queue(self, learner: Learner, nd: Node) -> list[dict]:
+        new = list(nd.items)
+        n_due = len(self.due_in_path(learner))
+        reviews = self._review_items(learner, nd, min(MAX_REVIEWS, REVIEWS_PER_LESSON + n_due // 15))
+        q: list[dict] = []
+        for i, x in enumerate(new):
+            q.append({"item": x, "mode": "intro"})
+            if i >= 1:
+                q.append({"item": new[i - 1], "mode": "use"})
+            if reviews and i >= 1:
+                q.append({"item": reviews.pop(0), "mode": "review"})
+                if len(reviews) > len(new) - i:
+                    q.append({"item": reviews.pop(0), "mode": "review"})
+        q.append({"item": new[-1], "mode": "use"})
+        q += [{"item": r, "mode": "review"} for r in reviews]
+        return q
+
+    def _review_items(self, learner: Learner, nd: Node, n: int) -> list[str]:
+        """Older items for a lesson: due ones first, then the weakest from earlier in the path."""
+        before = set()
+        for nid in self.course.order:
+            if nid == nd.id:
+                break
+            node = self.course.nodes[nid]
+            if node.kind == "lesson":
+                before.update(node.items)
+        lis = [li for li in self.profile.all(learner) if li.item_id in before and li.item_id not in nd.items]
+        now = utcnow()
+        due = sorted((li for li in lis if li.next_due and li.next_due <= now), key=lambda li: li.next_due)
+        weak = sorted((li for li in lis if li not in due), key=lambda li: li.mastery)
+        picks = [li.item_id for li in due[:n]]
+        picks += [li.item_id for li in weak if li.item_id not in picks][: n - len(picks)]
+        return picks
+
+    def _review_queue(self, learner: Learner, nd: Node) -> list[dict]:
+        lis = {li.item_id: li for li in self.profile.all(learner)}
+        now = utcnow()
+        is_due = lambda i: i in lis and lis[i].next_due is not None and lis[i].next_due <= now
+        items = sorted(nd.items, key=lambda i: (not is_due(i), lis[i].mastery if i in lis else 0.0, self.rng.random()))[:12]
+        self.rng.shuffle(items)
+        return [{"item": i, "mode": "review"} for i in items]
+
+    def _start_jump(self, learner: Learner, unit_id: str) -> LessonRun:
+        done, tested, _ = self._done(learner)
+        units = []
+        for u in self.course.units_in_order():
+            if u.id == unit_id:
+                break
+            if not all(n.id in done for n in u.nodes):
+                units.append(u)
+        pool = [(u.id, i) for u in units for i in u.teachable]
+        # Spread the sample over the units, the later (harder) ones a little more.
+        self.rng.shuffle(pool)
+        pool.sort(key=lambda p: -[u.id for u in units].index(p[0]) + self.rng.random() * 3)
+        picks = [i for _, i in pool[:JUMP_ITEMS]]
+        self.rng.shuffle(picks)
+        run = self._new_run(learner, f"jump:{unit_id}", "jump", [{"item": i, "mode": "check"} for i in picks])
+        run.results = []
+        return run
+
+    # ------------------------------------------------------------------ inside a run
+    def _known(self, learner: Learner) -> set[str]:
+        return self.ex._known(learner)
+
+    def exercise(self, learner: Learner, run: LessonRun) -> dict:
+        """The exercise at the run's position, built when first asked for."""
+        if run.finished_at or run.pos >= len(run.queue):
+            return self.finish(learner, run)
+        self.ex.session_id = run.session_id
+        ids = list(run.episode_ids)
+        while len(ids) <= run.pos:
+            entry = run.queue[len(ids)]
+            used = self._used_sentences(ids)
+            mates = [q["item"] for q in run.queue if q["item"] != entry["item"]]
+            ep = self.ex.make(learner, entry["item"], entry["mode"], self._known(learner), used, {"mode": entry["mode"], "mates": mates})
+            if ep is None:  # nothing to build it from: drop it from this run
+                q = list(run.queue)
+                q.pop(len(ids))
+                run.queue = q
+                if len(ids) >= len(run.queue):
+                    run.episode_ids = ids
+                    return self.finish(learner, run)
+                continue
+            ids.append(ep.id)
+        run.episode_ids = ids
+        self.db.flush()
+        ep = self.db.get(Episode, ids[run.pos])
+        return {"run": self._run_json(run), "exercise": self.ex.public(ep)}
+
+    def _used_sentences(self, ids: list[int]) -> set[str]:
+        if not ids:
+            return set()
+        eps = self.db.scalars(select(Episode).where(Episode.id.in_(ids))).all()
+        return {e.scene.get("sentence") for e in eps}
+
+    def _episode(self, run: LessonRun) -> Episode | None:
+        if run.pos < len(run.episode_ids):
+            return self.db.get(Episode, run.episode_ids[run.pos])
+        return None
+
+    def answer(self, learner: Learner, run: LessonRun, **kw) -> dict:
+        ep = self._episode(run)
+        if ep is None:
+            return {"error": "no exercise"}
+        out = self.ex.answer(learner, ep, **kw)
+        if out.get("done") and not out.get("already"):
+            self._note(run, ep, out)
+        return {**out, "run": self._run_json(run)}
+
+    def hint(self, learner: Learner, run: LessonRun) -> dict:
+        ep = self._episode(run)
+        if ep is None:
+            return {"hint": None}
+        out = self.ex.hint(learner, ep)
+        h = out.get("hint") or {}
+        if h.get("done"):
+            self._note(run, ep, h)
+        return {**out, "run": self._run_json(run)}
+
+    def _note(self, run: LessonRun, ep: Episode, out: dict) -> None:
+        entry = run.queue[run.pos]
+        res = list(run.results)
+        res.append({"item": ep.item_id, "type": ep.scene["type"], "mode": entry["mode"], "success": bool(out.get("success")),
+                    "rungs": ep.max_rung})
+        run.results = res
+        retried = {q["item"] for q in run.queue if q["mode"] == "retry"}
+        if not out.get("success") and run.kind in ("lesson", "review") and entry["mode"] != "retry" and ep.item_id not in retried:
+            run.queue = list(run.queue) + [{"item": ep.item_id, "mode": "retry"}]
+        self.db.flush()
+
+    def claim(self, learner: Learner, run: LessonRun) -> dict:
+        """"That's what I meant" after a typed meaning was shown: counts, but less than a match."""
+        ep = self._episode(run)
+        if ep is None:
+            return {"ok": False}
+        out = self.ex.claim(learner, ep)
+        if out.get("ok") and run.results:
+            res = list(run.results)
+            if res[-1]["item"] == ep.item_id:
+                res[-1] = {**res[-1], "success": True, "claimed": True}
+                run.results = res
+                # The retry added for the miss is no longer needed.
+                q = list(run.queue)
+                for i in range(len(q) - 1, run.pos, -1):
+                    if q[i]["item"] == ep.item_id and q[i]["mode"] == "retry":
+                        q.pop(i)
+                        break
+                run.queue = q
+        self.db.flush()
+        return {**out, "run": self._run_json(run)}
+
+    def guide(self, learner: Learner, unit_id: str) -> dict:
+        """The unit's guidebook: key sentences, and the words and patterns already met.
+        Nothing is explained before the learner has had a go at working it out."""
+        u = self.course.units[unit_id]
+        lis = {li.item_id: li for li in self.profile.all(learner)}
+        phrases, seen = [], set()
+        for item_id in u.items:
+            it = self.pack.items[item_id]
+            if it.kind == "pattern":
+                hits = [h for h in self.ex.patterns.sentences_for(item_id) if h[0].authored and h[0].en]
+                sents = [h[0] for h in hits]
+            else:
+                sents = [x for f in self.ex._forms(it) for x in self.ex._sentences_for(f) if x.authored and x.en]
+            sents = sorted((x for x in sents if x.id not in seen), key=lambda x: len(x.words))
+            if sents:
+                seen.add(sents[0].id)
+                phrases.append({"pap": sents[0].pap, "en": sents[0].en, "item": item_id})
+        met = []
+        for item_id in u.items:
+            li = lis.get(item_id)
+            if not li:
+                continue
+            it = self.pack.items[item_id]
+            met.append({"id": it.id, "form": it.form, "gloss": it.gloss, "kind": it.kind, "mastery": round(li.mastery, 2),
+                        "note": self.ex.patterns.note(item_id) if it.kind == "pattern" else ""})
+        return {"id": u.id, "title": u.title, "goal": u.goal, "phrases": phrases[:12], "met": met,
+                "coming": len(u.items) - len(met),
+                "tutor_items": [{"id": i, "form": self.pack.items[i].form} for i in u.tutor_items]}
+
+    def advance(self, learner: Learner, run: LessonRun) -> dict:
+        ep = self._episode(run)
+        if ep is not None and not ep.finished:
+            # Skipping counts as not knowing it this time.
+            out = self.ex._reveal(learner, ep, dict(ep.scene), credit=0.0, success=False, verdict="skipped")
+            self._note(run, ep, out)
+        run.pos += 1
+        self.db.flush()
+        return self.exercise(learner, run)
+
+    def finish(self, learner: Learner, run: LessonRun) -> dict:
+        if not run.finished_at:
+            res = run.results
+            firsts = [r for r in res if r["mode"] != "retry"]
+            right = sum(1 for r in firsts if r["success"])
+            share = right / len(firsts) if firsts else 0.0
+            if run.kind in ("check", "jump"):
+                run.passed = share >= PASS
+            xp = {"lesson": 10, "review": 10, "check": 15, "jump": 10}[run.kind]
+            xp += min(5, right // 2)
+            if firsts and right == len(firsts):
+                xp += 5
+            if run.passed:
+                xp += 10
+            run.xp = xp
+            run.finished_at = utcnow()
+            run.day = today()
+            ss = self.db.get(StudySession, run.session_id) if run.session_id else None
+            if ss:
+                ss.ended_at = utcnow()
+            if run.kind == "jump" and run.passed:
+                self._open_up_to(learner, run.node_id.split(":", 1)[1])
+            self.db.flush()
+        return {"run": self._run_json(run), "summary": self._summary(learner, run)}
+
+    def _open_up_to(self, learner: Learner, unit_id: str) -> None:
+        done, tested, _ = self._done(learner)
+        prefs = dict(learner.preferences or {})
+        t = set(prefs.get("tested_out", []))
+        for u in self.course.units_in_order():
+            if u.id == unit_id:
+                break
+            if all(n.id in done for n in u.nodes):
+                continue
+            t.add(u.id)
+            for item_id in u.teachable:
+                li = self.profile.get(learner, item_id)
+                if li.mastery < 0.6:
+                    li.mastery = 0.6
+                    li.assumed_from_placement = True
+                    li.next_due = utcnow() + timedelta(days=1)  # checked soon in reviews, not trusted blindly
+        prefs["tested_out"] = sorted(t)
+        learner.preferences = prefs
+        self.profile.update_level(learner, self.pack)
+
+    def _summary(self, learner: Learner, run: LessonRun) -> dict:
+        firsts = [r for r in run.results if r["mode"] != "retry"]
+        right = sum(1 for r in firsts if r["success"])
+        took = (run.finished_at or utcnow()) - run.started_at
+        items = list(dict.fromkeys(r["item"] for r in run.results))
+        lis = {li.item_id: li for li in self.profile.all(learner)}
+        return {
+            "kind": run.kind, "node": run.node_id, "xp": run.xp, "right": right, "total": len(firsts),
+            "accuracy": round(right / len(firsts), 2) if firsts else None, "passed": run.passed,
+            "seconds": int(took.total_seconds()), "hints": sum(r["rungs"] for r in run.results),
+            "items": [{"id": i, "form": self.pack.items[i].form, "gloss": self.pack.items[i].gloss,
+                       "mastery": round(lis[i].mastery, 2) if i in lis else 0,
+                       "new": any(r["item"] == i and r["mode"] == "intro" for r in run.results)} for i in items],
+            "stats": self.stats(learner), "next": self.current(learner),
+        }
+
+    def _run_json(self, run: LessonRun) -> dict:
+        title = ""
+        if run.node_id == "refresh":
+            title = "Refresh: words due for a check"
+        elif run.node_id.startswith("jump:"):
+            u = self.course.units.get(run.node_id.split(":", 1)[1])
+            title = f"Jump ahead to {u.title}" if u else "Jump ahead"
+        elif run.node_id in self.course.nodes:
+            nd = self.course.nodes[run.node_id]
+            u = self.course.units[nd.unit]
+            title = f"{u.title} · {nd.title}"
+        return {"id": run.id, "node": run.node_id, "kind": run.kind, "title": title, "pos": run.pos, "total": len(run.queue),
+                "done": sum(1 for _ in run.results), "right": sum(1 for r in run.results if r["success"]),
+                "finished": bool(run.finished_at)}
+
+
+def _best_streak(by_day: dict[str, int]) -> int:
+    days = sorted(date.fromisoformat(d) for d, xp in by_day.items() if xp and d)
+    best = run = 0
+    prev = None
+    for d in days:
+        run = run + 1 if prev and (d - prev).days == 1 else 1
+        best = max(best, run)
+        prev = d
+    return best

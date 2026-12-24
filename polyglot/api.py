@@ -13,8 +13,10 @@ from sqlalchemy import select
 
 from .adapters.llm import LLM, LLMError, make_llm
 from .config import Settings, settings as default_settings
-from .db import ContentItem, Episode, Learner, StudySession, Turn, make_session_factory
+from .db import ContentItem, Episode, Learner, LessonRun, StudySession, Turn, make_session_factory
 from .dictionary import load_dictionary
+from .engine.course import load_course
+from .engine.lesson import Path as CoursePath
 from .engine.loop import HINT_TOKEN, Tutor, TutorReply
 from .engine.offline import OfflinePractice
 from .engine.profile import Profile
@@ -37,6 +39,18 @@ class LearnerPatch(BaseModel):
     teaching_notes: str | None = None
     pinned_notes: str | None = None
     overrides: dict | None = None
+    daily_xp: int | None = Field(default=None, ge=10, le=200)
+
+
+class StartLesson(BaseModel):
+    node: str = Field(min_length=1, max_length=60)
+
+
+class LessonAnswer(BaseModel):
+    answer: str | None = Field(default=None, max_length=500)
+    token: str | None = Field(default=None, max_length=80)
+    option: str | None = Field(default=None, max_length=300)
+    order: list[str] | None = Field(default=None, max_length=40)
 
 
 class Say(BaseModel):
@@ -90,6 +104,10 @@ def reply_json(r: TutorReply) -> dict:
 def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     cfg = cfg or default_settings
     pack = load_pack(cfg.language_pack)
+    # Build the course path in the background so the first screen doesn't wait for it.
+    import threading
+
+    threading.Thread(target=lambda: load_course(cfg.language_pack), daemon=True).start()
     SessionLocal = make_session_factory(cfg.database_url)
     state = {"llm": llm}
 
@@ -169,6 +187,8 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
             prefs["pinned_notes"] = body.pinned_notes
         if body.overrides is not None:
             prefs["overrides"] = body.overrides
+        if body.daily_xp is not None:
+            prefs["daily_xp"] = body.daily_xp
         lr.preferences = prefs
         s.commit()
         return {"ok": True}
@@ -391,6 +411,82 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         out = practice(s).claim(lr, ep)
         s.commit()
         return out
+
+    # ------------------------------------------------------------------ the course path
+    def course_path(s) -> CoursePath:
+        return CoursePath(s, pack, dictionary(), load_course(cfg.language_pack), cfg, pack_name=cfg.language_pack)
+
+    def run_or_404(s, run_id: int) -> tuple[Learner, LessonRun]:
+        run = s.get(LessonRun, run_id)
+        if not run:
+            raise HTTPException(404, "no such lesson")
+        return s.get(Learner, run.learner_id), run
+
+    @app.get("/api/learners/{learner_id}/path")
+    def path_status(learner_id: int, s=Depends(db)):
+        lr = learner_or_404(s, learner_id)
+        out = course_path(s).status(lr)
+        open_run = s.scalars(select(LessonRun).where(LessonRun.learner_id == lr.id, LessonRun.finished_at.is_(None))
+                             .order_by(LessonRun.id.desc())).first()
+        out["open_run"] = open_run.id if open_run and open_run.pos > 0 else None
+        s.commit()
+        return out
+
+    @app.post("/api/learners/{learner_id}/lessons")
+    def lesson_start(learner_id: int, body: StartLesson, s=Depends(db)):
+        lr = learner_or_404(s, learner_id)
+        p = course_path(s)
+        if body.node != "refresh" and not body.node.startswith("jump:") and body.node not in p.course.nodes:
+            raise HTTPException(404, "no such lesson")
+        if body.node.startswith("jump:") and body.node[5:] not in p.course.units:
+            raise HTTPException(404, "no such unit")
+        run = p.start(lr, body.node)
+        out = p.exercise(lr, run)
+        s.commit()
+        return out
+
+    @app.get("/api/lessons/{run_id}")
+    def lesson_get(run_id: int, s=Depends(db)):
+        lr, run = run_or_404(s, run_id)
+        out = course_path(s).exercise(lr, run)
+        s.commit()
+        return out
+
+    @app.post("/api/lessons/{run_id}/answer")
+    def lesson_answer(run_id: int, body: LessonAnswer, s=Depends(db)):
+        lr, run = run_or_404(s, run_id)
+        out = course_path(s).answer(lr, run, answer=body.answer, token=body.token, option=body.option, order=body.order)
+        s.commit()
+        return out
+
+    @app.post("/api/lessons/{run_id}/hint")
+    def lesson_hint(run_id: int, s=Depends(db)):
+        lr, run = run_or_404(s, run_id)
+        out = course_path(s).hint(lr, run)
+        s.commit()
+        return out
+
+    @app.post("/api/lessons/{run_id}/next")
+    def lesson_next(run_id: int, s=Depends(db)):
+        lr, run = run_or_404(s, run_id)
+        out = course_path(s).advance(lr, run)
+        s.commit()
+        return out
+
+    @app.post("/api/lessons/{run_id}/claim")
+    def lesson_claim(run_id: int, s=Depends(db)):
+        lr, run = run_or_404(s, run_id)
+        out = course_path(s).claim(lr, run)
+        s.commit()
+        return out
+
+    @app.get("/api/learners/{learner_id}/units/{unit_id}")
+    def unit_guide(learner_id: int, unit_id: str, s=Depends(db)):
+        lr = learner_or_404(s, learner_id)
+        p = course_path(s)
+        if unit_id not in p.course.units:
+            raise HTTPException(404, "no such unit")
+        return p.guide(lr, unit_id)
 
     @app.get("/api/content/{content_id}")
     def get_content(content_id: int, s=Depends(db)):

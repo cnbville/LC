@@ -74,7 +74,10 @@ class OfflinePractice:
         if it.kind == "pattern" or "+" in it.form:
             return []
         f = it.form.lower().strip(" ?!.")
-        return [p.strip() for p in f.split("/") if p.strip()]
+        if "..." in f:
+            return []
+        sep = r"[/,]" if it.kind == "word" else r"/"
+        return [p.strip(" ?!.") for p in re.split(sep, f) if p.strip(" ?!.")]
 
     def _known(self, learner: Learner) -> set[str]:
         out: set[str] = set()
@@ -94,8 +97,13 @@ class OfflinePractice:
     def _sentences_for(self, form: str) -> list[Sentence]:
         if " " in form:
             pat = re.compile(rf"(?<!\w){re.escape(form)}(?!\w)")
-            return [s for s in self.d.sentences if pat.search(s.pap.lower())]
-        return [self.d.sentences[i] for i in self.d.sentence_index.get(form, [])]
+            ws = words_of(form)
+            pool = set(self.d.sentence_index.get(ws[0], [])) if ws else set()
+            for w in ws[1:]:
+                pool &= set(self.d.sentence_index.get(w, []))
+            return [self.d.sentences[i] for i in sorted(pool) if pat.search(self.d.sentences[i].pap.lower())]
+        idx = self.d.sentence_index.get(form, []) + self.d.sentence_index.get(form + "nan", [])
+        return [self.d.sentences[i] for i in sorted(set(idx))]
 
     def _recent_targets(self, learner: Learner, n: int = 6) -> list[str]:
         rows = self.db.scalars(
@@ -201,7 +209,7 @@ class OfflinePractice:
     def _create(self, learner: Learner, it: Item, form: str, s: Sentence, kind: str) -> dict:
         ss = self._session(learner)
         tokens = self._tokens(s.pap, form)
-        scene = {"type": kind, "form": form, "sentence": s.id, "pap": s.pap, "en": s.en, "source": s.source,
+        scene = {"type": kind, "form": form, "sentence": s.id, "pap": s.pap, "en": s.en, "source": s.origin,
                  "cue": self._cue(it, s) if kind == "spot" else None, "tries": 0, "answered": False}
         ep = Episode(session_id=ss.id, learner_id=learner.id, item_id=it.id, kind="offline", step=kind, scene=scene)
         self.db.add(ep)
@@ -292,7 +300,7 @@ class OfflinePractice:
             s2 = self._pick_sentence(sc["form"], self._known(learner), need_en=False, exclude={sc["sentence"]},
                                      level=learner.level or 0)
             if s2:
-                out["sentence"] = {"tokens": self._tokens(s2.pap, sc["form"]), "source": s2.source}
+                out["sentence"] = {"tokens": self._tokens(s2.pap, sc["form"]), "source": s2.origin}
                 out["text"] = "Here it is in another sentence."
             else:
                 return self.hint(learner, ep)

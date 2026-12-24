@@ -7,7 +7,7 @@ if (token) localStorage.setItem("pg_token", token);
 const state = {
   learner: JSON.parse(localStorage.getItem("pg_learner") || "null"),
   session: null, startedAt: null, mode: "lesson",
-  busy: false, view: "learn", stats: { done: 0, right: 0, hints: 0 }, kind: "", step: "", rung: 0,
+  busy: false, view: "path", stats: { done: 0, right: 0, hints: 0 }, kind: "", step: "", rung: 0,
   profile: null, itemFilter: "all",
 };
 
@@ -34,6 +34,8 @@ function show(view) {
   $("#who").hidden = !hasLearner;
   $$("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === view)));
   if (!hasLearner) { $("#view-pick").hidden = false; loadLearners(); return; }
+  if (view === "path") { $("#view-path").hidden = false; loadPath(); }
+  if (view === "lesson") { $("#view-lesson").hidden = false; $$("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === "path"))); }
   if (view === "learn") {
     if (state.session) $("#view-session").hidden = false;
     else { $("#view-home").hidden = false; loadHome(); }
@@ -44,11 +46,15 @@ function show(view) {
   if (view === "dictionary") { $("#view-dictionary").hidden = false; loadDictionary(); }
   if (view === "reader") { $("#view-reader").hidden = false; $$("#tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.view === "material"))); }
 }
-$$("#tabs button").forEach((b) => (b.onclick = () => show(b.dataset.view)));
+$$("#tabs button").forEach((b) => (b.onclick = () => {
+  if (b.dataset.view === "path" && lesson.run && !lesson.finished) return show("lesson");
+  if (b.dataset.view === "learn" && !state.session) return resumeOrHome();
+  show(b.dataset.view);
+}));
 $$("[data-go]").forEach((b) => (b.onclick = () => show(b.dataset.go)));
 $("#who").onclick = () => {
   if (state.session && !confirm("Switch learner? This session stays open and picks up next time.")) return;
-  state.learner = null; state.session = null; localStorage.removeItem("pg_learner"); show("learn");
+  state.learner = null; state.session = null; lesson.run = null; localStorage.removeItem("pg_learner"); show("path");
 };
 
 function setLearner(l) {
@@ -69,7 +75,7 @@ async function loadLearners() {
     const who = el("span"); who.append(el("b", "", l.name), el("small", "", l.placed ? `Level ${l.level} of 10` : "Not placed yet"));
     const col = el("span", "st-row-col"); col.append("Continue ", el("b", "", "→"));
     b.append(who, col);
-    b.onclick = () => { setLearner(l); resumeOrHome(); };
+    b.onclick = () => { setLearner(l); show("path"); };
     box.appendChild(b);
   });
 }
@@ -82,7 +88,7 @@ $("#new-learner").onsubmit = async (e) => {
       interests: f.interests.value.split(",").map((s) => s.trim()).filter(Boolean) } });
     f.reset();
     setLearner({ ...l, placed: false, level: 0 });
-    startSession();
+    show("path");
   } catch (err) { alert(err.message); }
 };
 
@@ -434,12 +440,13 @@ function renderEntry(box, e, opts = {}) {
   if (e.sources?.length) facts.append(el("span", "st-fact" + (e.unchecked ? " warn" : ""), "From: " + e.sources.join(", ")));
   box.append(facts);
   if (e.examples?.length && !opts.noExamples) {
-    box.append(el("div", "st-label", "In real sentences"));
+    box.append(el("div", "st-label", "In sentences"));
     const ul = el("ul", "examples");
     e.examples.forEach((x) => {
       const li = el("li");
       li.append(highlight(x.pap, e.word));
       if (x.en) li.append(el("small", "", x.en));
+      if (x.authored) li.append(el("small", "src-note", "written for the course, not yet checked by a native speaker"));
       if (x.source && x.source.startsWith("http")) { const a = el("a", "src", "source"); a.href = x.source; a.target = "_blank"; a.rel = "noopener"; li.append(a); }
       ul.append(li);
     });
@@ -695,4 +702,4 @@ $("#read-now").onclick = () => {
 // ------------------------------------------------------------------ boot
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js");
 api("/api/health").then((h) => ($("#lang").textContent = h.provider === "scripted" ? "Papiamentu · demo" : "Papiamentu")).catch(() => {});
-if (state.learner) { setLearner(state.learner); resumeOrHome(); } else show("learn");
+// The app starts in path.js, which loads after this file.

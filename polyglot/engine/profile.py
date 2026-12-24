@@ -84,7 +84,10 @@ class Profile:
         spacing: str,
         success: bool,
         error_tag: str | None = None,
+        advance: bool = True,
     ) -> LearnerItem:
+        """advance=False: a second success on the same day (inside one lesson) counts for mastery but
+        does not push the next check further out; only a success on a later day should."""
         li = self.get(learner, item_id)
         li.mastery = round(li.mastery + 0.45 * (credit - li.mastery), 4)
         li.hint_history = ([rungs] + list(li.hint_history))[:10]
@@ -94,7 +97,8 @@ class Profile:
             day = utcnow().date().isoformat()
             if day not in li.days_correct:
                 li.days_correct = list(li.days_correct) + [day]
-            li.spacing_stage = min(li.spacing_stage + 1, len(SPACING_DAYS[spacing]) - 1)
+            if advance or li.spacing_stage == 0:
+                li.spacing_stage = min(li.spacing_stage + 1, len(SPACING_DAYS[spacing]) - 1)
         else:
             li.spacing_stage = 0
         if error_tag:

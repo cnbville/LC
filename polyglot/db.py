@@ -148,6 +148,26 @@ class ContentItem(Base):
     added_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
 
 
+class LessonRun(Base):
+    """One go at a node of the course path: a lesson, a unit review, a unit check or a jump-ahead test."""
+
+    __tablename__ = "lesson_runs"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    learner_id: Mapped[int] = mapped_column(ForeignKey("learners.id"))
+    session_id: Mapped[int | None] = mapped_column(ForeignKey("sessions.id"), nullable=True)
+    node_id: Mapped[str] = mapped_column(String(40))  # "s1u2.l3", "s1u2.review", "s1u2.check", "jump:s2u1"
+    kind: Mapped[str] = mapped_column(String(16))  # lesson | review | check | jump
+    queue: Mapped[list] = mapped_column(JSON, default=list)  # [{"item": id, "mode": intro|use|review|check|retry}]
+    pos: Mapped[int] = mapped_column(Integer, default=0)
+    episode_ids: Mapped[list] = mapped_column(JSON, default=list)  # one per queue entry, as they are built
+    results: Mapped[list] = mapped_column(JSON, default=list)  # [{"item", "type", "success", "rungs"}]
+    xp: Mapped[int] = mapped_column(Integer, default=0)
+    passed: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    day: Mapped[str] = mapped_column(String(10), default="")  # local date it was finished on, for the streak
+    started_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
 def _add_missing_columns(engine) -> None:
     """Tiny forward-only migration: a database made by an older version gets new columns added
     (as NULL for existing rows), so learner data carries over between versions."""

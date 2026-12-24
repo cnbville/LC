@@ -1,0 +1,498 @@
+// The course path and its lessons. Loads after app.js and uses its helpers ($, el, api, toast, lookup, renderEntry).
+
+const KIND_LABEL = {
+  spot: "Find the word", meaning: "What does it mean", gap: "Write the word", pick: "What does it mean",
+  translate: "Read it", fill: "Fill the gap", build: "Say it", notice: "Spot the pattern", pfill: "Use the pattern",
+};
+const pathState = { data: null, pop: null };
+
+// ------------------------------------------------------------------ the path
+async function loadPath() {
+  let d;
+  try { d = await api(`/api/learners/${state.learner.id}/path`); }
+  catch (e) { $("#pa-main").textContent = "Could not load the course: " + e.message; return; }
+  pathState.data = d;
+  renderRail(d); renderMain(d); renderSide(d);
+  const cur = $(".node.current") || $(".node.open");
+  if (cur && !pathState.scrolled && d.totals.done_lessons) { cur.scrollIntoView({ block: "center" }); pathState.scrolled = true; }
+}
+
+function nodeById(d, id) {
+  for (const s of d.sections) for (const u of s.units) for (const n of u.nodes) if (n.id === id) return { s, u, n };
+  return null;
+}
+
+function renderRail(d) {
+  $("#pa-total").textContent = `${d.totals.done_lessons} of ${d.totals.lessons} lessons`;
+  const ol = $("#pa-sections"); ol.innerHTML = "";
+  d.sections.forEach((s) => {
+    const li = el("li", "sec " + s.state);
+    const b = el("button", "linkish sec-btn");
+    b.append(el("span", "sec-n", String(s.n)));
+    const t = el("span", "sec-t"); t.append(el("b", "", s.title), el("small", "", `${s.learned} of ${s.items}`));
+    const bar = el("span", "mbar wide"); const i = el("i"); i.style.width = `${Math.round((100 * s.learned) / s.items)}%`; bar.append(i); t.append(bar);
+    b.append(t);
+    b.onclick = () => document.getElementById(`sec-${s.n}`).scrollIntoView({ behavior: "smooth", block: "start" });
+    li.append(b); ol.append(li);
+  });
+}
+
+function renderMain(d) {
+  const main = $("#pa-main"); main.innerHTML = "";
+  if (!d.totals.done_lessons && !d.stats.xp_total) main.append(firstRun(d));
+  d.sections.forEach((s) => {
+    const sec = el("section", "sec-block " + s.state); sec.id = `sec-${s.n}`;
+    const head = el("header", "sec-head");
+    head.append(el("span", "st-outline sec-num", String(s.n)));
+    const c = el("div", "sec-copy");
+    c.append(el("div", "st-label", `Section ${s.n} · ${s.units.length} units`), el("h2", "", s.title), el("p", "st-muted", s.goal));
+    head.append(c);
+    sec.append(head);
+    s.units.forEach((u) => sec.append(renderUnit(s, u)));
+    main.append(sec);
+  });
+}
+
+function firstRun(d) {
+  const box = el("div", "st-glass st-panel first-run");
+  box.append(el("div", "st-label", "Welcome"), el("h2", "", "Where do you want to start?"));
+  box.append(el("p", "st-muted", `The course has ${d.totals.items} words, phrases and patterns in ${d.totals.units} units. Start at the very beginning, or take a short test and skip what you already know. You can jump ahead any time from any unit.`));
+  const row = el("div", "st-actions");
+  const a = el("button", "st-btn primary", "Start from zero"); a.onclick = () => startNode(d.current);
+  const b = el("button", "st-btn glass", "I know some: test me"); b.onclick = () => openJumpPicker();
+  row.append(a, b); box.append(row);
+  return box;
+}
+
+function openJumpPicker() {
+  const d = pathState.data;
+  const sheet = $("#g-sheet"); sheet.innerHTML = "";
+  sheet.append(el("div", "st-grab"), el("h3", "", "Jump ahead"), el("p", "st-muted", "Pick the section you think you're at. You get 15 questions on everything before it; 80% opens the path up to there."));
+  const list = el("div", "st-rows");
+  d.sections.slice(1).forEach((s) => {
+    const b = el("button", "st-row");
+    b.append(el("span", "st-row-num", String(s.n)));
+    const t = el("span"); t.append(el("b", "", s.title), el("small", "", s.goal)); b.append(t);
+    b.onclick = () => { closeSheet(); startNode(`jump:${s.units[0].id}`); };
+    list.append(b);
+  });
+  sheet.append(list);
+  openSheet();
+}
+
+function renderUnit(s, u) {
+  const wrap = el("div", `unit ${u.state}`); wrap.id = `unit-${u.id}`;
+  const card = el("div", "unit-card");
+  const left = el("div", "unit-copy");
+  left.append(el("div", "st-label", `Unit ${u.index}`), el("h3", "", u.title), el("p", "", u.goal));
+  const meta = el("div", "unit-meta");
+  meta.append(el("span", "st-pill", `${u.learned}/${u.items} learned`));
+  if (u.due) meta.append(el("span", "st-pill live", `${u.due} to refresh`));
+  if (u.checked) meta.append(el("span", "st-pill gold", "Checked"));
+  if (u.tested_out) meta.append(el("span", "st-pill good", "Tested out"));
+  if (u.tutor_items.length) meta.append(el("span", "st-pill", `+${u.tutor_items.length} with the tutor`));
+  left.append(meta);
+  const right = el("div", "unit-actions");
+  const g = el("button", "st-btn glass small", "Guidebook"); g.onclick = () => openGuide(u.id); right.append(g);
+  if (u.state === "locked") { const j = el("button", "st-btn glass small", "Jump here"); j.onclick = () => startNode(`jump:${u.id}`); right.append(j); }
+  card.append(left, right);
+  wrap.append(card);
+  const trail = el("div", "trail");
+  u.nodes.forEach((n, i) => {
+    const b = el("button", `node ${n.kind} ${n.state}`);
+    b.style.setProperty("--x", String(Math.round(Math.sin(i * 0.95) * 100) / 100));
+    b.dataset.id = n.id;
+    b.title = n.title;
+    const icon = n.kind === "lesson" ? String(n.id.split(".l")[1]) : n.kind === "review" ? "↻" : "★";
+    b.append(el("span", "node-face", icon));
+    if (n.state === "current") b.append(el("span", "node-tag", "Start"));
+    if (n.times > 1) b.append(el("span", "node-times", `×${n.times}`));
+    b.onclick = (e) => { e.stopPropagation(); openPop(b, s, u, n); };
+    trail.append(b);
+  });
+  wrap.append(trail);
+  return wrap;
+}
+
+function openPop(anchor, s, u, n) {
+  const pop = $("#pa-pop"); pop.innerHTML = "";
+  const what = n.kind === "lesson" ? `Lesson ${n.id.split(".l")[1]} of unit ${u.index}` : n.kind === "review" ? "Unit review" : "Unit check";
+  pop.append(el("div", "st-label", what), el("h3", "", u.title));
+  const desc = n.kind === "lesson"
+    ? (n.state === "done" ? "Done. Go again for practice: new sentences each time." : `${n.size} new ${n.size === 1 ? "thing" : "things"} to work out, plus a few from before.`)
+    : n.kind === "review" ? "Everything in this unit, weakest first. Mistakes come back at the end."
+    : "Every item in the unit once, no second chances. 80% to pass.";
+  pop.append(el("p", "st-muted small", desc));
+  if (n.kind === "lesson" && n.state === "done" && n.items.length) {
+    const t = el("div", "st-tags"); n.items.forEach((it) => t.append(el("span", "", it.form))); pop.append(t);
+  }
+  const row = el("div", "st-actions");
+  if (n.state === "locked") {
+    row.append(el("p", "st-muted small", "Locked. Finish what's before it, or test out of everything up to this unit."));
+    const j = el("button", "st-btn primary small", "Jump here"); j.onclick = () => startNode(`jump:${u.id}`); row.append(j);
+  } else {
+    const go = el("button", "st-btn primary small", n.state === "done" ? "Practise again" : "Start"); go.onclick = () => startNode(n.id); row.append(go);
+  }
+  pop.append(row);
+  pop.hidden = false;
+  const r = anchor.getBoundingClientRect(), host = $("#view-path").getBoundingClientRect();
+  pop.style.left = `${Math.max(12, r.left - host.left + r.width / 2 - 160)}px`;
+  pop.style.top = `${r.bottom - host.top + 12}px`;
+  pathState.pop = n.id;
+}
+document.addEventListener("click", (e) => { if (!$("#pa-pop").hidden && !e.target.closest("#pa-pop")) $("#pa-pop").hidden = true; });
+
+function renderSide(d) {
+  const st = d.stats;
+  const cur = d.current && nodeById(d, d.current);
+  if (d.open_run) {
+    $("#pa-next-label").textContent = "Unfinished lesson";
+    $("#pa-next-title").textContent = "Pick up where you left off";
+    $("#pa-next-sub").textContent = "";
+    $("#pa-go-label").textContent = "Continue";
+    $("#pa-go").onclick = () => resumeRun(d.open_run);
+  } else if (cur) {
+    $("#pa-next-label").textContent = `Section ${cur.s.n} · Unit ${cur.u.index}`;
+    $("#pa-next-title").textContent = cur.u.title;
+    $("#pa-next-sub").textContent = cur.n.kind === "lesson" ? `Lesson ${cur.n.id.split(".l")[1]} · ${cur.u.goal}` : cur.n.title;
+    $("#pa-go-label").textContent = d.totals.done_lessons ? "Continue" : "Start";
+    $("#pa-go").onclick = () => startNode(d.current);
+  } else {
+    $("#pa-next-title").textContent = "The whole course is done";
+    $("#pa-go").onclick = () => show("practice");
+  }
+  $("#pa-refresh").hidden = d.due < 5;
+  $("#pa-refresh-label").textContent = `Refresh ${Math.min(d.due, 12)} of ${d.due} words due`;
+  $("#pa-refresh").onclick = () => startNode("refresh");
+  $("#pa-streak").textContent = st.streak;
+  $("#pa-best").textContent = st.streak_alive ? (st.best_streak > st.streak ? `best ${st.best_streak}` : "keep it going") : st.streak ? "do a lesson today to keep it" : "do a lesson to start one";
+  $("#pa-xp").textContent = st.xp_today;
+  const frac = Math.min(1, st.xp_today / st.goal);
+  const fg = $("#pa-ring-fg"); fg.style.strokeDasharray = `${frac * 97.4} 97.4`;
+  $("#pa-ring").classList.toggle("met", frac >= 1);
+  $("#pa-goal-text").textContent = frac >= 1 ? `Daily goal met: ${st.goal} XP` : `${st.goal - st.xp_today} XP to today's goal`;
+  $$("#pa-goal button").forEach((b) => {
+    b.setAttribute("aria-pressed", String(Number(b.dataset.g) === st.goal));
+    b.onclick = async () => { await api(`/api/learners/${state.learner.id}`, { method: "PATCH", body: { daily_xp: Number(b.dataset.g) } }); loadPath(); };
+  });
+  const wk = $("#pa-week"); wk.innerHTML = "";
+  const max = Math.max(st.goal, ...st.week.map((w) => w.xp));
+  st.week.forEach((w) => {
+    const c = el("div", "wk" + (w.xp >= st.goal ? " met" : ""));
+    const bar = el("span"); const i = el("i"); i.style.height = `${Math.round((100 * w.xp) / max)}%`; bar.append(i);
+    c.append(bar, el("small", "", new Date(w.day + "T12:00").toLocaleDateString(undefined, { weekday: "narrow" })));
+    c.title = `${w.day}: ${w.xp} XP`;
+    wk.append(c);
+  });
+  $("#pa-lessons").textContent = st.lessons;
+  $("#pa-words").textContent = d.sections.reduce((a, s) => a + s.learned, 0);
+  $("#pa-xptotal").textContent = st.xp_total;
+  if (cur) loadGuidePreview(cur.u.id);
+}
+
+async function loadGuidePreview(unitId) {
+  const g = await api(`/api/learners/${state.learner.id}/units/${unitId}`);
+  $("#pa-guide-unit").textContent = g.title;
+  const ul = $("#pa-phrases"); ul.innerHTML = "";
+  g.phrases.slice(0, 5).forEach((p) => { const li = el("li"); li.append(el("b", "", p.pap), el("small", "", p.en)); ul.append(li); });
+  $("#pa-guide-open").onclick = () => openGuide(unitId);
+}
+
+async function openGuide(unitId) {
+  const g = await api(`/api/learners/${state.learner.id}/units/${unitId}`);
+  const sheet = $("#g-sheet"); sheet.innerHTML = "";
+  sheet.append(el("div", "st-grab"), el("div", "st-label", "Guidebook"), el("h3", "", g.title), el("p", "st-muted", g.goal));
+  if (g.phrases.length) {
+    sheet.append(el("div", "st-label", "Key sentences"));
+    const ul = el("ul", "phrases"); g.phrases.forEach((p) => { const li = el("li"); li.append(el("b", "", p.pap), el("small", "", p.en)); ul.append(li); }); sheet.append(ul);
+  }
+  if (g.met.length) {
+    sheet.append(el("div", "st-label", "What you've worked out here"));
+    const ul = el("ul", "met");
+    g.met.forEach((m) => {
+      const li = el("li");
+      const top = el("div"); top.append(el("b", "", m.form), el("span", "", " " + m.gloss)); li.append(top);
+      if (m.note) li.append(el("small", "", m.note));
+      const bar = el("span", "mbar"); const i = el("i"); i.style.width = `${Math.round(m.mastery * 100)}%`; bar.append(i); li.append(bar);
+      ul.append(li);
+    });
+    sheet.append(ul);
+  }
+  if (g.coming) sheet.append(el("p", "st-muted small", `${g.coming} more to work out in the lessons. Their meaning shows here once you've had a go: no spoilers.`));
+  if (g.tutor_items.length) sheet.append(el("p", "st-muted small", "Only with the tutor (no sentence to work from yet): " + g.tutor_items.map((t) => t.form).join(", ")));
+  sheet.append(el("p", "st-muted small", "Sentences marked as written for the course were written by Claude and checked against the official Curaçao word list, but no native speaker has read them yet."));
+  openSheet();
+}
+function openSheet() { $("#g-scrim").hidden = false; $("#g-sheet").hidden = false; }
+function closeSheet() { $("#g-scrim").hidden = true; $("#g-sheet").hidden = true; }
+$("#g-scrim").onclick = closeSheet;
+
+// ------------------------------------------------------------------ a lesson
+const lesson = { run: null, ex: null, result: null, finished: false, picked: null, order: [], hints: 0 };
+
+async function startNode(nodeId) {
+  $("#pa-pop").hidden = true;
+  if (!nodeId) return;
+  let r;
+  try { r = await api(`/api/learners/${state.learner.id}/lessons`, { method: "POST", body: { node: nodeId } }); }
+  catch (e) { toast(["Could not start: " + e.message]); return; }
+  enterLesson(r);
+}
+async function resumeRun(id) { enterLesson(await api(`/api/lessons/${id}`)); }
+
+function enterLesson(r) {
+  lesson.finished = false; lesson.hints = 0;
+  $("#ls-sum").hidden = true; $("#ls-ex").hidden = false; $("#ls-foot").hidden = false;
+  show("lesson");
+  applyStep(r);
+}
+
+function applyStep(r) {
+  lesson.run = r.run;
+  updateBar(r.run);
+  if (r.summary) return showSummary(r.summary);
+  lesson.ex = r.exercise; lesson.result = null; lesson.picked = null; lesson.order = [...(r.exercise.placed || [])];
+  renderExercise();
+}
+
+function updateBar(run) {
+  const done = Math.min(run.pos + (lesson.result ? 1 : 0), run.total);
+  $("#ls-bar").style.width = `${Math.round((100 * done) / Math.max(1, run.total))}%`;
+  $("#ls-count").textContent = `${Math.min(run.pos + 1, run.total)} / ${run.total}`;
+  $("#ls-right").textContent = run.right;
+  $("#ls-miss").textContent = String(run.done - run.right);
+}
+
+function renderExercise() {
+  const x = lesson.ex;
+  $("#ls-kind").textContent = KIND_LABEL[x.type] || x.type;
+  $("#ls-new").hidden = !x.new;
+  $("#ls-title").textContent = lesson.run.title;
+  $("#ls-prompt").textContent = x.prompt;
+  const sent = $("#ls-sentence"); sent.innerHTML = "";
+  x.tokens.forEach((t) => sent.append(lessonToken(t)));
+  sent.hidden = !x.tokens.length;
+  $("#ls-en").textContent = x.english || ""; $("#ls-en").hidden = !x.english;
+  $("#ls-hints").innerHTML = "";
+  $("#ls-src").textContent = x.authored ? "Sentence written for the course (not yet checked by a native speaker)." : x.source?.startsWith("http") ? "Real sentence from gobiernu.cw." : x.source === "sib200" ? "Real sentence from SIB-200 / FLORES (CC BY-SA 4.0)." : "";
+  // interaction
+  $("#ls-choices").hidden = !x.options; $("#ls-bank").hidden = !x.tiles; $("#ls-line").hidden = !x.tiles;
+  $("#ls-form").hidden = !(x.type === "gap" || x.type === "meaning");
+  if (x.options) renderChoices();
+  if (x.tiles) renderTiles();
+  if (!$("#ls-form").hidden) {
+    const inp = $("#ls-form").answer; inp.value = "";
+    inp.placeholder = x.type === "gap" ? "Type the missing word…" : "What it means here, and how you worked it out…";
+    setTimeout(() => inp.focus(), 30);
+  }
+  // footer
+  $("#ls-verdict").hidden = true; $("#ls-left").hidden = false; $("#ls-claim").hidden = true;
+  $("#ls-foot").className = "check-bar";
+  $("#ls-check").textContent = ""; $("#ls-check").append("Check ", el("kbd", "", "↵"));
+  $("#ls-check").disabled = true;
+  if (x.type === "spot") $("#ls-check").textContent = "Tap the word";
+  $("#ls-entry").innerHTML = '<p class="st-muted small">Tap a word in the sentence to see it in the dictionary. The marked one is yours to work out.</p>';
+  updateBar(lesson.run);
+}
+
+function lessonToken(tok) {
+  if (tok.gap) return el("span", "gap", "_____");
+  if (!/\p{L}/u.test(tok.t)) return el("span", tok.span ? "span" : "", tok.t);
+  const b = el("button", "w" + (tok.target ? " target" : "") + (tok.span ? " span" : ""), tok.t);
+  b.type = "button";
+  b.onclick = async () => {
+    const x = lesson.ex;
+    if (!lesson.result && x.type === "spot") return answerLesson({ token: tok.t }, b);
+    if (!lesson.result && tok.target) { toast(["That one's yours to work out."]); return; }
+    renderEntry($("#ls-entry"), await lookup(tok.t), { missing: tok.t });
+  };
+  return b;
+}
+
+function renderChoices() {
+  const box = $("#ls-choices"); box.innerHTML = "";
+  box.className = "choices" + (lesson.ex.options.some((o) => o.length > 28) ? " long" : "");
+  lesson.ex.options.forEach((o, i) => {
+    const b = el("button", "choice");
+    b.append(el("span", "key", String(i + 1)), el("span", "", o));
+    b.dataset.v = o;
+    b.onclick = () => { if (lesson.result) return; lesson.picked = o; $$(".choice", box).forEach((c) => c.classList.toggle("on", c === b)); $("#ls-check").disabled = false; };
+    box.append(b);
+  });
+}
+
+function renderTiles() {
+  const line = $("#ls-line"), bank = $("#ls-bank");
+  line.innerHTML = ""; bank.innerHTML = "";
+  const used = new Map();
+  lesson.order.forEach((w) => used.set(w, (used.get(w) || 0) + 1));
+  lesson.order.forEach((w, i) => {
+    const b = el("button", "tile", w);
+    b.onclick = () => { if (lesson.result) return; lesson.order.splice(i, 1); renderTiles(); };
+    line.append(b);
+  });
+  if (!lesson.order.length) line.append(el("span", "line-hint", "Tap the words below in order"));
+  const seen = new Map();
+  lesson.ex.tiles.forEach((w) => {
+    seen.set(w, (seen.get(w) || 0) + 1);
+    const b = el("button", "tile", w);
+    if (seen.get(w) <= (used.get(w) || 0)) b.classList.add("used");
+    b.onclick = () => { if (lesson.result || b.classList.contains("used")) return; lesson.order.push(w); renderTiles(); };
+    bank.append(b);
+  });
+  $("#ls-check").disabled = !lesson.order.length;
+}
+
+$("#ls-form").addEventListener("input", (e) => { $("#ls-check").disabled = !e.target.value.trim(); });
+$("#ls-form").onsubmit = (e) => { e.preventDefault(); checkLesson(); };
+
+function checkLesson() {
+  if (lesson.result) return nextLesson();
+  const x = lesson.ex; if (!x) return;
+  if (x.options) { if (lesson.picked != null) answerLesson({ option: lesson.picked }); return; }
+  if (x.tiles) { if (lesson.order.length) answerLesson({ order: lesson.order }); return; }
+  const a = $("#ls-form").answer.value.trim();
+  if (a) answerLesson({ answer: a });
+}
+$("#ls-check").onclick = checkLesson;
+
+async function answerLesson(body, btn) {
+  if (state.busy || lesson.result) return;
+  state.busy = true;
+  try {
+    const r = await api(`/api/lessons/${lesson.run.id}/answer`, { method: "POST", body });
+    lesson.run = r.run;
+    if (!r.done) {
+      if (btn) { btn.classList.add("miss"); setTimeout(() => btn.classList.remove("miss"), 900); }
+      $("#ls-hints").append(el("p", "hint miss", r.text));
+      if (lesson.ex.tiles) { $("#ls-line").classList.add("shake"); setTimeout(() => $("#ls-line").classList.remove("shake"), 500); }
+    } else showLessonResult(r, body);
+  } catch (e) { toast(["Could not check: " + e.message]); }
+  finally { state.busy = false; }
+}
+
+async function hintLesson() {
+  if (!lesson.ex || lesson.result) return;
+  const r = await api(`/api/lessons/${lesson.run.id}/hint`, { method: "POST" });
+  const h = r.hint; lesson.run = r.run;
+  if (!h) return;
+  lesson.hints += 1; $("#ls-hintn").textContent = lesson.hints;
+  if (h.done) return showLessonResult(h, {});
+  if (h.removed) $$("#ls-choices .choice").forEach((c) => { if (h.removed.includes(c.dataset.v)) { c.disabled = true; c.classList.add("gone"); if (lesson.picked === c.dataset.v) { lesson.picked = null; $("#ls-check").disabled = true; } } });
+  if (h.placed) { lesson.order = [...h.placed]; renderTiles(); }
+  if (h.narrow) $$("#ls-sentence .w").forEach((b) => b.classList.toggle("dim", !h.narrow.includes(b.textContent.toLowerCase())));
+  if (h.options && !lesson.ex.options) {
+    const box = $("#ls-choices"); box.hidden = false; lesson.ex.options = h.options; renderChoices();
+    $("#ls-form").hidden = true;
+  }
+  const hint = el("div", "hint");
+  if (h.text) hint.append(el("p", "", h.text));
+  if (h.sentence) { const p = el("p", "sentence small-s"); h.sentence.tokens.forEach((t) => p.append(lessonToken(t))); hint.append(p); }
+  $("#ls-hints").append(hint);
+}
+$("#ls-hint").onclick = hintLesson;
+$("#ls-skip").onclick = async () => { if (lesson.result) return nextLesson(); applyStep(await api(`/api/lessons/${lesson.run.id}/next`, { method: "POST" })); };
+
+function showLessonResult(r, body) {
+  lesson.result = r;
+  const ok = !!r.success;
+  $("#ls-foot").className = "check-bar " + (ok ? "ok" : "no");
+  $("#ls-verdict").hidden = false; $("#ls-left").hidden = true;
+  $("#ls-mark").textContent = ok ? "✓" : r.verdict === "skipped" ? "→" : "✕";
+  const praise = ["Nice.", "Worked out.", "Exactly.", "That's it.", "Bon!", "Ayo, perfect."];
+  $("#ls-vtitle").textContent = ok ? praise[Math.floor(Math.random() * praise.length)] + " " : r.verdict === "wrong" ? "Not this time. " : "Here it is. ";
+  let txt = "";
+  const x = lesson.ex;
+  if (x.pattern) txt = r.note || r.answer.gloss;
+  else if (x.type === "translate") txt = `“${r.full.en}”`;
+  else if (x.type === "build") txt = ok ? r.full.pap : `It goes: ${r.full.pap}`;
+  else txt = `${r.answer.form} = ${r.answer.gloss}.`;
+  if (!ok && r.verdict !== "skipped") txt += " It comes back at the end, in another sentence.";
+  if (r.note && !x.pattern) txt += " " + r.note;
+  $("#ls-vtext").textContent = txt;
+  // show the full sentence with the answer in place
+  const sent = $("#ls-sentence"); sent.innerHTML = ""; sent.hidden = false;
+  (r.full?.tokens || []).forEach((t) => sent.append(lessonToken(t)));
+  if (r.full?.en) { $("#ls-en").textContent = r.full.en; $("#ls-en").hidden = false; }
+  if (x.options) $$("#ls-choices .choice").forEach((c) => { c.classList.toggle("right", c.dataset.v === r.correct); c.classList.toggle("wrong", c.dataset.v === lesson.picked && c.dataset.v !== r.correct); c.disabled = true; });
+  if (x.tiles) { $("#ls-line").classList.add(ok ? "good" : "bad"); $("#ls-bank").hidden = true; }
+  $("#ls-form").hidden = true;
+  $("#ls-claim").hidden = !r.can_claim;
+  $("#ls-check").disabled = false; $("#ls-check").textContent = ""; $("#ls-check").append("Continue ", el("kbd", "", "↵"));
+  if (r.entry) renderEntry($("#ls-entry"), r.entry, {});
+  if (r.mastered) moment({ form: r.answer.form, gloss: r.answer.gloss });
+  updateBar(lesson.run);
+  $("#ls-right").textContent = lesson.run.right; $("#ls-miss").textContent = lesson.run.done - lesson.run.right;
+  $("#ls-check").focus();
+}
+$("#ls-claim").onclick = async () => {
+  const r = await api(`/api/lessons/${lesson.run.id}/claim`, { method: "POST" });
+  lesson.run = r.run; $("#ls-claim").hidden = true; toast(["Counted. It still comes back to check later."]);
+};
+
+async function nextLesson() {
+  if (state.busy) return;
+  state.busy = true;
+  try { $("#ls-line").className = "answer-line"; applyStep(await api(`/api/lessons/${lesson.run.id}/next`, { method: "POST" })); }
+  finally { state.busy = false; }
+}
+
+function showSummary(s) {
+  lesson.finished = true; lesson.ex = null;
+  $("#ls-ex").hidden = true; $("#ls-foot").hidden = true;
+  $("#ls-bar").style.width = "100%";
+  const box = $("#ls-sum"); box.innerHTML = ""; box.hidden = false;
+  const title = s.kind === "jump" ? (s.passed ? "Jumped ahead" : "Not quite yet")
+    : s.kind === "check" ? (s.passed ? "Unit checked" : "Almost there")
+    : s.accuracy === 1 ? "Perfect lesson" : "Lesson done";
+  const hero = el("div", "sum-hero");
+  hero.append(el("span", "st-outline sum-xp", `+${s.xp}`), el("div", "st-kicker", "XP"), el("h1", "", title));
+  const line = s.kind === "jump" ? (s.passed ? "The path is open up to there. Anything you missed comes back in reviews." : `You got ${s.right} of ${s.total}. You need 80%: the lessons before it will get you there.`)
+    : s.kind === "check" && !s.passed ? `You got ${s.right} of ${s.total}; 80% passes. A review first will help.`
+    : `${s.right} of ${s.total} right first time${s.hints ? `, ${s.hints} hint${s.hints === 1 ? "" : "s"}` : ""}, ${Math.max(1, Math.round(s.seconds / 60))} min.`;
+  hero.append(el("p", "st-hero-line", line));
+  box.append(hero);
+  const tiles = el("div", "st-tiles sum-tiles");
+  [[pct(s.accuracy), "Accuracy"], [s.stats.streak, "Day streak"], [`${s.stats.xp_today}/${s.stats.goal}`, "Today's XP"], [s.stats.lessons, "Lessons in total"]]
+    .forEach(([v, k]) => { const d = el("div"); d.append(el("b", "", String(v)), el("small", "", k)); tiles.append(d); });
+  box.append(tiles);
+  if (s.items.length) {
+    const ul = el("ul", "sum-items");
+    s.items.forEach((it) => {
+      const li = el("li");
+      const t = el("span"); t.append(el("b", "", it.form), el("small", "", it.gloss)); li.append(t);
+      if (it.new) li.append(el("span", "st-pill gold", "New"));
+      const bar = el("span", "mbar"); const i = el("i"); i.style.width = `${Math.round(it.mastery * 100)}%`; bar.append(i); li.append(bar);
+      ul.append(li);
+    });
+    box.append(ul);
+  }
+  const row = el("div", "st-actions");
+  const next = el("button", "st-btn primary", s.next ? "Next lesson" : "Back to the path"); next.append(el("kbd", "", " ↵"));
+  next.onclick = () => (s.next ? startNode(s.next) : show("path"));
+  const back = el("button", "st-btn glass", "Back to the path"); back.onclick = () => show("path");
+  row.append(next, back); box.append(row);
+  if (s.stats.xp_today >= s.stats.goal && s.stats.xp_today - s.xp < s.stats.goal) toast(["Daily goal met: ", el("b", "", `${s.stats.goal} XP`)]);
+  next.focus();
+}
+
+$("#ls-quit").onclick = () => { lesson.run = null; show("path"); };
+
+document.addEventListener("keydown", (e) => {
+  if (state.view !== "lesson") return;
+  if (e.key === "Escape") { if (!$("#g-sheet").hidden) return closeSheet(); return $("#ls-quit").click(); }
+  if (lesson.finished) { if (e.key === "Enter") { e.preventDefault(); document.activeElement?.click(); } return; }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "h") { e.preventDefault(); return hintLesson(); }
+  const typing = document.activeElement?.tagName === "INPUT";
+  if (!typing && lesson.ex?.options && !lesson.result && /^[1-4]$/.test(e.key)) {
+    const c = $$("#ls-choices .choice")[Number(e.key) - 1]; if (c && !c.disabled) c.click(); return;
+  }
+  if (e.key === "Enter" && !typing) { e.preventDefault(); checkLesson(); }
+});
+document.addEventListener("keydown", (e) => {
+  if (state.view === "path" && e.key === "Enter" && document.activeElement === document.body) { e.preventDefault(); $("#pa-go").click(); }
+});
+
+// ------------------------------------------------------------------ boot
+if (state.learner) setLearner(state.learner);
+show("path");

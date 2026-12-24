@@ -6,6 +6,7 @@ Data lives in the language pack (dictionary.tsv, sentences.tsv), built by script
 from __future__ import annotations
 
 import csv
+import hashlib
 import re
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -72,6 +73,37 @@ class Sentence:
     en: str
     source: str
     words: list[str]  # lower-case tokens
+    level: int | None = None  # set for the course's own graded sentences
+    authored: bool = False  # written for the course (by Claude), not found in real text
+
+    @property
+    def origin(self) -> str:
+        return COURSE_SOURCE if self.authored else self.source
+
+
+COURSE_SOURCE = "Written for the course by Claude; not yet checked by a native speaker"
+
+
+def read_course_sentences(path: Path) -> list[Sentence]:
+    """course_sentences.txt: "## level N" headers, then "Papiamentu | English" lines."""
+    out: list[Sentence] = []
+    if not path.exists():
+        return out
+    level, seen = 1, set()
+    for line in path.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"##\s*level\s+(\d+)", line)
+        if m:
+            level = int(m.group(1))
+            continue
+        if not line.strip() or line.startswith("#") or " | " not in line:
+            continue
+        pap, en = (p.strip() for p in line.split(" | ", 1))
+        if pap.lower() in seen:
+            continue
+        seen.add(pap.lower())
+        sid = "c-" + hashlib.sha1(pap.encode("utf-8")).hexdigest()[:8]
+        out.append(Sentence(sid, pap, en, "course", words_of(pap), level=level, authored=True))
+    return out
 
 
 def _rows(path: Path):
@@ -110,7 +142,8 @@ class Dictionary:
             self.by_aruba.setdefault(wrong.lower(), right.lower())
         self.sentences = [
             Sentence(r["id"], r["pap"], r["en"], r["source"], words_of(r["pap"])) for r in _rows(base / "sentences.tsv")
-        ]
+        ] + read_course_sentences(base / "course_sentences.txt")
+        self.sentence_by_id = {s.id: s for s in self.sentences}
         self.sentence_index: dict[str, list[int]] = {}
         for i, s in enumerate(self.sentences):
             for w in set(s.words):
@@ -178,7 +211,12 @@ class Dictionary:
             idx = sorted({i for f in forms for i in self.sentence_index.get(f, [])})
         sents = [self.sentences[i] for i in idx]
         sents.sort(key=lambda s: (not (with_en_first and s.en), abs(len(s.words) - 11)))
-        return [{"id": s.id, "pap": s.pap, "en": s.en, "source": s.source} for s in sents[:n]]
+        # Half short course sentences, half real text, so the word is seen both simply and in the wild.
+        course = sorted((s for s in sents if s.authored), key=lambda s: abs(len(s.words) - 6))
+        real = [s for s in sents if not s.authored]
+        mixed = [s for pair in zip(course, real) for s in pair] + course[len(real):] + real[len(course):]
+        sents = mixed
+        return [{"id": s.id, "pap": s.pap, "en": s.en, "source": s.origin, "authored": s.authored} for s in sents[:n]]
 
     def related(self, word: str) -> list[dict]:
         """Phrases and course patterns that contain the word."""
