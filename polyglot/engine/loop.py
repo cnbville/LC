@@ -35,6 +35,12 @@ SUCCESS = {"correct", "partial"}
 HISTORY_MESSAGES = 40  # recent API messages kept in context
 
 
+def _papiamentu(scene: dict) -> list[str]:
+    """The Papiamentu lines of a scene, including the transfer line that is shown later. The use
+    prompt is left out: for beginners it can be partly in the support language."""
+    return [*scene.get("papiamentu_lines", []), scene.get("transfer_line", "")]
+
+
 @dataclass
 class TutorReply:
     messages: list[str]
@@ -223,12 +229,13 @@ class Tutor:
         return result
 
     def _gate(self, data: dict) -> tuple[str, list[dict]]:
-        """Spelling gate: auto-fix known Aruban forms in the shown message, flag the rest."""
-        lines = " \n".join(data.get("papiamentu_lines", []))
-        flags = self.pack.spelling_flags(lines)
+        """Spelling gate: auto-fix Aruban forms and missing accents in the Papiamentu lines of the
+        shown message (never in the support language around them), flag the rest."""
+        lines = data.get("papiamentu_lines", [])
+        flags = self.pack.spelling_flags(" \n".join(lines))
         msg = data.get("message", "")
         if any(f["suggest"] for f in flags):
-            msg = self.pack.autocorrect(msg)
+            msg = self.pack.autocorrect_lines(msg, lines)
         return msg, flags
 
     def _compose(self, learner: Learner, sess: StudySession, ep: Episode) -> tuple[list[str], list[dict]]:
@@ -249,17 +256,32 @@ class Tutor:
             known_forms=self._known_forms(learner),
             grammar_tag=self.profile.grammar_due(li) if li else None,
             placement_level=self.placement.current_level(learner) if ep.kind == "probe" else None,
+            real_example=item.example,
         )
         res = self._call(sess, instruction, prompts.SCENE_SCHEMA)
         scene = res.data
+        problems = []
         if scene.get("unknown_words_besides_target") and ep.kind == "new":
-            # An unsolvable scene teaches guessing. Ask once for a fix.
-            fix = (
-                "<engine>The scene uses words the learner does not know: "
+            # An unsolvable scene teaches guessing.
+            problems.append(
+                "The scene uses words the learner does not know: "
                 + ", ".join(scene["unknown_words_besides_target"])
-                + ". Rewrite the whole scene so only the target is new (swap or explain those words). Same schema.</engine>"
+                + ". Rewrite the whole scene so only the target is new (swap or explain those words)."
             )
-            res = self._call(sess, fix, prompts.SCENE_SCHEMA)
+        invented = [
+            f["found"]
+            for f in self.pack.spelling_flags(" \n".join(_papiamentu(scene)))
+            if not f["suggest"] and f["found"] == f["found"].lower()  # capitalised words are names
+        ]
+        if invented:
+            problems.append(
+                "These words are not in the official Curaçao word list and not in common use on Curaçao: "
+                + ", ".join(invented)
+                + ". Rewrite with words you are sure of."
+            )
+        if problems:
+            # Ask once for a fix, whatever the number of problems.
+            res = self._call(sess, "<engine>" + " ".join(problems) + " Same schema.</engine>", prompts.SCENE_SCHEMA)
             scene = res.data
         msg, flags = self._gate(scene)
         ep.scene = {**scene, "content_title": content["title"] if content else None}
@@ -487,6 +509,7 @@ class Tutor:
             success=success,
             error_tag=(a.get("error_tag") or (errors[-1] if errors else None)) or None,
         )
+        self.profile.update_level(learner, self.pack)
 
     def _finish(self, ep: Episode, outcome: dict) -> None:
         ep.outcome = outcome

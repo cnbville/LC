@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from ..config import Settings
 from ..db import Learner, LearnerItem, utcnow
+from ..langpack import LanguagePack
 from .strategy import SPACING_DAYS
 
 # How much each kind of evidence counts. Picking from a list never counts on its own.
@@ -18,6 +19,9 @@ CREDIT = {
     "transfer": 0.9,  # understood it in a new context with no hints
     "explained": 0.7,  # explained or paraphrased it in their own words
 }
+
+
+LEVEL_REACHED = 0.8  # share of a level's items that must be known before the level counts
 
 
 def puzzle_credit(rungs_needed: int, reasoning_shown: bool) -> float:
@@ -109,6 +113,21 @@ class Profile:
         skills = dict(learner.skills or {})
         skills[skill] = round(skills.get(skill, 0.0) + 0.15 * (score - skills.get(skill, 0.0)), 3)
         learner.skills = skills
+
+    def update_level(self, learner: Learner, pack: LanguagePack) -> None:
+        """Raise the level as the course is learned: a level counts as reached when most of its
+        items are known, and the one after it adds its known share as the decimal. It never goes
+        down here; bad stretches are handled by the difficulty offset and the delayed checks."""
+        known = {li.item_id for li in self.known(learner)}
+        level = 0.0
+        for n in sorted({i.difficulty for i in pack.items.values()}):
+            ids = [i.id for i in pack.items.values() if i.difficulty == n]
+            share = sum(i in known for i in ids) / len(ids)
+            if share < LEVEL_REACHED:
+                level += share
+                break
+            level = float(n)
+        learner.level = max(learner.level or 0.0, round(level, 1))
 
     def push_result(self, learner: Learner, success: bool) -> None:
         learner.recent_results = (list(learner.recent_results) + [bool(success)])[-20:]

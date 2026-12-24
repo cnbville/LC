@@ -206,10 +206,17 @@ def compose_instruction(
     known_forms: list[str],
     grammar_tag: str | None,
     placement_level: int | None = None,
+    real_example: str = "",
 ) -> str:
+    example = (
+        f'\nA real sentence from Curaçao that uses it: "{real_example}" Use it to check how the item behaves '
+        "(it may show another sense, and it is often too hard to show the learner)."
+        if real_example
+        else ""
+    )
     if kind == "probe":
         return f"""<engine>
-Placement probe at difficulty {placement_level}/10. Write ONE natural Papiamentu sentence or short exchange that features "{target_form}" ({target_gloss}), as a line from a character, then ask in the support language what it means or what is going on. Make it feel like a normal friendly start, not a test. If this is the first probe, greet the learner first and say they can answer "no idea" any time.
+Placement probe at difficulty {placement_level}/10. Write ONE natural Papiamentu sentence or short exchange that features "{target_form}" ({target_gloss}), as a line from a character, then ask in the support language what it means or what is going on. Make it feel like a normal friendly start, not a test. If this is the first probe, greet the learner first and say they can answer "no idea" any time.{example}
 Fill the transfer and use fields briefly; they will not be used.
 </engine>"""
     pres = dials.get("presentation", "character_chat")
@@ -225,14 +232,14 @@ Mention the title and link in the message so the learner can play it."""
     if kind == "check":
         return f"""<engine>
 Delayed check of "{target_form}" ({target_gloss}), learned in an earlier session. Do NOT announce that this is a review.
-Create a fresh scene in a different context from before ({pres_text}) where understanding "{target_form}" is needed to answer one question about what is going on. All other words must be from the known list.{content_block}
+Create a fresh scene in a different context from before ({pres_text}) where understanding "{target_form}" is needed to answer one question about what is going on. All other words must be from the known list.{example}{content_block}
 The message shows the scene and asks that one question. Put the expected answer in expected_target_meaning; fill the gist, puzzle, transfer and use fields briefly (gist can equal the question).
 </engine>"""
     grammar = ""
     if grammar_tag:
         grammar = f'\nThe learner has repeated the error "{grammar_tag}" across several tasks: at the use step you may show one short contrast built from their own sentence.'
     return f"""<engine>
-New target: "{target_form}" meaning {target_gloss}. Never state its meaning; the learner must infer it.
+New target: "{target_form}" meaning {target_gloss}. Never state its meaning; the learner must infer it.{example}
 Scene format: {pres_text}
 Support: {SUPPORT_TEXT[dials.get("support", "medium")]}{content_block}
 The scene must be solvable: someone who knows only the known list could work out the target from context. Every word other than the target must be from the known list or an obvious cognate. If that is impossible, add a clue (a known word nearby, a scene-setting line). List any other unknown words in unknown_words_besides_target.

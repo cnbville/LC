@@ -78,12 +78,73 @@ def placed_learner(db, level=3.0, known=("mi", "bai", "ayera", "traha", "awe", "
 
 
 def test_pack_loads_and_spelling_gate():
-    assert len(PACK.items) > 40
+    assert len(PACK.items) > 800
     flags = PACK.spelling_flags("Mi ta bai na cas cu mi mama. Papiamento ta dushi.")
     found = {f["found"].lower() for f in flags}
     assert {"cas", "cu", "papiamento"} <= found
     assert PACK.autocorrect("Mi ta bai cas cu bo") == "Mi ta bai kas ku bo"
     assert PACK.spelling_flags("Ayera mi a bai Punda. Mañan lo mi bai playa.") == []
+
+
+def test_every_course_item_passes_the_word_check():
+    for item in PACK.items.values():
+        if item.kind != "pattern":  # pattern forms contain English labels such as "verb"
+            assert PACK.spelling_flags(item.form) == [], item.form
+        assert PACK.spelling_flags(item.example) == [], item.example
+        for r in item.requires:
+            assert PACK.item(r).difficulty <= item.difficulty, (item.id, r)
+
+
+def test_word_check_flags_invented_words_and_fixes_accents():
+    flags = {f["found"]: f["suggest"] for f in PACK.spelling_flags("Mi ta blorfa prome cu bo.")}
+    assert flags == {"cu": "ku", "blorfa": None, "prome": "promé"}
+    # Names, contractions and participles are not mistakes.
+    assert PACK.spelling_flags("Djuna a dun'é e buki pagá na Punda.") == []
+
+
+def test_autocorrect_leaves_the_support_language_alone():
+    msg = 'Mi amigo dice: "Mi amigo ta biba cas." ¿Con quién?'
+    assert PACK.autocorrect_lines(msg, ["Mi amigo ta biba cas."]) == 'Mi amigo dice: "Mi amigu ta biba kas." ¿Con quién?'
+
+
+def test_scene_with_an_invented_word_is_rewritten_once(db):
+    lr = placed_learner(db)
+    bad = scene(papiamentu_lines=["Ayera mi a blorfa."])
+    llm = ScriptedLLM(Queue([], scenes=[bad, scene()]))
+    Tutor(db, llm, PACK, Settings(), rng=random.Random(1)).start_session(lr)
+    assert len(llm.calls) == 2
+    assert "blorfa" in llm.calls[1]["messages"][-1]["content"]
+
+
+def test_the_tutor_sees_a_real_example(db):
+    lr = placed_learner(db)
+    llm = ScriptedLLM(Queue([]))
+    Tutor(db, llm, PACK, Settings(), rng=random.Random(1)).start_session(lr)
+    ep = db.query(Episode).one()
+    example = PACK.item(ep.item_id).example
+    if example:
+        assert example in llm.calls[0]["messages"][-1]["content"]
+
+
+def test_level_rises_as_items_become_known(db):
+    lr = placed_learner(db, level=0.0, known=())
+    prof = Tutor(db, ScriptedLLM(Queue([])), PACK, Settings()).profile
+    prof.update_level(lr, PACK)
+    assert lr.level == 0.0
+    first = [i for i in PACK.items.values() if i.difficulty == 1]
+    for i in first[: len(first) // 2]:
+        db.add(LearnerItem(learner_id=lr.id, item_id=i.id, mastery=0.8))
+    db.flush()
+    prof.update_level(lr, PACK)
+    assert 0.4 <= lr.level <= 0.6
+    for i in first[len(first) // 2 :]:
+        db.add(LearnerItem(learner_id=lr.id, item_id=i.id, mastery=0.8))
+    db.flush()
+    prof.update_level(lr, PACK)
+    assert lr.level == 1.0
+    lr.level = 6.0  # placed higher than the item record shows: never pulled down
+    prof.update_level(lr, PACK)
+    assert lr.level == 6.0
 
 
 def test_placement_from_zero_settles_fast():
