@@ -23,7 +23,7 @@ The design doc is the source of truth for the method; this repo is phase 1 of it
 | Papiamentu quality audit + sample sheet for a native speaker | `polyglot/audit.py` |
 | Installable web app (phone and laptop) | `polyglot/web/` |
 
-Not in phase 1 (as planned): voice, accent work, multiple languages in the UI, accounts.
+Left out on purpose: voice (Cain decided the tutor stays text only), accounts, a second language pack.
 
 ## Run it
 

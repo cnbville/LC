@@ -34,7 +34,7 @@ class Learner(Base):
     interests: Mapped[list] = mapped_column(JSON, default=list)
     # Skills scored separately, 0..1.
     skills: Mapped[dict] = mapped_column(
-        JSON, default=lambda: {"listening": 0.0, "reading": 0.0, "speaking": 0.0, "writing": 0.0}
+        JSON, default=lambda: {"reading": 0.0, "writing": 0.0}
     )
     level: Mapped[float] = mapped_column(Float, default=0.0)  # 0 = not placed yet
     placed: Mapped[bool] = mapped_column(Boolean, default=False)

@@ -100,6 +100,16 @@ class Profile:
         self.push_result(learner, success)
         return li
 
+    def update_skill(self, learner: Learner, skill: str, assessment: dict) -> None:
+        """Skills are scored separately: someone can follow songs well and still speak like a beginner."""
+        if skill == "writing":
+            score = 1.0 if assessment.get("used_target_correctly") else 0.0
+        else:
+            score = {"correct": 1.0, "partial": 0.6}.get(assessment.get("verdict"), 0.0)
+        skills = dict(learner.skills or {})
+        skills[skill] = round(skills.get(skill, 0.0) + 0.15 * (score - skills.get(skill, 0.0)), 3)
+        learner.skills = skills
+
     def push_result(self, learner: Learner, success: bool) -> None:
         learner.recent_results = (list(learner.recent_results) + [bool(success)])[-20:]
 

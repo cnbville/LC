@@ -301,7 +301,10 @@ class Tutor:
         msg, flags = self._gate(a)
         self.db.add(Turn(episode_id=ep.id, session_id=sess.id, role="tutor", text=msg, step=ep.step, assessment=a, spelling_flags=flags, usage=res.usage))
 
+        step_before = ep.step
         finished = self._advance(learner, sess, ep, a)
+        if not forced_stuck and a.get("verdict") != "off_task" and step_before != "probe":
+            self.profile.update_skill(learner, self._skill(step_before), a)
         messages = [msg]
         session_over = False
         break_offered = False
@@ -335,6 +338,11 @@ class Tutor:
         msgs, flags = self._compose(learner, sess, ep) if not ep.scene else ([ep.scene.get("message", "")], [])
         self.db.commit()
         return TutorReply(msgs, sess.id, ep.id, ep.step, spelling_flags=flags)
+
+    @staticmethod
+    def _skill(step: str) -> str:
+        """Which skill a turn shows: producing the target is writing, understanding the scene is reading."""
+        return "writing" if step == "use" else "reading"
 
     def _attempts(self, ep: Episode, step: str) -> int:
         return len(

@@ -176,6 +176,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
             "support_language": lr.support_language,
             "interests": lr.interests,
             "success_rate": p.success_rate(lr),
+            "skills": lr.skills,
             "hint_dependence": p.hint_dependence(lr),
             "teaching_notes": lr.teaching_notes,
             "pinned_notes": (lr.preferences or {}).get("pinned_notes", ""),

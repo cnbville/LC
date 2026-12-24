@@ -142,6 +142,7 @@ def test_full_six_step_loop_with_hints(db):
     li = t.profile.get(lr, ep.item_id)
     assert li.mastery > 0 and li.next_due is not None and li.hint_history[0] == 2
     assert li.error_counts == {"ta_for_past": 1}
+    assert lr.skills["reading"] > 0 and lr.skills["writing"] > 0
     assert out.episode_id != ep.id and len(out.messages) == 2  # closing line + next scene
     # the engine told the model which rung to use
     prompts_sent = [c["messages"][-1]["content"] for c in llm.calls]

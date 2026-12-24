@@ -131,7 +131,7 @@ async function loadProfile() {
   const pct = (x) => (x == null ? "–" : Math.round(x * 100) + "%");
   $("#stats").innerHTML = "";
   [["Level", p.placed ? p.level : "not placed"], ["Success (last 20)", pct(p.success_rate)],
-   ["Hints needed", p.hint_dependence], ["Sessions", p.sessions], ["Model cost", "$" + p.model_cost_usd.toFixed(2)]]
+   ["Hints needed", p.hint_dependence], ["Reading", pct(p.skills?.reading)], ["Writing", pct(p.skills?.writing)], ["Sessions", p.sessions], ["Model cost", "$" + p.model_cost_usd.toFixed(2)]]
     .forEach(([k, v]) => { const d = document.createElement("div"); d.innerHTML = `<span class="muted"></span><b></b>`;
       d.querySelector("span").textContent = k; d.querySelector("b").textContent = v; $("#stats").appendChild(d); });
   $("#notes").value = p.teaching_notes || "";
