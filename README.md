@@ -18,7 +18,7 @@ The design doc is the source of truth for the method; this repo is phase 1 of it
 | Strategy learner: 7 dials, Thompson sampling, 1 in 5 explore, 1-2 dials at a time, starts after 14 days of data, rewarded by the delayed check | `polyglot/engine/strategy.py` |
 | Prompts and structured-output schemas for the live tutor | `polyglot/engine/prompts.py` |
 | Swappable model adapter (Claude, plus an offline scripted one) | `polyglot/adapters/llm.py` |
-| Language pack: 59 starter items, characters, hint ladder, Curaçao spelling gate | `polyglot/language_packs/papiamentu_cw/` |
+| Language pack: 891 items over 10 levels with real example sentences, characters, hint ladder, and a spelling gate built on the official Curaçao word list ([sources](polyglot/language_packs/papiamentu_cw/SOURCES.md)) | `polyglot/language_packs/papiamentu_cw/` |
 | Weekly review that writes each learner's teaching notes (Batch API, half price) | `polyglot/review.py` |
 | Papiamentu quality audit + sample sheet for a native speaker | `polyglot/audit.py` |
 | The interface, in the Showtime design system | `polyglot/web/` |
@@ -104,13 +104,15 @@ every session and are never overwritten; the weekly notes are rewritten by the r
 
 Copy `polyglot/language_packs/papiamentu_cw/`, change `pack.yaml` (spelling rules,
 characters, support languages, hint ladder) and `items.yaml`, and set
-`POLYGLOT_LANGUAGE_PACK`. The engine does not change.
+`POLYGLOT_LANGUAGE_PACK`. The engine does not change. `examples.yaml`, `official_words.txt`,
+`attested_words.txt` and the Aruban list are optional; without a word list the word check is off.
 
 ## Known limits
 
-- All Papiamentu in the pack and in the tutor's lines is written by Claude and has not been
-  checked by a native speaker. Run the audit and get the sample checked.
-- The spelling gate catches known Aruban spellings; it cannot judge whether a phrase is
-  natural. That needs a native speaker.
+- The course was checked against the official word list, about 55,000 real sentences and two
+  translation lists, but not yet by a native speaker. `evidence: spelling_only` in `items.yaml`
+  marks the items to look at first.
+- The spelling gate catches Aruban spellings, wrong accents and words nobody on Curaçao seems to
+  use. It cannot judge whether a sentence sounds natural.
 - With one learner the strategy learner learns slowly, because each reward arrives at the
   delayed check days later. It needs weeks of sessions before its leanings mean much.
