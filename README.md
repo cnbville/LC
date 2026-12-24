@@ -28,10 +28,11 @@ Left out on purpose: voice (Cain decided the tutor stays text only), accounts, a
 
 ## The Mac app
 
-GitHub builds a Mac app (Apple silicon) on every push to `main`.
+GitHub builds a Mac app (Apple silicon) as a .dmg on every push to `main`. To build a branch before it's merged: Actions → Mac app → Run workflow, and type the branch name.
 
-1. Open the repo's **Releases** and download `Interactive-Polyglot-mac.zip` from "Mac app (latest build)".
-2. Unzip it and drag **Interactive Polyglot** into Applications.
+1. Open the repo's **Releases** and download `Interactive-Polyglot.dmg` from "Mac app (latest build)".
+   ("Mac app preview" is a build of a branch that isn't merged yet.)
+2. Open the .dmg and drag **Interactive Polyglot** onto Applications. Eject it and delete the .dmg.
 3. The first time, double-click it. macOS says it can't check the app, because it isn't signed and
    notarized with a paid Apple developer ID. Click **Done**, open **System Settings → Privacy & Security**,
    scroll down and click **Open Anyway** next to Interactive Polyglot, then confirm with your password.

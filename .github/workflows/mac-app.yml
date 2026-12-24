@@ -1,24 +1,37 @@
 name: Mac app
 
-# Builds "Interactive Polyglot.app" for Apple silicon on every push to main and publishes it
-# as the "mac-latest" release, so the newest build is always one download away.
+# Builds "Interactive Polyglot.app" for Apple silicon and packs it as a .dmg (open it, drag the
+# app into Applications).
+# - Every push to main publishes the "mac-latest" release.
+# - Run it by hand with a branch name (Actions > Mac app > Run workflow) to build a branch that
+#   isn't merged yet; that publishes the "mac-preview" release instead.
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      ref:
+        description: "Branch, tag or commit to build (empty = this branch)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
 
 concurrency:
-  group: mac-app
+  group: mac-app-${{ inputs.ref || github.ref }}
   cancel-in-progress: true
+
+env:
+  BUILD_REF: ${{ inputs.ref || github.sha }}
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BUILD_REF }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -30,6 +43,24 @@ jobs:
     runs-on: macos-latest   # Apple silicon (arm64); named images like macos-14 get retired
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BUILD_REF }}
+
+      # The packaging files always come from the commit that holds this workflow, so a branch
+      # made before the Mac app existed (or with older packaging) still builds the same way.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: .ci
+          sparse-checkout: |
+            packaging
+            polyglot/desktop.py
+
+      - name: Use current packaging
+        run: |
+          rm -rf packaging && cp -R .ci/packaging packaging
+          [ -f polyglot/desktop.py ] || cp .ci/polyglot/desktop.py polyglot/desktop.py
+          echo "SHORT_SHA=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
 
       - uses: actions/setup-python@v5
         with:
@@ -39,7 +70,7 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install ".[dev]" pywebview pyinstaller
+          pip install . pywebview pyinstaller
 
       - name: App icon
         run: |
@@ -52,7 +83,7 @@ jobs:
 
       - name: Build the app
         env:
-          APP_VERSION: "0.2.${{ github.run_number }}"
+          APP_VERSION: "0.3.${{ github.run_number }}"
         run: pyinstaller packaging/polyglot.spec --noconfirm --clean
 
       - name: Self-test the built app
@@ -60,23 +91,41 @@ jobs:
           export HOME="$(mktemp -d)"
           "dist/Interactive Polyglot.app/Contents/MacOS/Interactive Polyglot" --selftest
 
-      - name: Sign (ad hoc) and zip
+      - name: Sign (ad hoc)
+        run: codesign --force --deep --sign - "dist/Interactive Polyglot.app"
+
+      - name: Make the .dmg
         run: |
-          codesign --force --deep --sign - "dist/Interactive Polyglot.app"
-          ditto -c -k --sequesterRsrc --keepParent "dist/Interactive Polyglot.app" Interactive-Polyglot-mac.zip
-          du -h Interactive-Polyglot-mac.zip
+          mkdir -p dmg
+          cp -R "dist/Interactive Polyglot.app" dmg/
+          ln -s /Applications dmg/Applications
+          hdiutil create -volname "Interactive Polyglot" -srcfolder dmg -fs HFS+ -format ULFO -ov Interactive-Polyglot.dmg
+          hdiutil verify Interactive-Polyglot.dmg
+          # Mount it and check the app inside still starts, as a user would get it.
+          mnt=$(hdiutil attach -nobrowse -readonly Interactive-Polyglot.dmg | awk -F'\t' '/\/Volumes\//{print $NF}')
+          HOME="$(mktemp -d)" "$mnt/Interactive Polyglot.app/Contents/MacOS/Interactive Polyglot" --selftest
+          hdiutil detach "$mnt"
+          du -h Interactive-Polyglot.dmg
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Interactive-Polyglot-mac
-          path: Interactive-Polyglot-mac.zip
+          name: Interactive-Polyglot-dmg
+          path: Interactive-Polyglot.dmg
 
-      - name: Publish as the latest Mac release
+      - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete mac-latest --yes --cleanup-tag || true
-          gh release create mac-latest Interactive-Polyglot-mac.zip \
-            --title "Mac app (latest build)" \
-            --target "$GITHUB_SHA" \
-            --notes "Built from ${GITHUB_SHA::7}. Download the zip, unzip it, move Interactive Polyglot to Applications. First open: double-click it, click Done, then System Settings > Privacy & Security > Open Anyway (it is not notarized with an Apple developer ID). Only needed once."
+          if [ "${{ inputs.ref }}" = "" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
+            tag=mac-latest; title="Mac app (latest build)"; flag=""
+          else
+            tag=mac-preview; title="Mac app preview (${BUILD_REF})"; flag="--prerelease"
+          fi
+          notes="Built from ${BUILD_REF} at ${SHORT_SHA}.
+
+          1. Open Interactive-Polyglot.dmg and drag Interactive Polyglot onto Applications. Then eject the disk image and delete the .dmg.
+          2. First open only: double-click the app, click Done, then go to System Settings > Privacy & Security and click Open Anyway. The app is not notarized with an Apple developer ID, so macOS asks once.
+
+          Your learner data stays in ~/Library/Application Support/Interactive Polyglot and is kept when you replace the app."
+          gh release delete "$tag" --yes --cleanup-tag || true
+          gh release create "$tag" Interactive-Polyglot.dmg --title "$title" --notes "$notes" --target "$GITHUB_SHA" $flag
