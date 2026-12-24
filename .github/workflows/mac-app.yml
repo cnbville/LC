@@ -71,4 +71,4 @@ jobs:
           gh release create mac-latest Interactive-Polyglot-mac.zip \
             --title "Mac app (latest build)" \
             --target "$GITHUB_SHA" \
-            --notes "Built from ${GITHUB_SHA::7}. Download the zip, unzip it, move Interactive Polyglot to Applications. First open: right-click the app and choose Open (it is not signed with an Apple developer ID)."
+            --notes "Built from ${GITHUB_SHA::7}. Download the zip, unzip it, move Interactive Polyglot to Applications. First open: double-click it, click Done, then System Settings > Privacy & Security > Open Anyway (it is not notarized with an Apple developer ID). Only needed once."

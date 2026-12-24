@@ -32,8 +32,10 @@ GitHub builds a Mac app (Apple silicon) on every push to `main`.
 
 1. Open the repo's **Releases** and download `Interactive-Polyglot-mac.zip` from "Mac app (latest build)".
 2. Unzip it and drag **Interactive Polyglot** into Applications.
-3. The first time, right-click it and choose **Open**, then **Open** again. macOS asks because the app
-   is not signed with a paid Apple developer ID. After that it opens normally.
+3. The first time, double-click it. macOS says it can't check the app, because it isn't signed and
+   notarized with a paid Apple developer ID. Click **Done**, open **System Settings → Privacy & Security**,
+   scroll down and click **Open Anyway** next to Interactive Polyglot, then confirm with your password.
+   You only do this once. (On macOS 15 and later, right-click → Open no longer works for this.)
 
 The app uses the same Claude sign-in as Terminal (`ant auth login`). Your learner data lives in
 `~/Library/Application Support/Interactive Polyglot/`. On first launch the app copies in the
