@@ -198,9 +198,7 @@ class PatternTasks:
             verb = self._verb_of(word)
             if not verb:
                 return []
-            stem = verb[:-1]
-            ndo = self._ndo(verb)
-            done = next((w for w in (stem + {"a": "á", "e": "é", "i": "í", "o": "ó", "u": "ú"}.get(verb[-1], verb[-1]),) if w != verb), None)
+            ndo, done = self._ndo(verb), self.d.done_form(verb)
             # "Mi ta traha" also says "I'm working", so the plain verb is no wrong answer for -ndo.
             shapes = [done, f"a {verb}"] if it.id == "gerund_ndo" else [verb, ndo or f"a {verb}"]
             return [w for w in shapes if w and w != word]
@@ -246,11 +244,7 @@ class PatternTasks:
             return None
         if word.endswith("ié") and is_verb(word[:-1]):  # hasié: a verb in -i keeps its i
             return word[:-1]
-        plain = {"á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u"}
-        if word[-1:] in plain:
-            w = word[:-1] + plain[word[-1]]
-            return w if is_verb(w) else None
-        return None
+        return self.d.plain_of_done(word)
 
     def _look_rows(self, sc: dict) -> list[dict]:
         """The sentences of a notice question as tokens, with the *marked* part flagged."""

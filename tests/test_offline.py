@@ -114,8 +114,13 @@ def test_forms_of_a_verb_say_what_they_mean():
         r = d.lookup(word)
         assert r["en"][0] == en and r["form_of"] == of and of in r["note"], r
     # Not in the lists: the verb's own entry, with a line on how the form is made.
-    assert d.lookup("bendé")["note"].startswith("bendé is the done-form of bende (sell)")
+    assert d.lookup("bendí")["note"] == "bendí is the done-form of bende (sell): the end turns into í." and d.lookup("bendí")["en"] == ["sold"]
     assert d.lookup("skirbié")["word"] == "skirbi" and "melted onto it" in d.lookup("skirbié")["note"]
+    # A word tapped in a text shows what it means as it stands there.
+    for word, brief in [("bendí", "sold"), ("skirbié", "write it / him / her"), ("kartanan", "letters; cards"), ("hendenan", "people"), ("paisnan", "countries; lands"),
+                        ("piskadónan", "fishermen"), ("t'esaki", "it's this (ta esaki)"), ("n", "not (no, said fast)")]:
+        assert d.lookup_brief(word) == brief
+    assert [t["brief"] for t in d.read("E kasnan bendí.") if "brief" in t][1:] == ["houses, homes", "sold"]
     assert d.lookup("piská")["en"] == ["fish"] and not d.lookup("piská")["form_of"]
 
 

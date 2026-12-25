@@ -74,8 +74,11 @@ class LanguagePack:
         # e (it, him, her) glued onto a verb in -i: hasi -> hasié, skirbi -> skirbié.
         if w.endswith("ié") and w[:-1] in self.words:
             return True
-        # Past participles move the stress to the last vowel (paga -> pagá); the list omits many.
-        return w[-1] in "áéí" and w[:-1] + _bare(w[-1]) in self.words
+        # Past participles move the stress to the last vowel (paga -> pagá) or, in a verb in -e, end in í
+        # (bende -> bendí, so not bendé); the list omits many.
+        if w[-1] == "é" and w[:-1] + "í" in self.words:
+            return False
+        return w[-1] in "áéí" and w[:-1] + _bare(w[-1]) in self.words or w[-1] == "í" and w[:-1] + "e" in self.words
 
     def spelling_flags(self, text: str) -> list[dict]:
         """Return Aruban or otherwise non-Curaçao spellings found in text."""

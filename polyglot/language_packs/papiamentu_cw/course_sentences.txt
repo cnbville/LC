@@ -1031,7 +1031,7 @@ E karta ta skirbí na Papiamentu. | The letter is written in Papiamentu.
 E trabou ta hasí kaba. | The work is done.
 Mi telefòn ta pèrdí. | My phone is lost.
 E porta ta habrí. | The door is open.
-E kas a wòrdu bendé. | The house was sold.
+E kas a wòrdu bendí. | The house was sold.
 E ladron a wòrdu kohí. | The thief was caught.
 E skol a wòrdu habrí aña pasá. | The school was opened last year.
 E outo a keda kibrá. | The car ended up broken.
@@ -1100,7 +1100,7 @@ Kuantu e ta kosta? E preis ta karu. | How much does it cost? The price is high.
 E paña aki ta barata. | These clothes are cheap.
 Esei ta muchu karu pa mi. | That's too expensive for me.
 Mi mes a hasié. | I did it myself.
-Hasi'é bo mes. | Do it yourself.
+Hasié bo mes. | Do it yourself.
 Mi ta purá. | I'm in a hurry.
 No ta purá. | There's no hurry.
 Mi no a hasi bo nada mal. | I didn't do you any harm.
@@ -1616,7 +1616,7 @@ E mucha a wòrdu invitá pa un fiesta. | The child was invited to a party.
 Nos a keda invitá pa e fiesta. | We were invited to the party.
 Su karta a keda publiká den korant. | Her letter was published in the newspaper.
 E trabou a keda hasí. | The work got done.
-E kas a keda bendé. | The house ended up sold.
+E kas a keda bendí. | The house ended up sold.
 E fiesta a keda organisá pa e bario. | The party was organised by the neighbourhood.
 E ta bailando ku su wela. | She's dancing with her grandmother.
 Nan ta komiendo den kura. | They're eating in the yard.

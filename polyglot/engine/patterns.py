@@ -7,7 +7,7 @@ patterns.yaml, written as a row of tokens:
   word         that word (lower case); alternatives with |, e.g.  bai|bini, also mixed with the classes below: ta|a|V
   V N A        a verb, noun or adjective, going by the dictionary's part of speech
   AJ           an adjective that is not also a verb (grandi, kansá; not ofresé)
-  P            a participle: a verb with the stress moved to the end (skirbí, hasí, pèrdí)
+  P            a participle: a verb with the stress moved to the end (skirbí, hasí), or í for e (konosí, sorprendí, kohí)
   S            a subject: mi bo e el nos boso nan, or a capitalised name
   #            a number word or digits
   PL           a plural noun (ends in -nan)
@@ -118,10 +118,9 @@ class PatternBank:
         if k == "P":
             if len(w) < 4 or w[-1] not in "áéíó":
                 return False
-            base = w[:-1] + _bare(w[-1])
             if w in self._verbs:  # kushiná, kontestá: the plain verb already ends that way
                 return False
-            return base in self._verbs
+            return any(b in self._verbs for b in ([w[:-1] + _bare(w[-1])] + ([w[:-1] + e for e in "éèe"] if w[-1] == "í" else [])))
         if k == "S":
             return w in SUBJECTS or (orig[:1].isupper() and w not in self.d.entries)
         if k == "#":

@@ -8,10 +8,10 @@ from fastapi.testclient import TestClient
 from polyglot.api import create_app
 from polyglot.config import Settings
 from polyglot.db import Learner, make_session_factory
-from polyglot.dictionary import load_dictionary, words_of
+from polyglot.dictionary import Sentence, load_dictionary, words_of
 from polyglot.engine.course import load_course
 from polyglot.engine.lesson import Path
-from polyglot.engine.patterns import _orig_words
+from polyglot.engine.patterns import _orig_words, load_patterns
 from polyglot.engine.scene_play import ScenePlay
 from polyglot.engine.story import ACTS, StoryError, load_story, parse_story
 from polyglot.langpack import load_pack
@@ -169,3 +169,19 @@ def test_story_file_mistakes_are_caught():
                 "# s1u1 | A | B\n? What? = only one", "# s1u1 | A | B\nx Ayó! | Bye!"):
         with pytest.raises(StoryError):
             parse_story(bad)
+
+
+def test_a_scene_uses_the_grammar_of_its_unit():
+    """What a grammar step teaches comes back in the scene at the end of the unit: said to the learner, or by them."""
+    d, course, story = load_dictionary(PACK), load_course(PACK), load_story(PACK)
+    bank = load_patterns(d, PACK)
+    missing = []
+    for u in course.units_in_order():
+        said = []
+        for s in story.scene(u.id).steps:
+            said += [o.text for o in s.options if o.right] if s.kind == "reply" else [s.pap] if s.pap else []
+        lines = [Sentence(id=f"{u.id}:{i}", pap=t, en="", source="story", words=words_of(t), authored=True) for i, t in enumerate(said)]
+        for node in u.nodes:
+            if node.kind == "grammar" and not any(bank.find(node.items[0], s) for s in lines):
+                missing.append(f"{u.id}: {node.items[0]}")
+    assert not missing, missing

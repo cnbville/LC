@@ -2693,7 +2693,7 @@ Trese un kòfi pa mi lanta. | Bring a coffee so that I wake up.
 Warda pa nos yega. | Wait for us to arrive.
 Mi ta resa pa bo haña trabou. | I'm praying that you'll find a job.
 No ta fásil pa mi hasi esaki. | It's not easy for me to do this.
-Nan ke pa nos kome kunan. | They want us to eat with them.
+Nan ke pa nos kome ku nan. | They want us to eat with them.
 ## mas_ku
 Mi ruman ta mas grandi ku mi. | My brother is bigger than me.
 Awe ta mas kayente ku ayera. | Today is hotter than yesterday.
@@ -2772,7 +2772,7 @@ E tienda ta será awe. | The shop is closed today.
 E kuminda ta kushiná. | The food is cooked.
 Bo nòmber ta skirbí aki. | Your name is written here.
 ## wordu_passive
-E kas a wòrdu bendé. | The house was sold.
+E kas a wòrdu bendí. | The house was sold.
 E kaya a wòrdu drechá. | The road was repaired.
 E wega a wòrdu kanselá. | The match was cancelled.
 E karta a wòrdu skirbí na Papiamentu. | The letter was written in Papiamentu.
@@ -2948,7 +2948,7 @@ E bùs a pasa sin ku e a para. | The bus went by without stopping.
 El a paga sin ku nos a mira. | He paid without us seeing it.
 Mi a drumi sin ku mi ke. | I fell asleep without wanting to.
 E mucha a kai sin ku niun hende a yud'é. | The child fell without anyone helping him.
-El a bai sin ku mi a papia kun'é. | She left without me speaking to her.
+El a bai sin ku mi a papia kuné. | She left without me speaking to her.
 Awa a kai sin ku nos a ripará. | It rained without us noticing.
 Nan a kome tur sin ku mi a haña nada. | They ate everything without me getting any.
 ## asina_ku

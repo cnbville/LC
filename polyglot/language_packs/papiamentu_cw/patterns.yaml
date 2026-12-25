@@ -13,7 +13,7 @@ patterns:
   ban_lets: {find: ["^ [ban] V", "^ [ban] bai", "^ [ban] $"], note: "ban + verb = let's ...: ban kome."}
   mi_nomber_ta: {find: ["mi [nòmber] ta"], note: "Mi nòmber ta ... = my name is ..."}
   e_the: {find: ["[e] N"], note: "e before a noun is 'the': e kas = the house."}
-  ta_present: {find: ["S [ta] V"], note: "ta before a verb: it's happening now, or it's what someone does. It never changes with the person."}
+  ta_present: {find: ["S [ta] V", "^ e|un|mi|bo|su|nos|boso|nan|tur N [ta] V"], note: "ta before a verb: it's happening now, or it's what someone does. It never changes with the person."}
   a_past: {find: ["S [a] V", "S no [a] V"], note: "a before a verb: it happened, it's done. Mi a kome = I ate."}
   lo_future: {find: ["[lo] S V", "[lo] S no V", "S|N|PL [lo] V", "S|N|PL [lo] no V"], note: "lo says it will happen: lo mi bai, lo bo bai, but nos lo bai, Djuna lo bai."}
   no_negation: {find: ["S [no] ta|a|tin|ke|por|sa|gusta|mester|tabata", "lo S [no] V", "S lo [no] V"], note: "no goes before ta, a or the verb: mi no ta traha."}
@@ -30,14 +30,14 @@ patterns:
   esun_di_mas: {find: ["[di] [mas] A"], note: "di mas after the noun = the most: e kas di mas bunita."}
   object_after_verb: {find: ["S ta|a|por|mester V [mi|bo|nos|nan|boso] $", "S ta|a|por|mester V [mi|bo|nos|nan|boso] un|e|ku|na|pa|riba|awe|mañan|ayera|tambe|algu|nada|kiko|kon|unda|ora|si|mas", "^ yuda|duna|bisa|yama|skucha|wak|mira|tende|warda|bishitá|siña [mi|nos]"], note: "The person it's done to comes right after the verb: yuda mi = help me."}
   verb_e_contraction: {find: ["['E]"], exclude: ["p'é"], note: "é glued onto the verb is 'it / him / her': bis'é = tell him."}
-  relative_ku: {find: ["N [ku] S ta|a|tabata|V", "N [ku] ta|a|tabata V"], unless: kada_biaha_ku, exclude: [ora, kaso, mira, bes, kuenta, duda, seguro], note: "ku after a noun starts 'that / who ...': e hende ku mi a mira."}
+  relative_ku: {find: ["N|PL [ku] S ta|a|tabata|V", "N|PL [ku] ta|a|tabata V"], unless: kada_biaha_ku, exclude: [ora, kaso, mira, bes, kuenta, duda, seguro], note: "ku after a noun starts 'that / who ...': e hende ku mi a mira."}
   gerund_ndo: {find: ["ta|tabata [NDO]"], exclude: [profundo], note: "ta + verb-ndo: right in the middle of doing it."}
   kaba_di: {find: ["a [kaba] [di] V"], note: "a kaba di + verb = have just done it."}
   phase_verbs: {find: ["[kuminsá|sigui|stòp] di V", "a|ta [kuminsá|sigui] V"], note: "kuminsá / sigui / stòp (di) + verb = start / keep / stop doing."}
   asina_adj: {find: ["[asina] A"], note: "asina + adjective = so ...: asina bunita."}
   hopi_mas: {find: ["[muchu|hopi] [mas]"], note: "muchu mas / hopi mas = much more."}
   participle: {find: ["ta|a|keda|wòrdu|tabata [P]"], note: "Stress moved to the end makes 'done': skirbí = written, pèrdí = lost."}
-  wordu_passive: {find: ["a [wòrdu] P", "ta [wòrdu] P"], note: "a wòrdu + participle = was ...-ed: e kas a wòrdu bendé."}
+  wordu_passive: {find: ["a [wòrdu] P", "ta [wòrdu] P"], note: "a wòrdu + participle = was ...-ed: e kas a wòrdu bendí."}
   keda_passive: {find: ["a [keda] P"], note: "a keda + participle = got / ended up ...-ed."}
   ta_focus: {find: ["^ [ta] * ~ S ta|a|tabata|V"], unless: verb_fronting, exclude: [nesesario, difísil, fásil, importante, hustu, karu, korekto, kayente], note: "Ta at the very start puts the spotlight on one thing: Ta awe mi ta bai = it's today I'm going."}
   directional_serial: {find: ["kore|kana|bula|subi|baha|hala|tira|hiba|trese|bolbe|bai|landa [bai|bini]"], note: "bai / bini after a verb says which way: kore bini = come running."}
@@ -62,7 +62,7 @@ patterns:
   no_solamente: {find: ["[no] [solamente] ~ [sino]"], note: "no solamente ... sino tambe = not only ... but also."}
   sea_of: {find: ["[sea] ~ [òf]"], note: "sea ... òf ... = either ... or ..., whether ... or ..."}
   ni_ni: {find: ["[ni] ~ [ni]"], note: "ni ... ni ... = neither ... nor ..."}
-  dje_forms: {find: ["riba|di|den|banda|kontra|bou [dje]", "[pa] e $"], note: "After riba, di, den ... 'it / him' becomes dje: riba dje = on it."}
+  dje_forms: {find: ["riba|di|den|banda|kontra|bou|serka|na|tras [dje]", "[pa] e $"], note: "After riba, di, den ... 'it / him' becomes dje: riba dje = on it."}
   lo_mi_a: {find: ["[lo] S [a] V", "S|N|PL [lo] [a] V"], note: "lo with a = would have: lo mi a bai = I would have gone, nos lo a bai = we would have gone."}
   verb_fronting: {find: ["^ [ta] V S ta V"], note: "Ta + verb at the start, then the verb again: it really is so."}
   n_contraction: {find: ["S [n] sa|por|ke|tin|ta"], note: "In fast speech no shrinks to n': mi n' sa = I dunno."}

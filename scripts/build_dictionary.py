@@ -15,6 +15,10 @@ Sources (download them first; none needs an account):
     word-counts.tsv from the course builder (counts in Curaçao news, Èxtra, translated sentences and the Bible)
 
     python scripts/build_dictionary.py --aruba papiamento --buki papiamentu --gatitos . --sib sib --counts word-counts.tsv
+
+After a change to dictionary_additions.tsv, dictionary_corrections.tsv or word_classes.txt the downloads aren't needed:
+
+    python scripts/build_dictionary.py --by-hand
 """
 
 from __future__ import annotations
@@ -23,6 +27,7 @@ import argparse
 import collections
 import csv
 import glob
+import io
 import json
 import re
 import sys
@@ -74,14 +79,52 @@ def split_gloss(s: str) -> list[str]:
     return out
 
 
+def hand_table(name: str) -> list[dict]:
+    lines = (PACK / name).read_text(encoding="utf-8").splitlines()
+    return list(csv.DictReader((ln for ln in lines if not ln.startswith("#")), delimiter="\t"))
+
+
+def by_hand(rows: list[dict]) -> None:
+    """Corrections by hand, over whatever the lists said."""
+    fixed = {r["word"]: r for r in hand_table("dictionary_corrections.tsv")}
+    classes = word_classes()
+    for r in rows:
+        r.update(fixed.get(r["word"], {}))
+        r["pos"] = r["pos"] or classes.get(r["word"], "")
+
+
+def write_dictionary(rows: list[dict]) -> None:
+    out = io.StringIO(newline="")
+    out.write("# Offline dictionary, Curaçao spelling. Built by scripts/build_dictionary.py; see SOURCES.md.\n")
+    wr = csv.DictWriter(out, fieldnames=list(rows[0]), delimiter="\t", lineterminator="\n")
+    wr.writeheader()
+    wr.writerows(rows)
+    (PACK / "dictionary.tsv").write_text(out.getvalue(), encoding="utf-8", newline="")  # all of it or, after a mistake in a table, nothing
+
+
+def only_by_hand() -> None:
+    """Put the tables that are kept by hand over the dictionary as it is."""
+    rows = hand_table("dictionary.tsv")
+    have = {r["word"].lower(): r for r in rows}
+    for r in hand_table("dictionary_additions.tsv"):
+        w = r["word"].lower()
+        if w not in have:
+            have[w] = dict.fromkeys(rows[0], "") | {"word": r["word"], "count": "0"}
+            rows.append(have[w])
+        if not have[w]["en"]:
+            have[w] |= {"en": r["en"], "en_source": "claude"}
+    by_hand(rows)
+    write_dictionary(sorted(rows, key=lambda r: bare(r["word"].lower())))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--aruba", required=True, type=Path)
-    ap.add_argument("--buki", required=True, type=Path)
-    ap.add_argument("--gatitos", required=True, type=Path)
-    ap.add_argument("--sib", required=True, type=Path)
-    ap.add_argument("--counts", required=True, type=Path)
+    for name in ("--aruba", "--buki", "--gatitos", "--sib", "--counts"):
+        ap.add_argument(name, type=Path, required="--by-hand" not in sys.argv)
+    ap.add_argument("--by-hand", action="store_true", help="only put the tables kept by hand over the dictionary as it is")
     a = ap.parse_args()
+    if a.by_hand:
+        return only_by_hand()
 
     official = [ln.strip() for ln in (PACK / "official_words.txt").read_text(encoding="utf-8").splitlines()
                 if ln.strip() and not ln.startswith("#")]
@@ -197,8 +240,7 @@ def main() -> None:
                         store[w].append(g)
 
     # Claude's own English for common words no list covers (unchecked, marked as such).
-    extra = PACK / "dictionary_additions.tsv"
-    for r in csv.DictReader((ln for ln in extra.read_text(encoding="utf-8").splitlines() if not ln.startswith("#")), delimiter="\t"):
+    for r in hand_table("dictionary_additions.tsv"):
         w = r["word"].lower()
         if not en.get(w):
             add(w, r["en"], "claude")
@@ -226,20 +268,8 @@ def main() -> None:
             "official": "yes" if w in {x.lower() for x in official} else "",
         })
 
-    # Corrections by hand, over whatever the lists said.
-    fixes = (PACK / "dictionary_corrections.tsv").read_text(encoding="utf-8").splitlines()
-    fixed = {r["word"]: r for r in csv.DictReader((ln for ln in fixes if not ln.startswith("#")), delimiter="\t")}
-    for r in rows:
-        r.update(fixed.get(r["word"], {}))
-    classes = word_classes()
-    for r in rows:
-        r["pos"] = r["pos"] or classes.get(r["word"], "")
-
-    with open(PACK / "dictionary.tsv", "w", encoding="utf-8", newline="") as fh:
-        fh.write("# Offline dictionary, Curaçao spelling. Built by scripts/build_dictionary.py; see SOURCES.md.\n")
-        wr = csv.DictWriter(fh, fieldnames=list(rows[0]), delimiter="\t", lineterminator="\n")
-        wr.writeheader()
-        wr.writerows(rows)
+    by_hand(rows)
+    write_dictionary(rows)
 
     # Sentences: the course's real examples (no translation) and SIB-200 (FLORES) with its English line.
     sents = []

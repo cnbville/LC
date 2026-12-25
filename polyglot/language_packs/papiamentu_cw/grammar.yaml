@@ -515,7 +515,7 @@ grammar:
     ask: "The stress moved to the end of the word. What does it say now?"
     right: "The result: it has been done"
     wrong: ["The past: someone did it yesterday", "An order: do it!"]
-    rule: "Many verbs have a done-form that moves the stress to the last vowel, and the accent shows it: skirbi (write) > skirbí (written), kushina (cook) > kushiná (cooked). It describes a result: e karta ta skirbí = the letter is written."
+    rule: "Many verbs have a done-form that moves the stress to the last vowel, and the accent shows it: skirbi (write) > skirbí (written), kushina (cook) > kushiná (cooked). A verb in -e gets -í: bende (sell) > bendí (sold). It describes a result: e karta ta skirbí = the letter is written."
     table: [["kibra", "break"], ["kibrá", "broken"], ["habri", "open (verb)"], ["habrí", "open (adjective)"]]
     mistake: "The accent changes the meaning: mi ta kushina = I'm cooking, but e kuminda ta kushiná = the food is cooked."
     judge:
@@ -528,16 +528,16 @@ grammar:
   wordu_passive:
     group: done
     title: "wòrdu + done-form: was ...-ed"
-    look: [["Nan a *bende* e kas.", "They sold the house."], ["E kas *a wòrdu bendé*.", "The house was sold."]]
+    look: [["Nan a *bende* e kas.", "They sold the house."], ["E kas *a wòrdu bendí*.", "The house was sold."]]
     ask: "What does the second sentence leave out?"
     right: "Who did it"
     wrong: ["What was sold", "That it's over"]
-    rule: "wòrdu + the done-form makes the passive: e kas a wòrdu bendé = the house was sold."
+    rule: "wòrdu + the done-form makes the passive: e kas a wòrdu bendí = the house was sold."
     fill: ["ta", "bai", "bini"]
     judge:
-      - {en: "The house was sold.", right: "E kas a wòrdu bendé.", wrong: ["E kas a bende.", "E kas a wòrdu bende."], why: "a wòrdu, and then the done-form with its accent: bendé."}
+      - {en: "The house was sold.", right: "E kas a wòrdu bendí.", wrong: ["E kas a bende.", "E kas a wòrdu bende."], why: "a wòrdu, and then the done-form: bende turns into bendí."}
     change:
-      - ["Leave out who did it.", "Nan a bende e kas.", "E kas a wòrdu bendé."]
+      - ["Leave out who did it.", "Nan a bende e kas.", "E kas a wòrdu bendí."]
     own: "Say that something was sold, written or built, without saying who did it."
   keda_passive:
     group: done
@@ -1100,7 +1100,7 @@ grammar:
     judge:
       - {en: "My grandfather was a fisherman.", right: "Mi welo tabata un piskadó.", wrong: ["Mi welo tabata un piska.", "Mi welo tabata piskando."], why: "The person is the piskadó. Tabata piskando says that he was busy fishing."}
       - {en: "The players are tired.", right: "E hungadónan ta kansá.", wrong: ["E hunganan ta kansá.", "E hungandonan ta kansá."], why: "hunga + -dó + -nan: first the person, then more than one."}
-      - {en: "The seller arrives early.", right: "E bendedó ta yega trempan.", wrong: ["E bende ta yega trempan.", "E bendé ta yega trempan."], why: "bende is to sell, bendé is sold. The one who sells is the bendedó."}
+      - {en: "The seller arrives early.", right: "E bendedó ta yega trempan.", wrong: ["E bende ta yega trempan.", "E bendí ta yega trempan."], why: "bende is to sell, bendí is sold. The one who sells is the bendedó."}
     change:
       - ["Say what that makes her.", "E ta kore.", "E ta un koredó."]
       - ["Say what that makes him.", "E ta piska.", "E ta un piskadó."]

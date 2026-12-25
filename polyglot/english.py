@@ -102,6 +102,38 @@ def does(verb: str) -> str:
     return v + ("es" if re.search(r"(s|x|z|ch|sh|o)$", v) else "s") + rest
 
 
+_PLURALS = {line.split(":")[0]: line.split(":")[1] for line in """child:children person:people foot:feet tooth:teeth mouse:mice wife:wives knife:knives
+leaf:leaves life:lives half:halves shelf:shelves thief:thieves loaf:loaves calf:calves wolf:wolves potato:potatoes tomato:tomatoes hero:heroes mango:mangoes echo:echoes
+fish:fish sheep:sheep aircraft:aircraft series:series species:species crisis:crises analysis:analyses basis:bases bus:buses gas:gases human:humans""".split()}
+_NO_PLURAL = set("""money food water rice bread milk meat news information advice furniture music homework work rain snow weather luggage equipment help police
+hair fruit coffee tea sugar salt butter love luck peace health traffic electricity""".split()) | set(_PLURALS.values())
+
+
+def plural(noun: str) -> str:
+    """kid, child -> kids, children; piece of land -> pieces of land. What stands in brackets stays as it is."""
+    parts = re.split(r"(\s*\([^)]*\)|,\s*|\s*/\s*|\s+of\s+.*$)", noun)  # the pieces in between are at the odd places
+    return "".join(_plural_word(x) if i % 2 == 0 else x for i, x in enumerate(parts))
+
+
+def _plural_word(phrase: str) -> str:
+    if m := re.fullmatch(r"(\w+) or (\w+)", phrase):  # brother or sister
+        return f"{_plural_word(m[1])} or {_plural_word(m[2])}"
+    head, gap, w = phrase.rpartition(" ")
+    if not re.fullmatch(r"[a-z-]+", w) or w in _NO_PLURAL:
+        return phrase
+    if w in _PLURALS:
+        w = _PLURALS[w]
+    elif w.endswith("man"):
+        w = w[:-3] + "men"
+    elif re.search(r"[^aeiou]y$", w):
+        w = w[:-1] + "ies"
+    elif re.search(r"(ss|x|z|ch|sh)$", w):
+        w += "es"
+    elif not w.endswith("s") and not w.endswith("men"):
+        w += "s"
+    return head + gap + w
+
+
 def with_object(verb: str, what: str) -> str:
     """take off + it -> take it off; look for + it -> look for it."""
     v, rest = _split(verb)

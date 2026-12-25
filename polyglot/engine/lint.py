@@ -251,7 +251,7 @@ class Lint:
         """"Mi a trahá": with an accent at the end it is the finished thing (hasí = made), not the doing."""
         if not (nxt and prev and prev.t in PERSON | {"el"}):
             return
-        plain = nxt.t[:-1] + nxt.t[-1].translate(_PLAIN)
+        plain = self.d.plain_of_done(nxt.t) or nxt.t
         if w.t == "a" and plain != nxt.t and self._verb(plain) and not self._verb(nxt.t):
             add(i + 1, i + 2, plain, f"After a the verb has no accent at the end: {plain}. {nxt.t} describes a thing that is done.", "accent")
         elif w.t == "ta" and nxt.t == "kansa" and two is None:

@@ -223,10 +223,23 @@ class Dictionary:
             stems, how = [w[:-2], w[:-3] + _ACCENT.get(w[-3:-2], "")], "doer"
         elif w[-1:] in "áéí":
             stems, how = [w[:-1] + _bare(w[-1])], "done"
+            if w[-1] == "í":  # konosé, konosí; pèrdè, pèrdí; kohe, kohí
+                stems += [w[:-1] + e for e in "éèe"]
         else:
             return None
         verb = next((s for s in stems if s != w and (e := self.entries.get(s)) and "verb" in e.pos.split(", ")), None)
         return (verb, how) if verb else None
+
+    def done_form(self, verb: str) -> str | None:
+        """kushina -> kushiná, skirbi -> skirbí, bende -> bendí, konosé -> konosí; None if the word lists don't have it."""
+        v = verb.lower()
+        ends = {"a": "á", "i": "í", "e": "íé", "é": "í", "è": "í"}.get(v[-1:], "")
+        return next((w for x in ends if (w := v[:-1] + x) in self.entries), None)
+
+    def plain_of_done(self, word: str) -> str | None:
+        """kushiná -> kushina, bendí -> bende."""
+        found = self._verb_behind(word.lower())
+        return found[0] if found and found[1] == "done" else None
 
     def verb_gloss(self, verb: str) -> str:
         """The verb in English without its to: buy, look for. Empty if the lists only have a noun for it."""
@@ -248,14 +261,20 @@ class Dictionary:
         if how == "done" and any(not g.startswith("to ") for g in e.en):  # kansá: tired, and not also "to tire"
             e.en = [g for g in e.en if not g.startswith("to ")]
         if gloss and same and not e.items:
-            e.en = [{"done": re.sub(r"^been ", "", english.done(gloss)), "doing": english.doing(gloss), "act": english.doing(gloss),
-                     "doer": "someone who " + english.does(gloss), "glued": english.with_object(gloss, "it / him / her")}[how]]
+            e.en = [self._form_en(gloss, how)]
             e.en_source, e.nl, e.es = ["form"], [], []
+
+    @staticmethod
+    def _form_en(gloss: str, how: str) -> str:
+        """The verb's translation in the shape of the form: sell, done -> sold."""
+        return {"done": re.sub(r"^been ", "", english.done(gloss)), "doing": english.doing(gloss), "act": english.doing(gloss),
+                "doer": "someone who " + english.does(gloss), "glued": english.with_object(gloss, "it / him / her")}[how]
 
     def _form_note(self, word: str, verb: str, how: str) -> str:
         g = self.verb_gloss(verb.lower())
         of = f"{verb} ({g})" if g else verb
-        return {"done": f"{word} is the done-form of {of}: the stress moves to the end.",
+        how_done = "the end turns into í" if verb[-1:] in "éè" or word[-1:] == "í" and verb[-1:] == "e" else "the stress moves to the end"
+        return {"done": f"{word} is the done-form of {of}: {how_done}.",
                 "glued": f"{word} is {of} with e (it, him, her) melted onto it.",
                 "doing": f"{word} is {of} + ndo: right in the middle of it.",
                 "act": f"{word} is {of} + mentu: the doing of it, as a thing you can talk about.",
@@ -267,12 +286,16 @@ class Dictionary:
         w = word.lower().replace("’", "'").strip()
         if not w:
             return None, ""
+        if w == "n":  # mi n' sa: the apostrophe isn't read as part of the word
+            w = "n'"
         if w in self.entries:
             return w, "exact"
         if found := self._verb_behind(w):
             return found
         if w in self.by_aruba and self.by_aruba[w] in self.entries:
             return self.by_aruba[w], "aruban"
+        if w.endswith("nan") and len(w) > 5 and w[:-3] in self.entries:  # paisnan is pais, not paísnan
+            return w[:-3], "plural"
         cands = self.by_bare.get(_bare(w), []) or self.by_loose.get(_loose(w), [])
         if cands:
             return max(cands, key=lambda k: self.entries[k].count), "accents"
@@ -311,11 +334,19 @@ class Dictionary:
 
     def lookup_brief(self, word: str, lang: str = "en") -> str:
         """A short translation, or nothing."""
-        key, _ = self.resolve(word)
-        e = self.entries.get(key) if key else None
-        if e and e.plural_of:
-            e = self.entries.get(e.plural_of, e)
-        return e.brief(lang) if e else ""
+        key, how = self.resolve(word)
+        return self._brief(key, how, lang) if key else ""
+
+    def _brief(self, key: str, how: str, lang: str = "en") -> str:
+        """What the word means as it stands there: skirbié is "write it", kartanan "letters"."""
+        e = self.entries[key]
+        main = self.entries.get(e.plural_of, e) if e.plural_of else e
+        if lang == "en" and how in _FORMS and (gloss := self.verb_gloss(key)):
+            return self._form_en(gloss, how)
+        if lang == "en" and (main is not e or how == "plural") and "noun" in main.pos:
+            senses = main.en[:3] if main.pos == "noun" else main.en[:1]  # mayor is also "older"
+            return "; ".join(dict.fromkeys(", ".join(dict.fromkeys(english.plural(g).split(", "))) for g in senses))
+        return main.brief(lang)
 
     def examples(self, word: str, n: int = 4, with_en_first: bool = True) -> list[dict]:
         w = word.lower().strip("?!. ")
@@ -417,10 +448,11 @@ class Dictionary:
                 out.append({"t": t})
                 continue
             key, how = self.resolve(t)
+            brief = self._brief(key, how, lang) if key else ""
             e = self.entries.get(key) if key else None
             if e and e.plural_of:
                 e = self.entries.get(e.plural_of, e)
-            tok = {"t": t, "key": e.word if e else None, "brief": e.brief(lang) if e else "", "matched": how}
+            tok = {"t": t, "key": e.word if e else None, "brief": brief, "matched": how}
             if e:
                 tok["known"] = e.word.lower() in known_forms
                 tok["level"] = e.level
