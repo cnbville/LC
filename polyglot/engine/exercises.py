@@ -584,7 +584,7 @@ class Exercises(PatternTasks, OfflinePractice):
         return out
 
     @staticmethod
-    def _what_is_off(got: Held, rep) -> str:
+    def _what_is_off(got: Held, rep, stuck: str = "take a hint") -> str:
         """One remark, the most useful one first: a word that doesn't exist, a slip with its reason, the order, a word too few."""
         if rep.unknown:
             return rep.unknown_text()
@@ -599,7 +599,7 @@ class Exercises(PatternTasks, OfflinePractice):
             return "Nearly. The marked word is one too many." if extra == 1 else "Nearly. The marked words shouldn't be there."
         if got.close:
             return "Nearly. Look at the marked word again." if wrong + extra == 1 else "Nearly. Look at the marked words again."
-        return "Not quite. Read the English again, or take a hint."
+        return f"Not quite. Read the English again, or {stuck}."
 
     def _record(self, learner: Learner, ep: Episode, credit: float, success: bool):
         sc = ep.scene

@@ -52,6 +52,11 @@ def today() -> str:
     return datetime.now().date().isoformat()
 
 
+def _from_memory(run: LessonRun) -> bool:
+    """A scene played again, with the learner saying the lines."""
+    return run.kind == "story" and bool(run.queue) and run.queue[0].get("mode") == "memory"
+
+
 class Path:
     def __init__(self, db: Session, pack: LanguagePack, d: Dictionary, course: Course, settings: Settings,
                  rng: random.Random | None = None, pack_name: str = "papiamentu_cw"):
@@ -162,23 +167,28 @@ class Path:
                                       "locked" if all(u["state"] == "locked" for u in units) else "current"})
         added = self._added_behind(done, cur)
         return {"current": cur, "sections": sections, "stats": self.stats(learner), "due": len(self.due_in_path(learner)),
-                "story": self._story_so_far(finished, cur_idx), "added": added, "place": self._place(done, cur, added),
+                "story": self._story_so_far(learner, finished, cur_idx), "added": added, "place": self._place(done, cur, added),
                 "totals": {"sections": len(sections), "units": len(self.course.units), "lessons": sum(1 for n in self.course.nodes.values() if n.kind in ("lesson", "grammar")),
                            "grammar": sum(1 for n in self.course.nodes.values() if n.kind == "grammar"),
                            "items": sum(len(u.items) for u in self.course.units.values()),
                            "done_lessons": sum(1 for n in done if n in self.course.nodes and self.course.nodes[n].kind in ("lesson", "grammar"))}}
 
-    def _story_so_far(self, finished: dict[str, int], cur_idx: int) -> dict | None:
-        """How much of the story has been read, and the next scene that is open."""
+    def _story_so_far(self, learner: Learner, finished: dict[str, int], cur_idx: int) -> dict | None:
+        """How much of the story has been read, the next scene that is open, and one from another day to say from memory."""
         story = self.play.story
         if not story.scenes:
             return None
         at = {n: i for i, n in enumerate(self.course.order)}
         nodes = [(f"{s.unit}.story", s) for s in story.scenes if f"{s.unit}.story" in at]
         nxt = next(((n, s) for n, s in nodes if n not in finished), None)
+        played = [r for r in self._runs(learner) if r.kind == "story" and r.finished_at]
+        said = {r.node_id for r in played if _from_memory(r)}
+        old = {r.node_id for r in played if r.day < today()} - said
+        say = next(((n, s) for n, s in nodes if n in old), None)
         return {"title": story.title, "title_en": story.title_en, "total": len(nodes), "read": sum(1 for n, _ in nodes if n in finished),
                 "next": {"node": nxt[0], "chapter": story.number(nxt[1].unit), "title": nxt[1].title, "title_en": nxt[1].title_en,
-                         "open": at[nxt[0]] <= cur_idx} if nxt else None}
+                         "open": at[nxt[0]] <= cur_idx} if nxt else None,
+                "said": len(said), "say": {"node": f"say:{say[0]}", "chapter": story.number(say[1].unit), "title_en": say[1].title_en} if say else None}
 
     def _item_brief(self, item_id: str, lis: dict) -> dict:
         it = self.pack.items[item_id]
@@ -220,6 +230,10 @@ class Path:
             return self._new_run(learner, node_id, "patterns", [{"item": p, "mode": "review"} for p in self.shaky_patterns(learner, PATTERN_MIX)])
         if node_id.startswith("drill:"):
             return self._new_run(learner, node_id, "drill", self._drill_queue(learner, node_id.split(":", 1)[1]))
+        if node_id.startswith("say:"):  # a scene that has been read, once more: now the learner says the lines
+            run = self._new_run(learner, node_id[4:], "story", [])
+            run.queue = [{"step": i, "mode": "memory", "tries": 0} for i in self.play.from_memory(self._scene(run), self._met(learner, run))]
+            return run
         nd = self.course.nodes[node_id]
         if nd.kind == "story":
             queue = [{"step": i, "mode": "story", "tries": 0} for i in self.play.acts(self.play.story.scene(nd.unit))]
@@ -406,8 +420,8 @@ class Path:
     def exercise(self, learner: Learner, run: LessonRun) -> dict:
         """The exercise at the run's position, built when first asked for."""
         if run.kind == "story" and not run.finished_at:
-            scene = self._scene(run)
-            return {"run": self._run_json(run), "scene": {**self.play.screen(scene, self._met(learner, run), run.id), "results": run.results}}
+            memory = frozenset(q["step"] for q in run.queue) if _from_memory(run) else None
+            return {"run": self._run_json(run), "scene": {**self.play.screen(self._scene(run), self._met(learner, run), run.id, memory), "results": run.results}}
         if run.kind == "chain" and not run.finished_at and run.pos < len(run.queue):
             return {"run": self._run_json(run), "chain": self._link(run)}
         if run.finished_at or run.pos >= len(run.queue):
@@ -506,16 +520,19 @@ class Path:
             return {"done": True, "already": True, "run": self._run_json(run)}
         act = run.queue[run.pos]
         scene = self._scene(run)
-        out = self.play.check(scene, act["step"], act.get("tries", 0), self._met(learner, run), names=self.ex.names_for(learner), **kw)
+        out = self.play.check(scene, act["step"], act.get("tries", 0), self._met(learner, run), names=self.ex.names_for(learner),
+                              memory=_from_memory(run), **kw)
         q = list(run.queue)
-        q[run.pos] = {**act, "tries": act.get("tries", 0) + (0 if out["done"] or out.get("free") else 1)}
+        q[run.pos] = {**act, "text": kw.get("answer"), "tries": act.get("tries", 0) + (0 if out["done"] or out.get("free") else 1)}
         run.queue = q
         if out["done"]:
             kind = scene.steps[act["step"]].kind
+            if _from_memory(run) and kind != "own":
+                kind = "say"
             run.results = [*run.results, {"step": act["step"], "type": kind, "mode": "story", "success": bool(out["ok"]),
                                           "rungs": act.get("tries", 0), "said": out["said"], "missed": bool(out.get("missed"))}]
             run.pos += 1
-            skill = "writing" if kind in ("build", "own") else "reading"
+            skill = "writing" if kind in ("build", "own", "say") else "reading"
             self.profile.update_skill(learner, skill, {"used_target_correctly": out["ok"], "verdict": "correct" if out["ok"] else "wrong"})
         self.db.flush()
         return {**out, "step": act["step"], "run": self._run_json(run)}
@@ -575,6 +592,9 @@ class Path:
 
     def claim(self, learner: Learner, run: LessonRun) -> dict:
         """"That's what I meant" after a typed meaning was shown: counts, but less than a match."""
+        if run.kind == "story":  # "Mine is right too", about the line just typed
+            typed = run.queue[run.pos].get("text") if not run.finished_at and run.pos < len(run.queue) else None
+            return self._act(learner, run, answer=typed, claim=True) if typed else {"ok": False, "run": self._run_json(run)}
         ep = self._episode(run)
         if ep is None:
             return {"ok": False}
@@ -699,7 +719,7 @@ class Path:
             scene, met = self._scene(run), self._met(learner, run)
             story = self.play.story
             more = {"title": scene.title, "title_en": scene.title_en, "story": story.title, "chapter": story.number(scene.unit),
-                    "chapters": len(story.scenes), "transcript": self.play.transcript(scene, met, run.results),
+                    "chapters": len(story.scenes), "memory": _from_memory(run), "transcript": self.play.transcript(scene, met, run.results),
                     "words": self.play.fresh_words(scene, met)}
         if run.kind == "chain":
             start = self.lab.say(self.lab.spec(run.queue[0]["from"])) if run.queue else None

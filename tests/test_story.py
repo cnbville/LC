@@ -144,6 +144,56 @@ def test_a_scene_is_played_and_can_be_picked_up_again(tmp_path):
     assert d["story"]["read"] == 1 and d["story"]["next"]["node"] == "s1u2.story" and not d["story"]["next"]["open"]
 
 
+def test_every_scene_can_be_said_from_memory(tmp_path):
+    db, learner, p = path(tmp_path)
+    for sc in p.play.story.scenes:
+        met = met_by(p, sc.unit)
+        steps = p.play.from_memory(sc, met)
+        shown = p.play.screen(sc, met, 1, frozenset(steps))["steps"]
+        assert {i for i, s in enumerate(sc.steps) if s.kind in ("reply", "build", "own")} <= set(steps)
+        assert not any(x["kind"] in ("ask", "guess") for x in shown)
+        for i in steps:
+            if shown[i]["kind"] != "say":
+                continue
+            s = sc.steps[i]
+            line = next(o.text for o in s.options if o.right) if s.options else s.pap
+            assert shown[i]["en"] and line not in str(shown[i]), (sc.unit, i)  # the English is there, the answer isn't
+            got = p.play.check(sc, i, 0, met, answer=line.lower().rstrip(".!?"), memory=True)
+            assert got["done"] and got["ok"], (sc.unit, line)
+            for o in s.options:
+                assert o.right or not p.play.check(sc, i, 0, met, answer=o.text, memory=True)["done"], (sc.unit, o.text)
+
+
+def test_saying_the_lines_of_a_scene(tmp_path):
+    c = TestClient(create_app(Settings(database_url=f"sqlite:///{tmp_path / 'a.db'}", llm_provider="scripted")))
+    lid = c.post("/api/learners", json={"name": "t"}).json()["id"]
+    start = lambda node: c.post(f"/api/learners/{lid}/lessons", json={"node": node})
+    assert start("say:s1u1.story").status_code == 404  # not read yet
+    run = start("s1u1.story").json()["run"]["id"]
+    while c.post(f"/api/lessons/{run}/hint").json().get("already") is None:
+        pass
+    assert not c.post(f"/api/lessons/{run}/next").json()["summary"]["memory"]
+    assert c.get(f"/api/learners/{lid}/path").json()["story"]["say"] is None  # read today: another day is soon enough
+    r = start("say:s1u1.story").json()
+    run, steps = r["run"]["id"], r["scene"]["steps"]
+    say = lambda t: c.post(f"/api/lessons/{run}/answer", json={"answer": t}).json()
+    first = next(s for s in steps if s["kind"] == "say")
+    assert first["en"] == "Good morning!" and r["scene"]["memory"]
+    assert say("Bon dia!")["ok"]
+    miss = say("Kon bo ta?")  # Tante Mira asks "Kon ta bai?"
+    assert not miss["done"] and miss["can_claim"] and any(t.get("slip") for t in miss["tokens"])
+    mine = c.post(f"/api/lessons/{run}/claim").json()
+    assert mine["done"] and not mine["ok"] and "".join(t["t"] for t in mine["said"]["tokens"]) == "Kon bo ta?" and mine["example"]
+    miss = say("Mi ta xyzzy")
+    assert not miss["done"] and not miss["can_claim"] and "xyzzy" in miss["text"]
+    again = c.get(f"/api/lessons/{run}").json()["scene"]  # closed and opened again
+    assert again["memory"] and again["steps"] == steps and len(again["results"]) == 2
+    while c.post(f"/api/lessons/{run}/hint").json().get("already") is None:
+        pass
+    s = c.post(f"/api/lessons/{run}/next").json()["summary"]
+    assert s["memory"] and s["right"] == 1 and c.get(f"/api/learners/{lid}/path").json()["story"]["said"] == 1
+
+
 def test_skipping_the_story_never_holds_the_path_up(tmp_path):
     db, learner, p = path(tmp_path)
     u = p.course.units["s1u1"]

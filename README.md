@@ -41,7 +41,8 @@ Everything except the live tutor works with no internet and no API key.
   word (`polyglot/engine/typed.py`). Each unit has a guidebook that starts with its grammar. Skipping ahead is a
   test, not a button.
 - **The story**: "Un aña na Otrobanda". The learner is in every scene and has things to say in it. A scene uses
-  only what the course has taught by then, plus a few words that are explained on the spot.
+  only what the course has taught by then, plus a few words that are explained on the spot. A scene that has been
+  read can be played again from memory: the learner types the lines, their own and a few of the others'.
 - **Grammar**: in the lab a sentence stands in its parts, and changing one part (who, when, not, asking) shows what
   else moves. The map has every pattern in ten groups with how well it sits. "Change one thing" is a chain of eight
   sentences, each the one before with one thing different.

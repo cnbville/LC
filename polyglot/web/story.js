@@ -2,7 +2,7 @@
 // Loads after path.js and uses its helpers (lesson, wordTip, accentKeys, startNode) and app.js's ($, el, api, toast).
 
 const scene = { data: null, at: 0, done: new Map(), act: null, busy: false, order: [], tones: {} };
-const ACT_KINDS = new Set(["ask", "guess", "reply", "build", "own"]);
+const ACT_KINDS = new Set(["ask", "guess", "reply", "build", "own", "say"]);
 
 function enterScene(r) {
   lesson.run = r.run; lesson.ex = null; lesson.result = null; lesson.finished = false;
@@ -19,7 +19,8 @@ function enterScene(r) {
     const li = el("li"); li.append(face(p.name));
     const t = el("span"); t.append(el("b", "", p.name), el("small", "", p.about)); li.append(t); ul.append(li);
   });
-  $("#ls-entry").innerHTML = '<p class="st-muted small">Tap any word to see what it means. A dotted line marks words the course hasn\'t taught yet.</p>';
+  $("#ls-entry").innerHTML = s.memory ? '<p class="st-muted small">You know this scene. Now you say the lines: your own, and a few of the others\'. Another way of putting it is fine.</p>'
+    : '<p class="st-muted small">Tap any word to see what it means. A dotted line marks words the course hasn\'t taught yet.</p>';
   $("#sc-log").innerHTML = ""; $("#sc-act").innerHTML = "";
   sceneBar();
   window.scrollTo(0, 0);
@@ -115,6 +116,7 @@ function bubble(who, tokens, en, mine) {
 }
 
 function stepNode(s) {
+  if (s.kind === "skip") return null;
   if (s.kind === "note") return el("p", "sc-note", s.en);
   if (s.kind === "tell") { const d = bubble("", s.tokens, s.en, false); d.classList.add("told"); d.querySelector(".sc-face")?.remove(); d.querySelector(".sc-who")?.remove(); return d; }
   return bubble(s.who, s.tokens, s.en, false);
@@ -127,9 +129,9 @@ function saidNode(s, d) {
     p.append(el("span", "sc-q", s.prompt), el("b", "", d.said.text));
     return p;
   }
-  const n = bubble("", d.said.tokens, d.said.en, true);
+  const n = bubble(s.who || "", d.said.tokens, d.said.en, !s.who || s.who === "You");
   if (d.example) {
-    const x = el("div", "sc-example"); x.append(el("span", "st-label", "One way to say it"), sceneTokens(d.example.tokens, "sentence small-s"), el("small", "", d.example.en));
+    const x = el("div", "sc-example"); x.append(el("span", "st-label", s.kind === "say" ? "In the story" : "One way to say it"), sceneTokens(d.example.tokens, "sentence small-s"), el("small", "", d.example.en));
     n.append(x);
   }
   if (d.text) n.append(el("p", "sc-mark", d.text));
@@ -174,7 +176,7 @@ function showAct(s, i) {
     const acc = el("div", "accents"); accentKeys(acc, inp);
     form.append(inp, acc);
     form.onsubmit = (e) => { e.preventDefault(); if (inp.value.trim()) act({ answer: inp.value.trim() }); };
-    box.append(form, why, actButtons("Say it", () => form.requestSubmit(), "Show me one"));
+    box.append(form, why, actButtons("Say it", () => form.requestSubmit(), s.kind === "say" ? "Show me" : "Show me one"));
     finder(inp);
     setTimeout(() => inp.focus({ preventScroll: true }), 60);
   }
@@ -229,12 +231,23 @@ async function giveUp() {
   finally { scene.busy = false; }
 }
 
+// Good Papiamentu that isn't word for word the story's line.
+async function claimLine() {
+  if (scene.busy || !scene.act) return;
+  scene.busy = true;
+  try { const r = await api(`/api/lessons/${lesson.run.id}/claim`, { method: "POST" }); lesson.run = r.run; if (r.done) finishAct(r); }
+  catch (e) { toast(["Could not take that: " + e.message]); }
+  finally { scene.busy = false; }
+}
+
 function missed(r, btn) {
   scene.act.misses += 1;
   if (btn) { btn.disabled = true; btn.classList.add("gone", "miss"); }
   const why = $("#sc-act .sc-why"); why.hidden = false; why.textContent = "";
   if (r.wrong && r.en) why.append(el("b", "", `“${r.wrong}” is “${r.en}”. `));
+  if (r.tokens) { const p = el("p", "sc-yours"); p.lang = "pap"; r.tokens.forEach((t) => p.append(el("span", t.slip ? "slip" : "", t.t))); why.append(p); }
   why.append(r.text);
+  if (r.can_claim) { const b = el("button", "flag-go", "Mine is right too"); b.type = "button"; b.onclick = claimLine; why.append(" ", b); }
   if (r.names?.length) why.append(nameButtons(r.names, () => act({ answer: $("#sc-act input").value.trim() })));
   if (scene.act.s.tiles) {
     if (r.keep != null) { scene.order = scene.order.slice(0, r.keep); drawTiles(); }
@@ -276,9 +289,10 @@ function sceneKey(e) {
 
 // ------------------------------------------------------------------ afterwards: the scene as it reads
 function sceneSummary(box, s) {
+  $("#ls-entry").innerHTML = '<p class="st-muted small">Tap any word to see what it means.</p>';
   const hero = el("div", "sum-hero");
   hero.append(el("span", "st-outline sum-xp", `+${s.xp}`), el("div", "st-kicker", "XP"), el("h1", "", s.title));
-  hero.append(el("p", "st-hero-line", `${s.story}, scene ${s.chapter} of ${s.chapters}. ${s.right} of ${s.total} right first time.`));
+  hero.append(el("p", "st-hero-line", `${s.story}, scene ${s.chapter} of ${s.chapters}. ` + (s.memory ? `${s.right} of ${s.total} lines from memory, first time.` : `${s.right} of ${s.total} right first time.`)));
   box.append(hero);
   if (s.words.length) {
     box.append(el("h2", "sum-h", "Words you met on the way"));

@@ -524,6 +524,8 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         beside = body.node in ("refresh", "again", "chain", "patterns") or body.node.startswith("jump:")
         if body.node.startswith("drill:"):
             beside = body.node[6:] in p.ex.grammar
+        if body.node.startswith("say:"):
+            beside = body.node[4:] in {f"{c['unit']}.story" for c in library(s).chapters(lr)}  # only a scene that has been read
         if not beside and body.node not in p.course.nodes:
             raise HTTPException(404, "no such lesson")
         if body.node.startswith("jump:") and body.node[5:] not in p.course.units:

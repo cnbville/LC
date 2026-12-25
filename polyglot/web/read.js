@@ -255,7 +255,8 @@ async function openChapter(unit) {
   $("#r-all").hidden = false;
   const end = $("#r-end"), copy = el("div"), acts = el("div", "st-actions"); end.hidden = false;
   if (d.next) { const go = el("button", "st-btn primary", `Next: ${d.next.title}`); go.type = "button"; go.onclick = () => openChapter(d.next.unit); acts.append(go); }
-  const again = el("button", "st-btn glass", "Play this scene again"); again.type = "button"; again.onclick = () => startNode(`${unit}.story`); acts.append(again);
+  const again = el("button", "st-btn glass", "Play this scene again"); again.type = "button"; again.onclick = () => startNode(`${unit}.story`);
+  const say = el("button", "st-btn glass", "Say the lines yourself"); say.type = "button"; say.onclick = () => startNode(`say:${unit}.story`); acts.append(say, again);
   copy.append(acts); end.append(copy);
 }
 

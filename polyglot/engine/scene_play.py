@@ -4,6 +4,9 @@ or write fits. The run's place in the scene and its results live in the LessonRu
 Every Papiamentu word carries a short meaning for a tap; the ones the course has not taught yet are marked,
 so the learner sees which words they could not know. A word the scene is about to ask about keeps its
 meaning to itself until the learner has had a go.
+
+A scene that has been read can be played once more "from memory": the questions are gone, and the learner types the
+lines, their own and a few short ones of the others, with only the English to go by.
 """
 
 from __future__ import annotations
@@ -15,9 +18,14 @@ from .exercises import Exercises
 from .orders import fit_case, orders
 from .patterns import _orig_words
 from .story import ACTS, YOU, Scene, Step, Story
+from .typed import closest
 
 BUILD_TRIES = 3  # then the line is shown and the story goes on
 OWN_TRIES = 3  # goes at a line of the learner's own before a grammar slip is put right for them
+SAY_TRIES = 3  # from memory: goes at a line before it is shown
+SAY_MAX = 9  # words in a line of the learner's own to say from memory; a longer one is picked or built, as the first time
+THEIRS_MAX = 7  # ... and in somebody else's line
+THEIRS = 3  # how many of the others' lines are asked for, spread over the scene
 MISS = ["Not that one. Read the line again, or tap a word.", "That isn't it. What do the other words tell you?",
         "Not quite. Look at who says it, and what happens next."]
 
@@ -35,6 +43,34 @@ class ScenePlay:
     def acts(scene: Scene) -> list[int]:
         """The steps that ask something of the learner, by their place in the scene."""
         return [i for i, s in enumerate(scene.steps) if s.kind in ACTS]
+
+    @staticmethod
+    def _models(s: Step) -> list[tuple[str, str]]:
+        """What can be said at a step, with its English: the first one is the story's own."""
+        if s.kind == "reply":
+            return [(o.text, o.en) for o in s.options if o.right]
+        return [(s.pap, s.en), *((a, s.en) for a in s.alt)]
+
+    def _typed(self, s: Step) -> bool:
+        """Said from memory by typing it; the rest of the learner's part goes as it went the first time."""
+        return s.kind == "line" or s.kind in ("reply", "build") and len(words_of(self._models(s)[0][0])) <= SAY_MAX
+
+    def from_memory(self, scene: Scene, met: set[str]) -> list[int]:
+        """The steps the learner does when the scene is played again: every line of their own, and up to THEIRS short
+        lines of the others that use only words the course has taught."""
+        mine = [i for i, s in enumerate(scene.steps) if s.kind in ("reply", "build", "own")]
+        heard: set[str] = set()
+        theirs = []
+        for i, s in enumerate(scene.steps):
+            if s.kind != "line":
+                continue
+            ws = words_of(s.pap)
+            if 3 <= len(ws) <= THEIRS_MAX and s.pap not in heard and not any(t.get("new") for t in self.tokens(s.pap, scene, met)):
+                theirs.append(i)
+            heard.add(s.pap)
+        if len(theirs) > THEIRS:
+            theirs = [theirs[round(k * (len(theirs) - 1) / (THEIRS - 1))] for k in range(THEIRS)]
+        return sorted({*mine, *theirs})
 
     def tokens(self, text: str, scene: Scene, met: set[str]) -> list[dict]:
         origs, breaks, _ = _orig_words(text)
@@ -63,11 +99,17 @@ class ScenePlay:
             out.append(tok)
         return out
 
-    def screen(self, scene: Scene, met: set[str], seed: int) -> dict:
+    def screen(self, scene: Scene, met: set[str], seed: int, memory: frozenset[int] | None = None) -> dict:
+        """`memory`: the steps the learner does this time, when the scene is played again from memory."""
         steps = []
         for i, s in enumerate(scene.steps):
             out: dict = {"kind": s.kind}
-            if s.kind == "note":
+            if memory is not None and s.kind in ("ask", "guess"):
+                out["kind"] = "skip"
+            elif memory is not None and i in memory and self._typed(s):
+                en, theirs = self._models(s)[0][1], s.kind == "line"
+                out.update(kind="say", who=s.who if theirs else YOU, en=en, prompt=f"{s.who} says: “{en}”" if theirs else f"You say: “{en}”")
+            elif s.kind == "note":
                 out["en"] = s.en
             elif s.kind in ("line", "tell"):
                 out.update(who=s.who, tokens=self.tokens(s.pap, scene, met), en=s.en)
@@ -89,12 +131,12 @@ class ScenePlay:
                 out.update(prompt=s.prompt, words=s.words)
             steps.append(out)
         for i, s in enumerate(scene.steps):
-            if s.kind == "guess":
+            if s.kind == "guess" and memory is None:
                 self._hold(scene, steps, i)
         n = self.story.number(scene.unit)
         return {
             "unit": scene.unit, "chapter": n, "chapters": len(self.story.scenes), "title": scene.title, "title_en": scene.title_en,
-            "story": self.story.title, "steps": steps,
+            "story": self.story.title, "steps": steps, "memory": memory is not None,
             "people": [{"name": w, "about": self.story.cast.get(w, "")} for w in scene.speakers],
             "tones": {w: i for i, w in enumerate(self.story.cast)},  # so a face keeps its colour through the story
         }
@@ -126,9 +168,12 @@ class ScenePlay:
 
     # ------------------------------------------------------------------ does it fit?
     def check(self, scene: Scene, at: int, tries: int, met: set[str], *, option: str | None = None,
-              order: list[str] | None = None, answer: str | None = None, give_up: bool = False, names: frozenset[str] = frozenset()) -> dict:
+              order: list[str] | None = None, answer: str | None = None, give_up: bool = False, names: frozenset[str] = frozenset(),
+              memory: bool = False, claim: bool = False) -> dict:
         """One go at step `at`. done: the step is over; ok: it went right first time. `names`: the learner's own people and places."""
         s = scene.steps[at]
+        if memory and self._typed(s):
+            return self._say(s, scene, tries, met, answer or "", give_up, names, claim)
         if s.kind in ("ask", "guess", "reply"):
             right = next(o for o in s.options if o.right)
             got = right if give_up else next((o for o in s.options if o.text == (option or "").strip()), None)
@@ -154,6 +199,30 @@ class ScenePlay:
             return {"done": True, "ok": fits is not None and not tries, "missed": fits is None,
                     "said": {"tokens": self.tokens(pap, scene, met), "en": s.en}}
         return self._own(s, scene, tries, met, answer or "", give_up, names)
+
+    def _say(self, s: Step, scene: Scene, tries: int, met: set[str], text: str, give_up: bool, mine: frozenset[str], claim: bool) -> dict:
+        """A line from memory, word by word next to the story's own."""
+        models = self._models(s)
+        line = {"tokens": self.tokens(models[0][0], scene, met), "en": models[0][1]}
+        text = " ".join(text.split())
+        if give_up:
+            return {"done": True, "ok": False, "missed": True, "said": line}
+        if not words_of(text):
+            return {"done": False, "free": True, "text": "Type the line in Papiamentu."}
+        plain = [self.ex._plain_words(pap) for pap, _ in models]
+        got = closest(words_of(text), [*plain, *(o for (pap, _), ws in zip(models, plain) for o in orders(pap, ws))], self.ex._same_word)
+        rep = self.ex.proof.read(text, mine | self.names)
+        own = {"tokens": self.tokens(rep.fixed, scene, met), "en": models[0][1]}
+        if got.right:
+            word_for_word = got.goal == [w.lower() for w in plain[0]]
+            return {"done": True, "ok": not tries, "said": line if word_for_word else own, "text": " ".join(dict.fromkeys(got.notes))}
+        # Good Papiamentu that shares half its words with the line may be another way to say it: "Kon bo ta?" for "Kon ta bai?"
+        fair = not rep.unknown and not rep.slips and 2 * sum(not x for x in got.odd) >= len(got.words) and 2 * len(got.missing) <= len(got.goal)
+        if claim and fair:
+            return {"done": True, "ok": False, "said": own, "example": line}
+        if tries + 1 < SAY_TRIES:
+            return {"done": False, "text": self.ex._what_is_off(got, rep, "have the line shown"), "tokens": got.marked(text), "can_claim": fair}
+        return {"done": True, "ok": False, "missed": True, "said": line, "text": "That was the line."}
 
     def _own(self, s: Step, scene: Scene, tries: int, met: set[str], text: str, give_up: bool, mine: frozenset[str]) -> dict:
         example = {"tokens": self.tokens(s.pap, scene, met), "en": s.en}

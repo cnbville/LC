@@ -144,7 +144,7 @@ function openPop(anchor, s, u, n) {
   const desc = n.kind === "grammar"
     ? "How the sentence is put together. Work it out from examples first, then read the rule, then change and build sentences with it, and write one of your own."
     : n.kind === "story"
-    ? (n.state === "done" ? "You've read this scene. Play it again, or read it through at the end." : "The words of this unit in use: people talk, you follow what happens and join in. You can skip it and come back later.")
+    ? (n.state === "done" ? "You've read this scene. Now say the lines yourself, or play it again as it was." : "The words of this unit in use: people talk, you follow what happens and join in. You can skip it and come back later.")
     : n.kind === "lesson"
     ? (n.state === "done" ? "Done. Go again for practice: new sentences each time." : `${n.size} new ${n.size === 1 ? "thing" : "things"} to work out, plus a few from before.`)
     : n.kind === "review" ? "Everything in this unit, weakest first. Mistakes come back at the end."
@@ -159,6 +159,7 @@ function openPop(anchor, s, u, n) {
     const j = el("button", "st-btn primary small", "Jump here"); j.onclick = () => startNode(`jump:${u.id}`); row.append(j);
   } else {
     const go = el("button", "st-btn primary small", n.kind === "story" ? (n.state === "done" ? "Play it again" : "Open the scene") : n.state === "done" ? "Practise again" : "Start"); go.onclick = () => startNode(n.id); row.append(go);
+    if (n.kind === "story" && n.state === "done") { go.classList.replace("primary", "glass"); const say = el("button", "st-btn primary small", "Say the lines"); say.onclick = () => startNode(`say:${n.id}`); row.prepend(say); }
   }
   pop.append(row);
   pop.hidden = false;
@@ -239,6 +240,8 @@ function renderStoryCard(d) {
     : s.read ? "The next scene comes at the end of this unit." : "A story in 63 scenes. The first one comes at the end of unit 1.".replace("63", s.total);
   go.hidden = !s.next?.open || d.current === s.next.node;
   if (s.next) { go.textContent = s.next.title_en; go.onclick = () => startNode(s.next.node); }
+  const say = $("#pa-story-say"); say.hidden = !s.say;
+  if (s.say) { say.textContent = `Say the lines of scene ${s.say.chapter} yourself`; say.onclick = () => startNode(s.say.node); }
   $("#pa-story-back").hidden = !s.read; $("#pa-story-back").onclick = () => openChapter(d.sections[0].units[0].id);
 }
 
@@ -774,6 +777,7 @@ function summaryButtons(box, s) {
   next.onclick = () => (again ? startNode(s.node) : s.next ? startNode(s.next) : show("path"));
   const back = el("button", "st-btn glass", again ? "Back to Grammar" : "Back to the path"); back.onclick = () => show(homeOf(s.kind));
   row.append(next, back);
+  if (s.kind === "story" && !s.memory) { const say = el("button", "st-btn glass", "Now say the lines yourself"); say.onclick = () => startNode(`say:${s.node}`); row.insertBefore(say, back); }
   // A scene's read-through is long: its buttons sit under the title, not at the far end.
   if (s.kind === "story" || s.kind === "chain") box.firstChild.append(row); else box.append(row);
   if (s.stats.xp_today >= s.stats.goal && s.stats.xp_today - s.xp < s.stats.goal) toast(["Daily goal met: ", el("b", "", `${s.stats.goal} XP`)]);
