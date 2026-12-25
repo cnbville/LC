@@ -96,6 +96,7 @@ class ScenePlay:
             "unit": scene.unit, "chapter": n, "chapters": len(self.story.scenes), "title": scene.title, "title_en": scene.title_en,
             "story": self.story.title, "steps": steps,
             "people": [{"name": w, "about": self.story.cast.get(w, "")} for w in scene.speakers],
+            "tones": {w: i for i, w in enumerate(self.story.cast)},  # so a face keeps its colour through the story
         }
 
     @staticmethod

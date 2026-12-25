@@ -104,7 +104,7 @@ function renderUnit(s, u) {
     b.style.setProperty("--x", String(Math.round(Math.sin(i * 0.95) * 100) / 100));
     b.dataset.id = n.id;
     b.title = n.title;
-    const icon = n.kind === "lesson" ? String(n.id.split(".l")[1]) : n.kind === "grammar" ? "Aa" : n.kind === "review" ? "↻" : "★";
+    const icon = n.kind === "lesson" ? String(n.id.split(".l")[1]) : n.kind === "grammar" ? "Aa" : n.kind === "story" ? "“”" : n.kind === "review" ? "↻" : "★";
     b.append(el("span", "node-face", icon));
     if (n.state === "current") b.append(el("span", "node-tag", "Start"));
     if (n.times > 1) b.append(el("span", "node-times", `×${n.times}`));
@@ -117,10 +117,12 @@ function renderUnit(s, u) {
 
 function openPop(anchor, s, u, n) {
   const pop = $("#pa-pop"); pop.innerHTML = "";
-  const what = n.kind === "lesson" ? `Lesson ${n.id.split(".l")[1]} of unit ${u.index}` : n.kind === "grammar" ? `How it works · unit ${u.index}` : n.kind === "review" ? "Unit review" : "Unit check";
-  pop.append(el("div", "st-label", what), el("h3", "", n.kind === "grammar" ? n.title.replace(/^How it works: /, "") : u.title));
+  const what = n.kind === "lesson" ? `Lesson ${n.id.split(".l")[1]} of unit ${u.index}` : n.kind === "grammar" ? `How it works · unit ${u.index}` : n.kind === "story" ? "The story" : n.kind === "review" ? "Unit review" : "Unit check";
+  pop.append(el("div", "st-label", what), el("h3", "", n.kind === "grammar" ? n.title.replace(/^How it works: /, "") : n.kind === "story" ? n.title.replace(/^Story: /, "") : u.title));
   const desc = n.kind === "grammar"
     ? "How the sentence is put together. Work it out from examples first, then read the rule, then change and build sentences with it, and write one of your own."
+    : n.kind === "story"
+    ? (n.state === "done" ? "You've read this scene. Play it again, or read it through at the end." : "The words of this unit in use: people talk, you follow what happens and join in. You can skip it and come back later.")
     : n.kind === "lesson"
     ? (n.state === "done" ? "Done. Go again for practice: new sentences each time." : `${n.size} new ${n.size === 1 ? "thing" : "things"} to work out, plus a few from before.`)
     : n.kind === "review" ? "Everything in this unit, weakest first. Mistakes come back at the end."
@@ -134,7 +136,7 @@ function openPop(anchor, s, u, n) {
     row.append(el("p", "st-muted small", "Locked. Finish what's before it, or test out of everything up to this unit."));
     const j = el("button", "st-btn primary small", "Jump here"); j.onclick = () => startNode(`jump:${u.id}`); row.append(j);
   } else {
-    const go = el("button", "st-btn primary small", n.state === "done" ? "Practise again" : "Start"); go.onclick = () => startNode(n.id); row.append(go);
+    const go = el("button", "st-btn primary small", n.kind === "story" ? (n.state === "done" ? "Play it again" : "Open the scene") : n.state === "done" ? "Practise again" : "Start"); go.onclick = () => startNode(n.id); row.append(go);
   }
   pop.append(row);
   pop.hidden = false;
@@ -164,6 +166,7 @@ function renderSide(d) {
     $("#pa-next-title").textContent = "The whole course is done";
     $("#pa-go").onclick = () => show("practice");
   }
+  renderStoryCard(d);
   $("#pa-refresh").hidden = d.due < 5;
   $("#pa-refresh-label").textContent = `Refresh ${Math.min(d.due, 12)} of ${d.due} words due`;
   $("#pa-refresh").onclick = () => startNode("refresh");
@@ -191,6 +194,18 @@ function renderSide(d) {
   $("#pa-words").textContent = d.sections.reduce((a, s) => a + s.learned, 0);
   $("#pa-xptotal").textContent = st.xp_total;
   if (cur) loadGuidePreview(cur.u.id);
+}
+
+// The story so far. Scenes sit near the end of each unit; one that was skipped waits here.
+function renderStoryCard(d) {
+  const s = d.story; $("#pa-story").hidden = !s;
+  if (!s) return;
+  $("#pa-story-title").textContent = s.title; $("#pa-story-count").textContent = `${s.read} of ${s.total}`;
+  const go = $("#pa-story-go");
+  $("#pa-story-next").textContent = !s.next ? "You've read the whole story." : s.next.open ? `Scene ${s.next.chapter} is open.`
+    : s.read ? "The next scene comes at the end of this unit." : "A story in 63 scenes. The first one comes at the end of unit 1.".replace("63", s.total);
+  go.hidden = !s.next?.open || d.current === s.next.node;
+  if (s.next) { go.textContent = s.next.title_en; go.onclick = () => startNode(s.next.node); }
 }
 
 async function loadGuidePreview(unitId) {
@@ -246,6 +261,7 @@ async function resumeRun(id) { enterLesson(await api(`/api/lessons/${id}`)); }
 
 function enterLesson(r) {
   lesson.finished = false; lesson.hints = 0;
+  leaveScene();
   $("#ls-sum").hidden = true; $("#ls-ex").hidden = false; $("#ls-foot").hidden = false;
   show("lesson");
   applyStep(r);
@@ -255,6 +271,7 @@ function applyStep(r) {
   lesson.run = r.run;
   updateBar(r.run);
   if (r.summary) return showSummary(r.summary);
+  if (r.scene) return enterScene(r);
   lesson.ex = r.exercise; lesson.result = null; lesson.picked = null; lesson.order = [...(r.exercise.placed || [])];
   renderExercise();
 }
@@ -534,6 +551,7 @@ function showSummary(s) {
   $("#ls-ex").hidden = true; $("#ls-foot").hidden = true;
   $("#ls-bar").style.width = "100%";
   const box = $("#ls-sum"); box.innerHTML = ""; box.hidden = false;
+  if (s.kind === "story") { leaveScene(); $("#ls-tally").hidden = true; sceneSummary(box, s); return summaryButtons(box, s); }
   const title = s.kind === "jump" ? (s.passed ? "Jumped ahead" : "Not quite yet")
     : s.kind === "check" ? (s.passed ? "Unit checked" : "Almost there")
     : s.accuracy === 1 ? "Perfect lesson" : "Lesson done";
@@ -559,22 +577,29 @@ function showSummary(s) {
     });
     box.append(ul);
   }
+  summaryButtons(box, s);
+}
+
+function summaryButtons(box, s) {
   const row = el("div", "st-actions");
-  const next = el("button", "st-btn primary", s.next ? "Next lesson" : "Back to the path"); next.append(el("kbd", "", " ↵"));
+  const next = el("button", "st-btn primary", !s.next ? "Back to the path" : s.next.endsWith(".story") ? "Next: the story" : "Next lesson"); next.append(el("kbd", "", " ↵"));
   next.onclick = () => (s.next ? startNode(s.next) : show("path"));
   const back = el("button", "st-btn glass", "Back to the path"); back.onclick = () => show("path");
-  row.append(next, back); box.append(row);
+  row.append(next, back);
+  // A scene's read-through is long: its buttons sit under the title, not at the far end.
+  if (s.kind === "story") box.firstChild.append(row); else box.append(row);
   if (s.stats.xp_today >= s.stats.goal && s.stats.xp_today - s.xp < s.stats.goal) toast(["Daily goal met: ", el("b", "", `${s.stats.goal} XP`)]);
   next.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
 
-$("#ls-quit").onclick = () => { lesson.run = null; show("path"); };
+$("#ls-quit").onclick = () => { lesson.run = null; leaveScene(); show("path"); };
 
 document.addEventListener("keydown", (e) => {
   if (state.view !== "lesson") return;
   if (e.key === "Escape") { if (!$("#g-sheet").hidden) return closeSheet(); return $("#ls-quit").click(); }
   if (lesson.finished) { if (e.key === "Enter") { e.preventDefault(); document.activeElement?.click(); } return; }
+  if (scene.data) return sceneKey(e);
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "h") { e.preventDefault(); return hintLesson(); }
   const typing = document.activeElement?.tagName === "INPUT";
   if (!typing && lesson.ex?.options && !lesson.result && /^[1-4]$/.test(e.key)) {

@@ -51,6 +51,11 @@
             <div class="week" id="pa-week"></div>
             <div class="st-tiles mini"><div><b id="pa-lessons">0</b><small>Lessons</small></div><div><b id="pa-words">0</b><small>Learned</small></div><div><b id="pa-xptotal">0</b><small>Total XP</small></div></div>
           </div>
+          <div class="st-glass st-panel story-card" id="pa-story" hidden>
+            <h2><span id="pa-story-title" lang="pap"></span> <small id="pa-story-count"></small></h2>
+            <p class="st-muted small" id="pa-story-next"></p>
+            <button class="st-btn glass block" id="pa-story-go"></button>
+          </div>
           <div class="st-glass st-panel guide-card" id="pa-guide">
             <h2>Guidebook <small id="pa-guide-unit"></small></h2>
             <ul class="phrases" id="pa-phrases"></ul>
@@ -86,13 +91,22 @@
             <form class="ex-type" id="ls-form" hidden><input name="answer" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer"><div class="accents" id="ls-accents" hidden></div></form>
             <div class="hints" id="ls-hints"></div>
           </div>
+          <div class="scene" id="ls-scene" hidden>
+            <header class="scene-head">
+              <span class="st-outline scene-num" id="sc-num"></span>
+              <div><div class="st-label" id="sc-story"></div><h1 id="sc-title" lang="pap"></h1><p class="st-muted" id="sc-title-en"></p></div>
+            </header>
+            <div class="scene-log" id="sc-log" role="log" aria-live="polite"></div>
+            <div class="scene-act" id="sc-act"></div>
+          </div>
           <div class="summary" id="ls-sum" hidden></div>
         </div>
         <aside class="lesson-side">
           <div class="st-glass st-panel"><h2>Look it up <small>any word</small></h2>
             <div id="ls-entry" class="entry compact"><p class="st-muted small">Tap a word in the sentence to see it in the dictionary. The marked one is yours to work out.</p></div>
           </div>
-          <div class="st-glass st-panel"><h2>This lesson</h2>
+          <div class="st-glass st-panel" id="sc-people-panel" hidden><h2>In this scene</h2><ul class="sc-people" id="sc-people"></ul></div>
+          <div class="st-glass st-panel" id="ls-tally"><h2>This lesson</h2>
             <div class="st-tiles mini"><div><b id="ls-right">0</b><small>Right</small></div><div><b id="ls-miss">0</b><small>Coming back</small></div><div><b id="ls-hintn">0</b><small>Hints</small></div></div>
             <p class="st-muted small" id="ls-src"></p>
           </div>
@@ -365,6 +379,7 @@
 
   <div class="toasts" id="toasts"></div>
   <script src="/static/app.js"></script>
+  <script src="/static/story.js"></script>
   <script src="/static/path.js"></script>
 </body>
 </html>

@@ -382,7 +382,7 @@ Bisiña: Mi a mira un outo blou ayera. Un hòmber a sali, ku un sombré. | I saw
 ~ sali = to get out, to go out / to come in / to fall asleep
 @ She must mean Mener Eduard, bringing you home from the doctor's.
 + Tell her who that is. (That's Mener Eduard.) | Esei ta Mener Eduard.
-Bisiña: Ah! I e otro? E otro hòmber? | Ah! And the other one? The other man?
+Bisiña: Ai! I e otro? E otro hòmber? | Oh! And the other one? The other man?
 ? What is new to you here? = That there was a second man / That the car was blue / That Mener Eduard has a hat
 @ There was no other man. Not in the car, and not that you saw.
 ! Ask her something about the other man. Use ken, unda, kon or kua. | ken, unda, kon, kua, ki ora | Unda bo a mira e otro hòmber? | Where did you see the other man?
@@ -521,6 +521,7 @@ Tante Mira: Nelis! Elio i Nelis... Mi tabata topa nan semper huntu. | Nelis! Eli
 # s5u5 | E biaha | The trip
 @ Mener Eduard's taxi, on the road to Bándabou. Laman has his head out of the window. Mener Eduard drives slowly and talks fast.
 Mener Eduard: Wak einan! Christoffel, e seru di mas haltu di Kòrsou! | Look there! Christoffel, the highest hill on Curaçao!
+= christoffel = the highest hill on Curaçao, in the west
 ~ e seru di mas haltu = the highest hill / the oldest house / the longest road
 Mener Eduard: Un biaha mi a kana te ariba. Mi a pèrdè un sapatu... i mi sombré... i mi amigu! | Once I walked to the top. I lost a shoe... and my hat... and my friend!
 ? What did he lose up there? = A shoe, a hat and a friend / His car keys / His way
