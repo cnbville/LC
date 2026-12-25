@@ -121,11 +121,16 @@ def link_course(rows: list[dict]) -> None:
             r["en_source"] = ",".join(sorted({"course", *filter(None, r["en_source"].split(","))}))
 
 
+# The official list has these as part of a name (Ghana, Gran Bretaña); as a word of their own they are written small.
+SMALL = {"Franses", "Gana", "Gran", "Habitante", "Hende", "Ingles", "Internet", "Kosta", "Marino", "Reunion"}
+
+
 def by_hand(rows: list[dict]) -> None:
     """Corrections by hand, over whatever the lists said."""
     fixed = {r["word"]: r for r in hand_table("dictionary_corrections.tsv")}
     classes = word_classes()
     for r in rows:
+        r["word"] = r["word"].lower() if r["word"] in SMALL else r["word"]
         r.update(fixed.get(r["word"], {}))
         r["pos"] = r["pos"] or classes.get(r["word"], "")
 

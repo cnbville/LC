@@ -61,7 +61,7 @@ abortá	adjective, verb									0	yes
 abortando										0	yes
 aborto	noun	abortion; miscarriage	claude							0	yes
 abortonan						aborto				0	yes
-abou	adjective, adverb	down, below; under; low	course,gatitos	beneden; omlaag; onder	abajo			abou	5	541	yes
+abou	adjective, adverb	down, below; low	course,gatitos	beneden; laag	abajo; bajo			abou	5	541	yes
 abraiko	adjective, noun									0	yes
 abrakadabra	noun									0	yes
 abraso	noun	hug	claude							0	yes
@@ -5900,9 +5900,11 @@ eruditonan						erudito				0	yes
 erupshon	noun	rash	gatitos							0	yes
 es	noun, verb									50	yes
 esaki	pronoun	this, this one; this (one)	aruba,course	dit; deze	esto; este			esaki	2	7243	yes
+esakinan		these	claude							0	
 esaya		that one (over there); that (one) over there	aruba	die daar; dat daar	aquel					5	yes
 esdrúhulo	adjective									0	yes
 esei	pronoun	that, that one; that (one)	aruba,course	dat; die	eso; ese		esey	esei	2	794	yes
+eseinan		those	claude							0	
 esena	noun	scene	gatitos							0	yes
 esenanan						esena				0	yes
 esenario	noun	stage	claude							19	yes
@@ -6934,7 +6936,7 @@ frankotirador										0	yes
 frankotiradornan						frankotirador				0	yes
 franseblum	noun									0	yes
 franseblumnan						franseblum				0	yes
-Franses	adjective, noun	French	aruba	Frans	francés		frances			16	yes
+franses	adjective, noun	French	aruba	Frans	francés		frances			16	yes
 fransesnan						franses				0	yes
 Fransia	noun	France	claude							22	yes
 fransiskano	adjective, noun									0	yes
@@ -7223,7 +7225,7 @@ gambiano										0	yes
 gamus	noun									0	yes
 gamusnan						gamus				0	yes
 gan	noun									0	yes
-Gana	noun, verb	win, earn; desire	aruba,course	zin; winnen; verdienen	ganas; ganar			gana	5	160	yes
+gana	noun, verb	win, earn; desire	aruba,course	zin; winnen; verdienen	ganas; ganar			gana	5	160	yes
 ganá	adjective									3	yes
 ganadó	noun									42	yes
 ganadónan						ganadó				9	yes
@@ -7563,7 +7565,7 @@ gramátiko	noun									0	yes
 gramátikonan						gramátiko				0	yes
 gramèl	noun									0	yes
 gramnan						gram				0	yes
-Gran	adjective, noun	great; big	aruba	groot	gran					677	yes
+gran	adjective, noun	great; big	aruba	groot	gran					677	yes
 granada	noun	grenade	claude							0	yes
 granadanan						granada				0	yes
 granatapel	noun	pomegranate	claude							24	yes
@@ -7771,7 +7773,7 @@ habilidat		skill; ability	aruba	vaardigheid; bekwaamheid	habilidad		habilidad			
 habilidatnan						habilidat				4	yes
 habitá	adjective, verb	to inhabit, live in	claude							30	yes
 habitando										0	yes
-Habitante	noun	inhabitant; resident	aruba	inwoner; bewoner	habitante					144	yes
+habitante	noun	inhabitant; resident	aruba	inwoner; bewoner	habitante					144	yes
 habitantenan						habitante				428	yes
 habitashon										14	
 habla										3	yes
@@ -8002,7 +8004,7 @@ hemistikio	noun									0	yes
 hemistikionan						hemistikio				0	yes
 hemodiálisis	noun	kidney dialysis	claude							0	yes
 hemut	noun									0	yes
-Hende	noun	person, people	course	mens; persoon; mensen	persona; gente			hende	1	4452	yes
+hende	noun	person, people	course	mens; persoon; mensen	persona; gente			hende	1	4452	yes
 hende grandi	phrase	adult, elderly person; senior; elderly	course,gatitos					hende_grandi	7	0	
 hèndel	noun, verb	handle	gatitos							3	yes
 hèndelnan						hèndel				0	yes
@@ -8943,7 +8945,7 @@ ingenieronan						ingeniero				4	yes
 ingenioso	adjective	witty	gatitos							0	yes
 ingenuo	adjective	naive	claude							0	yes
 Inglatera	noun	England	claude							18	yes
-Ingles	adjective, noun	English	gatitos	Engels	inglés			ingles_spano_hulandes	3	76	yes
+ingles	adjective, noun	English	gatitos	Engels	inglés			ingles_spano_hulandes	3	76	yes
 inglesnan						ingles				0	yes
 ingobernabilidat	noun									0	yes
 ingramatikal	adjective									0	yes
@@ -9333,7 +9335,7 @@ internashonalisashon	noun									3	yes
 internashonalmente	adverb	internationally	claude							46	yes
 internat	noun	boarding school	claude							10	yes
 internatnan						internat				0	yes
-Internet	noun	internet	claude							20	yes
+internet	noun	internet	claude							20	yes
 internista	noun									0	yes
 internistanan						internista				0	yes
 interno	adjective	internal	gatitos	intern	interno					209	yes
@@ -11973,7 +11975,7 @@ kosmonoutanan						kosmonouta				0	yes
 kosmopolita	adjective, noun	cosmopolitan	claude							0	yes
 kòsmòs	noun									0	yes
 kosnan		stuff; things	gatitos			kos				826	yes
-Kosta	noun, verb	coast; to cost	course	kust; kosten	costa; costar		costa	kosta	7	160	yes
+kosta	noun, verb	coast; to cost	course	kust; kosten	costa; costar		costa	kosta	7	160	yes
 kostafirme	noun									0	yes
 kostal		coastal	claude							0	
 kostanan						kosta				16	yes
@@ -13709,7 +13711,7 @@ marinero	noun									0	yes
 marineronan						marinero				4	yes
 marinir	noun	marine	claude							0	yes
 marinirnan						marinir				0	yes
-Marino		marine; maritime	aruba	marien; maritiem	marino					19	yes
+marino		marine; maritime	aruba	marien; maritiem	marino					19	yes
 marioneta	noun	puppet	claude							0	yes
 marionetanan						marioneta				0	yes
 maripampun	noun									0	yes
@@ -13744,7 +13746,7 @@ marmòt	noun									0	yes
 marmòtnan						marmòt				0	yes
 marokano		Moroccan	claude							0	yes
 Maroko										0	yes
-maron	adjective, noun									3	yes
+maron	adjective, noun	brown	claude							3	yes
 marsepein	noun	marzipan	claude							0	yes
 marsepeinnan						marsepein				0	yes
 marshe	noun	market	claude							169	yes
@@ -15014,6 +15016,7 @@ nítriko	adjective									0	yes
 nitrógeno	noun	nitrogen	claude							0	yes
 niun	adverb	not one, no ...; none; not any	aruba,course,gatitos	geen	ninguno; ningún			niun	6	125	yes
 niun hende	phrase	nobody	course					niun_hende	7	0	
+niun kaminda		nowhere	claude							0	
 niuskir	adjective, noun									0	yes
 nivel	noun	level	gatitos	niveau	nivel					522	yes
 nivelá	adjective, verb	level	claude							3	yes
@@ -15640,6 +15643,7 @@ otorgashon		granting	claude							17
 otro	adjective, adverb	other, another; different; else; each other; one another	aruba,course,gatitos	ander; elkaar	otro			otro	4	4496	yes
 otro siman	phrase	next week	course					otro_siman	6	0	
 otrobanda		"Otrobanda, the ""other side"" of Willemstad across the bay"	claude							191	
+otronan		others	claude							0	
 oubade	noun									0	yes
 oubadenan						oubade				0	yes
 oudiensia	noun									8	yes
@@ -18230,7 +18234,7 @@ raskánan						raská				0	yes
 raskando										0	yes
 rasku	noun									0	yes
 raskunan						rasku				0	yes
-rason	noun	reason; right	course	reden	razón			rason	6	49	yes
+rason	noun	reason; right (mi tin rason: I'm right)	course	reden; gelijk	razón			rason	6	49	yes
 rasoná	verb	to reason	claude							21	yes
 rasonabel	adjective	reasonable	gatitos							17	yes
 rasonablemente	adverb	reasonably	claude							0	yes
@@ -19038,7 +19042,7 @@ reumatólogo	noun									0	yes
 reumatólogonan						reumatólogo				0	yes
 reuní	adjective, verb	meet; to gather; to reunite	aruba,gatitos	vergaderen; bijeenkomen; samenkomen	reunirse; reunir		reuni			492	yes
 reuniendo										0	yes
-Reunion	noun	meeting; gathering	gatitos	vergadering; bijeenkomst	reunión			reunion	8	681	yes
+reunion	noun	meeting; gathering	gatitos	vergadering; bijeenkomst	reunión			reunion	8	681	yes
 reunionnan						reunion				86	yes
 revalidá	adjective, verb									0	yes
 revalidando										0	yes
@@ -20025,7 +20029,7 @@ sesu	noun									0	yes
 sesunan						sesu				0	yes
 sesura	noun									0	yes
 sesuranan						sesura				0	yes
-set	noun	set	aruba	set; stel	juego; conjunto					65	yes
+set	noun	thirst; set (of things)	claude	dorst; set	sed; juego					65	yes
 sèt	noun									42	yes
 setenta	number	seventy	gatitos	zeventig	setenta			sinkuenta_sesenta_setenta	4	62	yes
 setentidos		seventy-two	claude							0	
@@ -23006,7 +23010,7 @@ tribi	verb	to dare	aruba	durven	atreverse					26	yes
 tribí	adjective	to dare	aruba	durven	atreverse		tribi			0	yes
 tribilidat	noun									6	yes
 tribilidatnan						tribilidat				0	yes
-tribon	noun									0	yes
+tribon	noun	shark	claude							0	yes
 tribonnan						tribon				0	yes
 tribu	noun	tribe	claude							255	yes
 tribulashon	noun	tribulation	claude							20	yes

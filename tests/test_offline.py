@@ -147,6 +147,31 @@ def test_search_from_english_finds_the_right_word_first(q, first):
     assert first in words[:2], words[:5]
 
 
+@pytest.mark.parametrize("q,first", [
+    ("come", "bini"), ("red", "kòrá"), ("may", "mei"), ("bus", "bùs"), ("talk", "papia"), ("walk", "kana"), ("moment", "momentu"), ("need", "mester"),
+    ("what", "kiko"), ("leg", "pia"), ("or", "òf"), ("but", "pero"), ("go", "bai"), ("under", "bou"), ("these", "esakinan"), ("shark", "tribon"),
+    ("people", "hende"), ("kome", "kome"), ("for", "for"), ("sea", "laman"), ("cas", "kas"), ("kumpra", "kumpra")])
+def test_the_everyday_word_comes_before_one_that_only_looks_like_the_question(q, first):
+    """"come" is how Aruba writes kome (to eat), "red" how it writes ret (a net); who types them in English wants bini and kòrá."""
+    words = [r["word"] for r in load_dictionary("papiamentu_cw").search(q)]
+    assert words[0] == first, words[:5]
+
+
+def test_a_few_words_together():
+    d = load_dictionary("papiamentu_cw")
+    first = lambda q: [r["word"] for r in d.search(q)]
+    assert first("to be")[0] == "ta" and first("the house")[0] == "kas" and first("my mother")[0] == "mama"
+    assert "mi tin hamber" in first("I am hungry") and first("how are you")[:2].count("kon ta bai?") == 1
+    assert first("mi ta bai kas") == ["mi", "ta", "bai", "kas"] and first("un kas") == ["un", "kas"]
+    assert {"bai", "laman"} <= set(first("we went to the sea with xyzzy"))
+
+
+def test_course_words_are_written_the_way_the_course_writes_them():
+    d, pack = load_dictionary("papiamentu_cw"), load_pack("papiamentu_cw")
+    forms = " ".join(i.form for i in pack.items.values())
+    assert [e.word for e in d.entries.values() if e.items and e.word[:1].isupper() and e.word not in forms] == []
+
+
 def test_forms_of_english_verbs():
     from polyglot import english as en
     assert [f("put on") for f in (en.past, en.done, en.doing, en.does)] == ["put on", "put on", "putting on", "puts on"]

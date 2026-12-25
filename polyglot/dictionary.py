@@ -10,6 +10,7 @@ import hashlib
 import re
 from dataclasses import dataclass, field
 from functools import lru_cache
+from itertools import zip_longest
 from pathlib import Path
 
 from . import english
@@ -387,13 +388,29 @@ class Dictionary:
         return out
 
     def search(self, q: str, limit: int = 40) -> list[dict]:
+        """Words for q, which may be Papiamentu or English. The word itself comes first, unless it only looks like one the
+        course teaches for that English word: "come" is how Aruba writes kome, but who types it wants bini."""
         q = q.strip().lower()
         if not q:
             return []
         hits: dict[str, float] = {}
+
+        def hit(k: str, score: float) -> None:
+            hits[k] = max(score, hits.get(k, 0))
+
+        def taught(k: str, q: str) -> bool:
+            """A word of the course with this meaning: its first one before a second one, an early word before a late one."""
+            e = self.entries[k]
+            if not e.items or " " in k or q not in (glosses := _glosses(e)):
+                return False
+            plainly = q in re.split(r"[,;] ?", "; ".join(e.en).lower().replace("to ", ""))  # not "keep (a promise)"
+            hit(k, 5e8 + 1e7 * ((glosses[0] == q) + 2 * plainly) - 1e5 * (e.level or 10) + min(e.count, 9e4))
+            return True
+
         key, how = self.resolve(q)
-        if key:
-            hits[self.entries[key].plural_of or key] = 1e9
+        if not key:
+            q = re.sub(r"^(to|the|an?|my|your) (?=[a-z])", "", q)  # "to be", "the house"
+        in_course = False
         bq = _bare(q)
         for b, keys in self.by_bare.items():
             if b.startswith(bq):
@@ -401,7 +418,7 @@ class Dictionary:
                     e = self.entries[k]
                     if e.plural_of:
                         continue
-                    hits.setdefault(k, 1e6 + e.count + (5e5 if b == bq else 0))
+                    hit(k, 1e6 + e.count + (5e5 if b == bq else 0))
         words = [w for w in re.findall(r"[a-zà-ÿ]+", q) if w not in _EN_STOP]
         if words:
             base = english.bases(frozenset(self.english_verbs))  # "went" finds bai, "bought" kumpra
@@ -414,9 +431,19 @@ class Dictionary:
                     exact = 0
                 else:
                     exact = 1.3 if q in glosses[:1] else 1.25 if q in glosses else plain in glosses and not e.form_of
-                hits.setdefault(k, 2e6 * exact + e.count + (1e3 if e.items else 0))
+                hit(k, 2e6 * exact + e.count + (1e3 if e.items else 0))
+                in_course |= bool(exact) and taught(k, q)
         elif q in _EN_STOP:  # "I", "the", "not": too common to index, but the course has them
-            hits.update({k: 3e6 + e.count for k, e in self.entries.items() if e.items and " " not in k and q in _glosses(e)})
+            in_course = any([taught(k, q) for k in self.entries])
+        if " " in q and not key and max(hits.values(), default=0) < 2e6:  # nothing means just this: is it a sentence?
+            parts = re.findall(r"[^\W\d_]+(?:['’][^\W\d_]+)?", q)[:8]
+            known = [self.resolve(w)[1] == "exact" for w in parts]
+            if not hits or all(known):  # what each of its words gives
+                each = [self.search(w, limit=1 if k else 3) for w, k in zip(parts, known)]
+                return list({r["word"]: r for rows in zip_longest(*each) for r in rows if r}.values())[:limit]
+        if key:
+            key = self.entries[key].plural_of or key
+            hit(key, 1e9 if how == "exact" and self.entries[key].items or not in_course else 4e8)
         ranked = sorted(hits, key=lambda k: -hits[k])[:limit]
         return [
             {"word": self.entries[k].word, "pos": self.entries[k].pos, "brief": self.entries[k].brief(),
@@ -470,7 +497,7 @@ class Dictionary:
         return out
 
 
-_EN_STOP = {"i", "the", "a", "an", "to", "of", "be", "is", "and", "or", "in", "on", "for", "it", "as", "at", "by", "with", "de", "het", "een", "el", "la", "un", "una", "lo", "los", "las"}
+_EN_STOP = {"i", "the", "a", "an", "to", "of", "be", "is", "am", "are", "and", "or", "in", "on", "for", "it", "as", "at", "by", "with", "de", "het", "een", "el", "la", "un", "una", "lo", "los", "las"}
 
 
 def _loose(w: str) -> str:
