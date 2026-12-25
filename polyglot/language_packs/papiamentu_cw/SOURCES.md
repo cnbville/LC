@@ -138,7 +138,9 @@ Every rule in `grammar.yaml` and every sentence in the pack was held against it.
 - **`lab.yaml`** holds the sentences of the grammar lab.
 - **The grammar check** (`engine/lint.py`) has about 25 rules. A rule is only in it if real text (almost) never does
   what it flags; on 36,000 lines of real text it flags about 1 in 350, most of them `-nan` after a number.
-- **The dictionary** got 1,095 more translations by Claude for common words (marked "unchecked"), the word forms
+- **The dictionary** got 1,095 more translations by Claude for common words (marked "unchecked"), then 2,446 for
+  everyday words, after a pass through all 6,800 headwords without English in which Claude left out every word it
+  wasn't sure of (`apelsina`, `lamunchi`, `botika`, `lombrishi` …). It also got the word forms
   (done-forms such as `kumprá`, `-ndo`, glued forms such as `kumpr'é`), `dictionary_corrections.tsv` (rows where the
   source lists gave the wrong word class or sense) and `word_classes.txt` (the class of little words such as `di` and
   `esaki`, which the lists leave open).

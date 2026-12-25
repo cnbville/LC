@@ -136,12 +136,13 @@ class Library:
             if WORDLIKE.match(t):
                 i += 1
                 found = self.d.resolve(t)[1] in SURE
-                if t[:1].isupper() and not (start and self.d.resolve(t)[0]):
+                shouted = len(t) > 2 and t.isupper() and found  # a line in capitals
+                if t[:1].isupper() and not shouted and not (start and self.d.resolve(t)[0]):
                     out.add(t.lower())
                 elif not found and (len(t) == 1 or words[i + 1:i + 2] and words[i + 1][:1].isupper()):
                     out.add(t.lower())
                 start = False
-            elif re.search(r"[.!?:]", t):
+            elif re.search(r"[.!?:\n]", t):  # each line of a song starts with a capital
                 start = True
         return out
 
@@ -210,9 +211,13 @@ class Library:
                 "source": {"title": r.article, "url": r.url, "site": "Papiamentu Wikipedia", "licence": "CC BY-SA 4.0",
                            "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"}}
 
+    def own(self, learner: Learner, text: str) -> list[dict]:
+        """A text of the learner's own, marked the same way."""
+        return self._tokens(text, self._met(learner), self._names(text), learner.support_language or "en")
+
     def _tokens(self, pap: str, met: set[str], names: set[str], lang: str) -> list[dict]:
         out = []
-        for t in self.d.read(pap, met, lang):
+        for t in self.d.read(pap, lang):
             low = t["t"].lower().replace("’", "'")
             if low in names and not (t.get("brief") and t["matched"] in SURE):  # Santa Ana isn't aña
                 t = {"t": t["t"], "name": True}

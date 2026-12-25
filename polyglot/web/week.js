@@ -173,8 +173,10 @@ function sinceStart(f) {
 // A word opens its dictionary entry, a pattern its rule.
 async function openItem(x) {
   if (x.pattern) return openPattern(x.id);
-  const e = await lookup(x.form);
-  const sheet = $("#g-sheet"), box = el("div", "entry"); sheet.innerHTML = ""; sheet.append(el("div", "st-grab"), box);
-  if (e) renderEntry(box, e, { short: true }); else { const h = el("h2", "entry-word", x.form); h.lang = "pap"; box.append(h, el("p", "", x.gloss)); }
+  const parts = x.form.split(/\s*[/,]\s*/), group = parts.every((w) => !/\s/.test(w)); // "un, dos, tres" are three words
+  const found = await Promise.all((group ? parts : [x.form]).map(lookup));
+  const sheet = $("#g-sheet"); sheet.innerHTML = ""; sheet.append(el("div", "st-grab"));
+  if (found.every(Boolean)) found.forEach((e) => { const box = el("div", "entry"); renderEntry(box, e, { short: true }); sheet.append(box); });
+  else { const box = el("div", "entry"), h = el("h2", "entry-word", x.form); h.lang = "pap"; box.append(h, el("p", "", x.gloss)); sheet.append(box); }
   openSheet();
 }

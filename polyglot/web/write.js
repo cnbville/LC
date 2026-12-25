@@ -1,11 +1,11 @@
 // The Write page: a short text about the learner's own life, read over while they type, saved, and turned around.
 // Loads last: it uses helpers from app.js, story.js, grammar.js and path.js (typeOver, accentKeys, bindFinder, face, openPattern).
 
-const desk = { who: null, home: null, prompt: null, id: null, saved: "", read: null, seq: 0, timer: 0, last: "", shown: new Set() };
 const OWN_CHOICE = {
   id: "", ask: "Skirbi loke bo ke", en: "Write what you like", help: "No question this time. Three sentences are a text already.",
   starts: [{ pap: "Awe mi …", en: "Today I …" }, { pap: "Mi ta pensa ku …", en: "I think that …" }, { pap: "Bo sa ku … ?", en: "Do you know that …?" }], goals: [], example: null,
 };
+const desk = { who: null, home: null, prompt: OWN_CHOICE, id: null, saved: "", read: null, seq: 0, timer: 0, last: "", shown: new Set() };
 const paper = $("#wr-text");
 const deskPath = (rest = "") => `/api/learners/${state.learner.id}/texts${rest}`;
 const plural = (n, one) => `${n} ${n === 1 ? one : one + "s"}`;
@@ -92,6 +92,7 @@ paper.addEventListener("dblclick", () => {
 // ------------------------------------------------------------------ reading over
 async function readOver(done) {
   clearTimeout(desk.timer);
+  if (!state.learner) return;
   const n = ++desk.seq, text = paper.value;
   if (!text.trim()) { drawRead(null); return; }
   let r;

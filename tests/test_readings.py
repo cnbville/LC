@@ -60,6 +60,17 @@ def test_how_much_they_can_read_grows_with_the_course(tmp_path):
     assert lib.share(r, {w for i in p.course.item_unit for w in p._item_words(i)}) > 0.6
 
 
+def test_a_text_of_their_own_is_marked_the_same_way(tmp_path):
+    """A song pasted in: each line starts with a capital, and those words are words, not names."""
+    db, learner, p, lib = library(tmp_path)
+    for item in ("un_dos_tres", "mi"):
+        p.profile.get(learner, item)
+    db.flush()
+    t = {x["t"]: x for x in lib.own(learner, "DUSHI KÒRSOU\nDos stul, mi dushi\nMi mama Djuna ta kanta") if x["t"].strip(" ,\n")}
+    assert t["Dos"]["known"] and t["Mi"]["known"] and not t["DUSHI"]["known"] and not t["kanta"]["known"]
+    assert t["Djuna"]["name"] and "name" not in t["Dos"]
+
+
 def test_a_wrong_pick_shows_the_place_and_not_the_answer(tmp_path):
     c = TestClient(create_app(Settings(database_url=f"sqlite:///{tmp_path}/r.db", llm_provider="scripted")))
     lid = c.post("/api/learners", json={"name": "Reader"}).json()["id"]

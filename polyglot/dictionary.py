@@ -439,9 +439,8 @@ class Dictionary:
         }
 
     # ------------------------------------------------------------------ reading
-    def read(self, text: str, known_forms: set[str] | None = None, lang: str = "en") -> list[dict]:
+    def read(self, text: str, lang: str = "en") -> list[dict]:
         """Split text into tokens, each word with its headword and a short translation, for tap-to-look-up."""
-        known_forms = known_forms or set()
         out = []
         for t in TOKEN.findall(text):
             if not WORDLIKE.match(t):
@@ -454,7 +453,6 @@ class Dictionary:
                 e = self.entries.get(e.plural_of, e)
             tok = {"t": t, "key": e.word if e else None, "brief": brief, "matched": how}
             if e:
-                tok["known"] = e.word.lower() in known_forms
                 tok["level"] = e.level
                 tok["common"] = e.count >= 300
             if how == "aruban":

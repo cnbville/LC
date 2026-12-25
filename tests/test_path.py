@@ -335,6 +335,18 @@ def test_words_taught_together_each_have_their_own_meaning(tmp_path):
     assert not p.ex._meaning_matches(twelve, "diesdos", "eleven") and not p.ex._meaning_matches(twelve, "diesdos", "11")
 
 
+def test_the_list_of_learners_says_where_each_one_is(tmp_path):
+    db, learner, p = path(tmp_path)
+    assert p.place(learner) is None and p.status(learner)["place"] is None
+    play(db, learner, p, "s1u1.l1")
+    db.flush()
+    assert p.place(learner) == {"section": 1, "unit": 1, "title": p.course.units["s1u1"].title}
+    learner.preferences = {"tested_out": [u.id for u in p.course.units_in_order()][:-1]}
+    assert p.place(learner)["section"] == 10  # the steps left behind in the first units are no reason to call it section 1
+    learner.preferences = {"tested_out": [u.id for u in p.course.units_in_order()]}
+    assert p.place(learner) == {}
+
+
 def test_a_word_that_joins_a_finished_lesson_comes_in_the_next_one(tmp_path):
     db, learner, p = path(tmp_path)
     first, later = [n for n in p.course.order if p.course.nodes[n].kind == "lesson"][:2]

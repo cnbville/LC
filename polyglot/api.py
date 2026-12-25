@@ -26,6 +26,7 @@ from .engine.offline import OfflinePractice
 from .engine.profile import Profile
 from .engine.proof import Proof
 from .engine.readings import Library, load_readings
+from .engine.story import load_story
 from .engine.strategy import StrategyLearner
 from .engine.week import Week
 from .langpack import load_pack
@@ -226,7 +227,8 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
 
     @app.get("/api/learners")
     def list_learners(s=Depends(db)):
-        return [{"id": lr.id, "name": lr.name, "placed": lr.placed, "level": lr.level} for lr in s.scalars(select(Learner))]
+        p = course_path(s)
+        return [{"id": lr.id, "name": lr.name, "placed": lr.placed, "level": lr.level, "place": p.place(lr)} for lr in s.scalars(select(Learner))]
 
     @app.post("/api/learners")
     def create_learner(body: NewLearner, s=Depends(db)):
@@ -410,29 +412,16 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     @app.get("/api/dictionary/word/{word}")
     def dict_word(word: str):
         out = dictionary().lookup(word)
+        if not out and word.lower() in pack.first_names | load_story(cfg.language_pack).names:
+            return {"word": word, "name": True}  # Rudy, in one of the sentences
         if not out:
             raise HTTPException(404, "not in the dictionary")
         return out
 
-    def known_forms(s, learner_id: int | None) -> set[str]:
-        if not learner_id:
-            return set()
-        lr = s.get(Learner, learner_id)
-        if not lr:
-            return set()
-        out = set()
-        for li in Profile(s, cfg).usable(lr):
-            it = pack.items.get(li.item_id)
-            if it and it.kind == "word":
-                out.update(p.strip().lower() for p in it.form.split("/"))
-        return out
-
     @app.post("/api/read")
     def read(body: ReadText, s=Depends(db)):
-        lang = "en"
-        if body.learner_id and (lr := s.get(Learner, body.learner_id)):
-            lang = lr.support_language
-        return {"tokens": dictionary().read(body.text, known_forms(s, body.learner_id), lang)}
+        lr = s.get(Learner, body.learner_id) if body.learner_id else None
+        return {"tokens": library(s).own(lr, body.text) if lr else dictionary().read(body.text)}
 
     @app.get("/api/learners/{learner_id}/words")
     def saved_words(learner_id: int, s=Depends(db)):

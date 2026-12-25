@@ -47,7 +47,7 @@ Everything except the live tutor works with no internet and no API key.
   also answered by somebody from the story. The text is read over while it is being typed: spelling, accents and
   about 25 common grammar slips. A slip gets a hint first and the answer only on request. A saved text comes back
   as practice: the learner's own sentences, now in the past, about somebody else, or as a question.
-- **Dictionary**: 24,300 words and word forms, 7,600 of them with English (many also Dutch and Spanish), word
+- **Dictionary**: 24,300 words and word forms, 10,100 of them with English (many also Dutch and Spanish), word
   class, how common a word is, the Aruban spelling, and example sentences. Forms are explained: kumprá is "bought",
   from kumpra. Aruban spellings (cas, amigo) and missing accents (manan) find the Curaçao word.
 - **Read**: 21 short texts from the Papiamentu Wikipedia, about places, animals, music and people of the island, with

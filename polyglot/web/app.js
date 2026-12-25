@@ -34,6 +34,7 @@ const stopped = (s) => (/[.!?…]$/.test(s) ? s : s + ".");  // "where are you f
 // ------------------------------------------------------------------ navigation
 function show(view) {
   state.view = view;
+  closeSheet();
   $$(".view").forEach((v) => (v.hidden = true));
   const hasLearner = !!state.learner;
   $("#tabs").hidden = !hasLearner;
@@ -72,7 +73,13 @@ function setLearner(l) {
   state.learner = l;
   localStorage.setItem("pg_learner", JSON.stringify(l));
   $("#who-name").textContent = l.name;
-  $("#who-level").textContent = l.placed ? `Level ${l.level}` : "New";
+  $("#who-level").textContent = whereabouts(l)[0];
+}
+// Where somebody is: in the course, or else what the tutor found. Short for the top bar, and in full.
+function whereabouts(l) {
+  const p = l.place;
+  if (p) return p.section ? [`Section ${p.section}`, `Section ${p.section}, unit ${p.unit}: ${p.title}`] : ["Done", "Finished the course"];
+  return l.placed ? [`Level ${l.level}`, `Level ${l.level} of 10`] : ["New", "Hasn't started yet"];
 }
 
 // ------------------------------------------------------------------ who is learning
@@ -83,7 +90,7 @@ async function loadLearners() {
   list.forEach((l, i) => {
     const b = el("button", "st-row");
     b.append(el("span", "st-row-num", String(i + 1)), el("span", "st-row-thumb"));
-    const who = el("span"); who.append(el("b", "", l.name), el("small", "", l.placed ? `Level ${l.level} of 10` : "Not placed yet"));
+    const who = el("span"); who.append(el("b", "", l.name), el("small", "", whereabouts(l)[1]));
     const col = el("span", "st-row-col"); col.append("Continue ", el("b", "", "→"));
     b.append(who, col);
     b.onclick = () => { setLearner(l); show("path"); };
@@ -105,7 +112,8 @@ $("#new-learner").onsubmit = async (e) => {
 
 // ------------------------------------------------------------------ home
 async function loadHome() {
-  const p = await api(`/api/learners/${state.learner.id}/profile`);
+  const who = state.learner.id, p = await api(`/api/learners/${who}/profile`);
+  if (state.learner?.id !== who) return;
   state.profile = p;
   setLearner({ ...state.learner, placed: p.placed, level: p.level });
   $("#home-name").textContent = p.name;
@@ -484,6 +492,7 @@ async function saveWord(word) {
 
 function renderEntry(box, e, opts = {}) {
   box.innerHTML = "";
+  if (e?.name) { const h = el("h2", "entry-word", e.word); h.lang = "pap"; box.append(h, el("p", "st-muted", "A name.")); return; }
   if (!e) { box.append(el("p", "st-muted", opts.missing ? `“${opts.missing}” isn't in the dictionary. It may be a name, a typo, or a word the lists don't have yet.` : "Not found.")); return; }
   const head = el("div", "entry-head");
   head.append(el("h2", "entry-word", e.word));

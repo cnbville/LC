@@ -9,10 +9,13 @@ const pathState = { data: null, pop: null };
 
 // ------------------------------------------------------------------ the path
 async function loadPath() {
+  const who = state.learner.id;
   let d;
-  try { d = await api(`/api/learners/${state.learner.id}/path`); }
+  try { d = await api(`/api/learners/${who}/path`); }
   catch (e) { $("#pa-main").textContent = "Could not load the course: " + e.message; return; }
+  if (state.learner?.id !== who) return; // somebody else took over while it was loading
   pathState.data = d;
+  setLearner({ ...state.learner, place: d.place });
   renderRail(d); renderMain(d); renderSide(d);
   const cur = $(".node.current") || $(".node.open");
   if (cur && !pathState.scrolled && d.totals.done_lessons) { cur.scrollIntoView({ block: "center" }); pathState.scrolled = true; }
@@ -141,7 +144,7 @@ function openPop(anchor, s, u, n) {
   pop.append(row);
   pop.hidden = false;
   const r = anchor.getBoundingClientRect(), host = $("#view-path").getBoundingClientRect();
-  pop.style.left = `${Math.max(12, r.left - host.left + r.width / 2 - 160)}px`;
+  pop.style.left = `${Math.max(12, Math.min(host.width - pop.offsetWidth - 12, r.left - host.left + (r.width - pop.offsetWidth) / 2))}px`;
   pop.style.top = `${r.bottom - host.top + 12}px`;
   pathState.pop = n.id;
 }

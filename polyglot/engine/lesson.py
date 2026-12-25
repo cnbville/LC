@@ -115,6 +115,17 @@ class Path:
         done, _, _ = self._done(learner)
         return self._next_node(done)
 
+    def place(self, learner: Learner) -> dict | None:
+        """The unit they are in, for the list of learners. None before the first lesson; no unit after the last one."""
+        done, _, _ = self._done(learner)
+        cur = self._next_node(done)
+        return self._place(done, cur, self._added_behind(done, cur))
+
+    def _place(self, done: set[str], cur: str | None, added: dict | None) -> dict | None:
+        node = added["then"] if added else cur
+        u = self.course.units[self.course.nodes[node].unit] if node else None
+        return None if not done else {"section": u.section, "unit": u.index, "title": u.title} if u else {}
+
     def status(self, learner: Learner) -> dict:
         done, tested, finished = self._done(learner)
         cur = self._next_node(done)
@@ -147,8 +158,9 @@ class Path:
                              "learned": sum(u["learned"] for u in units),
                              "state": "done" if all(u["state"] == "done" for u in units) else
                                       "locked" if all(u["state"] == "locked" for u in units) else "current"})
+        added = self._added_behind(done, cur)
         return {"current": cur, "sections": sections, "stats": self.stats(learner), "due": len(self.due_in_path(learner)),
-                "story": self._story_so_far(finished, cur_idx), "added": self._added_behind(done, cur),
+                "story": self._story_so_far(finished, cur_idx), "added": added, "place": self._place(done, cur, added),
                 "totals": {"sections": len(sections), "units": len(self.course.units), "lessons": sum(1 for n in self.course.nodes.values() if n.kind in ("lesson", "grammar")),
                            "grammar": sum(1 for n in self.course.nodes.values() if n.kind == "grammar"),
                            "items": sum(len(u.items) for u in self.course.units.values()),
