@@ -285,6 +285,14 @@ Mi a papia ku Tante Mira. | I talked with Tante Mira.
 Nos a wak e solo. | We watched the sun.
 Nos lo bai playa mañan. | We'll go to the beach tomorrow.
 Mi no ta drumi ainda. | I'm not asleep yet.
+Mi tin un ruman hòmber i un ruman muhé. | I have a brother and a sister.
+Bo tin yu? | Do you have children?
+E ta hopi bon. | It's very good.
+E kuminda ta dushi. | The food is delicious.
+E ta mi ruman. | He's my brother.
+Mi mama ta di Kòrsou. | My mother is from Curaçao.
+Bo ke bai playa? | Do you want to go to the beach?
+
 ## level 3
 Ki bo nòmber ta? | What's your name?
 Ki bo nòmber ta, dushi? | What's your name, sweetie?
@@ -442,6 +450,19 @@ Mener Eduard ta kore taksi. | Mener Eduard drives a taxi.
 Shon Rudy ta bende pastechi mainta. | Shon Rudy sells pastechi in the morning.
 Tante Mira ta biba na Otrobanda. | Tante Mira lives in Otrobanda.
 Djuna ta bai skol ku bùs. | Djuna goes to school by bus.
+Tin un tienda serka? | Is there a shop near here?
+Unda bo ta traha? | Where do you work?
+Kiko bo gusta? | What do you like?
+Mi por haña awa? | Can I have some water?
+Unda e playa ta? | Where is the beach?
+Ki ora e bùs ta bini? | When does the bus come?
+Nan ta aki. | They're here.
+Mi ta biba na Kòrsou. | I live in Curaçao.
+Ta sinku or. | It's five o'clock.
+Bo mester kome. | You have to eat.
+Mi mester bai kas. | I have to go home.
+E ta di mi. | It's mine.
+
 ## level 4
 El a bai kas. | He went home.
 El a kome kaba. | She's already eaten.
@@ -627,6 +648,16 @@ Tante Mira ta den kushina. | Tante Mira is in the kitchen.
 Shon Rudy semper ta hari. | Shon Rudy always laughs.
 Mener Eduard ta kore pokopoko. | Mener Eduard drives slowly.
 Djuna nunka ta lanta trempan. | Djuna never gets up early.
+E ta malu awe. | She's sick today.
+Mi gusta landa. | I like to swim.
+Awe ta djaluna. | Today is Monday.
+Skirbi mi! | Write to me!
+Mi mester di un dòkter. | I need a doctor.
+Mi tin trinta aña. | I'm thirty years old.
+Bo ke baila? | Do you want to dance?
+Mi sa landa. | I can swim.
+Mi ta kontentu di mira bo. | I'm happy to see you.
+
 ## level 5
 Mi tabata kansá. | I was tired.
 E tabata na kas. | She was at home.
@@ -830,6 +861,13 @@ Tante Mira tabata kushina tur dia. | Tante Mira used to cook every day.
 Mener Eduard a konta mi un historia di Kòrsou. | Mener Eduard told me a story about Curaçao.
 Djuna a lubidá su sapatu na playa. | Djuna forgot her shoes on the beach.
 Shon Rudy tabata traha den haf. | Shon Rudy used to work in the harbour.
+Kon bo dia tabata? | How was your day?
+Mi gusta músika. | I like music.
+Ta hasi doló. | It hurts.
+Mi ke paga. | I want to pay.
+Mi a pèrdè mi telefòn. | I lost my phone.
+Mi no ta kere. | I don't think so.
+
 ## level 6
 E hende ku mi a mira ayera ta mi primu. | The person I saw yesterday is my cousin.
 E buki ku bo a duna mi ta hopi bon. | The book you gave me is very good.
@@ -1026,6 +1064,8 @@ Djuna a skohe un paña bunita pa e fiesta. | Djuna picked a lovely outfit for th
 Mener Eduard a kuminsá konta un historia largu. | Mener Eduard started telling a long story.
 Tante Mira ta kushinando funchi. | Tante Mira is cooking funchi.
 Shon Rudy a kaba di habri su snèk. | Shon Rudy has just opened his snack bar.
+Mi ke un glas di awa, por fabor. | I would like a glass of water, please.
+
 ## level 7
 E karta ta skirbí na Papiamentu. | The letter is written in Papiamentu.
 E trabou ta hasí kaba. | The work is done.
@@ -1179,6 +1219,9 @@ Siguiente siman nos lo bai. | We'll go the following week.
 Mener Eduard semper ta bisa: "Pokopoko nos ta yega." | Mener Eduard always says: "Slowly but surely we'll get there."
 Tante Mira a keda kontentu ku e regalo. | Tante Mira was pleased with the present.
 Ta Shon Rudy ta traha e mihó pastechi. | It's Shon Rudy who makes the best pastechi.
+Mi ta dosente. | I'm a teacher.
+Esei ta karu. | That's expensive.
+
 ## level 8
 Mañan e ora aki lo mi ta trahando. | Tomorrow at this time I'll be working.
 E lo ta warda bo na airopuerto. | She'll be waiting for you at the airport.

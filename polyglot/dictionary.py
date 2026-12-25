@@ -70,12 +70,16 @@ _SHORT = [(r"\bcan't\b|\bcannot\b", "can not"), (r"\bwon't\b", "will not"), (r"n
           (r"'ll\b", " will"), (r"'ve\b", " have"), (r"\b(it|he|she|that|there|here|what|who|where|how|when)'s\b", r"\1 is")]
 
 
+_SAME = {"ill": "sick", "mum": "mother", "mom": "mother", "dad": "father", "kid": "child", "kids": "children", "grandma": "grandmother", "grandpa": "grandfather",
+         "store": "shop", "movie": "film", "hi": "hello", "hey": "hello", "pretty": "beautiful", "okay": "ok"}
+
+
 def _said(en: str) -> tuple[str, ...]:
     """The words of an English phrase, spelled out: "I'm fine!" and "I am fine" are the same thing."""
     s = re.sub(r"\(.*?\)", " ", en.lower().replace("’", "'"))
     for a, b in _SHORT:
         s = re.sub(a, b, s)
-    return tuple(re.findall(r"[a-z0-9]+(?:'[a-z]+)?", s))
+    return tuple(_SAME.get(w, w) for w in re.findall(r"[a-z0-9]+(?:'[a-z]+)?", s))
 
 
 def _plain(said: tuple[str, ...]) -> tuple[str, ...]:
@@ -424,14 +428,16 @@ class Dictionary:
                 found = [i for i in found if fits(i) and any(said[i][k:k + len(ws)] == ws for k in range(len(said[i]) - len(ws) + 1))]
                 if found:
                     return show(sorted(found, key=lambda i: (len(said[i]), not self.sentences[i].authored, self.sentences[i].level or 10, i)))
-        ws = set(_said(q))
-        weight = {w: math.log(len(self.said) / len(self.said_index[w])) for w in ws if w in self.said_index}
-        if len(ws) < 3 or len(weight) < len(ws):  # a word no sentence has: the rest would say something else
-            return []
-        score = {i: sum(weight[w] for w in ws & set(self.said[i])) / sum(weight.values()) - 0.03 * abs(len(self.said[i]) - len(ws))
-                 for i in set().union(*(self.said_index[w] for w in ws)) if fits(i)}
-        best = sorted((i for i, x in score.items() if x >= 0.6), key=lambda i: (-score[i], not self.sentences[i].authored, self.sentences[i].level or 10, i))
-        return show(best, near=True)
+        names = {w.lower() for w in re.findall(r"(?<=\s)[A-Z][a-z]+", q)}
+        for ws in (set(_said(q)), set(_said(q)) - names):  # "I live in Berlin": nobody does here, but others live somewhere
+            weight = {w: math.log(len(self.said) / len(self.said_index[w])) for w in ws if w in self.said_index}
+            if len(ws) < 3 or len(weight) < len(ws):  # a word no sentence has: the rest would say something else
+                continue
+            score = {i: sum(weight[w] for w in ws & set(self.said[i])) / sum(weight.values()) - 0.03 * abs(len(self.said[i]) - len(ws))
+                     for i in set().union(*(self.said_index[w] for w in ws)) if fits(i)}
+            if best := sorted((i for i, x in score.items() if x >= 0.6), key=lambda i: (-score[i], not self.sentences[i].authored, self.sentences[i].level or 10, i)):
+                return show(best, near=True)
+        return []
 
     def rule_of(self, e: Entry) -> str | None:
         """The course pattern an entry stands for: "lo + verb" is grammar, not a word."""
@@ -506,7 +512,8 @@ class Dictionary:
             in_english = sum(w in _EN_STOP or w in self.en_index for w in _said(q)) > sum(known)
             if not hits or all(known) or in_english and len(parts) > 2:  # what each of its words gives
                 if in_english:  # here "I" is mi, not i (and); "I'm cooking" is made with kushina
-                    said = [base.get(w, w) if w.endswith("ing") else w for w in _said(q)[:9] if w not in ("do", "does", "did")]
+                    said = [w for w in _said(q)[:9] if w not in ("do", "does", "did")]
+                    said = [base.get(w, w) if w.endswith("ing") or i and said[i - 1] in ("he", "she", "it") and w not in ("is", "was") else w for i, w in enumerate(said)]  # she lives
                     for i in range(len(said) - 1, 0, -1):  # "look for" is one thing: buska
                         if said[i] in _PARTICLES and (base.get(said[i - 1], said[i - 1]), said[i]) in self.sayings:
                             said[i - 1:i + 1] = [base.get(said[i - 1], said[i - 1]) + " " + said[i]]

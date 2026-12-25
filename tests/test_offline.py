@@ -203,4 +203,6 @@ def test_a_whole_sentence_is_answered_with_sentences():
     near = d.say("I have two children")  # nobody says just this in the course: what comes closest
     assert near and all(s["near"] for s in near) and "yu" in near[0]["pap"]
     assert "mi tin hamber" not in [r["word"] for r in d.related("mi tin hamber")] and d.related("hamber")
+    assert d.say("I live in Berlin")[0]["pap"].startswith("Mi ta biba na")  # a name nobody uses here
+    assert d.say("I'm sick")[0]["pap"] == "Mi ta malu."  # ill in the course
     assert d.say("house") == [] and d.say("quantum physics lecture") == [] and d.say("?!") == []
