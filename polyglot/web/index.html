@@ -15,14 +15,100 @@
   <header class="st-top st-wrap app-top">
     <span class="st-brand">Polyglot <span id="lang">Papiamentu</span></span>
     <div class="st-tabs" role="tablist" id="tabs">
-      <button role="tab" data-view="learn" aria-selected="true">Learn</button>
+      <button role="tab" data-view="path" aria-selected="true">Learn</button>
+      <button role="tab" data-view="practice">Practice</button>
+      <button role="tab" data-view="dictionary">Dictionary</button>
+      <button role="tab" data-view="material">Read</button>
+      <button role="tab" data-view="learn">Tutor <span class="tab-note">AI</span></button>
       <button role="tab" data-view="progress">Progress</button>
-      <button role="tab" data-view="material">Material</button>
     </div>
     <button class="st-btn glass small" id="who" hidden><span id="who-name"></span><span class="st-pill" id="who-level"></span></button>
   </header>
 
   <main>
+    <!-- Learn: the course path -->
+    <section id="view-path" class="view path-view" hidden>
+      <div class="path-grid st-wrap">
+        <nav class="path-rail" aria-label="Sections">
+          <div class="st-label">Course <small id="pa-total"></small></div>
+          <ol class="sec-list" id="pa-sections"></ol>
+        </nav>
+        <div class="path-main" id="pa-main"></div>
+        <aside class="path-side">
+          <div class="st-glass st-panel continue-card">
+            <div class="st-label" id="pa-next-label">Up next</div>
+            <h2 class="next-title" id="pa-next-title"></h2>
+            <p class="st-muted small" id="pa-next-sub"></p>
+            <button class="st-btn primary block" id="pa-go"><svg viewBox="0 0 24 24" width="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="pa-go-label">Start</span> <kbd>↵</kbd></button>
+            <button class="st-btn glass block" id="pa-refresh" hidden>↻ <span id="pa-refresh-label"></span></button>
+          </div>
+          <div class="st-glass st-panel">
+            <div class="streak-row">
+              <div class="streak"><span class="st-outline" id="pa-streak">0</span><span><b>day streak</b><small id="pa-best"></small></span></div>
+              <div class="goal-ring" id="pa-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="bg"/><circle cx="18" cy="18" r="15.5" class="fg" id="pa-ring-fg"/></svg><b id="pa-xp">0</b></div>
+            </div>
+            <div class="goal-line"><span id="pa-goal-text"></span><span class="st-chips goal-chips" id="pa-goal"><button data-g="20">Easy</button><button data-g="30">Steady</button><button data-g="50">Serious</button><button data-g="80">Intense</button></span></div>
+            <div class="week" id="pa-week"></div>
+            <div class="st-tiles mini"><div><b id="pa-lessons">0</b><small>Lessons</small></div><div><b id="pa-words">0</b><small>Learned</small></div><div><b id="pa-xptotal">0</b><small>Total XP</small></div></div>
+          </div>
+          <div class="st-glass st-panel guide-card" id="pa-guide">
+            <h2>Guidebook <small id="pa-guide-unit"></small></h2>
+            <ul class="phrases" id="pa-phrases"></ul>
+            <button class="st-btn glass small" id="pa-guide-open">Open the guidebook</button>
+          </div>
+        </aside>
+      </div>
+      <div class="node-pop st-glass" id="pa-pop" hidden></div>
+    </section>
+
+    <!-- A lesson -->
+    <section id="view-lesson" class="view st-room lesson-view" hidden>
+      <i></i><i></i><i></i>
+      <div class="lesson-top st-wrap">
+        <button class="st-icon-btn quit" id="ls-quit" title="Back to the path (Esc)" aria-label="Back to the path">✕</button>
+        <div class="lesson-bar"><i id="ls-bar"></i></div>
+        <span class="lesson-count" id="ls-count"></span>
+      </div>
+      <div class="lesson-grid st-wrap">
+        <div class="lesson-main">
+          <div class="exer" id="ls-ex">
+            <div class="exer-head"><span class="st-pill" id="ls-kind"></span><span class="st-pill gold" id="ls-new" hidden>New</span><span class="st-muted small" id="ls-title"></span></div>
+            <p class="ex-prompt" id="ls-prompt"></p>
+            <p class="sentence ex-sentence" id="ls-sentence" lang="pap"></p>
+            <p class="sentence-en ex-en" id="ls-en"></p>
+            <p class="sentence ex-source" id="ls-from" lang="pap" hidden></p>
+            <div class="rule-card" id="ls-rule" hidden></div>
+            <div class="answer-line" id="ls-line" hidden></div>
+            <div class="bank" id="ls-bank" hidden></div>
+            <div class="choices" id="ls-choices" hidden></div>
+            <form class="ex-type" id="ls-form" hidden><input name="answer" autocomplete="off" spellcheck="false"></form>
+            <div class="hints" id="ls-hints"></div>
+          </div>
+          <div class="summary" id="ls-sum" hidden></div>
+        </div>
+        <aside class="lesson-side">
+          <div class="st-glass st-panel"><h2>Look it up <small>any word</small></h2>
+            <div id="ls-entry" class="entry compact"><p class="st-muted small">Tap a word in the sentence to see it in the dictionary. The marked one is yours to work out.</p></div>
+          </div>
+          <div class="st-glass st-panel"><h2>This lesson</h2>
+            <div class="st-tiles mini"><div><b id="ls-right">0</b><small>Right</small></div><div><b id="ls-miss">0</b><small>Coming back</small></div><div><b id="ls-hintn">0</b><small>Hints</small></div></div>
+            <p class="st-muted small" id="ls-src"></p>
+          </div>
+        </aside>
+      </div>
+      <footer class="check-bar" id="ls-foot">
+        <div class="st-wrap check-inner">
+          <div class="verdict" id="ls-verdict" hidden><b id="ls-mark">✓</b><span><strong id="ls-vtitle"></strong><span id="ls-vtext"></span></span></div>
+          <div class="foot-left" id="ls-left"><button class="st-btn glass" id="ls-hint">Hint <kbd>⌘H</kbd></button><button class="st-btn glass" id="ls-skip">Skip</button></div>
+          <div class="foot-right"><button class="st-btn glass" id="ls-claim" hidden>That's what I meant</button><button class="st-btn primary" id="ls-check" disabled>Check <kbd>↵</kbd></button></div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Guidebook -->
+    <div class="st-scrim" id="g-scrim" hidden></div>
+    <div class="st-sheet st-glass guide-sheet" id="g-sheet" hidden></div>
+
     <!-- Who is learning -->
     <section id="view-pick" class="view st-room pick" hidden>
       <i></i><i></i><i></i>
@@ -55,7 +141,8 @@
           <p class="st-hero-line" id="home-line"></p>
           <div class="st-actions">
             <button class="st-btn primary" id="start"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="start-label">Start session</span></button>
-            <button class="st-btn glass" data-go="progress">See progress</button>
+            <button class="st-btn glass" data-go="practice">Practise offline</button>
+            <button class="st-btn glass" data-go="dictionary">Dictionary</button>
           </div>
         </div>
       </section>
@@ -114,6 +201,86 @@
       </div>
     </section>
 
+    <!-- Practice: offline, no model -->
+    <section id="view-practice" class="view st-room practice" hidden>
+      <i></i><i></i><i></i>
+      <div class="practice-grid st-wrap">
+        <div class="st-glass task" id="task">
+          <div class="task-head">
+            <span class="st-pill" id="t-kind">Work it out</span>
+            <span class="st-muted small" id="t-meta"></span>
+            <div class="st-chips task-kinds" id="t-kinds">
+              <button aria-pressed="true" data-k="">Mixed</button><button data-k="spot">Find the word</button><button data-k="meaning">What does it mean</button><button data-k="gap">Fill the gap</button>
+            </div>
+          </div>
+          <p class="task-prompt" id="t-prompt"></p>
+          <p class="sentence" id="t-sentence" lang="pap"></p>
+          <p class="sentence-en" id="t-english"></p>
+          <p class="st-muted" id="t-clue"></p>
+          <div class="hints" id="t-hints"></div>
+          <div class="options" id="t-options"></div>
+          <form class="composer task-answer" id="t-form">
+            <input name="answer" autocomplete="off" spellcheck="false" placeholder="Your answer, and how you worked it out…">
+            <div class="composer-actions">
+              <button type="submit" class="st-btn primary small">Check <kbd>↵</kbd></button>
+            </div>
+          </form>
+          <div class="task-actions" id="t-actions"><button type="button" class="st-btn glass small" id="t-hint" title="A nudge (⌘H)">Hint <kbd>⌘H</kbd></button><button type="button" class="st-btn glass small" id="t-skip">Skip</button></div>
+          <div class="reveal" id="t-reveal" hidden>
+            <div class="st-verdict" id="t-verdict"><b>✓</b><span id="t-verdict-text"></span></div>
+            <div class="st-actions">
+              <button class="st-btn primary" id="t-next">Next <kbd>↵</kbd></button>
+              <button class="st-btn glass" id="t-claim" hidden>That's what I meant</button>
+              <button class="st-btn glass" id="t-save">Save word</button>
+            </div>
+          </div>
+          <p class="st-muted small source" id="t-source"></p>
+        </div>
+        <aside class="side">
+          <div class="st-glass st-panel">
+            <h2>This word <small id="t-new"></small></h2>
+            <div class="st-label">Hints</div>
+            <div class="rungs" id="t-rungs"></div>
+            <div id="t-entry" class="entry compact"><p class="st-muted small">Tap any word in the sentence to look it up. Looking up the other words is fine; the marked one is yours to work out.</p></div>
+          </div>
+          <div class="st-glass st-panel">
+            <h2>This run <small>no internet needed</small></h2>
+            <div class="st-tiles mini"><div><b id="o-done">0</b><small>Done</small></div><div><b id="o-right">–</b><small>Worked out</small></div><div><b id="o-hints">0</b><small>Hints</small></div></div>
+            <p class="st-muted small">Words you get here count the same as in the tutor, and come back on the same schedule.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Dictionary -->
+    <section id="view-dictionary" class="view st-wrap page" hidden>
+      <div class="page-head"><span class="st-label">Dictionary · works offline</span><h1 class="st-wide">Papiamentu, Curaçao spelling</h1>
+        <p class="lede" id="d-stats"></p></div>
+      <div class="dict-grid">
+        <div class="st-panel card">
+          <form id="d-form" class="d-search"><input name="q" id="d-q" placeholder="Search Papiamentu or English: kas, house, cas…" autocomplete="off" spellcheck="false"></form>
+          <div class="st-chips letters" id="d-letters"></div>
+          <div class="st-chips" id="d-modes"><button aria-pressed="true" data-m="az">A–Z</button><button data-m="common">Most used first</button><button data-m="saved">My words</button></div>
+          <ol class="d-results" id="d-results"></ol>
+          <button class="st-btn glass small" id="d-more" hidden>More</button>
+        </div>
+        <div class="st-panel card entry sticky" id="d-entry"><p class="st-muted">Pick a word to see what it means, how it's used in real sentences, and the Aruban spelling.</p></div>
+      </div>
+    </section>
+
+    <!-- Reader -->
+    <section id="view-reader" class="view st-wrap page" hidden>
+      <div class="page-head"><span class="st-label"><button class="linkish" id="r-back">← Read</button></span><h1 class="st-wide" id="r-title">Reader</h1>
+        <p class="lede">Tap a word to look it up. <span class="key known">known</span> <span class="key new">not learned yet</span> <span class="key none">not in the dictionary</span></p></div>
+      <div class="dict-grid">
+        <div class="st-panel card"><div class="reader-text" id="r-text" lang="pap"></div></div>
+        <div class="stack sticky">
+          <div class="st-panel card entry" id="r-entry"><p class="st-muted">Tap any word.</p></div>
+          <div class="st-panel card"><h2>New to you here <small id="r-count"></small></h2><div class="st-tags" id="r-new"></div></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Progress -->
     <section id="view-progress" class="view st-wrap page" hidden>
       <div class="page-head"><span class="st-label">Progress</span><h1 class="st-wide" id="p-title">Progress</h1></div>
@@ -152,8 +319,8 @@
 
     <!-- Material -->
     <section id="view-material" class="view st-wrap page" hidden>
-      <div class="page-head"><span class="st-label">Material</span><h1 class="st-wide">Real Papiamentu</h1>
-        <p class="lede">Songs, clips and stories the tutor can build scenes from. It only uses a song or clip when there's real material here, so it never invents one.</p></div>
+      <div class="page-head"><span class="st-label">Read</span><h1 class="st-wide">Real Papiamentu</h1>
+        <p class="lede">Songs, clips and stories. Open one in the reader to look up any word, offline. The tutor also builds scenes from them, and never invents a song or clip.</p></div>
       <div class="material-grid">
         <form class="st-panel card" id="new-content">
           <h2>Add material</h2>
@@ -161,7 +328,7 @@
           <div class="st-chips" id="kind-chips"><button type="button" aria-pressed="true" data-k="song">Song</button><button type="button" data-k="clip">Clip</button><button type="button" data-k="story">Story</button><button type="button" data-k="news">News</button></div>
           <label class="field"><span class="st-label">Link</span><input name="url" placeholder="YouTube, Spotify…"></label>
           <label class="field"><span class="st-label">Lyrics or transcript</span><textarea name="text" rows="9" required></textarea></label>
-          <button class="st-btn primary">Add</button>
+          <div class="st-actions"><button class="st-btn primary">Add</button><button type="button" class="st-btn glass" id="read-now">Just read it</button></div>
         </form>
         <div class="st-panel card">
           <h2>Library <small id="m-count"></small></h2>
@@ -196,5 +363,6 @@
 
   <div class="toasts" id="toasts"></div>
   <script src="/static/app.js"></script>
+  <script src="/static/path.js"></script>
 </body>
 </html>

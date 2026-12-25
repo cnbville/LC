@@ -13,8 +13,12 @@ from sqlalchemy import select
 
 from .adapters.llm import LLM, LLMError, make_llm
 from .config import Settings, settings as default_settings
-from .db import ContentItem, Episode, Learner, StudySession, Turn, make_session_factory
+from .db import ContentItem, Episode, Learner, LessonRun, StudySession, Turn, make_session_factory
+from .dictionary import load_dictionary
+from .engine.course import load_course
+from .engine.lesson import Path as CoursePath
 from .engine.loop import HINT_TOKEN, Tutor, TutorReply
+from .engine.offline import OfflinePractice
 from .engine.profile import Profile
 from .engine.strategy import StrategyLearner
 from .langpack import load_pack
@@ -35,6 +39,18 @@ class LearnerPatch(BaseModel):
     teaching_notes: str | None = None
     pinned_notes: str | None = None
     overrides: dict | None = None
+    daily_xp: int | None = Field(default=None, ge=10, le=200)
+
+
+class StartLesson(BaseModel):
+    node: str = Field(min_length=1, max_length=60)
+
+
+class LessonAnswer(BaseModel):
+    answer: str | None = Field(default=None, max_length=500)
+    token: str | None = Field(default=None, max_length=80)
+    option: str | None = Field(default=None, max_length=300)
+    order: list[str] | None = Field(default=None, max_length=40)
 
 
 class Say(BaseModel):
@@ -44,6 +60,22 @@ class Say(BaseModel):
 class EndSession(BaseModel):
     difficulty: str | None = Field(default=None, pattern="^(too_easy|about_right|too_hard)$")
     fun: bool | None = None
+
+
+class OfflineAnswer(BaseModel):
+    answer: str | None = Field(default=None, max_length=500)
+    token: str | None = Field(default=None, max_length=80)
+    option: str | None = Field(default=None, max_length=300)
+
+
+class ReadText(BaseModel):
+    text: str = Field(min_length=1, max_length=50_000)
+    learner_id: int | None = None
+
+
+class SavedWord(BaseModel):
+    word: str = Field(min_length=1, max_length=80)
+    note: str = Field(default="", max_length=300)
 
 
 class NewContent(BaseModel):
@@ -72,6 +104,10 @@ def reply_json(r: TutorReply) -> dict:
 def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     cfg = cfg or default_settings
     pack = load_pack(cfg.language_pack)
+    # Build the course path in the background so the first screen doesn't wait for it.
+    import threading
+
+    threading.Thread(target=lambda: load_course(cfg.language_pack), daemon=True).start()
     SessionLocal = make_session_factory(cfg.database_url)
     state = {"llm": llm}
 
@@ -112,9 +148,13 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
             log.exception("model call failed")
             raise HTTPException(502, f"The tutor model could not answer: {e}") from e
 
+    def dictionary():
+        return load_dictionary(cfg.language_pack)
+
     @app.get("/api/health")
     def health():
-        return {"ok": True, "provider": cfg.llm_provider, "live_model": cfg.live_model, "language": pack.name}
+        return {"ok": True, "provider": cfg.llm_provider, "live_model": cfg.live_model, "language": pack.name,
+                "offline": dictionary().stats()}
 
     @app.get("/api/learners")
     def list_learners(s=Depends(db)):
@@ -147,6 +187,8 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
             prefs["pinned_notes"] = body.pinned_notes
         if body.overrides is not None:
             prefs["overrides"] = body.overrides
+        if body.daily_xp is not None:
+            prefs["daily_xp"] = body.daily_xp
         lr.preferences = prefs
         s.commit()
         return {"ok": True}
@@ -206,7 +248,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         """The learner's unfinished session, with its conversation, so the app can pick up after a reload."""
         ss = s.scalars(
             select(StudySession)
-            .where(StudySession.learner_id == learner_id, StudySession.ended_at.is_(None))
+            .where(StudySession.learner_id == learner_id, StudySession.ended_at.is_(None), StudySession.mode != "offline")
             .order_by(StudySession.id.desc())
         ).first()
         if not ss:
@@ -263,6 +305,195 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         s.add(c)
         s.commit()
         return {"id": c.id}
+
+    # ------------------------------------------------------------------ offline: dictionary, reader, practice
+    @app.get("/api/dictionary")
+    def dict_stats():
+        return dictionary().stats()
+
+    @app.get("/api/dictionary/search")
+    def dict_search(q: str = Query(min_length=1, max_length=80)):
+        return dictionary().search(q)
+
+    @app.get("/api/dictionary/browse")
+    def dict_browse(letter: str = "", sort: str = "az", offset: int = 0, all: bool = False):
+        return dictionary().browse(letter=letter[:2], only_translated=not all, offset=max(0, offset), limit=100, sort=sort)
+
+    @app.get("/api/dictionary/word/{word}")
+    def dict_word(word: str):
+        out = dictionary().lookup(word)
+        if not out:
+            raise HTTPException(404, "not in the dictionary")
+        return out
+
+    def known_forms(s, learner_id: int | None) -> set[str]:
+        if not learner_id:
+            return set()
+        lr = s.get(Learner, learner_id)
+        if not lr:
+            return set()
+        out = set()
+        for li in Profile(s, cfg).usable(lr):
+            it = pack.items.get(li.item_id)
+            if it and it.kind == "word":
+                out.update(p.strip().lower() for p in it.form.split("/"))
+        return out
+
+    @app.post("/api/read")
+    def read(body: ReadText, s=Depends(db)):
+        lang = "en"
+        if body.learner_id and (lr := s.get(Learner, body.learner_id)):
+            lang = lr.support_language
+        return {"tokens": dictionary().read(body.text, known_forms(s, body.learner_id), lang)}
+
+    @app.get("/api/learners/{learner_id}/words")
+    def saved_words(learner_id: int, s=Depends(db)):
+        lr = learner_or_404(s, learner_id)
+        d = dictionary()
+        out = []
+        for w in (lr.preferences or {}).get("saved_words", []):
+            e = d.lookup(w["word"])
+            out.append({**w, "brief": "; ".join((e or {}).get("en", [])[:3])})
+        return out
+
+    @app.post("/api/learners/{learner_id}/words")
+    def save_word(learner_id: int, body: SavedWord, s=Depends(db)):
+        lr = learner_or_404(s, learner_id)
+        prefs = dict(lr.preferences or {})
+        words = [w for w in prefs.get("saved_words", []) if w["word"].lower() != body.word.lower()]
+        prefs["saved_words"] = [{"word": body.word, "note": body.note}] + words
+        lr.preferences = prefs
+        s.commit()
+        return {"ok": True, "count": len(prefs["saved_words"])}
+
+    @app.delete("/api/learners/{learner_id}/words/{word}")
+    def unsave_word(learner_id: int, word: str, s=Depends(db)):
+        lr = learner_or_404(s, learner_id)
+        prefs = dict(lr.preferences or {})
+        prefs["saved_words"] = [w for w in prefs.get("saved_words", []) if w["word"].lower() != word.lower()]
+        lr.preferences = prefs
+        s.commit()
+        return {"ok": True}
+
+    def practice(s) -> OfflinePractice:
+        return OfflinePractice(s, pack, dictionary(), cfg)
+
+    def offline_episode(s, task_id: int) -> tuple[Learner, Episode]:
+        ep = s.get(Episode, task_id)
+        if not ep or ep.kind != "offline":
+            raise HTTPException(404, "no such task")
+        return s.get(Learner, ep.learner_id), ep
+
+    @app.post("/api/learners/{learner_id}/practice")
+    def practice_next(learner_id: int, kind: str | None = Query(default=None, pattern="^(spot|meaning|gap)$"), s=Depends(db)):
+        lr = learner_or_404(s, learner_id)
+        out = practice(s).next_task(lr, kind)
+        s.commit()
+        return out
+
+    @app.post("/api/practice/{task_id}/answer")
+    def practice_answer(task_id: int, body: OfflineAnswer, s=Depends(db)):
+        lr, ep = offline_episode(s, task_id)
+        out = practice(s).answer(lr, ep, answer=body.answer, token=body.token, option=body.option)
+        s.commit()
+        return out
+
+    @app.post("/api/practice/{task_id}/hint")
+    def practice_hint(task_id: int, s=Depends(db)):
+        lr, ep = offline_episode(s, task_id)
+        out = practice(s).hint(lr, ep)
+        s.commit()
+        return out
+
+    @app.post("/api/practice/{task_id}/claim")
+    def practice_claim(task_id: int, s=Depends(db)):
+        lr, ep = offline_episode(s, task_id)
+        out = practice(s).claim(lr, ep)
+        s.commit()
+        return out
+
+    # ------------------------------------------------------------------ the course path
+    def course_path(s) -> CoursePath:
+        return CoursePath(s, pack, dictionary(), load_course(cfg.language_pack), cfg, pack_name=cfg.language_pack)
+
+    def run_or_404(s, run_id: int) -> tuple[Learner, LessonRun]:
+        run = s.get(LessonRun, run_id)
+        if not run:
+            raise HTTPException(404, "no such lesson")
+        return s.get(Learner, run.learner_id), run
+
+    @app.get("/api/learners/{learner_id}/path")
+    def path_status(learner_id: int, s=Depends(db)):
+        lr = learner_or_404(s, learner_id)
+        out = course_path(s).status(lr)
+        open_run = s.scalars(select(LessonRun).where(LessonRun.learner_id == lr.id, LessonRun.finished_at.is_(None))
+                             .order_by(LessonRun.id.desc())).first()
+        out["open_run"] = open_run.id if open_run and open_run.pos > 0 else None
+        s.commit()
+        return out
+
+    @app.post("/api/learners/{learner_id}/lessons")
+    def lesson_start(learner_id: int, body: StartLesson, s=Depends(db)):
+        lr = learner_or_404(s, learner_id)
+        p = course_path(s)
+        if body.node != "refresh" and not body.node.startswith("jump:") and body.node not in p.course.nodes:
+            raise HTTPException(404, "no such lesson")
+        if body.node.startswith("jump:") and body.node[5:] not in p.course.units:
+            raise HTTPException(404, "no such unit")
+        run = p.start(lr, body.node)
+        out = p.exercise(lr, run)
+        s.commit()
+        return out
+
+    @app.get("/api/lessons/{run_id}")
+    def lesson_get(run_id: int, s=Depends(db)):
+        lr, run = run_or_404(s, run_id)
+        out = course_path(s).exercise(lr, run)
+        s.commit()
+        return out
+
+    @app.post("/api/lessons/{run_id}/answer")
+    def lesson_answer(run_id: int, body: LessonAnswer, s=Depends(db)):
+        lr, run = run_or_404(s, run_id)
+        out = course_path(s).answer(lr, run, answer=body.answer, token=body.token, option=body.option, order=body.order)
+        s.commit()
+        return out
+
+    @app.post("/api/lessons/{run_id}/hint")
+    def lesson_hint(run_id: int, s=Depends(db)):
+        lr, run = run_or_404(s, run_id)
+        out = course_path(s).hint(lr, run)
+        s.commit()
+        return out
+
+    @app.post("/api/lessons/{run_id}/next")
+    def lesson_next(run_id: int, s=Depends(db)):
+        lr, run = run_or_404(s, run_id)
+        out = course_path(s).advance(lr, run)
+        s.commit()
+        return out
+
+    @app.post("/api/lessons/{run_id}/claim")
+    def lesson_claim(run_id: int, s=Depends(db)):
+        lr, run = run_or_404(s, run_id)
+        out = course_path(s).claim(lr, run)
+        s.commit()
+        return out
+
+    @app.get("/api/learners/{learner_id}/units/{unit_id}")
+    def unit_guide(learner_id: int, unit_id: str, s=Depends(db)):
+        lr = learner_or_404(s, learner_id)
+        p = course_path(s)
+        if unit_id not in p.course.units:
+            raise HTTPException(404, "no such unit")
+        return p.guide(lr, unit_id)
+
+    @app.get("/api/content/{content_id}")
+    def get_content(content_id: int, s=Depends(db)):
+        c = s.get(ContentItem, content_id)
+        if not c:
+            raise HTTPException(404, "no such material")
+        return {"id": c.id, "title": c.title, "kind": c.kind, "url": c.url, "text": c.text, "tags": c.tags}
 
     if WEB.exists():
         app.mount("/static", StaticFiles(directory=WEB), name="static")
