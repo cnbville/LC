@@ -1,0 +1,1450 @@
+// The story, one scene per unit. The format is described in polyglot/engine/story.py.
+// Written by Claude on 25 December 2026, for this course. Every word is checked against the official spelling
+// list, and a scene uses what the course has taught by that unit, plus a few words to work out or to tap.
+
+% Un aña na Otrobanda | A year in Otrobanda
+
+// Who speaks. A name in brackets is a word for what someone is, not a name.
+& Tante Mira = You rent a room in her house. Everyone calls her Tante, her niece included.
+& Djuna = Her niece, sixteen. Headphones round her neck, and a secret on Mondays.
+& Shon Rudy = Runs the snack bar by the ferry. Asks what time it is all day long.
+& Mener Eduard = Drives a taxi. Every road reminds him of a story.
+& Boi = Tante Mira's son, with a small child of his own.
+& Nelis = An old friend of Elio's, with a white house by the sea and a fat cat.
+& Elio = The laughing young man from the photo, forty years later.
+& Laman = The dog. He belongs to nobody, or to the whole street.
+& Chichi = A fisherman who sang badly.
+& (Bisiña) = The neighbour in the red house. She sees everything.
+& (E muhé bieu) = An old woman who remembers a lot.
+& (Mucha) = A child.
+& (Muhé) = A woman.
+& (E bieu) = An old man.
+& (Hòmber) = A man.
+& (Dòkter) = The doctor.
+& (Bos) = A voice.
+& (Trahadó) = The oldest of the six men in helmets.
+& (Piskadó) = A fisherman.
+& (Señor) = The man in the light suit, from the company.
+& (Señora) = A lady behind a desk.
+& (Minister) = The minister.
+
+# s1u1 | Otrobanda | The blue door
+@ You have a room for a year in Otrobanda, the old side of Willemstad, in the house of a woman everyone calls Tante Mira. It is early. You put your bag down and knock on a blue door.
+Tante Mira: Bon dia! | Good morning!
+> Bon dia! | Good morning!
+x Nò! | No! | She only said hello. Greet her back.
+x Danki! | Thanks! | That's for when someone gives you something.
+Tante Mira: Kon ta bai? | How's it going?
+~ Kon ta bai? = How are you? / Who are you? / Where is it?
+> Mi ta bon, danki. | I'm fine, thanks.
+x Bon dia! | Good morning! | You've already said that. She asked how you are.
+x Bo ta bon. | You're fine. | That's about her. She asked about you: mi, not bo.
+Tante Mira: Mi ta Mira. Tante Mira! | I'm Mira. Tante Mira!
+@ She looks at you and waits.
+Tante Mira: Bo nòmber? | Your name?
+? What does she want to know? = What you're called / How you slept / Where your bag is
+! Tell her who you are. Use mi ta and your name. | mi | Mi ta Robin. | I'm Robin.
+Tante Mira: Bon, bon! | Good, good!
+@ She has your bag before you can stop her, and goes in ahead of you.
+
+# s1u2 | E kas | Inside
+@ Inside it is cool and dark, and it smells of coffee.
+Tante Mira: Bon bini! | Welcome!
+~ Bon bini! = Welcome! / Goodbye! / Good night!
+Tante Mira: E kas ta bon. E kòfi ta dushi! | The house is good. The coffee is delicious!
+? What does she say about the coffee? = That it's delicious / That it's cold / That there isn't any
+@ A girl with headphones round her neck comes down the stairs.
+Djuna: Bon dia! Mi nòmber ta Djuna. | Good morning! My name is Djuna.
+! Tell Djuna your name, the way she told you hers. | nòmber | Mi nòmber ta Robin. | My name is Robin.
+@ On the wall behind her hangs an old photo: a young man, laughing, in front of a boat.
++ Ask Djuna if he is her dad. (Is he your dad?) | E ta bo tata?
+Djuna: Nò! E ta Elio. | No! He's Elio.
+@ Tante Mira turns the photo to the wall, quickly, and puts a cup in your hands.
+Tante Mira: Bebe, dushi, bebe! Kome! | Drink, dear, drink! Eat!
+? What does she want you to do? = Eat and drink / Look at the photo / Go to bed
+> Danki, Tante Mira. | Thank you, Tante Mira.
+x Mi ta kòfi. | I am coffee. | ta is "am": you'd be saying that you are coffee.
+x Nan ta dushi. | They are lovely. | nan is "they". Who would you be talking about?
+
+# s1u3 | Shon Rudy | The snack bar
+@ Tante Mira sends you out for bread. By the ferry stands a snack bar with a hand-painted sign: SHON RUDY. The queue goes round the corner.
+Shon Rudy: Bon dia, bon dia! Hopi hende awe! | Good morning, good morning! Lots of people today!
+? What is he saying? = It's busy today / It's closed today / The coffee is finished today
+Shon Rudy: Bo ke un kòfi? | Do you want a coffee?
+> Sí, mi ke un kòfi. | Yes, I want a coffee.
+x Sí, mi ta un kòfi. | Yes, I am a coffee. | ke is "want". With ta you are the coffee.
+x Sí, bo ke un kòfi. | Yes, you want a coffee. | That's what he wants, not you.
++ You came for bread. Say: "I want bread." | Mi ke pan.
+@ He is alone behind the counter. A cup falls, someone shouts for water, the milk boils over.
+Shon Rudy: Awa! Pan! Kòfi! Mi mester traha, traha, traha! | Water! Bread! Coffee! I have to work, work, work!
+~ mester = have to, must / would like to / used to
+? How is Shon Rudy doing? = He has too much to do / He is bored / He is going home
+Shon Rudy: Ayó, amigu! | Bye, friend!
+> Ayó! Masha danki! | Bye! Thank you very much!
+x Bon bini! | Welcome! | That's for someone who comes in. You're on your way out.
+x Mi ke traha. | I want to work. | Careful, he might say yes. He is saying goodbye.
+
+# s1u4 | E laman | The sea
+@ Late in the afternoon Djuna takes you down to the water. The sun is low.
+Djuna: E laman ta grandi! | The sea is big!
+@ A man leans against an old taxi. He lifts his hat.
+Mener Eduard: Bon tardi! Mi ta Mener Eduard. | Good afternoon! I'm Mener Eduard.
+> Bon tardi, Mener Eduard. | Good afternoon, Mener Eduard.
+x Bon nochi, Mener Eduard. | Good night, Mener Eduard. | The sun is still up.
+x Bon dia, Mener Eduard. | Good morning, Mener Eduard. | It's late in the afternoon.
+@ You sit down on the wall. Something small and brown comes running from the left, very fast.
+Djuna: Nò, nò! E kachó ta kome bo pan! | No, no! The dog is eating your bread!
+? What is going on? = A dog is eating your bread / A dog is sleeping by the sea / Djuna is giving the dog water
+~ kachó = dog / bird / boat
+Mener Eduard: Un kachó chikí ta kome un pan grandi! | A small dog is eating a big loaf!
++ Say it to the dog: "You're a big dog!" | Bo ta un kachó grandi! | Abo ta un kachó grandi!
+@ Mener Eduard laughs until he has to hold on to his taxi. Then he gives you half of his own bread.
+> Masha danki! | Thank you very much!
+x Di nada! | You're welcome! | That's his line. You say thank you first.
+x Por fabor! | Please! | He's already giving it to you.
+Mener Eduard: Di nada, amigu. Bon nochi! | You're welcome, friend. Good night!
+@ The sun is gone. The dog follows you all the way home.
+
+# s2u1 | Ayera | The dog under the table
+@ Breakfast. The dog is lying under the table. Tante Mira has seen him. She stirs her coffee for a long time.
+Tante Mira: Mi tin un kachó na kas. | I have a dog in the house.
+Tante Mira: Mi no tin kachó! | I don't have a dog!
+? What is her problem? = There's a dog in her house, and it isn't hers / Her dog is ill / Her dog has run away
+Tante Mira: E kachó a bini ku bo? | Did the dog come with you?
+> Sí, e kachó a bini ku mi. | Yes, the dog came with me.
+x Sí, lo e kachó bini ku mi. | Yes, the dog will come with me. | He's already here: a is past, lo is still to come.
+x Nò, mi a kome e kachó. | No, I ate the dog. | She's looking at him. He's fine.
+Tante Mira: Mi no ke kachó na kas! | I don't want a dog in the house!
+@ The dog puts his head on her foot and sighs. It stays quiet for a while.
+Tante Mira: E ke awa? | Does he want water?
+? What has happened to her "no"? = She is already looking after him / She is putting him out / She is calling Djuna
++ Tell her about yesterday: "Yesterday I ate with Mener Eduard." | Ayera mi a kome ku Mener Eduard. | Mi a kome ku Mener Eduard ayera.
+Tante Mira: Mener Eduard! E ta papia, papia, papia! | Mener Eduard! He talks and talks and talks!
+~ papia = to talk / to drive / to sleep
+Tante Mira: Shon Rudy ke papia ku bo. Lo bo bai awe? | Shon Rudy wants to talk to you. Will you go today?
+! When will you go? Use lo, and awe or mañan. | lo | Lo mi bai mañan. | I'll go tomorrow.
+Tante Mira: Bon. I awor... e kachó mester un nòmber. | Good. And now... the dog needs a name.
+
+# s2u2 | Esaki i esei | This and that
+@ Shon Rudy has a plan. You help him in the mornings, and you eat for nothing. He shows you round the snack bar in one minute.
+Shon Rudy: Wak! Esaki ta e kòfi. Esei ta e awa. | Look! This is the coffee. That's the water.
+? He points at something close by, then at something further off. Which is which? = The coffee is close, the water is further off / The water is close, the coffee is further off / Both are close
+Shon Rudy: E piská ta di awe. E pan ta di ayera. | The fish is from today. The bread is from yesterday.
+~ di awe = from today / for tomorrow / every day
+? What would you rather eat? = The fish: it's fresh / The bread: it's fresh / Neither: it's all old
+Shon Rudy: I unda e serbes ta? | And where's the beer?
+@ A man at the counter hides something behind his back.
+> E hende ta bebe e serbes! | That person is drinking the beer!
+x E serbes ta bebe e hende! | The beer is drinking that person! | Who does what comes first: e hende, then ta bebe.
+x Mi a bebe e serbes. | I drank the beer. | It wasn't you!
+@ Above the coffee machine hangs a photo. It is the same young man, with the same boat.
++ Ask who this is. ("Who is this?") | Ken ta esaki? | Ken esaki ta?
+Shon Rudy: Esei? Esei ta Elio. | That? That's Elio.
++ Ask where he is. ("Where is he?") | Unda e ta?
+@ For the first time Shon Rudy stops moving.
+Shon Rudy: El a bai ku e laman. Bon! Traha, traha! | He went with the sea. Right! Work, work!
+? What do you know about Elio now? = He left by sea, and Shon Rudy doesn't want to talk about it / He works in the snack bar / He is coming for coffee tomorrow
+
+# s2u3 | Ocho hende | Eight people
+@ Sunday. Tante Mira is cooking, and the kitchen is as hot as an oven.
+Tante Mira: Famia ta bini kome awe. Ocho hende! | Family is coming to eat today. Eight people!
+? Why is she cooking so much? = Eight people are coming / It's for the snack bar / She is eating alone
+Tante Mira: Mi tin aros, mi tin karni. Mi mester galiña. | I have rice, I have meat. I need chicken.
+> Mi ta bai. Kuater galiña? | I'm going. Four chickens?
+x Mi ta ocho hende. | I am eight people. | You're only one.
+x Mi no ke kome awe. | I don't want to eat today. | Say that and you'll never hear the end of it.
+Tante Mira: Dos ta bon. Galiña grandi! | Two is good. Big chickens!
+@ She counts coins into your hand.
+Tante Mira: Dies, binti, trinta... Esaki ta e sèn. | Ten, twenty, thirty... This is the money.
+~ sèn = money / rice / a list
+@ When you come back, there is a small boy in the kitchen with a chicken leg in his hand.
+Tante Mira: E mucha a kome kaba! | That kid has eaten already!
+? What does she say about the boy? = He's been eating before the others / He doesn't like chicken / He's the cook
++ Warn everybody: "The food is hot!" | E kuminda ta kayente!
+Djuna: I e serbes ta friu! | And the beer is cold!
+? kayente and friu: = are opposites, hot and cold / both mean "ready" / both mean "good"
+
+# s2u4 | E ruman | The brother
+@ The table is full. Everyone talks at once.
+Tante Mira: Esaki ta mi yu, Boi. E mucha ta di Boi. | This is my son, Boi. The kid is Boi's.
+? Who is the boy with the chicken leg? = Boi's child / Tante Mira's brother / Djuna's friend
+Boi: Bon bini! Kome, kome. Bo ke webu? Fruta? Lechi? | Welcome! Eat, eat. Do you want egg? Fruit? Milk?
+! Tell Boi what you want. | ke | Mi ke fruta, por fabor. | I'd like fruit, please.
+@ An old woman at the end of the table looks at you, and then at the wall, where the photo hangs the wrong way round.
+E muhé bieu: Mira, unda bo ruman ta? | Mira, where's your brother?
+@ It goes quiet. Even the boy stops eating.
+~ ruman = brother or sister / dog / photo
+Tante Mira: Mi no tin ruman. | I don't have a brother.
+? Is that true, do you think? = No: the man in the photo must be her brother / Yes: she has only sons / Yes: Boi is her brother
+Djuna: Un, dos, tres... Ken ke kòfi? | One, two, three... Who wants coffee?
+? Why does Djuna ask that now? = To change the subject / Because the coffee is cold / Because the old woman asked for it
+@ In the kitchen you find Djuna by the coffee.
++ Ask her quietly: "Is Elio her brother?" | Elio ta su ruman?
+Djuna: Sí. Un hòmber bunita, no? Mi no a mir'é nunka. | Yes. A handsome man, isn't he? I've never seen him.
+> Te aworó, Djuna. | See you later, Djuna.
+x Te otro biaha, Djuna. | Till another time, Djuna. | You live in the same house: you'll see her in an hour.
+x Bon bini, Djuna. | Welcome, Djuna. | You're leaving the kitchen, and she lives here.
+
+# s3u1 | Unda bo ta biba? | Lost
+@ You wanted to walk home a new way. Now every street looks the same, and all the houses are yellow, green and pink.
+Mucha: Bon tardi! Ki bo nòmber ta? | Good afternoon! What's your name?
+! Tell the boy your name. | nòmber, mi ta | Mi nòmber ta Robin. | My name is Robin.
+Mucha: I unda bo ta biba? | And where do you live?
+~ biba = to live / to walk / to work
+> Mi ta biba serka Tante Mira. | I live with Tante Mira.
+x Mi ta biba den laman. | I live in the sea. | Then you'd be very wet.
+x Tante Mira ta biba serka mi. | Tante Mira lives with me. | It's her house! She'd have something to say about that.
+Mucha: Tante Mira? Esei ta leu! | Tante Mira? That's far!
+? Is it a short walk? = No, it's a long way / Yes, it's just round the corner / He doesn't know
++ Ask if you can walk. (Can I walk?) | Mi por kana? | Por kana?
+Mucha: Bo por kana, bo por kore... òf bo por yama un outo. | You can walk, you can run... or you can call a car.
+@ A horn sounds. You know that taxi.
+Mener Eduard: Amigu! Bin den outo. Awor nos ta bai kas. | Friend! Get in the car. Now we're going home.
+? What is Mener Eduard offering? = A lift home / A drive to the beach / His car, for sale
+@ On the way he tells you about every house you pass. It takes an hour. It would have been a ten-minute walk.
+Mener Eduard: Bo ta serka kas awor. | You're near home now.
++ Tell him it wasn't far: "It isn't far!" | E no ta leu! | No ta leu!
+
+# s3u2 | Punda | Across the bridge
+@ Your first free morning. The ferry takes you over to Punda, where the market is.
+Muhé: Kumpra, kumpra! Mango, papaya, tur kos fresku! | Buy, buy! Mango, papaya, everything fresh!
+? Where are you? = At a market stall / At school / On a bus
+> Mi ke kumpra fruta, por fabor. | I want to buy fruit, please.
+x Mi ke bende fruta, por fabor. | I want to sell fruit, please. | bende is what she does. You're buying.
+x Mi ta riba e fruta. | I'm on top of the fruit. | riba is "on". Get down!
+Muhé: Dos florin. Duna mi dos florin. | Two guilders. Give me two guilders.
+~ duna = to give / to take / to sell
+@ At the next stall an old man sells old things: cups, clocks, a radio, a box of photos.
+E bieu: Tur kos ta bini for di kas bieu. | Everything comes from old houses.
+? Where does he get his things? = From old houses / From the bus / From a factory
+@ In the box you see a small picture of a boat. You turn it over. On the back someone has written one word: Speransa.
++ Tell him: "I want to buy this." | Mi ke kumpra esaki.
+E bieu: Esei? Esei ta di un piskadó. Sinku florin. | That? That's from a fisherman. Five guilders.
+@ Then you hear the church clock.
+E bieu: Mèrdia! E bùs ta bai awor! | Twelve o'clock! The bus is leaving now!
+? What should you do? = Hurry / Have lunch with him / Come back in the evening
+! Say goodbye to him. | ayó, danki, te | Ayó! Te otro biaha! | Bye! Till another time!
+
+# s3u3 | Ki ora? | What time is it?
+@ Shon Rudy doesn't wear a watch. He asks you instead. All day long.
+Shon Rudy: Ki ora ta? | What time is it?
+@ The clock says seven.
++ Tell him: "It's seven o'clock." | Ta shet'or. | Ta shete or.
+Shon Rudy: Shet'or di mainta! Unda e pan ta? Ken tin e pan? | Seven in the morning! Where's the bread? Who's got the bread?
+? What is he looking for? = The bread / The time / A person called Ken
+~ Ken = Who / Where / When
+@ At last the bread comes. Then the whole street comes.
+Shon Rudy: Hasi mi un fabor. Hiba e kuminda na e hòmber den kaya grandi. | Do me a favour. Take this food to the man in the high street.
+? What does he want from you? = To bring someone food / To buy food / To go home
+> Unda e ta biba? | Where does he live?
+x Ken ta bo? | Who are you? | You know Shon Rudy by now.
+x Ki ora mi a bini? | What time did I come? | You need a place, not a time.
+Shon Rudy: Serka e tienda. E no por kana bon. E ta haña kuminda di mi, tur siman. | Near the shop. He can't walk well. He gets food from me, every week.
+? What have you learned about Shon Rudy? = He gives an old man food every week / He owns a shop / He can't walk well
+@ The old man opens the door and looks at you for a long time.
+E bieu: Trabou nobo? | New job?
+! Tell him you work with Shon Rudy. | traha, trabou | Mi ta traha serka Shon Rudy. | I work for Shon Rudy.
+E bieu: Bisa Rudy danki. Atardi mi ta tuma mi kòfi, i mi ta pensa riba dje. | Tell Rudy thanks. In the afternoon I have my coffee, and I think of him.
+
+# s3u4 | Pakiko? | Djuna's secret
+@ Ten in the morning. Djuna is sitting on the quay. It isn't Sunday, and it isn't a holiday.
++ Ask her: "Why aren't you at school?" | Pakiko bo no ta na skol?
+Djuna: Mi tin hamber. | I'm hungry.
+? Is that an answer? = No, she doesn't want to say why / Yes, there's no food at school / Yes, school has finished
+@ You give her half of your bread. You wait.
+Djuna: Bo por warda un sekreto? No bisa Tante Mira! | Can you keep a secret? Don't tell Tante Mira!
+~ No bisa Tante Mira! = Don't tell Tante Mira! / Go and tell Tante Mira! / Tante Mira told me!
+Djuna: Tin un grupo di baile na stat. Mi ke baila ku nan. | There's a dance group in town. I want to dance with them.
+? What is her secret? = She wants to dance with a group in town / She is moving to another town / She has a new job
+> Kon bo ta bai? Ku bùs? | How do you get there? By bus?
+x Pakiko bo ta bùs? | Why are you a bus? | She may move fast, but she's no bus.
+x Mi ta bisa Tante Mira awor. | I'm telling Tante Mira now. | She has just asked you not to.
+Djuna: Sí. Tur djaluna. Un luna kaba! | Yes. Every Monday. For a month already!
+? Since when? = For a month / For a year / Since this morning
+! Say something nice, or ask her something. Use sa, por or kon. | sa, por, kon | Bo sa baila bon? | Can you dance well?
+Djuna: Bo no konosé mi! Un aña mas i mi ta na televishon. | You don't know me! One more year and I'm on television.
+@ She gets up and walks away along the edge of the quay, as if it were a stage.
+
+# s3u5 | Mi gusta aki | I like it here
+@ The end of your first month. The three of you are sitting on the sea wall: you, Djuna and the dog. He still has no name.
+Djuna: Mi tin set. Ban bebe algu. | I'm thirsty. Let's drink something.
+~ Mi tin set. = I'm thirsty. / I'm tired. / I'm seven.
+> Ban! Mi tambe tin set. | Let's go! I'm thirsty too.
+x Ban! Mi tambe ta set. | Let's go! I'm thirst too. | You have thirst: tin, not ta.
+x Nò, mi no gusta awa. | No, I don't like water. | In this heat? Everyone likes water.
+@ When you come back, Mener Eduard has taken your place on the wall.
+Mener Eduard: Sinta, sinta. Skucha. Bo ta tende esei? | Sit down, sit down. Listen. Do you hear that?
+? What does he want you to do? = Sit down and listen / Stand up and look / Go home
+@ Somewhere a radio is playing. Someone is laughing. The sea does what the sea does.
+Mener Eduard: Asina Otrobanda ta papia. | That's how Otrobanda talks.
+Djuna: Bo gusta biba aki? | Do you like living here?
+! Tell her what you like here. | gusta, stima | Mi gusta e laman i e hendenan. | I like the sea and the people.
+Djuna: I bo ta stima e kachó! | And you love the dog!
+? Which is stronger, gusta or stima? = stima: it's love / gusta: it's love / They mean the same
+@ The dog lifts his head at the sound of the waves, and looks at the horizon.
+Mener Eduard: E tambe ta stima e laman. Yam'é Laman. | He loves the sea too. Call him Laman.
++ Call the dog: "Laman, come here!" | Laman, bini aki! | Bini aki, Laman!
+@ And the dog, who never listens to anyone, comes.
+
+# s4u1 | E porta será | The locked door
+@ Saturday. In this house Saturday means one thing.
+Tante Mira: Awe nos ta limpia e kas! | Today we clean the house!
+? What is happening today? = The house is being cleaned / They are moving / There is a party
+Tante Mira: Djuna, bo ta laba e bentananan. Mi ta limpia e baño. | Djuna, you wash the windows. I'll clean the bathroom.
+> I ami? Kiko mi ta hasi? | And me? What do I do?
+x I Djuna? Kiko e ta hasi? | And Djuna? What is she doing? | She has just told you: Djuna does the windows.
+x Mi ta limpia Djuna. | I'm cleaning Djuna. | She'd be faster than you.
+Tante Mira: Bo ta limpia e portanan. Tur e portanan, semper ku awa kayente. | You clean the doors. All the doors, always with hot water.
+~ portanan = doors / windows / plates
+@ Upstairs, at the end of the corridor, is a door you have never seen open. The others are blue. This one is grey.
++ Ask Tante Mira if you should clean this door too. (Do I clean this door too?) | Mi ta limpia e porta aki tambe? | Mi ta limpia e porta aki tambe?
+Tante Mira: Nò! Esei nò. Nunka. | No! Not that one. Never.
+? Which door must you leave alone? = The grey one at the end / The bathroom door / The front door
+@ She goes down to the kitchen and starts to cook, very loudly.
+Djuna: Kada siman e ta hasi meskos. E no ta habri e porta nunka. | Every week she does the same. She never opens the door.
++ Ask Djuna who lived in there: "Who lived there?" | Ken a biba einan? | Ken a biba aya?
+Djuna: Bo sa ken. | You know who.
+
+# s4u2 | E buki | The name in the book
+@ Djuna has to write a page about her family for school. She has been sitting at the table for an hour.
+Djuna: Mi no gusta skirbi! Yuda mi ku esaki. | I don't like writing! Help me with this.
+? What does she have to do? = Write something for school / Read a book aloud / Set the table
+> Kiko bo mester skirbi? | What do you have to write?
+x Unda bo mester skol? | Where do you have to school? | mester needs a verb after it, and you know where her school is.
+x Ken a skirbi bo? | Who wrote to you? | Nobody did. She's the one who has to write.
+Djuna: "Mi famia." Mi tin un mama, un tata, un tanta... i un buki bieu. Wak! | "My family." I have a mum, a dad, an aunt... and an old book. Look!
+@ She takes a book from under her chair. She found it behind the stove. She opens it at the first page.
+Djuna: Lesa. | Read.
+@ There is something written there, in blue ink:
+* "Pa Mira, di bo ruman Elio. Te otro biaha." | "For Mira, from your brother Elio. Till another time."
+~ di bo ruman Elio = from your brother Elio / to your brother Elio / with your brother Elio
+? How did Elio end his message? = With "till another time" / With "goodbye for ever" / With his address
+Djuna: Anto e tin un ruman! Pakiko e ta gaña? | So she does have a brother! Why is she lying?
+! What do you think? Start with kisas (maybe) or pasobra (because). | kisas, pasobra | Kisas e ta tristu. | Maybe she's sad.
+Djuna: Kisas. Òf kisas e ta rabiá. | Maybe. Or maybe she's angry.
++ Tell Djuna: "Ask your aunt." | Puntra bo tanta. | Puntra bo tanta!
+Djuna: Abo puntr'é. E ta stima bo mas ku mi. | You ask her. She loves you more than me.
+@ On the stairs a step creaks. When you turn round, there is nobody there. Only the smell of coffee.
+
+# s4u3 | Yuda! | The phone call
+@ Tante Mira is sitting on the kitchen floor. She is holding her head.
+Tante Mira: Mi kabes... Mi tin doló di kabes. | My head... I have a headache.
+? What is wrong? = Her head hurts / She is hungry / She has lost something
+@ You grab the phone. A man answers. He talks like a machine gun.
+Hòmber: Bondiahospitalkonmiporyudabo? | Goodmorninghospitalhowcanihelpyou?
+> Pokopoko, por fabor! Mi no ta komprondé. | Slowly, please! I don't understand.
+x Lihé, por fabor! Mi ta komprondé. | Fast, please! I understand. | Any faster and nobody would understand him.
+x Mi ta kontentu, danki. | I'm happy, thank you. | This is not the moment.
+Hòmber: Despensa. Bon dia. Kon mi por yuda bo? | Sorry. Good morning. How can I help you?
+~ Kon mi por yuda bo? = How can I help you? / When can you come? / Who is calling?
++ Say what is wrong. Tante Mira said "Mi tin doló di kabes". You're talking about her. | E tin doló di kabes.
+Hòmber: E por papia? E por habri su wowonan? | Can she talk? Can she open her eyes?
+@ You look at Tante Mira.
+Tante Mira: Mi por papia, sí! Sera e telefòn! | I can talk, yes! Put the phone down!
+? How is she doing? = Better than you feared / Worse / She has fallen asleep
+> E por papia, sí. | She can talk, yes.
+x E no por habri e porta. | She can't open the door. | He asked about her eyes.
+x Mi no sa ken e ta. | I don't know who she is. | Of course you do!
+Hòmber: Bon. Duna su awa i lag'é drumi. Lo nos yama bo mañan. | Good. Give her water and let her sleep. We'll call you tomorrow.
+? What should you do now? = Give her water and let her sleep / Bring her to the hospital / Make her some food
+@ You help her to her bed. She holds on to your hand for a moment.
+Tante Mira: Bo a yuda mi bon. Danki, dushi. | You helped me well. Thank you, dear.
+
+# s4u4 | Kuantu? | At the doctor's
+@ The next morning you are in the waiting room together. There are nine people before you.
+Tante Mira: Mi no ta malu! Mi no gusta dòkter. | I'm not ill! I don't like doctors.
+? What does she think of this visit? = She doesn't want to be here / She's glad to be here / She wants to be a doctor
+Dòkter: Bon dia, Señora Mira. Unda bo tin doló? | Good morning, Señora Mira. Where does it hurt?
+Tante Mira: Mi pia, mi man, mi barika, mi wowo. Tur kaminda! | My foot, my hand, my stomach, my eyes. Everywhere!
+~ pia, man, barika, wowo = parts of the body / things to eat / days of the week
+@ The doctor looks in her eyes, and in her mouth.
+Dòkter: Habri bo boka. Hopi bon. Bo ta drumi bon? | Open your mouth. Very good. Do you sleep well?
+Tante Mira: Nò. Anochi mi ta warda. | No. At night I wait.
+? What does she do at night? = She waits, for something or someone / She sleeps very well / She cooks
+@ The doctor waits too. But she says nothing more.
+Dòkter: Bo no ta malu, señora. Bo ta tristu. | You're not ill, señora. You're sad.
+~ tristu = sad / tired / old
+> Kiko nos por hasi, dòkter? | What can we do, doctor?
+x Kuantu bo ta, dòkter? | How much are you, doctor? | The doctor isn't for sale. That question comes in a moment.
+x Unda mi barika ta, dòkter? | Where is my stomach, doctor? | In the middle. Usually.
+Dòkter: Kome bon, kana un tiki, i papia. Papia ta yuda. | Eat well, walk a little, and talk. Talking helps.
+@ At the desk you take out your money.
++ Ask: "How much does it cost?" | Kuantu e ta kosta?
+? What did the doctor tell her to do? = Eat, walk and talk / Take three pills a day / Stay in bed
+
+# s4u5 | E bisiña | The neighbour
+@ Next door, in the red house, lives a woman who sees everything. Today she is standing at her window when you come out.
+Bisiña: Bon dia, bon dia! Tante Mira ta malu? | Good morning, good morning! Is Tante Mira ill?
+> Nò, e ta bon. E ta sali un tiki. | No, she's fine. She's going out for a bit.
+x Sí, polis ta drenta awor. | Yes, the police are coming in now. | Say that, and the whole street will know in five minutes.
+x E bisiña ta malu. | The neighbour is ill. | That's her, and she looks very healthy.
+Bisiña: Mi a mira un outo blou ayera. Un hòmber a sali, ku un sombré. | I saw a blue car yesterday. A man got out, with a hat.
+~ sali = to get out, to go out / to come in / to fall asleep
+@ She must mean Mener Eduard, bringing you home from the doctor's.
++ Tell her who that is. (That's Mener Eduard.) | Esei ta Mener Eduard.
+Bisiña: Ah! I e otro? E otro hòmber? | Ah! And the other one? The other man?
+? What is new to you here? = That there was a second man / That the car was blue / That Mener Eduard has a hat
+@ There was no other man. Not in the car, and not that you saw.
+! Ask her something about the other man. Use ken, unda, kon or kua. | ken, unda, kon, kua, ki ora | Unda bo a mira e otro hòmber? | Where did you see the other man?
+Bisiña: Dilanti di e kas. E no a bisa nada. El a wak e porta blou, i el a bai. | In front of the house. He didn't say anything. He looked at the blue door, and he left.
+? What did the man do? = He looked at the door and went away / He knocked and came in / He asked for Djuna
+Bisiña: Un hòmber bieu. Sapatu shushi, paña limpi. Asina mi ta mira tur kos! | An old man. Dirty shoes, clean clothes. That's how I see everything!
++ Tell her: "You see everything!" | Bo ta mira tur kos!
+@ She closes her window, very satisfied. The curtain stays open a crack.
+
+# s4u6 | Awa! | Rain
+@ For three weeks it has been as hot as an oven. Then, in the middle of the afternoon, the sky goes black.
+Djuna: Tende! Bientu! Áwaseru ta bini! | Listen! Wind! Rain is coming!
+~ áwaseru = rain / a bus / summer
+? How does Djuna know? = She can hear the wind / She read it in the paper / Tante Mira told her
+@ And then it falls, all at once. On Curaçao you don't run from the rain. You run into it.
+Djuna: Bin pafó! Ban baila! | Come outside! Let's dance!
+> Mi ta bini! E awa ta friu! | I'm coming! The water's cold!
+x Mi tin kalor, mi ta keda paden. | I'm hot, I'm staying inside. | If you're hot, there's no better place than out there.
+x Sera e bentana i drumi. | Close the window and sleep. | Not today!
+@ The whole street is outside. Children jump in the puddles. The neighbour is standing in her doorway in her best dress, soaked.
+Djuna: Wak, tur kos ta bèrdè atrobe! | Look, everything is green again!
+? What is she so happy about? = The rain has made everything green / It has stopped raining / Her dress is green
+* Djuna ta kanta i ta baila den awa. | Djuna sings and dances in the rain.
+~ ta kanta i ta baila = sings and dances / runs and shouts / swims and laughs
+@ An old man under the tree opposite stops to watch her. Dirty shoes, clean clothes.
++ Call out to him: "Good afternoon!" | Bon tardi!
+@ He lifts his hand. For a moment he looks as if he wants to say something. Then a bus drives past, and he is gone.
+Djuna: Ken tabata esei? | Who was that?
+! Tell Djuna what you know, or don't know. | no, un, hòmber, bieu, sa | Mi no sa. Un hòmber bieu. | I don't know. An old man.
+@ Laman, the dog, is still looking at the tree. His tail is going from side to side.
+
+# s4u7 | Djasabra | Saturday night
+@ Djuna's week is on the fridge, in green ink.
+Djuna: Djaluna: baile. Djabièrnè: baile. Djasabra: baile. Djadumingu: drumi! | Monday: dance. Friday: dance. Saturday: dance. Sunday: sleep!
+? On which day does she not dance? = On Sunday / On Monday / On Friday
+~ djasabra = Saturday / Sunday / every day
+Djuna: Djasabra nos ta baila na Punda, dilanti di hopi hende. Bin ku mi! | On Saturday we're dancing in Punda, in front of lots of people. Come with me!
+> I Tante Mira? E sa? | And Tante Mira? Does she know?
+x I djasabra? Bo ta skol? | And Saturday? Are you school? | There's no school on Saturday, and nobody is a school.
+x Mi ta hopi soño. | I am very sleep. | You have sleep: mi tin soño. And it's not what she asked.
+Djuna: Nò. E ta yora si e tende. Òf e ta hari. Mi no sa kua ta pió. | No. She'll cry if she hears. Or she'll laugh. I don't know which is worse.
+~ hari = to laugh / to dance / to shout
+@ Saturday night. The square is full. The drums begin, and Djuna isn't Djuna any more: she is fire.
+@ Beside you someone stops. You know that smell: coffee and soap.
+Tante Mira: Mi tabata sa. Mi tabata sa pa un luna kaba. | I knew. I've known for a month already.
+? What did Tante Mira know? = That Djuna dances / That you would come / That it would rain
++ Ask her: "Are you angry?" | Bo ta rabiá?
+@ She shakes her head. She is laughing and crying at the same time.
+Tante Mira: Elio tambe tabata baila asina. | Elio used to dance like that too.
+? Why does she have tears in her eyes? = Djuna's dancing reminds her of her brother / She is angry with Djuna / She is tired and wants to go home
+! Say something to her. | bo, mi, e, elio, djuna | Elio ta bo ruman, no? | Elio is your brother, isn't he?
+Tante Mira: Mi ruman, sí. Mañan mi ta konta bo. | My brother, yes. Tomorrow I'll tell you.
+
+# s5u1 | Ya ta hopi aña | It was years ago
+@ Sunday, early. Tante Mira has put three cups on the table outside. She has brought the photo too.
+Tante Mira: Elio tabata mi ruman chikí. | Elio was my little brother.
+~ tabata = was / is / will be
+Tante Mira: Nos tabata biba aki, nos dos, ku nos mama. | We used to live here, the two of us, with our mother.
+? Who lived in this house back then? = Mira, Elio and their mother / Only Elio / Mira and Shon Rudy
+Tante Mira: Mama tabata malu. Tur dia Elio tabata hiba su remedi. | Mother was ill. Every day Elio brought her medicine.
+~ remedi = medicine / money / flowers
+> Elio tabata un bon yu. | Elio was a good son.
+x Elio tabata un remedi. | Elio was a medicine. | In a way, perhaps. But you mean the person.
+x Elio ta malu awor. | Elio is ill now. | It was their mother who was ill, and long ago.
+Tante Mira: Sí. I na un fiesta e tabata bisti paña blanku, i baila te mainta. | Yes. And at a party he would wear white, and dance till morning.
+@ She turns the photo towards you: the young man, laughing, and the boat behind him.
+Tante Mira: El a traha e boto aki ku su man. E nòmber tabata Speransa. | He made this boat with his own hands. Its name was Speransa.
+~ boto = boat / bed / house
+@ You run upstairs. The little picture from Punda is still in your bag.
++ Tell her: "I have a photo of the boat!" | Mi tin un potrèt di e boto!
+@ She holds it close to her eyes. Her hand is shaking.
+Tante Mira: Unda bo a kumpra esaki? | Where did you buy this?
+! Tell her about the old man at the market. | punda, hòmber, bende, bieu, kumpra | Un hòmber bieu tabata bende kos na Punda. | An old man was selling things in Punda.
+
+# s5u2 | E kantika | The song
+@ On the shelf stands a radio that hasn't made a sound for years. Djuna has taken it apart on the kitchen table.
+Tante Mira: Kiko bo ta hasi? E radio ta kibrá desde hopi aña! | What are you doing? That radio has been broken for years!
+~ desde hopi aña = for many years / many years from now / once a year
+Djuna: Mi ta drech'é, tanta. Ya mi a drecha dos kaba! | I'm fixing it, auntie. I've already fixed two!
+? Has Djuna done this before? = Yes, she has fixed two radios already / No, this is her first radio / No, she usually breaks them
+@ She turns the knob. Hiss. A voice, far away. And then music: a slow old waltz.
+@ Tante Mira sits down, a plate still in her hand, and begins to sing along. Very softly.
+Djuna: Tanta... bo sa kanta! | Auntie... you can sing!
+Tante Mira: Elio tabata kanta e kantika aki. Mainta, atardi, anochi. | Elio used to sing this song. Morning, afternoon and night.
+~ kantika = song / letter / prayer
+> Bo sa e kantika ainda! | You still know the song!
+x Bo a kòrta e kantika. | You cut the song. | kòrta is what you do with bread. She's singing.
+x E kantika ta kibrá. | The song is broken. | It was the radio that was broken.
+Tante Mira: Mi sa e historia tambe. Un hòmber ta bai ku su boto, i un muhé ta warda. | I know the story too. A man goes away in his boat, and a woman waits.
+? What is the song about? = A man who leaves and a woman who waits / A boat that sinks in a storm / A wedding by the sea
++ Ask her: "And then? Does he come?" | I anto? E ta bini? | Anto? E ta bini?
+Tante Mira: Mi no sa. Elio nunka no a kanta e parti ei. | I don't know. Elio never sang that part.
+@ The radio crackles, and a man starts to read the news. Tante Mira washes the same plate twice.
+
+# s5u3 | Si e bini | If he comes
+@ That evening it is Djuna who asks. She has waited for years with this question.
+Djuna: Tanta, mi tin un pregunta. Pakiko el a bai? | Auntie, I have a question. Why did he go?
+~ pregunta = question / problem / present
+Tante Mira: Nos tabatin un sam den kaya. Bo sa kiko ta un sam? | We had a sam in the street. Do you know what a sam is?
+= sam = a savings club: everybody pays in every week, and each week somebody else gets it all
+@ You don't. She explains it with coffee beans. Ten families; every week each family puts in one bean; every week another family gets all ten.
+Tante Mira: E siman ei e sèn tabata pa mi. Pa e dòkter di Mama. | That week the money was for me. For Mother's doctor.
+? What did she need the money for? = For the doctor / For a boat / For a party
+Tante Mira: Shon Rudy tabatin e sèn. Elio a bai busk'é. | Shon Rudy had the money. Elio went to get it.
+Tante Mira: El a bini kas sin sèn. I e otro dia e no tabata aki mas. | He came home without the money. And the next day he wasn't here any more.
+? What has Tante Mira believed all these years? = That Elio took the money / That Shon Rudy is poor / That her mother spent the money
+> I Elio? Kiko el a splika? | And Elio? What did he explain?
+x I Elio? El a invitá bo? | And Elio? Did he invite you? | He came home without the money, not with an invitation.
+x I e sam? E tabata dushi? | And the sam? Was it tasty? | The beans were only to explain it.
+Tante Mira: Mi no a puntra. Mi no a skucha. Mi a bis'é: bai! | I didn't ask. I didn't listen. I told him: go!
+Djuna: I si e bini? Si e para dilanti di e porta awor? | And if he comes? If he's standing at the door right now?
+@ Tante Mira looks at the street. There is nobody. There is only the light of the lamp on the stones.
+! What should she do if he comes? Start with "Si e bini". | si | Si e bini, skuch'é. | If he comes, listen to him.
+Tante Mira: Mi ta pensa. Mi ta spera. Mi no sa. | I think. I hope. I don't know.
+
+# s5u4 | E bistí hel | The yellow dress
+@ The three of you are in Punda. Djuna needs a dress for the next show. Tante Mira is looking for an old man who sells photos.
+Djuna: Esaki! E ta mas bunita ku tur e otronan! | This one! It's prettier than all the others!
+Tante Mira: I mas karu tambe. E ta mas karu ku mi kas! | And more expensive too. It costs more than my house!
+~ mas karu ku = more expensive than / as big as / less beautiful than
+? What does Tante Mira have against the dress? = The price / The colour / The size
+@ Three streets further on is the stall with the old things. It is empty. A woman next to it is selling hats.
++ Ask her: "Do you remember the old man?" | Bo ta kòrda e hòmber bieu?
+Muhé: Ai, mi ta lubidá tur kos! E ku e potrètnan? E no ta bini mas. El a bende tur su kosnan. | Oh, I forget everything! The one with the photos? He doesn't come any more. He's sold all his things.
+? Why isn't he here? = He has sold everything / He is ill / He is having lunch
+> Bo ta kòrda su nòmber? | Do you remember his name?
+x Bo a lubidá mi nòmber? | Have you forgotten my name? | She never knew it.
+x Bo tin un problema? | Do you have a problem? | Not a friendly question, and not a useful one.
+Muhé: Su nòmber... un nòmber kòrtiku. Nelis! Sí, Nelis. E ta biba na Bándabou. | His name... a short name. Nelis! Yes, Nelis. He lives in Bándabou.
+Tante Mira: Nelis! Elio i Nelis... Mi tabata topa nan semper huntu. | Nelis! Elio and Nelis... I always used to run into them together.
+~ topa = to meet, to run into / to forget / to sell
+? Why is this good news? = Nelis was a friend of Elio's / Nelis sells yellow dresses / Nelis lives next door
+! What now? Say what you want to do. Use ban or ke. | ban, ke | Ban bishitá Nelis! | Let's visit Nelis!
+@ On the ferry back, Djuna is wearing yellow. Nobody has said anything more about the price.
+
+# s5u5 | E biaha | The trip
+@ Mener Eduard's taxi, on the road to Bándabou. Laman has his head out of the window. Mener Eduard drives slowly and talks fast.
+Mener Eduard: Wak einan! Christoffel, e seru di mas haltu di Kòrsou! | Look there! Christoffel, the highest hill on Curaçao!
+~ e seru di mas haltu = the highest hill / the oldest house / the longest road
+Mener Eduard: Un biaha mi a kana te ariba. Mi a pèrdè un sapatu... i mi sombré... i mi amigu! | Once I walked to the top. I lost a shoe... and my hat... and my friend!
+? What did he lose up there? = A shoe, a hat and a friend / His car keys / His way
+Tante Mira: Eduard, wak e kaminda! | Eduard, look at the road!
+Mener Eduard: E kaminda konosé mi, Mira. Mi bida ta riba e kaminda aki. | The road knows me, Mira. My life is on this road.
+@ He stops at a stall for fruit, at a chapel for a story, and at a tree for no reason at all.
+> Sigui, por fabor, Mener Eduard! | Keep going, please, Mener Eduard!
+x Kaba, por fabor, Mener Eduard! | Finish, please, Mener Eduard! | You don't want him to stop. That's what he does already.
+x Kuminsá atrobe, Mener Eduard! | Start again, Mener Eduard! | Not from the beginning!
+@ Tante Mira has been holding something in her lap the whole way. Now she gives it to you: the photo of the boat.
+Tante Mira: Ora bo mira Nelis, dun'é esaki. Bis'é ku ta di mi. | When you see Nelis, give him this. Tell him it's from me.
+~ dun'é = give him / give me / ask him
+? What does Tante Mira want you to do? = Give Nelis the photo / Buy the photo back / Take a photo of Nelis
++ Ask her: "And you? Aren't you coming with me?" | I abo? Bo no ta bai ku mi? | I abo? Bo no ta bini ku mi?
+Tante Mira: Mi ta sinta un ratu. Bai bo promé. | I'll sit for a while. You go first.
+
+# s5u6 | Kaminda ta kaba | Where the road ends
+@ After the last village the asphalt stops. Then the sand road stops too.
+Mener Eduard: Akinan e kaminda ta kaba. Mi outo ta keda aki. | The road ends here. My car stays here.
+? Why does the taxi stop? = There is no road any more / It has broken down / They have arrived at the house
+@ You and Djuna walk on. Cactuses as high as houses. Not a sound, except the wind.
+Djuna: Ta manera otro mundu. | It's like another world.
+~ mundu = world / hill / month
+> Sí. Un isla chikí, ma un mundu grandi. | Yes. A small island, but a big world.
+x Sí. Un mundu ku hopi bùs. | Yes. A world with lots of buses. | There isn't even a road here.
+x Sí. Ban keda den stat. | Yes. Let's stay in town. | You left town an hour ago.
+@ An old woman is watering her plants. Red flowers, yellow flowers, in tins and buckets.
+Muhé: Boso ta leu fo'i kas! Tuma un flor, i bebe awa. | You two are far from home! Take a flower, and drink some water.
+? What does she give you? = Flowers and water / Fruit and coffee / Directions
++ Tell her what you're looking for: "We're looking for Nelis's house." | Nos ta buska e kas di Nelis.
+Muhé: Nelis? E ta biba tras di e mondi, serka e laman. E lugá di mas bunita di e isla! | Nelis? He lives behind the woods, near the sea. The most beautiful spot on the island!
+~ mondi = woods, wild country / village / harbour
+? Where does Nelis live? = By the sea, on the other side of the woods / In the village / On another island
+! Thank her, and say something about her flowers or her place. | danki, flor, flornan, bunita | Danki! Bo flornan ta bunita. | Thank you! Your flowers are beautiful.
+
+# s5u7 | Robes òf drechi? | Left or right?
+@ In the woods the path splits in two. On a stone sits a boy. Beside him stands a goat.
+> Despensa, bo por yuda mi? Mi ta buska Nelis. | Excuse me, can you help me? I'm looking for Nelis.
+x Despensa, ki dia ta awe? | Excuse me, what day is it today? | Interesting, but it won't get you there.
+x Despensa, mi ta un kabritu. | Excuse me, I'm a goat. | The goat looks up, surprised.
+Mucha: No tin problema. Bai robes na e palu grandi. Anto bai drechi na e piedra blanku. | No problem. Go left at the big tree. Then go right at the white stone.
+~ robes = left / right / straight on
+? What do you do at the white stone? = Go right / Go left / Sit down
++ Say it back to him: "Left at the tree, right at the stone." | Robes na e palu, drechi na e piedra.
+Mucha: Hopi bon! Ta un florin. | Very good! That's one guilder.
+Djuna: Nos mester paga pa esei? | We have to pay for that?
+Mucha: Sí. I un florin pa e kabritu tambe. El a siña mi e kaminda. | Yes. And a guilder for the goat too. It taught me the way.
+? How much does he want altogether? = Two guilders / One guilder / Nothing
+@ While you look for your money, there is a tearing sound behind you.
+Djuna: Nò! E kabritu ta kome mi sombré! | No! The goat is eating my hat!
+~ kabritu = goat / dog / tree
+> No tin problema. E kabritu a gana! | No problem. The goat wins!
+x Pasa un bon dia, sombré! | Have a nice day, hat! | Too late for goodbyes.
+x Kambia e kabritu! | Exchange the goat! | It isn't a shop.
+Mucha: Pasa un bon dia! | Have a nice day!
+@ Left at the tree. Right at the stone. And there, all at once, is the sea, and a small white house.
+
+# s5u8 | Nelis | The old friend
+@ An old man is sitting outside the white house, one leg up on a chair. On his lap lies a fat cat.
+Nelis: Despensa, mi no por lanta. Mi pia ta malu. | Excuse me, I can't get up. My leg is bad.
+? Why does he stay in his chair? = His leg is bad / He is asleep / The cat won't let him
++ Give him the photo, and say who it's from. (This is from Mira.) | Esaki ta di Mira.
+@ He looks at the boat for a long time. Then he puts the photo down, very carefully, next to the cat.
+Nelis: Speransa... Kon ta bai ku Mira? E ta rabiá ainda? | Speransa... How is Mira? Is she still angry?
+> E ta tristu. E ta pensa riba Elio tur dia. | She's sad. She thinks of Elio every day.
+x E ta abou. E ta riba e kama. | She's downstairs. She's on the bed. | He's asking about her heart, not about the house.
+x E tin doló di kabes. | She has a headache. | That was weeks ago.
+Nelis: Tur aña Elio ta manda un karta pa Mira. E no a risibí nan? | Every year Elio sends Mira a letter. Didn't she get them?
+~ manda = to send / to lose / to wait for
+? What has Elio done all these years? = Written to Mira every year / Forgotten Mira / Visited Mira every year
+@ Behind you a twig snaps. Tante Mira is standing on the path, her shoes white with dust.
+Tante Mira: Mi a risibí nan, Nelis. Mi no a habri nan. | I got them, Nelis. I didn't open them.
+? What did she do with the letters? = She kept them shut / She burned them / She answered them
+Nelis: Ai, Mira. E ta bieu awor, meskos ku nos. I dos luna pasá el a bini bèk. | Oh, Mira. He's old now, the same as us. And two months ago he came back.
+@ The sea is very loud.
+! Ask Nelis the one thing everybody wants to know. | unda, elio, e | Unda e ta awor? | Where is he now?
+Nelis: Mi no sa. E tabata aki, ku su saku i su sapatunan bieu. El a bisa: "Mi ta bai para dilanti di un porta blou." | I don't know. He was here, with his bag and his old shoes. He said: "I'm going to stand in front of a blue door."
+
+# s6u1 | E kaha | The box
+@ Back in Otrobanda, Tante Mira doesn't even take off her hat. She walks up the stairs, to the grey door, and opens it.
+Tante Mira: Mi a gaña boso. Aki no tin stul bieu. E kamber aki ta di Elio. | I lied to you two. There are no old chairs in here. This room is Elio's.
+~ gaña = to lie / to clean / to forget
+@ A bed. A shirt on a hook. A pair of shoes, waiting side by side. Everything the way he left it.
+Djuna: I e kartanan? Unda e kartanan ku bo a risibí ta? | And the letters? Where are the letters you received?
+Tante Mira: Mi a skonde nan den un kaha. | I hid them in a box.
+~ skonde = to hide / to read / to count
+? Why are you all looking under the bed now? = Tante Mira has hidden the letters in a box / Tante Mira has lost her hat / Somebody is asleep there
+> I unda bo a skonde e kaha? | And where did you hide the box?
+x I kuantu e kaha ta kosta? | And how much does the box cost? | It isn't for sale. You're trying to find it.
+x I ken a kome e kartanan? | And who ate the letters? | Not even the goat could do that.
+Tante Mira: Esei ta e problema. Mi a skonde e kaha mashá bon. | That's the problem. I hid the box very well.
+? What's the matter? = She doesn't remember where it is / She doesn't want to tell / The box is too heavy
+@ You're looking behind the door, Djuna's looking on top of the wardrobe. Laman has his whole head in a bucket with old rags.
++ Say what the dog is doing: "Laman is searching in the bucket!" (He's in the middle of it.) | Laman ta buskando den e baki!
+@ Under the rags is a metal box. Djuna lifts it with both hands.
+Djuna: Ata loke nos ta buska! | Here's what we're looking for!
+~ loke = what, the thing that / who / the day that
+Tante Mira: Despues ku el a bai, mi tabata bai airopuerto tur djadumingu. Te ora ku e promé karta a yega. | After he left, I went to the airport every Sunday. Until the first letter came.
+? When did she stop going to the airport? = When the first letter came / When Djuna was born / Last year
+! Ask her something, or say something kind. | mi, bo, ku, e, karta | Mi ta kontentu ku bo a warda nan. | I'm glad that you kept them.
+@ She puts her hand on the lid. It doesn't open. On the front there is a small lock.
+
+# s6u2 | E yabi | The key
+@ The box is on the kitchen table. Nobody knows where the key is. Least of all Tante Mira.
+Djuna: No ta difísil! Duna mi un kuchú. | It isn't difficult! Give me a knife.
+~ kuchú = knife / spoon / key
+@ Scratch. Scratch. Crack.
+Djuna: E kuchú a kibra. Duna mi un kuchara. | The knife broke. Give me a spoon.
+> Stòp! Asina bo ta kibra tur kos! | Stop! You'll break everything like that!
+x Sigui! Aki tin un fòrki tambe! | Go on! Here's a fork too! | Then there will be nothing left to eat with.
+x Asina fásil! E kaha ta habrí! | So easy! The box is open! | Look again. It's as shut as it ever was.
+Tante Mira: Mi a kaba di kòrda! E yabi ta den mi saku! | I've just remembered! The key's in my bag!
+~ a kaba di kòrda = have just remembered / will soon remember / never remember
+@ She empties the bag. Three combs, a rosary, half a sweet, a bus ticket from 1994. And a key no longer than your nail.
+? Where was the key? = In her bag, with all the other things / In Elio's shoes / In the bucket
++ Tell Djuna that this is much easier: "This is much easier!" | Esaki ta hopi mas fásil!
+@ Click. Thirty envelopes, thirty years, one handwriting. Tante Mira doesn't touch them.
+Tante Mira: Djuna, kuminsá lesa. Mi no por. | Djuna, start reading. I can't.
+? Why does she ask Djuna? = It's too hard for her to read them herself / She can't find her book / Djuna wrote them
+@ Djuna opens the first one very carefully. Something falls out. Not a photo. Money.
+Djuna: "Mira. Esaki ta e promé florin. Bisa Mama ku mi ta bon. Mi ta traha na Boneiru." | "Mira. This is the first guilder. Tell Mother that I'm well. I'm working on Bonaire."
+? What was in the envelope, besides the letter? = Money / A photo / A key
+~ e promé = the first / the last / the only
+Tante Mira: Boneiru! Asina serka! | Bonaire! So close!
+! Tell Djuna to go on, or ask her something. | sigui, lesa, kiko, dikon, mas | Sigui lesa! | Keep reading!
+
+# s6u3 | Kuater tayó | Four plates
+@ After three letters Tante Mira gets up. She ties on her apron and starts to cook as if forty people were coming.
+Tante Mira: Niun karta mas awe! Drecha mesa. Fòrki, kuchú, glas. | Not one letter more today! Set the table. Forks, knives, glasses.
+~ niun = not one / the first / every
+Tante Mira: Saka e tayónan nechi, no e otronan. | Take out the pretty plates, not the others.
+? Which plates do you take? = The pretty ones / The old ones / Any of them
+@ You put down three plates. She counts them, and shakes her head.
+Tante Mira: No tres. Kuater. | Not three. Four.
+> Kuater? Ken mas ta bini? | Four? Who else is coming?
+x Kuater? E tayónan ta fásil. | Four? The plates are easy. | You want to know why there is one too many.
+x Kuater? Mi no tin ni un tayó. | Four? I don't have a single plate. | You've just put down three of them.
+Tante Mira: Ningun hende. Hinka un kuchara den e sòpi i no puntra. | Nobody. Stick a spoon in the soup and don't ask.
+@ Djuna reaches for the glasses, and one of them slips. Crash.
+Djuna: Ai! Mi a dal e glas ku mi man! | Oh no! I hit the glass with my hand!
+? What happened to the glass? = It got knocked off and broke / Someone drank from it / It's on the table
+> No tin problema. Tin mas glas. | No problem. There are more glasses.
+x Tira e otronan tambe. | Throw the others too. | Tante Mira would throw you out after them.
+x Bon! E glas tabata bashí. | Good! The glass was empty. | True, but it won't comfort her.
+Tante Mira: Un glas ta djis un glas. Sinta. Kome. | A glass is just a glass. Sit down. Eat.
+@ The fourth plate stays where it is, clean and empty, with a fork on the left and a knife on the right.
++ Say that this soup is as tasty as yesterday's. (This soup is as tasty as yesterday's soup.) | E sòpi aki ta mes sabroso ku e sòpi di ayera.
+Tante Mira: Mes sabroso? E ta mihó! | As tasty? It's better!
+! Look at the fourth plate. What do you say, or think? | elio, tayó, e, ta | E tayó ei ta pa Elio. | That plate is for Elio.
+@ She doesn't say yes. She doesn't say no. She puts a little more salt in the soup.
+
+# s6u4 | Siboyo | Onions
+@ The next day it's onions. Tante Mira cuts, Djuna reads, you stir.
+Djuna: Algun karta ta largu, ma mayoria ta kòrtiku. Skucha esaki. | Some letters are long, but most are short. Listen to this one.
+~ mayoria = most / none / half
+Djuna: "Aki e kuminda no tin smak, Mira. Nan no konosé siboyo. Nan ta pone suku den tur kos!" | "The food has no taste here, Mira. They don't know what an onion is. They put sugar in everything!"
+? What does Elio complain about? = The food / The weather / His work
+@ Tante Mira laughs, and then she isn't laughing any more. She wipes her eyes with her arm.
+> Tante Mira, bo ta yora? | Tante Mira, are you crying?
+x Tante Mira, bo ta haltu? | Tante Mira, are you tall? | Not very. But that isn't what you see.
+x Tante Mira, bo tin salu? | Tante Mira, do you have salt? | The soup has plenty. Look at her face.
+Tante Mira: Ta e siboyo! No mishi ku e manteka. | It's the onion! Leave the butter alone.
+? What is she really crying about? = Her brother's letters / The onion / The butter
+@ Djuna has opened a long one. She reads the first lines to herself, and then she reads them again.
+Djuna: Tanta. Skucha. "Mi no a tuma e sèn. Shon Rudy a nenga di dun'é na mi." | Auntie. Listen. "I didn't take the money. Shon Rudy refused to give it to me."
+~ a nenga = refused / promised / forgot
+? What does Elio say about the money of the sam? = He never got it / He spent it on the boat / He lost it on the road
+@ The knife stops. The onion rolls off the board, over the floor, to the dog, who doesn't want it either.
++ Repeat it, slowly: "He didn't take the money." | E no a tuma e sèn. | El no a tuma e sèn.
+Tante Mira: Mi a hasi bida pisá p'é. Pa nada. | I made life hard for him. For nothing.
+@ She stands there for a while. Then she takes the biggest pan from the wall.
+Tante Mira: Mi a disidí. Mañan bo ta hiba Rudy kuminda. Ku hopi salu. | I've decided. Tomorrow you're taking Rudy food. With lots of salt.
+? What has she decided? = To send Shon Rudy food / To send Shon Rudy a letter / Never to cook again
+! What do you say to her? | sí, bon, mi, danki, nò | Bon. Mi ta hiba e kuminda. | Good. I'll take the food.
+
+# s6u5 | Pa Rudy | For Rudy
+@ Funchi and stew, in a pan with a cloth round it. You carry it through the whole street, and everybody can smell where you're going.
++ Tell Shon Rudy: "This is from Tante Mira." | Esaki ta di Tante Mira.
+@ He looks at the pan. He lifts the lid. He puts it back.
+Shon Rudy: Di Mira? Pa mi? Den tantu aña e no a manda nada. | From Mira? For me? In so many years she hasn't sent a thing.
+~ tantu = so many / a few / almost
+@ He fills his plate. He eats fast, without looking up. It's a lot of salt, and he doesn't say a word about it.
+? What do you notice? = He eats food that's far too salty without complaining / He doesn't want the food / He gives it to the dog
+Shon Rudy: E stobá di Mira. Mi a kasi lubidá e smak. | Mira's stew. I'd almost forgotten the taste.
+~ kasi = almost / never / only
+@ The plate is empty. The pan is still half full. You point at the photo above the till: the young man and the boat.
+> Shon Rudy, konta mi di e potrèt. | Shon Rudy, tell me about the photo.
+x Shon Rudy, yena mi tayó. | Shon Rudy, fill my plate. | You could. But this is your chance to ask.
+x Shon Rudy, e potrèt ta bashí. | Shon Rudy, the photo is empty. | There's a man and a boat in it.
+Shon Rudy: E historia no ta kòrtiku. | It isn't a short story.
+> Mi tin tempu. | I have time.
+x Mi tin set. | I'm thirsty. | He'd get you a drink, and the moment would be gone.
+x Mi tin hamber. | I'm hungry. | Then take some stew. But first: the photo.
+Shon Rudy: Mi tabatin e sèn di e sam, den un ènvelòp. I ora Elio a bini, e ènvelòp no tabat'ei. | I had the money from the sam, in an envelope. And when Elio came, the envelope wasn't there.
+= ènvelòp = envelope
+= tabat'ei = was there
+? What had happened to the envelope? = It was gone when Elio came / Elio had already taken it / It was empty
+@ The bell above the door. Six men in helmets want coffee, bread and more coffee.
+Shon Rudy: E otro mitar mi ta konta bo mañan. | The other half I'll tell you tomorrow.
+~ mitar = half / day / time
+! You go home with the pan. Tante Mira asks how it was. What do you tell her? | el, e, kome, tayó, stobá, rudy | El a kome tur kos. | He ate everything.
+
+# s6u6 | Bèrdat | The truth
+@ Half past six, before the first bus. The door of the snack bar is still closed. Shon Rudy has put two pastechis on the counter.
+Shon Rudy: Skohe. Keshi òf galiña? | Choose. Cheese or chicken?
+! Say which one you prefer, or which one you want. | preferá, ke, keshi, galiña | Mi ta preferá keshi. | I prefer cheese.
+@ He eats the other one himself, very slowly. He's putting something off.
+Shon Rudy: Mi a bisa tur hende: "Mi a duna Elio e sèn." Mi tabata sigur. | I told everybody: "I gave Elio the money." I was sure.
+> I tabata bèrdat? | And was it true?
+x I tabata sabroso? | And was it tasty? | The pastechi, yes. The story, no.
+x I tabata será? | And was it closed? | The shop is closed. He's talking about what he said back then.
+Shon Rudy: Un aña despues mi a pusha e frishidèr. I einan e ènvelòp tabata. Será. Yen di sèn. | A year later I moved the fridge. And there the envelope was. Closed. Full of money.
+= pusha = to push, to move by pushing
+= frishidèr = fridge
+? Where had the money been all that time? = Behind the fridge / On Bonaire / In Elio's boat
+@ Outside, the first bus goes by. He waits until it's quiet again.
+Shon Rudy: Pues. Elio no a gaña. Ami tabata e buriku. | So. Elio didn't lie. I was the donkey.
+~ buriku = donkey / friend / fisherman
+? What does he mean? = He'd been stupid / He had a donkey / Elio was stupid
++ Ask him: "And you didn't say anything?" | I bo no a bisa nada?
+Shon Rudy: Nunka. Mi kurpa ta fuerte, ma mi ta suak. | Never. My body is strong, but I am weak.
+~ suak = weak / strong / rich
+@ He says it to the coffee machine, not to you.
+> Podisé awor ta e ora. | Maybe now is the time.
+x Podisé e porko tin e sèn. | Maybe the pig has the money. | There is no pig in this story. Yet.
+x Podisé bo ta un yuana. | Maybe you're an iguana. | He just told you he's a donkey. One animal is enough.
+@ He turns the sign on the door from "será" to "habrí". The first customer is a man who wants to know if there is iguana soup.
+Shon Rudy: Awe nò, amigu. | Not today, my friend.
+
+# s6u7 | Miedu | Afraid
+@ Closing time. Shon Rudy locks the door, and gets a tin from under the counter. It once held biscuits.
+Shon Rudy: Mi no a benta e sèn afó. Mi a spar tur. | I didn't throw the money out. I saved it all.
+~ spar = to save / to lose / to spend
+@ Inside is the envelope. And under it, more money. Every week, for all those years, a guilder or two.
+? What has he done? = Kept the money and added to it / Spent it on the shop / Given it to Elio
+> Pakiko bo no a bisa Mira? | Why didn't you tell Mira?
+x Pakiko bo no a kumpra kabai? | Why didn't you buy a horse? | With forty years of guilders he could have. But no.
+x Pakiko bo no ta riku? | Why aren't you rich? | He sells coffee for a guilder. That's why.
+Shon Rudy: Mi tabatin miedu. | I was afraid.
+~ miedu = fear / hunger / money
+@ A mosquito sings around his head. He hits his own ear. The mosquito sings on.
+Shon Rudy: P'esei mi ta duna kuminda, tur siman. Na hende ku no tin. | That's why I give food away, every week. To people who have none.
+? Why does he give the old man in the high street food every week? = Because he feels guilty / Because he has too much / Because Tante Mira asks him to
+Shon Rudy: Mi debe Elio. Mi debe Mira. I sin sèn mi no por paga nan bèk. | I owe Elio. I owe Mira. And without money I can't pay them back.
+~ debe = to owe / to love / to miss
++ Tell him: "Mira doesn't want money." | Mira no ke sèn.
+Shon Rudy: Nò? Kiko e ke, anto? | No? What does she want, then?
+! What does Mira want? | bèrdat, ruman, elio, bo, e | E ke tende e bèrdat. | She wants to hear the truth.
+@ The mosquito has landed on the envelope. He looks at it for a while. He lets it live.
+Shon Rudy: Mañan. Mañan mi ta bai serka dje. | Tomorrow. Tomorrow I'll go to her.
+
+# s6u8 | Bo tin rason | You're right
+@ Sunday, after church. On the steps stands Shon Rudy, his hat in his hand. Tante Mira looks at him from the doorway. A long time.
+Tante Mira: Hala un stul, Rudy. | Pull up a chair, Rudy.
+? What does this tell you? = He may come in and talk / He has to fix the chair / He must leave
+@ He sits down. He puts the envelope on the table. And then he tells her everything, about the fridge, and the year, and the forty years after that.
+Shon Rudy: Ta mi kulpa, Mira. No di Elio. Di mi. | It's my fault, Mira. Not Elio's. Mine.
+~ kulpa = fault / brother / luck
+@ In the kitchen Djuna is holding on to your arm. Not a sound from the table.
+Tante Mira: Bo tin rason. Ta bo kulpa. | You're right. It's your fault.
+@ And then, after a while:
+Tante Mira: I ta di mi tambe. Mi no a puntra. Mi no a skucha. | And it's mine too. I didn't ask. I didn't listen.
+? What does Tante Mira blame herself for? = Not listening to her brother / Lending him the money / Eating too much stew
+> Elio ta na Kòrsou awor. Nos por busk'é. | Elio is on Curaçao now. We can look for him.
+x Elio tin un djente malu. | Elio has a bad tooth. | You've never even spoken to him.
+x Elio ta kasa mañan. | Elio is getting married tomorrow. | It would make a nice story. But no.
+Shon Rudy: Na Kòrsou? Aki? | On Curaçao? Here?
++ Tell him what Nelis said: "According to Nelis, he's in town." | Segun Nelis, e ta na stat. | E ta na stat, segun Nelis.
+Shon Rudy: Un hòmber bieu, ku sapatu shushi? Ai, Mira. Mi a dun'é kòfi. Mi no a konos'é! | An old man with dirty shoes? Oh, Mira. I gave him coffee. I didn't recognise him!
+~ konos'é = recognised him / forgotten him / paid him
+? What has Shon Rudy just understood? = Elio has been in his snack bar / Elio has never come back / Elio doesn't like coffee
+@ Tante Mira stands up. She fetches four glasses. Then she thinks again, and fetches a fifth.
+Tante Mira: Mi no ta papia mas tokante sèn. Kome algu. | I'm not talking about money any more. Eat something.
+! How will you find Elio? Say what you can do. | nos, mi, por, puntra, buska, skirbi | Nos por puntra e bisiña. | We can ask the neighbour.
+
+# s6u9 | Un idea | An idea
+@ Five glasses, five opinions. It's past ten and nobody has gone home.
+Shon Rudy: Mi ta bai wak rònt di haf. Tur anochi. | I'll go and look around the harbour. Every night.
+Djuna: Na lugá di buska, nos por skirbi: "Buská: Elio!" I pone esei tur kaminda. | Instead of searching, we can write: "Wanted: Elio!" And put that up everywhere.
+~ na lugá di = instead of / because of / in the house of
+? What is Djuna's idea? = To put up a notice / To go to the police / To look every night
+> Esei ta un bon idea! | That's a good idea!
+x Esei ta un bon lomba! | That's a good back! | Djuna has one too, but that isn't what she gave you.
+x Esei ta mi kustumber. | That's a habit of mine. | You put up notices every day?
+Tante Mira: I kon mi por deskribí un hòmber ku mi no a mira den kuarenta aña? | And how can I describe a man I haven't seen in forty years?
+= deskribí = to describe
+= kuarenta = forty
+@ She gets up and stands behind Djuna's chair. She puts her hands on the girl's shoulders.
+Tante Mira: Nos mama a kria nos huntu. Ora el a muri, mi tabata so. | Our mother raised us together. When she died, I was alone.
+~ a kria nos huntu = raised us together / met us together / looked for us together
+? What happened to Tante Mira when her mother died? = She was left alone / She went to Bonaire / Elio came back
+Tante Mira: Elio a krese mas ku mi, ma den su kurason e tabata chikí. | Elio grew taller than me, but in his heart he was little.
+~ krese = to grow / to shrink / to leave
+@ Djuna says nothing. She turns round, and puts both her arms round her aunt.
++ Say what Djuna is doing: "Djuna is giving her aunt a hug." | Djuna ta duna su tanta un brasa.
+Tante Mira: Bon. Mi a tuma un desishon. Skirbi: "Un hòmber bieu, ku un saku." | Good. I've made a decision. Write: "An old man, with a bag."
+~ desishon = decision / photo / glass
+! And you? Give your opinion, or offer to do something. | mi, idea, opinion, yuda, huntu | Mi ta yuda boso. Nos ta hasi esaki huntu. | I'll help you. We're doing this together.
+
+# s6u10 | E brùg | The bridge
+@ The next evening you're walking along the harbour with Tante Mira. Every lamp post gets a notice. Then she stops.
+Tante Mira: Diripiente mi ta sinti algu. Aki, den mi dedenan. | Suddenly I feel something. Here, in my fingers.
+~ diripiente = suddenly / slowly / every evening
+@ On the other side of the water, at the end of the bridge, stands a man. A leather bag. A hat. He isn't moving either.
+> Tante Mira, wak! Na otro banda di e brùg! | Tante Mira, look! On the other side of the bridge!
+x Tante Mira, wak! Un avion! | Tante Mira, look! A plane! | Not up there. Over there.
+x Tante Mira, bo tin sanger na bo dede. | Tante Mira, there's blood on your finger. | There isn't. Look where she's looking.
+= otro banda = other side
+Tante Mira: Ban! Mesora! Promé ku e bai! | Come on! Right away! Before he goes!
+~ promé ku e bai = before he goes / after he goes / because he's going
+@ You're halfway to the bridge when a bell starts to ring. The whole bridge begins to move, with everybody on it.
+Bos: E brùg ta habri! Aworaki un barku mester pasa! | The bridge is opening! A ship has to pass right now!
+= bos = voice
+? Why can't you get across? = The bridge is opening for a ship / The bridge has been closed for years / It costs too much
+@ A ship as high as a church slides past. It takes four minutes. It feels like forty years.
+@ And when the bridge is closed again, there's nobody at the end of it.
+Tante Mira: El a mira mi. I el a bai. | He saw me. And he left.
++ Say what you think: "He's afraid of you." | E tin miedu di bo.
+Tante Mira: Ma sanger ta sanger. Mi ke p'e komprondé esei. | But blood is blood. I want him to understand that.
+? What does she mean by "sanger ta sanger"? = Family stays family / He is hurt / Blood is red
+@ She takes the last notice, and sticks it to the bridge herself. She presses down the corners with her thumb. Four times.
+Tante Mira: Primintí mi ku nos ta sigui buska. | Promise me that we'll keep looking.
+~ primintí = to promise / to thank / to ask
+! Make her a promise. | primintí, ta, lo, buska | Mi ta primintí bo. Nos ta sigui buska. | I promise you. We'll keep looking.
+
+# s7u1 | Buská | Wanted
+@ On the door of the snack bar hangs a sheet of paper. Djuna's teacher has printed it, forty times.
+* "Buská: Elio, ruman di Mira. Un hòmber bieu, ku un saku." | "Wanted: Elio, Mira's brother. An old man, with a bag."
+~ buská = wanted, looked for / found / sold
+Shon Rudy: Tur mi klientenan mester les'é. Fuera di e palunan! | All my customers have to read it. Except the birds!
+? Who has to read it? = Everybody who comes in / The people in helmets / Only the neighbours
+@ The six men in helmets come in for their coffee. The oldest one reads the paper, and reads it again.
+Trahadó: Ta e hòmber aki boso ta buska? | Is it this man you're looking for?
+> Sí! Bo a mir'é? | Yes! Have you seen him?
+x Nò, ta mi saku. | No, it's my bag. | He's pointing at the description of Elio.
+x Sí! Bo ta su hefe? | Yes! Are you his boss? | He doesn't have one. You want to know if he's been seen.
+Trahadó: E ta drumi den e kas bieu banda di haf. E no ta papia hopi, meskos ku mi. | He sleeps in the old house by the harbour. He doesn't talk much, the same as me.
+~ meskos ku = the same as / more than / because of
+? Where does Elio sleep? = In an old house by the harbour / At the worker's house / On his boat
+Trahadó: Ma e kas ei a wòrdu bendé. Djaluna nos ta kuminsá traha. | But that house has been sold. On Monday we start work.
+~ a wòrdu bendé = has been sold / has been painted / has been found
+? Why is there no time to lose? = The house has been sold, and the work starts on Monday / Elio is leaving by plane on Monday / The snack bar is closing
++ Ask him who bought it: "Who bought the house?" | Ken a kumpra e kas?
+Trahadó: Mi no sa. Ta e hefe sa. | I don't know. It's the boss who knows.
+@ Shon Rudy looks at the drawing sticking out of the man's pocket. A drawing of the whole quay. His face changes, but he says nothing.
+! What now? Tell Shon Rudy what you're going to do. | bai, ban, mi, nos, mester | Mi ta bai e kas mesora! | I'm going to the house right away!
+
+# s7u2 | Huma | Smoke
+@ You run along the quay with Djuna. The old house has no windows any more. From behind it comes a thin grey line, straight up.
+Djuna: Huma! Tin kandela? Kiko ta pasa? | Smoke! Is there a fire? What's going on?
+~ huma = smoke / fire / star
+@ In the yard, between four stones, a small fire is burning. Over it hangs a pot of coffee, still warm. There's nobody there.
+Djuna: E tabata aki awor ei! El a kore bai. | He was here just now! He's run away.
+= awor ei = just now
+? How does she know that he has just left? = The coffee is still warm / The neighbour told her / There's a letter
+@ On a stone lies a blanket, folded very neatly. On the wall someone has drawn a boat, and over the boat a lot of stars.
+Djuna: Tur anochi bou di strea. Esei ta libertat! | Every night under the stars. That's freedom!
+~ strea = star / tree / bridge
+> Òf e no tin otro kaminda. | Or he has nowhere else to go.
+x Òf e ta un alumno. | Or he's a pupil. | He's a bit old for that.
+x Òf e no tin huma. | Or he has no smoke. | There's plenty of smoke. But is it freedom?
+@ Djuna looks at the blanket again, and takes back her word. Then her telephone starts to scream. Yours too.
+* "Orkan ta bini. Keda paden." | "A hurricane is coming. Stay inside."
+~ orkan = hurricane / fire / visitor
+Djuna: Anochi! I e ta pafó! | Tonight! And he's outside!
++ Say that he'll come back: "He'll come again." (Use bolbe.) | E lo bolbe bini. | Lo e bolbe bini.
+@ You put the fire out with the last of the coffee. Djuna tears a page from her notebook.
+? What would you want Elio to know now? = That the blue door is open to him / That his coffee was good / That Djuna has a telephone
+! Write one line to Elio. | porta, kas, bin, bini, mira, orkan | Bin kas, Elio. E porta ta habrí. | Come home, Elio. The door is open.
+@ You put the note under the pot, with a stone on it. The first wind is already pulling at the corner.
+Djuna: No wòri. E lo les'é. | Don't worry. He'll read it.
+
+# s7u3 | Orkan | The storm
+@ At nine the light goes. The fridge stops humming, and for the first time you hear how hard it is blowing.
+Tante Mira: Koriente a bai. Djuna, sende un bela! | The power's gone. Djuna, light a candle!
+~ koriente = power, electricity / wind / rain
+= sende = to light, to switch on
+= bela = candle
+@ Somebody knocks. The neighbour, soaking wet, with a chicken under each arm.
+> Drenta, drenta! Sigur ku sí! | Come in, come in! Of course!
+x Pabien ku bo galiñanan! | Congratulations on your chickens! | She's standing in a hurricane.
+x No wòri, nos tin galiña kaba. | Don't worry, we already have chicken. | She isn't delivering them.
+@ Then Mener Eduard, who won't leave his taxi, and then does. Then Shon Rudy, with all his bread. By eleven there are nine people in the kitchen, and nobody can sleep.
+Bisiña: Den sinkuenta aña mi nunka no a tende un bientu asina! | In fifty years I've never heard a wind like this!
+? How bad is the storm, according to the neighbour? = Worse than any she has ever heard / Not as bad as last year / Over in a minute
+@ Tante Mira sits by the window. Every time something bangs, she looks at the door.
++ Say what everyone is thinking: "Elio is outside." | Elio ta pafó.
+Tante Mira: E ta un piskadó. E sa kiko e mester hasi ora shelu bira pretu. | He's a fisherman. He knows what to do when the sky goes black.
+~ shelu = sky / sea / sand
+@ In the morning it's quiet. The light is so clean that it hurts. You walk to the harbour over leaves, tiles, and half a tree.
+Piskadó: Tur boto ta bon! Un hòmber bieu a yuda nos, sin drumi i sin kome. | All the boats are fine! An old man helped us, without sleeping and without eating.
+~ sin drumi = without sleeping / so as to sleep / after sleeping
+? Who saved the boats, do you think? = Elio / Shon Rudy / The men in helmets
+> Unda e ta awor? | Where is he now?
+x Unda e boto ta awor? | Where is the boat now? | Right in front of you. It's the man you're looking for.
+x Unda e galiña ta awor? | Where is the chicken now? | At home, on Tante Mira's chair.
+Piskadó: El a bai drumi. Anto wak kiko el a skirbi riba mi boto. | He's gone to sleep. But look what he wrote on my boat.
+@ In blue paint, still wet: SPERANSA.
+! Tell the fisherman who that was. | elio, ruman, mira | Esei tabata Elio, e ruman di Mira. | That was Elio, Mira's brother.
+
+# s7u4 | Preis | What it costs
+@ Two days after the storm there's fish again by the harbour. And everybody wants it.
+Tante Mira: Kuantu e piská grandi ei ta kosta? | How much is that big fish?
+Piskadó: Bintisinku florin, señora. | Twenty-five guilders, madam.
+Tante Mira: Bintisinku! Mi ke kumpra e piská, no bo boto! | Twenty-five! I want to buy the fish, not your boat!
+? What does she think of the price? = Much too high / Very fair / She didn't hear it
+> Ta lástima. E ta mashá karu. | It's a pity. It's very expensive.
+x Pabien! E ta mashá barata. | Congratulations! It's very cheap. | If you say that, you'll pay thirty.
+x Kuidou! E boto ta kai. | Careful! The boat's falling. | The boat is fine. It's the price that has to come down.
+Piskadó: Despues di e orkan tur preis ta haltu. Bon, bon. Diesocho. | After the hurricane all the prices are high. All right, all right. Eighteen.
+? What happens to the price? = It goes down to eighteen / It goes up to eighteen / It stays the same
+@ She puts the money in his hand, and holds on to the hand.
+Tante Mira: I e hòmber bieu ku a yuda boso? | And the old man who helped you all?
+Piskadó: E ta bini tur mainta, trankil. E ta kumpra un piská chikitu, i e ta puntra mi kon ta bai ku e hende di e porta blou. | He comes every morning, calmly. He buys a small fish, and he asks me how the woman with the blue door is doing.
+~ trankil = calm, relaxed / angry / in a hurry
+@ Tante Mira is very still.
++ Tell her: "You two are asking about each other!" | Boso ta puntra pa otro!
+Tante Mira: I dikon e no ta bini mi serka, antó? | Then why doesn't he come to me?
+> Kisas e tin miedu. | Maybe he's afraid.
+x Kisas e ta purá. | Maybe he's in a hurry. | A man who asks the same question every morning isn't in a hurry.
+x Kisas e piská ta karu. | Maybe the fish is expensive. | You've just settled that.
+! Ask the fisherman to do something, or to tell Elio something. | bisa, bis'é, dun'é | Bis'é ku su ruman ta warda. | Tell him that his sister is waiting.
+Piskadó: Mi ta bis'é. I tuma e piská chikí aki tambe. Pa boso dos. | I'll tell him. And take this small fish too. For the two of you.
+
+# s7u5 | E mensahe | The message
+@ Tante Mira has been sitting at the table since five o'clock. In front of her lie nine sheets of paper with one line on each.
+Djuna: Na kende bo ta skirbi? Na e korant? | Who are you writing to? The newspaper?
+Tante Mira: Radio. Un hòmber bieu no ta lesa korant, ma e ta skucha radio. | The radio. An old man doesn't read the paper, but he does listen to the radio.
+? Why does she choose the radio? = Because Elio is more likely to hear it / Because it's cheaper / Because Djuna works there
+@ She folds the ninth sheet, puts on her good shoes, and brings it to the radio station herself. Then you wait. The whole street waits.
+Tante Mira: Mi ta nèrvioso. Mi kurason ta bati duru. | I'm nervous. My heart is beating hard.
+~ nèrvioso = nervous / proud / jealous
+> Sosegá un tiki. Mi ta traha kòfi. | Rest a bit. I'll make coffee.
+x Kore un tiki. Mi ta bati riba porta. | Run a bit. I'll bang on the door. | Her heart is going fast enough.
+x Keda orguyoso. | Stay proud. | It was pride that kept them apart for so long.
+@ Twelve o'clock. A song stops halfway. Then the man from the radio, slowly, as if he is reading something that might break:
+* "Un mensahe pa Elio. Mi a lesa tur bo kartanan. E porta ta habrí. Mira." | "A message for Elio. I have read all your letters. The door is open. Mira."
+~ mensahe = message / letter / newspaper
+? What does Mira tell him? = That she has read his letters and he's welcome / That she doesn't have his letters / That he should write more
+@ In the kitchen nobody speaks. Outside, all along the street, radios are switched off one after another.
+Bisiña: Kende su ruman ta Elio? Mira tin un ruman? Dikon niun hende no a bisa mi? | Whose brother is Elio? Mira has a brother? Why did nobody tell me?
+? What is the neighbour's problem? = She's the last to know / She doesn't have a radio / Elio is her brother
+Djuna: Bisiña ta yalurs, pasobra e no tabata sa. | The neighbour is jealous, because she didn't know.
++ Say it quietly: "Let's wait." | Ban warda.
+@ It's evening. The door is open. The coffee is ready. Nobody comes.
+! Say something to Tante Mira before you go to bed. | mañan, bini, lo, e, tempu, ketu | E lo bini mañan. | He'll come tomorrow.
+
+# s7u6 | Bon dia | Good morning
+@ It is early. You're the first one up. The door is still open a crack, and outside someone puts down a bag.
+@ There's a knock on a blue door.
+> Bon dia! | Good morning!
+x Ta será! | We're closed! | It's been closed for long enough.
+x Niun hende no ta kas! | There's nobody home! | And who's saying that, then?
+@ An old man. Clean clothes. Dirty shoes. He takes off his hat, and doesn't know what to do with it.
+Elio: Bon dia. Mi nòmber ta... Mi ta Elio. | Good morning. My name is... I'm Elio.
++ Say to him what Tante Mira said to you on your first morning. ("Welcome!") | Bon bini!
+@ Behind you, on the stairs, a cup falls. For once nobody says that a cup is just a cup.
+Tante Mira: Bo ta lat. | You're late.
+Elio: Mi sa. Mi a hera e kaminda. | I know. I took the wrong road.
+~ hera = to miss, to get wrong / to find / to walk
+? What are they really talking about? = The years he stayed away / The bus this morning / The road to the harbour
+@ And then she laughs, and he laughs, and it's the laugh from the photo. She holds his face in both hands, as if she's checking that it's all there.
+Djuna: Tio Elio! Tio Elio! Tur hende, bin wak! | Uncle Elio! Uncle Elio! Everyone, come and look!
+= tio = uncle
+~ tur hende = everyone / nobody / somebody
+@ Five minutes later the kitchen is full. The neighbour is crying the loudest.
+Bisiña: Ki sorpresa! Mi tabata sa tur kos, sigur ku sí. | What a surprise! I knew everything, of course.
+? Is that true? = No, she was the last to know / Yes, she told everybody / Yes, she sent him the letter
+Tante Mira: Kome, Elio, kome! Bebe! | Eat, Elio, eat! Drink!
+@ She pulls out a chair. On the table there's a plate, clean and empty, with a fork on the left and a knife on the right. It's been there for weeks.
++ Tell Elio: "This plate is for you." | E tayó aki ta pa bo.
+@ He sits down. Then he sees the photo on the wall. It isn't facing the wall any more.
+! Say something to Elio, or to Tante Mira. | mi, bo, nos, bon, kontentu, elio | Nos ta kontentu ku bo ta aki. | We're happy that you're here.
+
+# s7u7 | Tambú | Drums
+@ By evening the whole street is in the yard. Someone has brought a drum. Someone always brings a drum.
+Elio: Mira, bo ta kòrda? Wela tabata baila tambú, i Mama tabata keha tur ora! | Mira, do you remember? Grandma used to dance the tambú, and Mother complained all the time!
+~ wela = grandmother / uncle / neighbour
+= tambú = the old drum music and dance of Curaçao; for a long time it was forbidden
+? Who danced in the family? = Their grandmother / Their mother / Nobody
+Tante Mira: "Hende grandi no ta hasi tal kos!" Asina e tabata bisa. | "A grown-up doesn't do such things!" That's what she used to say.
+@ The drum starts slowly. Elio puts down his glass. His feet have already understood.
+Djuna: Tio Elio, bo sa e baile aki? | Uncle Elio, do you know this dance?
+Elio: Tin biaha un pia no ta lubidá. | Sometimes a foot doesn't forget.
+~ tin biaha = sometimes / always / never
+@ He dances small, almost without moving, and nobody can look anywhere else. Djuna watches his feet. Then she steps in beside him.
+> Nan ta baila meskos! | They dance the same!
+x Nan ta keha meskos! | They complain the same! | That's more something for Mener Eduard and the neighbour.
+x Nan ta trata di bai kas. | They're trying to go home. | Look again. Nobody is going home.
+@ Tante Mira has seen it too. She leans over to you, and has to shout.
+Tante Mira: Mi ta kere ku e mucha ei mester bai skol di baile! | I think that that girl has to go to dance school!
+? What has Tante Mira decided? = That Djuna may learn to dance / That Djuna has to stop dancing / That she wants to dance herself
++ Tell Djuna: "Your aunt is proud of you!" | Bo tanta ta orguyoso di bo!
+Djuna: I mi mayornan? Ken ta bisa nan? | And my parents? Who's going to tell them?
+Tante Mira: Ami. Hende grandi mester respetá otro. | I will. Grown-ups have to respect each other.
+! It's late, and you're happy. Tell somebody something about this evening. | mi, nos, baila, baile, tambú, anochi | Mi ta gusta e tambú mashá. | I like the tambú very much.
+
+# s7u8 | E wega | The match
+@ Sunday, four o'clock. On the empty ground behind the snack bar two teams are waiting: the street, and the six men in helmets.
+Mener Eduard: Na mi tempu mi tabata un futbolista grandi! | In my day I was a great footballer!
+Bisiña: Eduard! Bo ta pretendé tur ora. Bo no por kore ni te na bo outo! | Eduard! You always make things up. You can't even run to your car!
+? Does the neighbour believe Mener Eduard? = Not at all / Yes, she saw him play / She doesn't know him
+@ The street has nine players, one of them a dog.
+Djuna: Tio Elio, bo ta wak e porta. Un ratu so! | Uncle Elio, you're guarding the goal. Just for a while!
+~ un ratu so = just for a while / once a year / for the last time
+Elio: Un porta? Esei mi por. Mi a para dilanti di un porta hopi biaha. | A door? That I can do. I've stood in front of a door many times.
+? What is Elio joking about? = All the times he stood before the blue door / The door of the snack bar / That he's too old
+@ Two all. The last minute. The youngest of the helmets shoots, and Elio, seventy-one years old, falls to the right side.
+> E tin e bala! Nos a gana! | He's got the ball! We've won!
+x E ta drumi! Sera e lus! | He's asleep! Switch off the light! | He fell on the ball. On purpose.
+x E siguiente biaha, tio. | Next time, uncle. | He stopped it!
+@ A draw, says the helmet with the whistle. Nobody listens to him.
+Shon Rudy: Kòfi pa tur hende! Boso tur a meres'é! | Coffee for everybody! You've all earned it!
+~ a meres'é = have earned it / have paid for it / have lost it
+@ The oldest of the men in helmets doesn't drink his coffee. He turns the cup round and round.
+Trahadó: Rudy, bo ta un bon hende. P'esei mi mester bisa bo algu. | Rudy, you're a good man. That's why I have to tell you something.
+Trahadó: E tereno aki tambe a wòrdu bendé. I bo snèk. | This land has been sold too. And your snack bar.
+= tereno = piece of land
+= snèk = snack bar
+? What has the worker told Shon Rudy? = That his snack bar has been sold too / That his coffee isn't good / That the match has to be played again
++ Ask what will come here. ("What's coming here?") | Kiko ta bini aki? | Kiko ta bin aki?
+Trahadó: Un hotèl. | A hotel.
+@ The ball rolls over the empty ground and nobody runs after it.
+! What do you say to Shon Rudy? | nos, bo, konfia, yuda, lo | Nos lo yuda bo. | We'll help you.
+
+# s7u9 | Sinta numa | Do sit down
+@ Monday, six in the morning. In the letter box of the snack bar lies a letter with a stamp of the government. Shon Rudy reads it, and puts it in his apron.
+> Kiko e karta ta bisa? | What does the letter say?
+x Ken ta bo dams? | Who's your girlfriend? | At six in the morning? Ask about the letter.
+x Mi ta gradisí bo! | I thank you! | For what?
+Shon Rudy: Nada. Un regla nobo. Tin regla nobo tur siman. | Nothing. A new rule. There's a new rule every week.
+~ regla = rule / letter / neighbour
+? Do you believe him? = No, his face says something else / Yes, there's a rule every week / Yes, he's laughing
+@ The door opens. It's Elio, for the first time since the match. He and Shon Rudy have never been alone together. You start washing cups that are already clean.
+Elio: Un kòfi, por fabor. | A coffee, please.
+Shon Rudy: Mi ta doño di e snèk aki, i mi no sa kon mi mester papia ku bo. | I'm the owner of this snack bar, and I don't know how to talk to you.
+~ doño = owner / worker / guest
+Shon Rudy: Mi a hasi bo malu, Elio. Kuarenta aña. Bo por pordoná mi? | I wronged you, Elio. Forty years. Can you forgive me?
+= kuarenta = forty
+~ pordoná = to forgive / to pay / to forget
+@ Elio turns his hat round, once, the whole way.
+Elio: Na Boneiru mi tabatin un kolega. Tur dia e tabata bisa: "Rabia ta un saku pisá." | On Bonaire I had a colleague. Every day he used to say: "Anger is a heavy bag."
+= rabia = anger
+? What does Elio want to say with that? = That he doesn't want to be angry any more / That his bag is heavy / That he misses his work
+Elio: Mi a lag'é na haf. Sinta numa, Rudy. | I left it by the harbour. Do sit down, Rudy.
+~ sinta numa = do sit down, go ahead / don't sit down / sit down at once!
+@ Two old men, two coffees. Nobody says anything for a quarter of an hour. It's the best conversation of the year.
++ Tell them the coffee is free today: "Today you don't have to pay." | Awe boso no mester paga.
+@ Then Mener Eduard comes in, in a clean shirt, with flowers. The neighbour from the red house has washed her curtains.
+Elio: Tòg nada no a kambia den e bario aki! | Still, nothing has changed in this neighbourhood!
+! What do you ask Mener Eduard? | flor, flornan, dams, frei, pa, ken | E flornan ta pa bo dams? | Are the flowers for your lady?
+
+# s8u1 | Si mi tabatin sèn | If I had money
+@ Nobody goes home that evening. Shon Rudy has had a letter in his apron for a week. Now it's on Tante Mira's table, next to the soup.
+* "Un oportunidat pa Kòrsou! Djárason un reunion lo tuma lugá tokante e hotèl nobo." | "An opportunity for Curaçao! On Wednesday a meeting will take place about the new hotel."
+~ lo tuma lugá = will take place / has finished / was forbidden
+? What's on Wednesday? = A meeting about the hotel / The opening of the hotel / A match
+Shon Rudy: Si mi tabatin sèn, lo mi kumpra e tereno mi mes. | If I had money, I would buy the land myself.
+= tereno = piece of land
+? Is Shon Rudy going to buy the land? = No, he's only imagining it / Yes, tomorrow / Yes, he's already bought it
+Elio: Na laman mi a topa hopi ladron. Mayoria no ta den prizòn. | At sea I met a lot of thieves. Most of them aren't in prison.
+~ ladron = thief / sailor / fish
+> Nan ta bisti paña nechi. | They wear nice clothes.
+x Nan ta drumi trankil. | They sleep peacefully. | True, unfortunately. But how would you recognise them?
+x Nan ta serka awor. | They're nearby now. | Not in this kitchen.
+@ Tante Mira gives everyone more soup, whether they want it or not.
+Djuna: Ounke nan ta riku, nos ta hopi! | Although they're rich, there are a lot of us!
+~ ounke = although / because / until
+? What does Djuna think they have that the company doesn't? = Lots of people / Lots of money / A hotel
+Tante Mira: Maske kiko pasa, e snèk ta keda habrí. | Whatever happens, the snack bar stays open.
++ Make a plan: "If we all go, they'll listen." | Si nos tur bai, nan lo skucha.
+Shon Rudy: I si nan no skucha? | And if they don't listen?
+! What would you do? Start with "Lo mi". | lo mi | Lo mi papia ku tur hende. | I would talk to everybody.
+
+# s8u2 | Motibu | The reason
+@ Monday, third floor, the office for land. The man behind the window is eating a sandwich and doesn't look up.
+> Bon dia. Nos ke haña sa ken a kumpra e tereno na haf. | Good morning. We want to find out who bought the land by the harbour.
+x Bon dia. Nos ke kumpra un pan tambe. | Good morning. We'd like to buy a sandwich too. | It's an office, whatever it looks like.
+x Bon dia. Nos ta kla ku e hotèl. | Good morning. We've finished the hotel. | You're here to stop it.
+= tereno = piece of land
+Hòmber: Pa motibu di seguridat mi no por bisa nada. | For reasons of security I can't say anything.
+~ motibu = reason / price / question
+Djuna: Seguridat? Kiko ta e peliger? E kòfi? | Security? What's the danger? The coffee?
+? What does Djuna think of that reason? = It's nonsense / It's very clear / It's dangerous
+@ The telephone rings, and he takes it to the next room. The folder stays on the desk. It's open.
+Djuna: Miéntras ku e ta papia, nos ta lesa. | While he's talking, we'll read.
+~ miéntras ku = while / before / although
+* "Meta: na desèmber tur kos ta kla. E kasnan bieu no por keda." | "Aim: in December everything is ready. The old houses can't stay."
+? What will happen to your street? = The old houses have to go / The old houses will be repaired / It'll get more trees
+Djuna: I nan ke hasi esei sin ku niun hende sa! | And they want to do that without anybody knowing!
+~ sin ku niun hende sa = without anybody knowing / as soon as everybody knows / so that nobody pays
++ Say quietly: "As soon as he comes back, we'll go." | Asina ku e bini bèk, nos ta bai.
+@ The man comes back. He looks at the folder, and at the two of you. Then he leans forward.
+Hòmber: Mi mama ta biba den e kaya ei. Hasi uso di e reunion. | My mother lives in that street. Make use of the meeting.
+? Whose side is he on? = Yours, in secret / The company's / Nobody's
+! You're back home. Tell the others what you've found out. | nan, kas, kasnan, hotèl, desèmber | Nan ke kibra e kasnan bieu. | They want to break down the old houses.
+
+# s8u3 | E oferta | The offer
+@ A car with black windows stops in front of the snack bar. A man in a light suit gets out, and orders coffee as if he does it every day.
+= oferta = offer
+Señor: Kada bes ku mi bebe bo kòfi, mi ta sinti mi na kas. | Every time I drink your coffee, I feel at home.
+~ kada bes ku = every time that / before / only when
+@ You've never seen him before. You work here every morning.
+? What do you know now about this man? = He doesn't mind lying / He comes every day / He's a neighbour
+Señor: Nos ta ofresé bo no solamente sèn, sino tambe un trabou den nos hotèl! | We're offering you not only money, but also a job in our hotel!
+? What is he offering? = Money and a job / Only a job / A room in the hotel
+> I ki ta e kondishon? | And what's the condition?
+x I ki ta e sosiedat? | And what's the society? | A big question for a small counter.
+x Mi ta disponibel! | I'm available! | He's talking to Shon Rudy, not to you.
+Señor: Mashá fásil. Sea bo ta bende awe, òf bo ta pèrdè tur kos. | Very easy. Either you sell today, or you lose everything.
+~ sea ... òf ... = either ... or ... / neither ... nor ... / first ... then ...
+@ Shon Rudy dries a cup. He dries it for a very long time.
+Shon Rudy: Kuantu mas bo ta papia, mas mi ta stima mi snèk. | The more you talk, the more I love my snack bar.
+? Is that a yes or a no? = A no / A yes / He needs more time
+Señor: Bo no ta konvensé. Ta lástima. | You're not convinced. That's a pity.
++ Tell him: "That's one guilder for the coffee." | Ta un florin pa e kòfi.
+@ He pays with a note of a hundred. Shon Rudy counts out ninety-nine guilders in coins. One by one.
+! What do you say to Shon Rudy when the car is gone? | bo, mi, nos, e, orguyoso | Mi ta orguyoso di bo. | I'm proud of you.
+
+# s8u4 | Derecho | Rights
+@ Wednesday evening, the hall next to the church. Sixty chairs, two hundred people. In front sit the man in the light suit and a lady from the government.
+Señora: Ta prohibí pa bende kuminda na haf. Ta un asuntu serio. | It's forbidden to sell food by the harbour. It's a serious matter.
+~ prohibí = forbidden / possible / necessary
+= asuntu = matter
+Bisiña: Prohibí? Mi no a lesa nada di dje! | Forbidden? I haven't read anything about it!
+~ di dje = about it / for her / on them
+Señora: Ni e snèk ni e kasnan por keda. | Neither the snack bar nor the houses can stay.
+? What may stay, according to the lady? = Neither of the two / The houses, but not the snack bar / Both
+@ Everybody is shouting now. Then an old man stands up at the back and takes off his hat, and it gets quiet, row by row.
+Elio: Mi no tin ni kas ni outo, señora. Ma mi tin derecho di papia. | I have neither a house nor a car, madam. But I have the right to speak.
+~ derecho = right / duty / wish
+> Lag'é papia! | Let him speak!
+x Ta prohibí! | It's forbidden! | Speaking isn't. Not yet.
+x Ta imposibel! | It's impossible! | He's already doing it.
+Elio: E haf no ta di un empresa. E ta di tur hende ku a yora einan, i di tur hende ku a hari einan. | The harbour doesn't belong to a company. It belongs to everybody who has cried there, and everybody who has laughed there.
+= empresa = company
+? Whose is the harbour, according to Elio? = Everybody's who has lived something there / The company's / The government's
++ Stand up and say: "We have to defend the harbour." | Nos mester defendé e haf.
+@ It stays loud for five minutes. The lady writes something down.
+Señora: Korekto. Ma sin papel mi no por hasi nada. | Correct. But without papers I can't do anything.
+? What does the street need? = A paper that proves its right / A new lady / Louder voices
+! Say something in the meeting yourself. | derecho, posibel, imposibel, mester, p'esei, nos | Nos tin derecho di keda. | We have the right to stay.
+
+# s8u5 | Riba radio | On the radio
+@ Thursday, seven o'clock. The minister is on the radio, and in three weeks there are elections. Nobody in the snack bar is chewing.
+Minister: E hotèl ta bon pa nos ekonomia. Ademas, e ta duna trabou. | The hotel is good for our economy. Besides, it provides work.
+~ ademas = besides / however / finally
+? What is his second argument? = It gives people jobs / It's beautiful / It's cheap
+Shon Rudy: Sinembargo, mi tambe ta duna trabou! Na un hende, ma tòg. | However, I provide work too! To one person, but still.
+= tòg = still, all the same
+? Who is that one person? = You / Elio / The minister
+@ Djuna has her telephone against her ear. And then you hear her twice: next to you, and on the radio.
+Djuna: Minister, bo a yega di kome serka Shon Rudy? | Minister, have you ever eaten at Shon Rudy's?
+~ bo a yega di kome = have you ever eaten / did you arrive to eat / do you want to eat
+@ On the radio someone is moving papers about.
+Minister: Sí. Tur djabièrnè. E stobá ta spesial. | Yes. Every Friday. The stew is special.
+@ Behind every window in Otrobanda people are laughing at the same time.
+> Anto dikon bo ke ser'é? | Then why do you want to close it?
+x Anto dikon bo no a paga? | Then why didn't you pay? | Shon Rudy would like to know that too. But not on the radio.
+x Anto kiko ta un minister? | Then what is a minister? | Good question. Too long for the radio.
+Minister: Al kontrario! Mi ke protehá boso. Ma mi mester di un papel. | On the contrary! I want to protect you. But I need a paper.
+~ al kontrario = on the contrary / in the end / because of that
++ Say what everyone is thinking: "There isn't enough time." | No tin sufisiente tempu.
+Elio: Un papel... Mi tata tabatin un papel. | A paper... My father had a paper.
+! Ask Elio something. | unda, kiko, ki, ta, papel | Unda e papel ta? | Where is the paper?
+
+# s8u6 | Tras di e potrèt | Behind the photo
+@ Friday evening. Nobody has found a paper. Shon Rudy is packing cups in old newspapers.
+Shon Rudy: Na final, un snèk ta solamente un snèk. | In the end, a snack bar is only a snack bar.
+~ na final = in the end / in the beginning / on the contrary
+? Does he mean that? = No, he's trying to be brave / Yes, he never liked it / Yes, he wants to work in the hotel
+> No pèrdè kurashi, Shon Rudy. | Don't lose heart, Shon Rudy.
+x No pèrdè e kòpinan, Shon Rudy. | Don't lose the cups, Shon Rudy. | It isn't about the cups.
+x Bo ta un turista, Shon Rudy. | You're a tourist, Shon Rudy. | He was born thirty metres from here.
+@ Elio takes the old photo off the wall himself: a young man, laughing, in front of a boat. He weighs it in his hand.
+Elio: E potrèt aki ta muchu pisá. | This photo is too heavy.
+? What's odd about the photo? = It weighs more than a photo should / There's someone else in it / It's broken
+@ He turns it over. Under the brown paper at the back there's another paper, yellow, folded in four, with eleven names on it.
+* "Nos, piskadónan di Otrobanda, a kumpra e tereno aki huntu. E ta di nos tur." | "We, the fishermen of Otrobanda, bought this land together. It belongs to all of us."
+= tereno = piece of land
+? Who owns the land, according to this paper? = The fishermen, together / The company / Shon Rudy's father alone
+Shon Rudy: Mi tata a pone e potrèt ei na muraya! Tur e añanan ei mi a deskubrí nada! | My father hung that photo on the wall! All those years I discovered nothing!
+~ deskubrí = to discover / to compare / to increase
+> Finalmente nos tin nos papel! | Finally we've got our paper!
+x Finalmente e turistanan ta yega! | Finally the tourists are coming! | Not yet. First the minister.
+x Finalmente mi por bai kas! | Finally I can go home! | Now? Now it's only starting!
+Elio: Mi tata su nòmber. Bo tata su nòmber. I tata di Nelis. | My father's name. Your father's name. And Nelis's father's.
++ Say: "In the first place we have to call Tante Mira." | Na promé lugá nos mester yama Tante Mira.
+! And then? Say what you all have to do with the paper. | papel, minister, hiba, nos, mester | Nos mester hiba e papel serka minister. | We have to take the paper to the minister.
+
+# s8u7 | Pasenshi | Patience
+@ A corridor with forty chairs. Your number is 88. On the wall it says 12.
+Hòmber: Boso mester tin pasenshi. | You'll have to be patient.
+Bisiña: Mi tin pasenshi. Loke mi no tin ta tempu! | I have patience. What I don't have is time!
+~ pasenshi = patience / courage / anger
+@ At a quarter to five it says 88. A young woman takes the yellow paper out of its folds, very carefully, as if it could fly away.
+Señora: Probablemente e papel ta muchu bieu. | The paper is probably too old.
+~ probablemente = probably / certainly / unfortunately
+> Elio por rekonosé tur e nòmbernan. | Elio can recognise all the names.
+x Elio tambe ta muchu bieu. | Elio is too old too. | Don't let him hear it.
+x Elio no a paga belasting. | Elio hasn't paid tax. | You don't say that in this building.
+Elio: Wak. Esaki ta mi tata. Esaki ta e tata di Nelis. I esaki tabata yama Chichi. E tabata kanta malu. | Look. This is my father. This is Nelis's father. And this one was called Chichi. He sang badly.
+= chichi = a nickname
+@ The young woman has stopped writing.
+Señora: Chichi tabata mi welo. Realmente e tabata kanta malu. | Chichi was my grandfather. He really did sing badly.
+? Why does she suddenly believe the paper? = Her own grandfather signed it / Elio sings for her / She has found a second paper
+Señora: Boso a paga belasting pa e tereno? | Have you paid tax on the land?
+= tereno = piece of land
+Shon Rudy: Tur aña! Ku rabia, ma tur aña. | Every year! In anger, but every year.
+~ belasting = tax / wage / rent
+? Did Shon Rudy pay? = Yes, and he hated it / No, never / Only last year
+@ She puts a stamp on the paper. Then another one, harder. Then she stands up.
+Señora: Mi ta hiba esaki serka minister mi mes. Awor. | I'm taking this to the minister myself. Now.
++ Thank her: "Thank you very much for your help." | Masha danki pa bo yudansa.
+! It's five o'clock. You're outside again. What do you say to the others? | nos, mi, kontentu, pasenshi, speransa, ban | Ban kas. Nos por ta kontentu. | Let's go home. We can be happy.
+
+# s8u8 | Speransa | A name
+@ Two weeks later. It's election day, but that isn't why there are three hundred people in front of the snack bar.
+* "Awe a yega un akuerdo. E tereno na haf ta keda di e piskadónan." | "Today an agreement was reached. The land by the harbour stays the fishermen's."
+= tereno = piece of land
+~ akuerdo = agreement / accident / storm
+? What has been decided? = The land stays with the fishermen / The hotel gets the land / There'll be another meeting
+@ You can't hear the rest of the radio. The neighbour kisses the man from the land office. His mother watches.
+@ At the end of the queue stands a man in a light suit. He orders coffee.
+Señor: E proyekto ta bai otro kaminda. Ma mi lo sigui bini pa bo kòfi. | The project is going somewhere else. But I'll keep coming for your coffee.
+Shon Rudy: Tanten ku bo paga, bo ta bon bini. | As long as you pay, you're welcome.
+~ tanten ku = as long as / before / unless
+? On what condition may he come? = That he pays / That he votes / That he wears another suit
+@ Then Shon Rudy gets a ladder and a tin of blue paint. The old sign comes down.
+Shon Rudy: E snèk ta haña un nòmber nobo. Elio, abo skirb'é. | The snack bar is getting a new name. Elio, you write it.
+@ Eight letters. Everybody reads along, letter by letter.
+Elio: Ora mi a hasi e boto, mi no tabatin ni sèn ni trabou. Speransa so. | When I built the boat, I had neither money nor work. Only hope.
+~ speransa = hope / the sea / a boat
+> Un bon nòmber pa un snèk. | A good name for a snack bar.
+x Un bon nòmber pa un hotèl. | A good name for a hotel. | Not today.
+x Un nòmber pa un kabritu. | A name for a goat. | The goat in Bándabou has plenty of names already.
++ Say to them: "As long as there is hope, there is coffee." | Tanten ku tin speransa, tin kòfi.
+Tante Mira: I tanten ku tin kòfi, tin trabou. Kuminsá! | And as long as there's coffee, there's work. Start!
+! What do you hope for? Use mi ta spera. | spera | Mi ta spera ku tur kos ta keda asina. | I hope that everything stays like this.
+
+# s8u9 | Kiko baile ta nifiká? | What does dancing mean?
+@ Djuna is wearing the yellow dress. Tante Mira is wearing her Sunday hat. In front of you is the door of the dance school.
+Djuna: Den kaso ku mi no por papia mas, abo mester papia. | In case I can't speak any more, you have to speak.
+~ den kaso ku = in case / although / as soon as
+@ The lady behind the desk has read Djuna's letter three times. You can see it from the corners.
+Señora: Mi tin djis un pregunta. Kiko baile ta nifiká pa bo? | I have just one question. What does dancing mean to you?
+~ nifiká = to mean / to cost / to change
+Djuna: Hopi bia mi ta rabiá, i mi no sa dikon. Ora mi ta baila, mi sa. | I'm often angry, and I don't know why. When I dance, I know.
+? What does dancing do for Djuna? = It helps her understand herself / It makes her angry / It makes her tired
+@ The lady looks at Tante Mira.
+Señora: I señora ta di akuerdo ku esaki? | And do you agree with this, madam?
+~ ta di akuerdo ku = agree with / regret / suspect
+Tante Mira: Edukashon ta na promé lugá. Skol mainta, baile atardi. | Education comes first. School in the morning, dancing in the afternoon.
+? On what condition does Tante Mira agree? = That Djuna goes to school too / That Djuna pays for it / That she may come along
+> E tin karakter! | She's got character!
+x E ta sospechá mi! | She suspects me! | She doesn't. She just wants to be sure.
+x E ta kontra naturalesa! | It's against nature! | School in the morning? Djuna thinks so too.
+Señora: Mi no por siña bo tur kos. Ma eksperensia ta bini ku tempu. | I can't teach you everything. But experience comes with time.
+~ eksperensia = experience / knowledge / justice
+@ She pushes a form over the table. Tante Mira signs. She presses so hard that it comes through on the desk.
++ Tell Djuna: "You're a dancer now!" (a pupil of the dance school) | Awor bo ta un alumno di e skol di baile!
+@ Outside, Djuna doesn't say a word for a whole street. Then she starts to run, and she doesn't stop until the harbour.
+! What do you call after her? | djuna, warda, kore, baila, mi, nos | Djuna, warda nos! | Djuna, wait for us!
+
+# s9u1 | Lo mi a bini | I would have come
+@ It's late. Elio is sitting on the step with the telephone. At the other end Nelis is shouting, as if the telephone were only for show.
+Nelis: Elio! T'abo? | Elio! Is that you?
+Elio: T'ami, sí. Pokopoko, loko! | It's me, yes. Slowly, you madman!
+~ T'ami = It's me / It's mine / I'm late
+Nelis: Ta bini mi ta bini! Mañan mainta! | I really am coming! Tomorrow morning!
+~ Ta bini mi ta bini = I really am coming / I'm coming twice / I'm not coming after all
+@ He hangs up without saying goodbye. Elio laughs. And then he starts to tell, without anyone having asked.
+Elio: Hopi hende ta kere ku mi no tabata ke bini bèk. | A lot of people think that I didn't want to come back.
+> I ta bèrdat? | And is it true?
+x I ta loko? | And is it crazy? | He's telling you something that's hard for him. Ask him about it.
+x T'esei Nelis a bisa? | Is that what Nelis said? | Nelis said that he's coming. That was all.
+Elio: Mi a warda un karta. Si Mira a skirbi mi un biaha so, lo mi a bini mesora. | I waited for a letter. If Mira had written to me just once, I would have come right away.
+~ lo mi a bini = I would have come / I will come / I had already come
+? Why didn't Elio come back earlier? = No letter from Mira ever came / He didn't have a boat / He didn't want to
+Elio: Mi n' sa dikon mi a warda asina tantu. | I don't know why I waited so long.
+~ Mi n' sa = I don't know / I know / I said it
+@ In the doorway stands Tante Mira, with two blankets. Nobody knows how long she has been there.
+Tante Mira: Nos dos tabata kèns. Bin paden, ta friu. | We were both silly. Come inside, it's cold.
+? What does Tante Mira say about the past? = That they were both foolish / That it was Elio's fault / That it was cold
++ Say to them: "I would have done the same." | Lo mi a hasi meskos.
+! And what would you have done? Start with "Lo mi a". | lo mi a | Lo mi a skirbi atrobe. | I would have written again.
+
+# s9u2 | Redu | Gossip
+@ Curaçao has newspapers, it has radio, and it has the neighbour in the red house.
+Bisiña: Bo a tende kaba? Shon Rudy ta bini serka Mira tur anochi. Ketu ketu! | Have you heard yet? Shon Rudy comes to see Mira every evening. Very quietly!
+~ ketu ketu = very quietly / very often / very loudly
+> E ta bini pa e sòpi. | He comes for the soup.
+x E ta bini pa e watapana. | He comes for the divi-divi tree. | There isn't even one in the yard.
+x E ta bini pa e trupial. | He comes for the songbird. | Tante Mira has a stray dog and a brother. No bird.
+Bisiña: Pa e sòpi! Ku su mihó sapatu? | For the soup! In his best shoes?
+? What does the neighbour think is going on? = Shon Rudy likes Tante Mira / Shon Rudy is hungry / Shon Rudy needs new shoes
+Bisiña: M'a mir'é ku un flor. Mi no ta menshoná nòmber! | I saw him with a flower. I'm not mentioning any names!
+~ M'a mir'é = I saw him / I'll see him / He saw me
+@ She has just mentioned two names. On the wall a grey bird is listening with its head on one side. The chuchubi repeats everything it hears.
+? Who does that bird remind you of? = The neighbour / Shon Rudy / Tante Mira
+@ At eight o'clock there's a knock. Shon Rudy. Shoes like mirrors, a mango in each hand.
+Shon Rudy: Esaki ta for di mi hòfi. Pa Mira. P'é so. | This is from my orchard. For Mira. For her only.
+~ p'é so = for her only / for me too / for free
+@ Tante Mira has a flower in her hair. Nobody says anything about the flower.
+Tante Mira: Redu, redu! Si nan no tin redu, nan no tin bida. | Gossip, gossip! If they haven't got gossip, they haven't got a life.
+? Does she deny it? = No, not really / Yes, she's very clear / Yes, she's angry with Shon Rudy
++ Leave them alone. Say: "May God bless you both." | Ku Dios bendishoná boso.
+@ You close the door behind you. In the red house a curtain moves.
+! What do you say to the neighbour? | nada, mi, redu, nan, no | Mi no a mira nada! | I didn't see anything!
+
+# s9u3 | Seú | The harvest
+@ Easter Monday. All of Otrobanda smells of food. Round the corner come hundreds of people in straw hats, with baskets on their heads, all moving in one step.
+Mener Eduard: Esaki ta seú! Asina hende tabata kana den e tempu ku nan tabata traha tera. | This is seú! That's how people walked in the days when they worked the land.
+? What does the parade remember? = The harvest, long ago / The elections / The storm
+@ A man scrapes a stick along a piece of ribbed iron. Once you've heard that sound, you can't stand still.
+Mener Eduard: Esei ta un wiri. Mi pia ta tend'é promé ku mi. | That's a wiri. My foot hears it before I do.
+~ wiri = an instrument / a hat / a kind of food
+> Mi pia tambe ta kuminsá baila! | My feet are starting to dance too!
+x Mi pia tambe ta kompliká! | My feet are complicated too! | That may be, but they're moving.
+x Mi pia tambe ta relevante! | My feet are relevant too! | Very formal, for a foot.
+@ Djuna comes past, a basket of corn on her head, both hands free. She winks at you without losing a grain.
+Nelis: Nos mayornan a baila esaki tras di un trankera di kadushi. | Our parents danced this behind a fence of cactus.
+= trankera = a fence made of wood or cactus
+? Where did Nelis's parents dance? = Out in the country / In a hotel / On a ship
+Mener Eduard: I hopi tempu promé ku nan, hende ku no tabatin libertat. | And long before them, people who had no freedom.
+@ For once he isn't joking.
+Mener Eduard: Na 1795 Tula a lucha pa libertat. Nan a mat'é. Ma nos ta baila ainda. | In 1795 Tula fought for freedom. They killed him. But we're still dancing.
+= mat'é = killed him
+= tula = the leader of the slave uprising on Curaçao in 1795
+? What is Mener Eduard proud of? = That the people and their dance are still here / That he knew Tula / That he can dance
++ Say: "This history is very deep." | E historia aki ta mashá profundo.
+Mener Eduard: Bin. No para banda. Bo tambe ta kana ku nos. | Come. Don't stand at the side. You're walking with us too.
+! What do you say, or ask him? | mi, seú, tula, kon, kiko, dikon, baila | Kon mi mester baila? | How do I have to dance?
+
+# s9u4 | Kuenta di Nanzi | A Nanzi story
+@ The power is off again. One candle, eleven children from the street, and Elio on the only chair.
+Elio: Ata Kompa Nanzi ei! Un araña chikí, ku un kabes grandi. | Look, there's Kompa Nanzi! A small spider with a big head.
+= araña = spider
+* "Un dia Shon Arei a bisa: Konta mi un gaña ku mi no ta kere, i mi ta duna bo un saku di sèn." | "One day the King said: Tell me a lie that I don't believe, and I'll give you a bag of money."
+= shon arei = the king in the Nanzi stories
+? What does the king want to hear? = A lie he can't believe / The truth / A song
+* "Tur hende a konta gaña. I kada biaha Shon Arei a bisa: Mi ta kere bo!" | "Everybody told lies. And every time the King said: I believe you!"
+? Why does the king keep saying that he believes them? = So that he doesn't have to pay / Because it's all true / Because he's tired
+* "Anto Nanzi a yega. Shon Arei, bo tata a fia un saku di sèn serka mi tata. El a bisa: Mi yu ta paga." | "Then Nanzi came. King, your father borrowed a bag of money from my father. He said: My son will pay."
+~ a fia = borrowed / found / hid
+@ Elio stops. The children know what's coming. You have to work it out.
+? What if the king says "I believe you" now? = Then he has to pay his father's debt / Then he doesn't have to pay / Then Nanzi has to pay
+> E mester paga! Tur dos biaha! | He has to pay! Either way!
+x E no mester paga nada! | He doesn't have to pay anything! | If he doesn't believe it, Nanzi wins the bag. If he does, he owes it.
+x Nanzi mester paga! | Nanzi has to pay! | Nanzi has never paid for anything.
+* "I asina Nanzi a bai kas ku e saku." | "And so Nanzi went home with the bag."
+Mucha: Esta dushi! Mas! | How lovely! More!
+~ Esta dushi! = How lovely! / Is it sweet? / This is sugar!
+@ Shon Rudy laughs the loudest. Then he looks at Elio, and stops.
+Elio: Ami no ta Nanzi, Rudy. Mi a konta bèrdat, i niun hende no a kere mi. | I'm not Nanzi, Rudy. I told the truth, and nobody believed me.
+? What's the difference between Elio and Nanzi? = Elio told the truth / Elio got the money / Elio is a spider
++ Ask Elio for more: "Tell us another story!" | Konta nos un otro kuenta! | Konta un otro kuenta pa nos!
+! Which of the two was cleverer, or what did you like? | nanzi, shon arei, mi, kuenta, gusta | Nanzi ta mas sabí ku Shon Arei. | Nanzi is cleverer than the King.
+
+# s9u5 | Yu di Kòrsou | A child of the island
+@ A woman from the newspaper is writing about the street that won. She has spoken to everybody. You're the last one.
+Muhé: Mi ke skirbi tokante identidat. Ken ta un yu di Kòrsou? | I want to write about identity. Who is a child of Curaçao?
+Bisiña: Ami! Mi wela a nase den e kas aki. | Me! My grandmother was born in this house.
+~ yu di Kòrsou = someone who belongs to Curaçao / a small child / somebody's youngest son
+Mener Eduard: Mi orígen ta un poko di tur kaminda. P'esei mi konosé tur kaminda! | My origins are a bit of everywhere. That's why I know every road!
+= poko = a little
+? What does Mener Eduard say about his family? = That it comes from all over / That it has always lived here / That it drives taxis
+@ She turns round, with her pen ready.
+Muhé: I abo? | And you?
+> Mi a bini pa un aña. | I came for a year.
+x Mi a bini pa e presupuesto. | I came for the budget. | That's something for a minister.
+x Mi ta un supsidio. | I'm a subsidy. | Shon Rudy would like that, but no.
+Tante Mira: Un ratu. E no a nase aki. Ma e sa unda e yabi ta. | One moment. Not born here. But this one knows where the key is.
+? What does Tante Mira want to say about you? = That you belong here / That you've lost the key / That you have to open the door
+@ The woman writes it down, word for word. She draws a line under it.
+Elio: Esei ta nos herensia. Un porta habrí. | That's our heritage. An open door.
+~ herensia = heritage / key / street
+Djuna: I kòfi! No lubidá e kòfi! | And coffee! Don't forget the coffee!
++ Tell the woman: "It was an unforgettable year." | Tabata un aña inolvidabel.
+@ On Saturday it's in the paper, on page three. The neighbour buys fourteen copies.
+! What would you say to her about this street? | nos, bario, kaya, hende, hendenan, mi, aki | E hendenan aki ta mi famia. | The people here are my family.
+
+# s10u1 | E saku | The bag
+@ The year is almost over. Your bag is on the bed, open. Everybody who comes by brings something to eat, and something to think about.
+Djuna: Un aña kaba! El a pasa den un fregá di wowo! | A year already! It went by in the blink of an eye!
+~ den un fregá di wowo = in the blink of an eye / with tears in your eyes / very slowly
+@ You're trying to get everything into the bag at once: books, shells, a hat. Shon Rudy watches.
+Shon Rudy: Trankil. Sòpi purá ta sali salu. | Easy. Hurried soup turns out salty.
+? What is Shon Rudy's advice? = Don't rush / Eat some soup / Buy more salt
+Nelis: Kuarenta aña mi a warda mi amigu. Pasenshi ta gana gloria. | For forty years I waited for my friend. Patience wins glory.
+= kuarenta = forty
+? What is Nelis talking about? = Elio came back in the end / He's tired of waiting / He has won a prize
+Bisiña: I e kompania ku su hotèl? Kada porko tin su djasabra! | And the company with its hotel? Every pig has its Saturday!
+~ Kada porko tin su djasabra! = Sooner or later everyone gets what's coming to them! / Pigs are cheaper at the weekend! / Saturday is the best day!
+@ Everybody is talking. Only Elio is looking at you, and at the letter that's sticking out of your pocket. Shon Rudy has asked you to stay, and to run the snack bar with him.
+Elio: Bo ta ketu. Karné ta kana kabes abou, ma e sa kuant'or tin. | You're quiet. The sheep walks with its head down, but it knows what time it is.
+? What does Elio say about you? = You're saying little, but you know more than you show / You look ill / You haven't got a watch
+> Mi no sa si mi ta bai. | I don't know if I'm going.
+x Resa bo mes rosario! | Mind your own business! | Say that to the neighbour. Not to Elio.
+x Bai gaña baka! | Go and tell that to the cows! | But he's right. He has seen the letter.
+Mener Eduard: Ban dal un bòltu. Un bon outo ta mihó ku un kusinchi. | Let's go for a drive. A good car is better than a pillow.
++ Tell the others: "We're going for a drive." | Nos ta bai dal un bòltu.
+! In the car you say out loud what you're thinking. | mi, bai, keda, kabes, pasenshi, kas | Mi no ke pèrdè mi kabes. Mi mester pensa. | I don't want to lose my head. I have to think.
+
+# s10u2 | Te otro biaha | Till another time
+@ It is early. Your bag is standing in the hall, behind a blue door. There's a smell of coffee.
+Tante Mira: Kome, dushi, kome! Pa un bon hamber no tin pan duru. | Eat, dear, eat! For a good appetite there's no hard bread.
+@ Afterwards she washes and you dry, the way you've done it for a year.
+Tante Mira: Un man ta laba otro, tur dos ta bira limpi. | One hand washes the other, and both get clean.
+? What is she really talking about? = How the two of you have helped each other / The plates / Your dirty hands
+@ In the yard Elio is singing. You know that slow waltz. Tante Mira turns off the tap.
+Tante Mira: Elio! E último parti. Kon e ta kaba? | Elio! The last part. How does it end?
+* "I un mainta, promé ku solo a sali, e boto a bini bèk." | "And one morning, before the sun was up, the boat came back."
+? How does the song end? = The man comes home / The woman stops waiting / The boat is lost
+@ She's crying, and she's laughing about it.
+Elio: Yoradó no sa yora largu, Mira. | Someone who cries doesn't cry for long, Mira.
+~ Yoradó no sa yora largu = Grief doesn't last for ever / Crying takes a long time / Never cry in the morning
+@ Outside a horn sounds. A taxi, washed and polished, with a dog on the back seat.
+Djuna: Anto? Bo ta bai òf bo ta keda? | Well? Are you going or are you staying?
+> Mi ta keda! | I'm staying!
+> Mi ta bai, ma mi ta bini bèk. Primintí ta debe! | I'm going, but I'm coming back. A promise is a debt!
+x Hopi skuma, poko chukulati! | Lots of foam, little chocolate! | You'd say that about someone who's all talk. She's asking you something.
+Tante Mira: Bon. Awe ta awe, mañan ta podisé. Skirbi algu den mi buki. | Good. Today is today, tomorrow is perhaps. Write something in my book.
+@ It's the old book from under Djuna's chair. On the first page is the line in blue ink. Below it there's room for one more.
+! Write your line in Tante Mira's book. | pa, mira, danki, mi, te | Pa Mira. Danki pa tur kos. Te otro biaha! | For Mira. Thank you for everything. Till another time!
+@ And then there's a knock on the blue door. On the step stands somebody with a bag, and with a face full of questions.
++ You know what to say. ("Good morning! Welcome!") | Bon dia! Bon bini!

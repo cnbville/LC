@@ -277,6 +277,7 @@ function renderExercise() {
   x.tokens.forEach((t) => sent.append(lessonToken(t)));
   sent.hidden = !x.tokens.length;
   $("#ls-en").textContent = x.english || ""; $("#ls-en").hidden = !x.english;
+  renderSecond(x.second, "");
   $("#ls-hints").innerHTML = "";
   $("#ls-src").textContent = x.authored ? "Sentence written for the course (not yet checked by a native speaker)." : x.source?.startsWith("http") ? "Real sentence from gobiernu.cw." : x.source === "sib200" ? "Real sentence from SIB-200 / FLORES (CC BY-SA 4.0)." : "";
   // interaction
@@ -297,6 +298,7 @@ function renderExercise() {
   if (!$("#ls-form").hidden) {
     const inp = $("#ls-form").answer; inp.value = "";
     inp.placeholder = x.type === "gap" ? "Type the missing word…" : x.type === "write" ? "Write a sentence of your own in Papiamentu…" : "What it means here, and how you worked it out…";
+    accentKeys($("#ls-accents"), inp); $("#ls-accents").hidden = x.type === "meaning";
     setTimeout(() => inp.focus(), 30);
   }
   // footer
@@ -308,6 +310,27 @@ function renderExercise() {
   if (x.type === "rule") { $("#ls-check").disabled = false; $("#ls-check").textContent = ""; $("#ls-check").append("Got it ", el("kbd", "", "↵")); setTimeout(() => $("#ls-check").focus(), 30); }
   $("#ls-entry").innerHTML = '<p class="st-muted small">Tap a word in the sentence to see it in the dictionary. The marked one is yours to work out.</p>';
   updateBar(lesson.run);
+}
+
+// The same word in a second sentence: two contexts say more than one.
+function renderSecond(tokens, en) {
+  const p = $("#ls-second"); p.innerHTML = ""; p.hidden = !tokens?.length;
+  (tokens || []).forEach((t) => p.append(lessonToken(t)));
+  $("#ls-en2").textContent = en; $("#ls-en2").hidden = !en;
+}
+
+// Letters an English keyboard hides. A tap puts one where the cursor is.
+function accentKeys(box, input) {
+  box.innerHTML = "";
+  ["á", "é", "í", "ó", "ú", "è", "ò", "ù", "ü", "ñ"].forEach((c) => {
+    const b = el("button", "", c); b.type = "button"; b.tabIndex = -1;
+    b.onmousedown = (e) => e.preventDefault(); // keep the cursor in the field
+    b.onclick = () => {
+      const a = input.selectionStart ?? input.value.length, z = input.selectionEnd ?? a;
+      input.setRangeText(c, a, z, "end"); input.dispatchEvent(new Event("input", { bubbles: true })); input.focus();
+    };
+    box.append(b);
+  });
 }
 
 function renderRule(x) {
@@ -322,7 +345,7 @@ function renderRule(x) {
     box.append(t);
   }
   if (r.examples?.length) {
-    box.append(el("div", "st-label", "In real sentences"));
+    box.append(el("div", "st-label", "In sentences"));
     r.examples.forEach((e) => {
       const ex = el("div", "rule-ex"); const p = el("p", "sentence small-s"); p.lang = "pap";
       e.tokens.forEach((t) => p.append(lessonToken(t)));
@@ -335,15 +358,27 @@ function renderRule(x) {
 function lessonToken(tok) {
   if (tok.gap) return el("span", "gap", "_____");
   if (!/\p{L}/u.test(tok.t)) return el("span", tok.span ? "span" : "", tok.t);
-  const b = el("button", "w" + (tok.target ? " target" : "") + (tok.span ? " span" : ""), tok.t);
+  const b = el("button", "w" + (tok.target ? " target" : "") + (tok.span ? " span" : "") + (tok.help ? " help" : ""), tok.t);
   b.type = "button";
   b.onclick = async () => {
     const x = lesson.ex;
-    if (!lesson.result && x.type === "spot") return answerLesson({ token: tok.t }, b);
-    if (!lesson.result && tok.target && x.type !== "rule") { toast(["That one's yours to work out."]); return; }
+    if (!lesson.result && x?.type === "spot") return answerLesson({ token: tok.t }, b);
+    if (!lesson.result && tok.target && x?.type !== "rule") { toast(["That one's yours to work out."]); return; }
+    if (tok.help) wordTip(b, tok.help);
     renderEntry($("#ls-entry"), await lookup(tok.t), { missing: tok.t });
   };
   return b;
+}
+
+// A word the course has not taught yet: a tap floats its meaning above it for a moment.
+function wordTip(b, text) {
+  $$(".word-tip").forEach((x) => x.remove());
+  const tip = el("span", "word-tip", text); tip.lang = "en";
+  b.append(tip);
+  const r = tip.getBoundingClientRect();
+  const shift = r.left < 12 ? 12 - r.left : r.right > innerWidth - 12 ? innerWidth - 12 - r.right : 0;
+  if (shift) tip.style.marginLeft = `${shift}px`;
+  clearTimeout(wordTip.timer); wordTip.timer = setTimeout(() => tip.remove(), 4000);
 }
 
 function renderChoices() {
@@ -462,7 +497,7 @@ function showLessonResult(r, body) {
   else if (x.type === "build") txt = ok ? r.full.pap : `It goes: ${r.full.pap}`;
   else txt = `${r.answer.form} = ${r.answer.gloss}.`;
   if (!ok && r.verdict !== "skipped" && x.type !== "write") txt += " It comes back at the end, in another sentence.";
-  if (r.note && !x.pattern) txt += " " + r.note;
+  if (r.note && !x.pattern) txt += (/[.!?”]$/.test(txt) ? " " : ". ") + r.note;
   $("#ls-vtext").textContent = txt;
   // show the full sentence with the answer in place
   const sent = $("#ls-sentence"); sent.innerHTML = ""; sent.hidden = false;
@@ -470,6 +505,7 @@ function showLessonResult(r, body) {
   if (x.type === "write" && ok) $("#ls-hints").innerHTML = "";
   if (x.type === "write") { $("#ls-en").textContent = ""; $("#ls-en").hidden = true; }
   else if (r.full?.en) { $("#ls-en").textContent = r.full.en; $("#ls-en").hidden = false; }
+  renderSecond(r.second?.tokens, r.second?.en || "");
   if (x.options) $$("#ls-choices .choice").forEach((c) => { c.classList.toggle("right", c.dataset.v === r.correct); c.classList.toggle("wrong", c.dataset.v === lesson.picked && c.dataset.v !== r.correct); c.disabled = true; });
   if (x.tiles) { $("#ls-line").classList.add(ok ? "good" : "bad"); $("#ls-bank").hidden = true; }
   $("#ls-form").hidden = true;
@@ -529,7 +565,8 @@ function showSummary(s) {
   const back = el("button", "st-btn glass", "Back to the path"); back.onclick = () => show("path");
   row.append(next, back); box.append(row);
   if (s.stats.xp_today >= s.stats.goal && s.stats.xp_today - s.xp < s.stats.goal) toast(["Daily goal met: ", el("b", "", `${s.stats.goal} XP`)]);
-  next.focus();
+  next.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
 }
 
 $("#ls-quit").onclick = () => { lesson.run = null; show("path"); };

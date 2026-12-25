@@ -6,6 +6,8 @@ An item that goes wrong comes back at the end of the lesson in a different sente
 A unit check asks every item of the unit once with no second chances; 80% passes it.
 A jump-ahead test does the same with a sample of everything before a unit; passing it opens the
 path up to there, as performance alone sets the level.
+Near the end of a unit comes a scene of the story (story.py, scene_play.py). A scene never holds the
+path up: whoever skips it, or tested out of the unit, can read it later.
 """
 
 from __future__ import annotations
@@ -23,6 +25,8 @@ from ..langpack import LanguagePack
 from .course import Course, Node
 from .exercises import Exercises
 from .profile import USABLE, Profile
+from .scene_play import ScenePlay
+from .story import load_story
 
 PASS = 0.8
 JUMP_ITEMS = 15
@@ -49,6 +53,7 @@ class Path:
         self.ex = Exercises(db, pack, d, settings, self.rng, pack_name)
         self._words_of: dict[str, set[str]] = {}
         self.profile = Profile(db, settings)
+        self.play = ScenePlay(self.ex, load_story(pack_name))
 
     # ------------------------------------------------------------------ where the learner is
     def _runs(self, learner: Learner) -> list[LessonRun]:
@@ -59,24 +64,30 @@ class Path:
         runs = self._runs(learner)
         finished: dict[str, int] = {}
         for r in runs:
-            if r.finished_at and (r.kind in ("lesson", "review", "grammar") or r.passed):
+            if r.finished_at and (r.kind in ("lesson", "review", "grammar", "story") or r.passed):
                 finished[r.node_id] = finished.get(r.node_id, 0) + 1
         tested = set((learner.preferences or {}).get("tested_out", []))
         usable = {li.item_id for li in self.profile.usable(learner)}
         done = set(finished)
         for u in self.course.units_in_order():
             for nd in u.nodes:
-                if u.id in tested or (nd.kind == "lesson" and nd.items and all(i in usable for i in nd.items)):
+                if nd.kind != "story" and (u.id in tested or (nd.kind == "lesson" and nd.items and all(i in usable for i in nd.items))):
                     done.add(nd.id)
         return done, tested, finished
 
+    def _next_node(self, done: set[str]) -> str | None:
+        """The first step still to do. A scene the learner has already gone past doesn't call them back."""
+        far = max((i for i, n in enumerate(self.course.order) if n in done), default=-1)
+        return next((n for i, n in enumerate(self.course.order)
+                     if n not in done and not (i < far and self.course.nodes[n].kind == "story")), None)
+
     def current(self, learner: Learner) -> str | None:
         done, _, _ = self._done(learner)
-        return next((n for n in self.course.order if n not in done), None)
+        return self._next_node(done)
 
     def status(self, learner: Learner) -> dict:
         done, tested, finished = self._done(learner)
-        cur = next((n for n in self.course.order if n not in done), None)
+        cur = self._next_node(done)
         cur_idx = self.course.order.index(cur) if cur else len(self.course.order)
         lis = {li.item_id: li for li in self.profile.all(learner)}
         due = {li.item_id for li in self.profile.due(learner)}
@@ -97,7 +108,7 @@ class Path:
                     "items": len(u.items), "learned": learned, "due": sum(1 for i in u.items if i in due),
                     "tested_out": u.id in tested, "checked": finished.get(f"{u.id}.check", 0) > 0,
                     "tutor_items": [self._item_brief(i, lis) for i in u.tutor_items],
-                    "state": "done" if all(n["state"] == "done" for n in nodes) else
+                    "state": "done" if all(n["state"] == "done" for n in nodes if n["kind"] != "story" or n["state"] != "open") else
                              "current" if any(n["state"] == "current" for n in nodes) else
                              "locked" if all(n["state"] == "locked" for n in nodes) else "open",
                 })
@@ -107,10 +118,23 @@ class Path:
                              "state": "done" if all(u["state"] == "done" for u in units) else
                                       "locked" if all(u["state"] == "locked" for u in units) else "current"})
         return {"current": cur, "sections": sections, "stats": self.stats(learner), "due": len(self.due_in_path(learner)),
+                "story": self._story_so_far(finished, cur_idx),
                 "totals": {"sections": len(sections), "units": len(self.course.units), "lessons": sum(1 for n in self.course.nodes.values() if n.kind in ("lesson", "grammar")),
                            "grammar": sum(1 for n in self.course.nodes.values() if n.kind == "grammar"),
                            "items": sum(len(u.items) for u in self.course.units.values()),
                            "done_lessons": sum(1 for n in done if n in self.course.nodes and self.course.nodes[n].kind in ("lesson", "grammar"))}}
+
+    def _story_so_far(self, finished: dict[str, int], cur_idx: int) -> dict | None:
+        """How much of the story has been read, and the next scene that is open."""
+        story = self.play.story
+        if not story.scenes:
+            return None
+        at = {n: i for i, n in enumerate(self.course.order)}
+        nodes = [(f"{s.unit}.story", s) for s in story.scenes if f"{s.unit}.story" in at]
+        nxt = next(((n, s) for n, s in nodes if n not in finished), None)
+        return {"title": story.title, "title_en": story.title_en, "total": len(nodes), "read": sum(1 for n, _ in nodes if n in finished),
+                "next": {"node": nxt[0], "chapter": story.number(nxt[1].unit), "title": nxt[1].title, "title_en": nxt[1].title_en,
+                         "open": at[nxt[0]] <= cur_idx} if nxt else None}
 
     def _item_brief(self, item_id: str, lis: dict) -> dict:
         it = self.pack.items[item_id]
@@ -144,7 +168,9 @@ class Path:
         if node_id.startswith("jump:"):
             return self._start_jump(learner, node_id.split(":", 1)[1])
         nd = self.course.nodes[node_id]
-        if nd.kind == "lesson":
+        if nd.kind == "story":
+            queue = [{"step": i, "mode": "story", "tries": 0} for i in self.play.acts(self.play.story.scene(nd.unit))]
+        elif nd.kind == "lesson":
             queue = self._lesson_queue(learner, nd)
         elif nd.kind == "grammar":
             queue = self._grammar_queue(learner, nd)
@@ -262,7 +288,7 @@ class Path:
         for u in self.course.units_in_order():
             if u.id == unit_id:
                 break
-            if not all(n.id in done for n in u.nodes):
+            if not all(n.id in done for n in u.nodes if n.kind != "story"):
                 units.append(u)
         pool = [(u.id, i) for u in units for i in u.teachable]
         # Spread the sample over the units, the later (harder) ones a little more.
@@ -304,6 +330,9 @@ class Path:
 
     def exercise(self, learner: Learner, run: LessonRun) -> dict:
         """The exercise at the run's position, built when first asked for."""
+        if run.kind == "story" and not run.finished_at:
+            scene = self._scene(run)
+            return {"run": self._run_json(run), "scene": {**self.play.screen(scene, self._met(learner, run), run.id), "results": run.results}}
         if run.finished_at or run.pos >= len(run.queue):
             return self.finish(learner, run)
         self.ex.session_id = run.session_id
@@ -341,7 +370,48 @@ class Path:
             return self.db.get(Episode, run.episode_ids[run.pos])
         return None
 
+    # ------------------------------------------------------------------ a scene of the story
+    def _scene(self, run: LessonRun):
+        return self.play.story.scene(self.course.nodes[run.node_id].unit)
+
+    def _act(self, learner: Learner, run: LessonRun, **kw) -> dict:
+        """One go at the scene's next question, reply or line of the learner's own."""
+        if run.finished_at or run.pos >= len(run.queue):
+            return {"done": True, "already": True, "run": self._run_json(run)}
+        act = run.queue[run.pos]
+        scene = self._scene(run)
+        out = self.play.check(scene, act["step"], act.get("tries", 0), self._met(learner, run), **kw)
+        q = list(run.queue)
+        q[run.pos] = {**act, "tries": act.get("tries", 0) + (0 if out["done"] else 1)}
+        run.queue = q
+        if out["done"]:
+            kind = scene.steps[act["step"]].kind
+            run.results = [*run.results, {"step": act["step"], "type": kind, "mode": "story", "success": bool(out["ok"]),
+                                          "rungs": act.get("tries", 0), "said": out["said"], "missed": bool(out.get("missed"))}]
+            run.pos += 1
+            skill = "writing" if kind in ("build", "own") else "reading"
+            self.profile.update_skill(learner, skill, {"used_target_correctly": out["ok"], "verdict": "correct" if out["ok"] else "wrong"})
+        self.db.flush()
+        return {**out, "step": act["step"], "run": self._run_json(run)}
+
+    def _credit_scene(self, learner: Learner, run: LessonRun) -> None:
+        """Following a scene is a sign that its words are known in one more place. It is no check: nothing
+        is scheduled by it, and mastery moves only a little, and only when most of the scene went right."""
+        right = sum(1 for r in run.results if r["success"])
+        if not run.results or right < 0.7 * len(run.results):
+            return
+        said = {w for s in self._scene(run).steps if s.kind in ("line", "tell") for w in words_of(s.pap)}
+        for li in self.profile.all(learner):
+            it = self.pack.items.get(li.item_id)
+            if it is None or it.kind == "pattern" or li.mastery < USABLE:
+                continue
+            if any(set(words_of(f)) <= said for f in self.ex.pool.forms(it)):
+                li.contexts = sorted({*li.contexts, "story"})
+                li.mastery = round(max(li.mastery, min(0.6, li.mastery + 0.05)), 4)
+
     def answer(self, learner: Learner, run: LessonRun, **kw) -> dict:
+        if run.kind == "story":
+            return self._act(learner, run, option=kw.get("option"), order=kw.get("order"), answer=kw.get("answer"))
         ep = self._episode(run)
         if ep is None:
             return {"error": "no exercise"}
@@ -351,6 +421,8 @@ class Path:
         return {**out, "run": self._run_json(run)}
 
     def hint(self, learner: Learner, run: LessonRun) -> dict:
+        if run.kind == "story":  # "Show me": the line that fits, and on with the story
+            return self._act(learner, run, give_up=True)
         ep = self._episode(run)
         if ep is None:
             return {"hint": None}
@@ -424,6 +496,8 @@ class Path:
                 "tutor_items": [{"id": i, "form": self.pack.items[i].form} for i in u.tutor_items]}
 
     def advance(self, learner: Learner, run: LessonRun) -> dict:
+        if run.kind == "story":
+            return self.finish(learner, run) if run.pos >= len(run.queue) else self.exercise(learner, run)
         ep = self._episode(run)
         if ep is not None and not ep.finished and ep.scene.get("type") == "rule":
             self.ex.seen_rule(ep)
@@ -443,7 +517,7 @@ class Path:
             share = right / len(firsts) if firsts else 0.0
             if run.kind in ("check", "jump"):
                 run.passed = share >= PASS
-            xp = {"lesson": 10, "grammar": 12, "review": 10, "check": 15, "jump": 10}[run.kind]
+            xp = {"lesson": 10, "grammar": 12, "story": 12, "review": 10, "check": 15, "jump": 10}[run.kind]
             xp += min(5, right // 2)
             if firsts and right == len(firsts):
                 xp += 5
@@ -455,6 +529,8 @@ class Path:
             ss = self.db.get(StudySession, run.session_id) if run.session_id else None
             if ss:
                 ss.ended_at = utcnow()
+            if run.kind == "story":
+                self._credit_scene(learner, run)
             if run.kind == "jump" and run.passed:
                 self._open_up_to(learner, run.node_id.split(":", 1)[1])
             self.db.flush()
@@ -467,7 +543,7 @@ class Path:
         for u in self.course.units_in_order():
             if u.id == unit_id:
                 break
-            if all(n.id in done for n in u.nodes):
+            if all(n.id in done for n in u.nodes if n.kind != "story"):
                 continue
             t.add(u.id)
             for item_id in u.teachable:
@@ -484,9 +560,17 @@ class Path:
         firsts = [r for r in run.results if r["mode"] != "retry"]
         right = sum(1 for r in firsts if r["success"])
         took = (run.finished_at or utcnow()) - run.started_at
-        items = list(dict.fromkeys(r["item"] for r in run.results))
+        items = list(dict.fromkeys(r["item"] for r in run.results if "item" in r))
         lis = {li.item_id: li for li in self.profile.all(learner)}
+        more = {}
+        if run.kind == "story":
+            scene, met = self._scene(run), self._met(learner, run)
+            story = self.play.story
+            more = {"title": scene.title, "title_en": scene.title_en, "story": story.title, "chapter": story.number(scene.unit),
+                    "chapters": len(story.scenes), "transcript": self.play.transcript(scene, met, run.results),
+                    "words": self.play.fresh_words(scene, met)}
         return {
+            **more,
             "kind": run.kind, "node": run.node_id, "xp": run.xp, "right": right, "total": len(firsts),
             "accuracy": round(right / len(firsts), 2) if firsts else None, "passed": run.passed,
             "seconds": int(took.total_seconds()), "hints": sum(r["rungs"] for r in run.results),

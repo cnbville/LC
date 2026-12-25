@@ -1,8 +1,8 @@
 """The course path: sections -> units -> lessons, read from the pack's path.yaml.
 
 Each unit's items are split into short lessons of a few new items each, in teaching order. After
-its lessons a unit has a review (everything in the unit, weakest first) and a unit check (every
-item once, no second chances). Items that have no sentence to work from offline stay with the
+its lessons a unit has a scene of the story (story.py), a review (everything in the unit, weakest
+first) and a unit check (every item once, no second chances). Items that have no sentence to work from offline stay with the
 tutor; the unit lists them so the path can say so.
 """
 
@@ -17,16 +17,17 @@ from ..dictionary import load_dictionary
 from ..langpack import PACKS_DIR, LanguagePack, load_pack
 from .patterns import load_patterns
 from .pool import load_pool
+from .story import load_story
 
 LESSON_SIZE = 4  # new items per lesson
 
 
 @dataclass
 class Node:
-    id: str  # "s1u2.l3", "s1u2.g1", "s1u2.review", "s1u2.check"
-    kind: str  # lesson | grammar | review | check
+    id: str  # "s1u2.l3", "s1u2.g1", "s1u2.story", "s1u2.review", "s1u2.check"
+    kind: str  # lesson | grammar | story | review | check
     unit: str
-    n: int  # lesson number in the unit (0 for review/check)
+    n: int  # lesson number in the unit (0 for story/review/check)
     items: list[str]
     title: str = ""
 
@@ -97,6 +98,7 @@ def load_course(pack_name: str) -> Course:
         if it.id not in placed:
             sec = next((s for s in sections if s.n == it.difficulty), sections[-1])
             sec.units[-1].items.append(it.id)
+    scenes = {s.unit: s for s in load_story(pack_name).scenes}
     nodes: dict[str, Node] = {}
     order: list[str] = []
     item_unit: dict[str, str] = {}
@@ -128,6 +130,8 @@ def load_course(pack_name: str) -> Course:
                 u.nodes.append(Node(f"{u.id}.g{g}", "grammar", u.id, g, [p], "How it works: " + pack.items[p].form))
             if n < len(chunks):
                 u.nodes.append(Node(f"{u.id}.l{n + 1}", "lesson", u.id, n + 1, chunks[n], f"Lesson {n + 1}"))
+        if u.id in scenes:
+            u.nodes.append(Node(f"{u.id}.story", "story", u.id, 0, [], "Story: " + scenes[u.id].title_en))
         if u.teachable:
             u.nodes.append(Node(f"{u.id}.review", "review", u.id, 0, list(u.teachable), "Review"))
             u.nodes.append(Node(f"{u.id}.check", "check", u.id, 0, list(u.teachable), "Unit check"))

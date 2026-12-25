@@ -15,7 +15,7 @@ Danki, mama. | Thanks, Mum.
 ## mi_ta_bon
 Sí, mi ta bon. | Yes, I'm fine.
 Mi ta bon, Tante Mira. | I'm fine, Tante Mira.
-No, no, mi ta bon! | No, no, I'm fine!
+Nò, nò, mi ta bon! | No, no, I'm fine!
 ## kon_ta_bai
 Djuna, kon ta bai? | Djuna, how are you?
 Bon nochi! Kon ta bai? | Good evening! How are you?
@@ -23,10 +23,10 @@ Kon ta bai, amigu? | How's it going, friend?
 ## si_no
 Sí, danki. | Yes, thanks.
 Sí, mi ke kòfi. | Yes, I want coffee.
-No, mi no ke. | No, I don't want to.
+Nò, mi no ke. | No, I don't want to.
 Sí, e ta na kas. | Yes, she's at home.
-No, e no ta aki. | No, he isn't here.
-Sí òf no? | Yes or no?
+Nò, e no ta aki. | No, he isn't here.
+Sí òf nò? | Yes or no?
 ## bon
 Ta bon! | That's fine!
 E ta un bon kòfi. | It's a good coffee.
@@ -131,7 +131,7 @@ Unda boso ta biba? | Where do you all live?
 Boso por bini mañan? | Can you all come tomorrow?
 ## leu
 E playa ta leu? | Is the beach far?
-No, e no ta leu. | No, it isn't far.
+Nò, e no ta leu. | No, it isn't far.
 Punda no ta leu di aki. | Punda isn't far from here.
 ## kon_ta_bo_nomber
 Bon dia! Ki bo nòmber ta? | Good morning! What's your name?
@@ -240,7 +240,7 @@ Puntra e hòmber ei. | Ask that man.
 E mucha ta puntra hopi. | The child asks a lot.
 ## of
 Awe òf mañan? | Today or tomorrow?
-Bo ta bini òf no? | Are you coming or not?
+Bo ta bini òf nò? | Are you coming or not?
 Bùs òf outo? | Bus or car?
 Ta bo ruman òf bo amigu? | Is he your brother or your friend?
 ## kontesta
@@ -478,7 +478,7 @@ Mi tio ta drecha outo. | My uncle fixes cars.
 Bo por drecha mi telefòn? | Can you fix my phone?
 E outo ta kibrá, ken por drech'é? | The car is broken, who can fix it?
 ## anto
-Anto, bo ta bini òf no? | So, are you coming or not?
+Anto, bo ta bini òf nò? | So, are you coming or not?
 E bùs no a bini, anto mi a kana. | The bus didn't come, so I walked.
 Anto kiko bo a bisa? | And then what did you say?
 ## banda_di
@@ -1045,7 +1045,7 @@ E kachó ta sinta entre nos. | The dog is sitting between us.
 Mi ta yega entre dos i tres or. | I'll arrive between two and three o'clock.
 Esaki ta keda entre nos. | This stays between us.
 ## rason
-Bo ta sigur? No, bo tin rason. | Are you sure? No, you're right.
+Bo ta sigur? Nò, bo tin rason. | Are you sure? No, you're right.
 Bo mama tin rason. | Your mum is right.
 ## hala
 Hala un stul i sinta. | Pull up a chair and sit down.
@@ -1362,7 +1362,7 @@ Nos ta bai ku boto. | We're going by boat.
 E piskadó ta drecha su boto. | The fisherman is repairing his boat.
 Un boto chikí ta bini. | A little boat is coming.
 ## anto_emph
-Antó, nos ta bai òf no? | So, are we going or not?
+Antó, nos ta bai òf nò? | So, are we going or not?
 Antó? Kon a bai? | So? How did it go?
 Bo a bis'é? I antó? | You told her? And then?
 ## awa_di_laman
@@ -2951,11 +2951,11 @@ Nos ta bende no solamente pan, sino tambe bolo. | We sell not only bread but als
 ## sea_of
 Sea awe òf mañan, mi ta bini. | Either today or tomorrow, I'm coming.
 Sea ku bùs òf ku taksi, nos ta yega. | Whether by bus or by taxi, we'll get there.
-Sea bo ke òf no, bo mester bai. | Whether you want to or not, you have to go.
+Sea bo ke òf nò, bo mester bai. | Whether you want to or not, you have to go.
 Nos por kome sea piská òf galiña. | We can eat either fish or chicken.
 Sea mi òf mi ruman ta yuda bo. | Either I or my brother will help you.
 Mi ta bebe sea kòfi òf te. | I drink either coffee or tea.
-Sea awa kai òf no, nos ta hasi fiesta. | Whether it rains or not, we're having a party.
+Sea awa kai òf nò, nos ta hasi fiesta. | Whether it rains or not, we're having a party.
 ## ni_ni
 Mi no tin ni sèn ni tempu. | I have neither money nor time.
 Mi no gusta ni kòfi ni te. | I like neither coffee nor tea.

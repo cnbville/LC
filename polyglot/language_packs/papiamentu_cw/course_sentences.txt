@@ -35,7 +35,7 @@ Mi nòmber ta Mira. | My name is Mira.
 Mi ta Rudy. | I'm Rudy.
 Bo ta Djuna? | Are you Djuna?
 Sí, mi ta Djuna. | Yes, I'm Djuna.
-No, mi ta Mira. | No, I'm Mira.
+Nò, mi ta Mira. | No, I'm Mira.
 Bo ta mi amigu. | You are my friend.
 Mi ta bo amigu. | I am your friend.
 E ta mi amigu. | He is my friend.
@@ -65,7 +65,7 @@ Mi ke pan. | I want bread.
 Bo ke kòfi? | Do you want coffee?
 Bo ke awa? | Do you want water?
 Sí, por fabor. | Yes, please.
-No, danki. | No, thanks.
+Nò, danki. | No, thanks.
 Mi ke un kòfi. | I want a coffee.
 Un kòfi, por fabor. | A coffee, please.
 Un pan, por fabor. | A bread roll, please.

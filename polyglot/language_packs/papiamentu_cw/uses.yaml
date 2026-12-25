@@ -99,7 +99,7 @@ items:
   mi: {next_not: [mes]}
   ta_be: {no_verb_next: true, next_not: [bai, ku], en: "\\b(am|is|are)\\b|'m\\b|'re\\b|'s\\b", not_en: "year|name|called|\\w+ing\\b", next_ok: [bon, dushi, limpi, sera, kontentu, na, pa, friu, seku, kla, mi, bo]}
   bon: {not_pap: "bon (mes|bini)|pasa un bon", en: "good|well|fine|great|nice"}
-  si_no: {forms: ["sí", "no"], not_pap: "no (tin|wòri|por|ta)\\b", en: "^(yes|no)\\b|\\b(yes|no)[,.!?]"}
+  si_no: {forms: ["sí", "nò"], not_pap: "no (tin|wòri|por|ta)\\b", en: "^(yes|no)\\b|\\b(yes|no)[,.!?]"}
   e_he_she: {next: [ta, tin, ke, por, sa, mester, gusta, tabata, tabatin, "no", lo, stima, konosé, a], en: "\\b(he|she|it)\\b|\\b(he|she|it)'"}
   ke: {next_not: [men]}
   un: {not_pap: "un (tiki|ratu|dia di)", en: "\\b(a|an)\\b"}

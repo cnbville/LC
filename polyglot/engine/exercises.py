@@ -549,7 +549,7 @@ class Exercises(OfflinePractice):
                     "text": "I don't know " + ", ".join(unknown) + ". Check the spelling, or use words from the lessons."}
         if not m:
             return {"ok": False, "why": "pattern", "tokens": tokens,
-                    "text": "Every word checks out, but I can't find the pattern in it. Try again and use it."}
+                    "text": f"Every word checks out, but I can't find “{self.pack.items[item_id].form}” in it."}
         return {"ok": True, "tokens": tokens}
 
     def _answer_write(self, learner: Learner, ep: Episode, sc: dict, text: str) -> dict:
@@ -566,7 +566,7 @@ class Exercises(OfflinePractice):
             return out
         if sc["tries"] < sc.get("max_tries", 2):
             self.db.flush()
-            return {"done": False, "verdict": "not_yet", "tries": sc["tries"], "text": got["text"], "tokens": got.get("tokens")}
+            return {"done": False, "verdict": "not_yet", "tries": sc["tries"], "text": got["text"] + " Try once more.", "tokens": got.get("tokens")}
         out = self._reveal(learner, ep, sc, credit=0.0, success=False, verdict="wrong")
         out["text"] = got["text"]
         return out

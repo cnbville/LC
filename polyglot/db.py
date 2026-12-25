@@ -155,8 +155,8 @@ class LessonRun(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     learner_id: Mapped[int] = mapped_column(ForeignKey("learners.id"))
     session_id: Mapped[int | None] = mapped_column(ForeignKey("sessions.id"), nullable=True)
-    node_id: Mapped[str] = mapped_column(String(40))  # "s1u2.l3", "s1u2.review", "s1u2.check", "jump:s2u1"
-    kind: Mapped[str] = mapped_column(String(16))  # lesson | review | check | jump
+    node_id: Mapped[str] = mapped_column(String(40))  # "s1u2.l3", "s1u2.story", "s1u2.review", "s1u2.check", "jump:s2u1"
+    kind: Mapped[str] = mapped_column(String(16))  # lesson | grammar | story | review | check | jump
     queue: Mapped[list] = mapped_column(JSON, default=list)  # [{"item": id, "mode": intro|use|review|check|retry}]
     pos: Mapped[int] = mapped_column(Integer, default=0)
     episode_ids: Mapped[list] = mapped_column(JSON, default=list)  # one per queue entry, as they are built
