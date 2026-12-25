@@ -61,7 +61,7 @@ def test_dictionary_api_and_saved_words(tmp_path):
     assert [(x["word"], x["brief"]) for x in met] == [("un", "one"), ("dos", "two"), ("tres", "three"), ("kas", "house, home")]
     b = c.get("/api/dictionary/browse", params={"letter": "k"}).json()
     assert b["total"] > 200 and all(r["word"].lower().startswith("k") for r in b["rows"])
-    lid = c.post("/api/learners", json={"name": "Cain"}).json()["id"]
+    lid = c.post("/api/learners", json={"name": "Sam"}).json()["id"]
     c.post(f"/api/learners/{lid}/words", json={"word": "dushi"})
     assert c.get(f"/api/learners/{lid}/words").json()[0]["word"] == "dushi"
     c.delete(f"/api/learners/{lid}/words/dushi")
@@ -83,7 +83,7 @@ def _right_answer(task, pack):
 def test_practice_each_kind_counts_in_the_profile(tmp_path):
     c = client(tmp_path)
     pack = load_pack("papiamentu_cw")
-    lid = c.post("/api/learners", json={"name": "Cain"}).json()["id"]
+    lid = c.post("/api/learners", json={"name": "Sam"}).json()["id"]
     for kind in ("spot", "meaning", "gap"):
         t = c.post(f"/api/learners/{lid}/practice", params={"kind": kind}).json()["task"]
         assert t["type"] == kind and t["tokens"]
@@ -102,7 +102,7 @@ def test_practice_each_kind_counts_in_the_profile(tmp_path):
 
 def test_hint_ladder_ends_in_the_answer_and_claim(tmp_path):
     c = client(tmp_path)
-    lid = c.post("/api/learners", json={"name": "Cain"}).json()["id"]
+    lid = c.post("/api/learners", json={"name": "Sam"}).json()["id"]
     t = c.post(f"/api/learners/{lid}/practice", params={"kind": "meaning"}).json()["task"]
     steps = []
     for _ in range(t["max_rungs"]):

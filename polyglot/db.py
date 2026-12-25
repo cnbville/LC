@@ -136,7 +136,7 @@ class DialArm(Base):
 
 
 class ContentItem(Base):
-    """Authentic material Cain adds: song lyrics, clip transcripts, stories, with a link."""
+    """Authentic material the learner adds: song lyrics, clip transcripts, stories, with a link."""
 
     __tablename__ = "content"
     id: Mapped[int] = mapped_column(primary_key=True)

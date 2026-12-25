@@ -68,7 +68,7 @@ def db():
 
 
 def placed_learner(db, level=3.0, known=("mi", "bai", "ayera", "traha", "awe", "manan", "kome", "bon_dia")):
-    lr = Learner(name="Cain", placed=True, level=level)
+    lr = Learner(name="Sam", placed=True, level=level)
     db.add(lr)
     db.flush()
     for k in known:

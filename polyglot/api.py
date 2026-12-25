@@ -10,7 +10,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from .adapters.llm import LLM, LLMError, make_llm
 from .config import Settings, settings as default_settings
@@ -287,10 +287,12 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
                 }
             )
         sessions = s.scalars(select(StudySession).where(StudySession.learner_id == lr.id)).all()
+        last = s.scalars(select(Episode.item_id).where(Episode.learner_id == lr.id).group_by(Episode.item_id).order_by(func.max(Episode.id).desc()).limit(6))
         out = {
+            "recent": list(last),  # the last words and patterns worked on, in a lesson, in practice or with the tutor
             "name": lr.name,
             "level": lr.level,
-            "placed": lr.placed,
+            "placed": p.knows_level(lr),
             "support_language": lr.support_language,
             "interests": lr.interests,
             "success_rate": p.success_rate(lr),

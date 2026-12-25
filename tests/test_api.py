@@ -4,6 +4,8 @@ from polyglot.adapters.demo import demo_responder
 from polyglot.adapters.llm import ScriptedLLM
 from polyglot.api import create_app
 from polyglot.config import Settings
+from polyglot.db import Episode, LearnerItem, make_session_factory
+from polyglot.langpack import load_pack
 
 
 def client(tmp_path, **kw):
@@ -14,7 +16,7 @@ def client(tmp_path, **kw):
 def test_placement_then_lesson(tmp_path):
     c = client(tmp_path)
     assert c.get("/").status_code == 200
-    lid = c.post("/api/learners", json={"name": "Cain", "support_language": "en", "interests": ["music"]}).json()["id"]
+    lid = c.post("/api/learners", json={"name": "Sam", "support_language": "en", "interests": ["music"]}).json()["id"]
     r = c.post(f"/api/learners/{lid}/sessions").json()
     assert r["step"] == "probe" and r["messages"]
     sid = r["session_id"]
@@ -45,6 +47,23 @@ def test_placement_then_lesson(tmp_path):
     assert "presentation" in p["strategy"]
 
 
+def test_the_course_tells_the_tutor_the_level(tmp_path):
+    c = client(tmp_path)
+    lid = c.post("/api/learners", json={"name": "Sam"}).json()["id"]
+    assert not c.get(f"/api/learners/{lid}/profile").json()["placed"]
+    ids = [i.id for i in load_pack("papiamentu_cw").items_by_difficulty() if not i.requires][:20]
+    with make_session_factory(f"sqlite:///{tmp_path / 't.db'}")() as s:
+        s.add_all([LearnerItem(learner_id=lid, item_id=i, mastery=0.7) for i in ids])
+        s.commit()
+    assert c.get(f"/api/learners/{lid}/profile").json()["placed"]  # no first session to find what the lessons have shown
+    r = c.post(f"/api/learners/{lid}/sessions").json()
+    assert r["step"] == "gist" and r["kind"] == "new"
+    with make_session_factory(f"sqlite:///{tmp_path / 't.db'}")() as s:
+        s.add_all([Episode(session_id=r["session_id"], learner_id=lid, item_id=i, kind="lesson", step="gap") for i in (ids[4], ids[2], ids[4], ids[9])])
+        s.commit()
+    assert c.get(f"/api/learners/{lid}/profile").json()["recent"][:3] == [ids[9], ids[4], ids[2]]
+
+
 def test_notes_and_content(tmp_path):
     c = client(tmp_path)
     lid = c.post("/api/learners", json={"name": "A"}).json()["id"]
@@ -68,7 +87,7 @@ def test_old_database_gets_new_columns(tmp_path):
     path = tmp_path / "old.db"
     con = sqlite3.connect(path)
     con.execute("CREATE TABLE learners (id INTEGER PRIMARY KEY, name VARCHAR(80))")
-    con.execute("INSERT INTO learners (name) VALUES ('Cain')")
+    con.execute("INSERT INTO learners (name) VALUES ('Sam')")
     con.commit()
     con.close()
     make_session_factory(f"sqlite:///{path}")

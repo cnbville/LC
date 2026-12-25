@@ -199,7 +199,7 @@ def test_refresh_takes_due_words(tmp_path):
 def test_path_api_offline(tmp_path):
     cfg = Settings(database_url=f"sqlite:///{tmp_path / 'a.db'}")
     c = TestClient(create_app(cfg, llm=NoModel()))
-    lid = c.post("/api/learners", json={"name": "Cain"}).json()["id"]
+    lid = c.post("/api/learners", json={"name": "Sam"}).json()["id"]
     st = c.get(f"/api/learners/{lid}/path").json()
     assert st["current"] == "s1u1.l1" and st["totals"]["lessons"] >= 200
     r = c.post(f"/api/learners/{lid}/lessons", json={"node": st["current"]}).json()

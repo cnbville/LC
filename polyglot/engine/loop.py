@@ -87,6 +87,7 @@ class Tutor:
         for s in open_sessions:
             self._close(s, abandoned=True)
 
+        learner.placed = self.profile.knows_level(learner)
         mode = "lesson" if learner.placed else "placement"
         sess = StudySession(learner_id=learner.id, mode=mode)
         self.db.add(sess)

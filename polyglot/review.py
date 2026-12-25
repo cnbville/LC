@@ -1,6 +1,6 @@
 """Weekly review: Claude reads each learner's week and writes short teaching notes
 (what works, what doesn't, recurring mistakes, 1-3 ideas to test). The notes go into every
-session's system prompt; Cain can read and edit them in the app.
+session's system prompt; the learner can read and edit them in the app.
 
 In the app: Progress, "Write new notes". From a Terminal install, e.g. weekly with cron:
     python -m polyglot.review          (Batch API, half price)

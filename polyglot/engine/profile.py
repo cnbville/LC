@@ -21,6 +21,7 @@ CREDIT = {
 }
 
 
+LEVEL_KNOWN = 15  # words and patterns worked out in lessons before the tutor takes the learner's level from the course
 USABLE = 0.25  # mastery after one successful first meeting; a failed first check drops below it
 LEVEL_REACHED = 0.8  # share of a level's items that must be known before the level counts
 
@@ -58,6 +59,10 @@ class Profile:
         may build on them. `known` is stricter: it also needs a passed check on a later day, and
         only that counts for the level."""
         return self.known(learner, USABLE)
+
+    def knows_level(self, learner: Learner) -> bool:
+        """The tutor's first session finds the level. Whoever is well into the course has shown it already."""
+        return bool(learner.placed) or len(self.usable(learner)) >= LEVEL_KNOWN
 
     def all(self, learner: Learner) -> list[LearnerItem]:
         return list(self.db.scalars(select(LearnerItem).where(LearnerItem.learner_id == learner.id)))

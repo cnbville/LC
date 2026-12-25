@@ -135,7 +135,7 @@ async function loadHome() {
     .forEach(([v, k]) => { const d = el("div"); d.append(el("b", "", String(v)), el("small", "", k)); tiles.appendChild(d); });
 
   const recent = $("#home-recent"); recent.innerHTML = "";
-  const items = [...p.items].filter((i) => !i.from_placement).slice(0, 6);
+  const items = p.recent.map((id) => p.items.find((i) => i.item === id)).filter(Boolean);
   $("#recent-note").textContent = items.length ? "" : "nothing yet";
   items.forEach((it, i) => {
     const li = el("li", i === 0 ? "now" : "");
