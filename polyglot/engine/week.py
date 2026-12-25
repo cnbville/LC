@@ -196,10 +196,11 @@ class Week:
 
     def _units(self, learner: Learner, runs: list[LessonRun], s: dict, end: date, current: bool) -> list[dict]:
         """The units worked on, and how far each one was by the end of the week."""
-        done = {r.node_id for r in runs if r.day <= end.isoformat() and (r.kind != "check" or r.passed)}
+        done = {self.path.node_of_run(r) for r in runs if r.day <= end.isoformat() and (r.kind != "check" or r.passed)}
         if current:
             done |= self.path._done(learner)[0]
-        touched = {self.path.course.nodes[r.node_id].unit for r in s["runs"] if r.node_id in self.path.course.nodes}
+        steps_done = {self.path.node_of_run(r) for r in s["runs"]}
+        touched = {self.path.course.nodes[n].unit for n in steps_done if n in self.path.course.nodes}
         out = []
         for u in self.path.course.units_in_order():
             if u.id not in touched:

@@ -60,6 +60,7 @@ class Course:
     nodes: dict[str, Node]
     order: list[str]  # node ids in path order
     item_unit: dict[str, str]
+    grammar_node: dict[str, str]  # pattern -> the step that teaches it
 
     def unit_of(self, node_id: str) -> Unit:
         return self.units[self.nodes[node_id].unit]
@@ -118,7 +119,8 @@ def load_course(pack_name: str) -> Course:
         for x in u.teachable:
             if pack.items[x].kind == "pattern":
                 # One "How it works" between two lessons at most, so new rules don't pile up.
-                at = min(len(chunks), max(seen_words // LESSON_SIZE, last + 1)) if chunks else 0
+                # A pattern that comes after the unit's last word goes after its last lesson.
+                at = len(chunks) if seen_words == len(words) else min(len(chunks), max(seen_words // LESSON_SIZE, last + 1))
                 before.setdefault(at, []).append(x)
                 last = at
             else:
@@ -140,4 +142,4 @@ def load_course(pack_name: str) -> Course:
             for nd in u.nodes:
                 nodes[nd.id] = nd
                 order.append(nd.id)
-    return Course(sections, units, nodes, order, item_unit)
+    return Course(sections, units, nodes, order, item_unit, {p: n.id for n in nodes.values() if n.kind == "grammar" for p in n.items})

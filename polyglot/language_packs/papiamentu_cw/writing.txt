@@ -124,17 +124,17 @@ Nò, nò, nò. Un florin! | No, no, no. One guilder!
 
 # clock | s3u3 | Kon bo dia ta? | What is your day like?
 ? An ordinary day, from the morning to the night. What do you do, and when?
-> Mainta mi ta … | In the morning I …
-> Atardi mi ta … | In the afternoon I …
+> Mi ta lanta … or di mainta. | I get up at … in the morning.
+> … or mi ta … | At … o'clock I …
 > Anochi mi ta … | In the evening I …
-* ta_present
+* clock, ta_present
 @ Shon Rudy | who doesn't wear a watch
 Mi ta lanta sinku or di mainta. | I get up at five in the morning.
 Promé mi ta traha kòfi, despues mi ta habri e snèk. | First I make coffee, then I open the snack bar.
 Mèrdia tur hende tin hamber. | At midday everybody is hungry.
 Atardi mi ta sinta un tiki. | In the afternoon I sit down for a bit.
 Anochi mi ta konta e sèn. | In the evening I count the money.
-I tur dia mi ta puntra: ki ora ta? | And every day I ask: what time is it?
+I tur dia mi ta puntra: kuant'or tin? | And every day I ask: what time is it?
 
 # why | s3u4 | Pakiko bo ta hasi esei? | Why do you do that?
 ? Something you do every week. Why do you do it, and what can you do now that you couldn't before?
@@ -332,7 +332,7 @@ E mundu ta grandi. Mi mundu ta keda aki. | The world is big. My world stays here
 > Bai robes na … | Go left at …
 > Despues bai drechi na … | Then go right at …
 > Mi kas ta banda di … | My house is next to …
-* questions, di_possession
+* imperative, di_possession
 @ Tante Mira | who has explained this before
 For di e brùg, kana te na e snèk di Shon Rudy. | From the bridge, walk as far as Shon Rudy's snack bar.
 No bebe kòfi einan, òf bo no ta yega nunka. | Don't drink coffee there, or you'll never arrive.
@@ -413,7 +413,7 @@ Esei no ta un outo. Ta un kamber di mi kas. | That isn't a car. It's a room of m
 > Mi ta kere ku … | I think that …
 > Segun … | According to …
 > Bo tin rason, ma … | You're right, but …
-* pa_clause, relative_ku
+* bisa_ku, pa_clause
 @ Djuna | about phones at school
 Nos dosente ke pa nos laga nos telefòn na kas. | Our teacher wants us to leave our phones at home.
 Segun nos dosente, nos no ta skucha. | According to our teacher, we don't listen.
@@ -526,7 +526,7 @@ I esun ku gana tin ku dal e mesa duru. Sin esei e no ta konta. | And whoever win
 > Si mi tabatin …, lo mi … | If I had …, I would …
 > Lo mi … | I would …
 > Ounke … | Although …
-* si_lo, ounke
+* si_lo, lo_future
 @ Shon Rudy | who has thought about this
 Si e siman tabatin ocho dia, lo mi sera e snèk riba e di ocho dia. | If the week had eight days, I'd close the snack bar on the eighth day.
 Lo mi lanta lat, i lo mi no traha kòfi pa niun hende. | I'd get up late, and I wouldn't make coffee for anybody.
@@ -540,7 +540,7 @@ Nan lo puntra: Shon Rudy, ki ora bo ta habri? | They'd ask: Shon Rudy, what time
 > Kada biaha ku mi …, … | Every time I …, …
 > Mas mi …, mas … | The more I …, the more …
 > Asina ku … | As soon as …
-* kada_biaha_ku, kuantu_mas, asina_ku
+* kada_biaha_ku, kuantu_mas
 @ Djuna | about her key
 Kada biaha ku mi ta purá, mi ta pèrdè mi yabi. | Every time I'm in a hurry, I lose my key.
 Mas mi ta buska, mas rabiá mi ta bira. | The more I look, the angrier I get.
@@ -582,7 +582,7 @@ Finalmente bo tin ku sa ki ora bo mester keda ketu. Esei mi ta siña ainda. | Fi
 > Dies aña pasá mi tabata … | Ten years ago I was …
 > No wòri, … | Don't worry, …
 > Awor mi sa ku … | Now I know that …
-* tabata, relative_ku
+* bisa_ku, tabata
 @ Tante Mira | to somebody she knows well
 Mira, skucha bon. | Mira, listen carefully.
 Dies aña pasá bo tabata kere ku bo mester hasi tur kos bo so. | Ten years ago you thought you had to do everything on your own.
@@ -595,8 +595,8 @@ I kumpra un sombré mihó. | And buy a better hat.
 ? Something that happened to you, or in the news. What did they do, and what would you have done?
 > Lo mi a … | I would have …
 > Lo mi no a … | I wouldn't have …
-> Mi n' sa, ma … | I dunno, but …
-* lo_mi_a, n_contraction
+> Mi ta kere ku … | I think that …
+* lo_mi_a, bisa_ku
 @ Shon Rudy | about a plate
 Ayera un hòmber a kome, el a bisa “te mañan”, i el a bai sin paga. | Yesterday a man ate, said “see you tomorrow”, and left without paying.
 E bisiña a bisa: lo mi a yama polis! | The neighbour said: I would have called the police!
@@ -653,7 +653,7 @@ Esei e ta deskubrí su so. | That she finds out for herself.
 > Nan ta bisa: … | They say: …
 > Un biaha … | Once …
 > Awor mi ta komprondé: … | Now I understand: …
-* tabata, si_if
+* tabata, bisa_ku
 @ Nelis | outside the white house
 “Pasenshi ta gana gloria,” mi mama tabata bisa. | “Patience wins the glory,” my mother used to say.
 Mi tabata kere ku esei ta algu pa hende bieu. | I thought that was something for old people.
@@ -667,10 +667,11 @@ Kuarenta aña no ta nada, si bo tin un bon stul. | Forty years is nothing, if yo
 > Bida a siña mi ku … | Life has taught me that …
 > Ántes mi tabata kere ku … | I used to think that …
 > Mihó … ku … | Better … than …
-* relative_ku, maske
+* bisa_ku, verb_subject
 @ Elio | on the last page
 Bo por bai leu i tòg keda na kas den bo kabes. | You can go far and still stay at home in your head.
 Un karta sin kontesta ta papia tambe. | A letter without an answer talks too.
+Pordoná ta tuma mas tempu ku lubidá, ma e ta dura mas. | Forgiving takes more time than forgetting, but it lasts longer.
 Keda sintá na mesa, maske e sòpi ta salu. | Stay at the table, even if the soup is salty.
 Si bo no sa kiko pa bisa, bisa bon dia. | If you don't know what to say, say good morning.
 Bati na e porta. Mas ku esei no ta nesesario. | Knock on the door. More than that isn't necessary.

@@ -12,9 +12,9 @@ The course works on its own, offline. The live tutor is an extra on top of it.
 
 | Part | Where |
 |---|---|
-| **Learn**: the course path, 10 sections, 63 units, 283 lessons (65 of them on how a sentence is built), unit reviews, checks and jump-ahead tests | `polyglot/engine/course.py`, `lesson.py`, `exercises.py`, `pattern_tasks.py` |
+| **Learn**: the course path, 10 sections, 63 units, 292 lessons (74 of them on how a sentence is built, at least one in every unit), unit reviews, checks and jump-ahead tests | `polyglot/engine/course.py`, `lesson.py`, `exercises.py`, `pattern_tasks.py` |
 | **Story**: one story in 63 scenes, a scene at the end of each unit | `polyglot/engine/story.py`, `scene_play.py` |
-| **Grammar**: a sentence lab, a map of all 65 patterns, and "Change one thing" | `polyglot/engine/lab.py`, `grammar_map.py` |
+| **Grammar**: a sentence lab, a map of all 74 patterns, and "Change one thing" | `polyglot/engine/lab.py`, `grammar_map.py` |
 | **Write**: short texts about your own days, read over offline and turned around as practice | `polyglot/engine/desk.py`, `proof.py`, `lint.py` |
 | **Dictionary**, **Read** and **Practice**, all offline | `polyglot/dictionary.py`, `polyglot/engine/offline.py` |
 | **Tutor**: the live six-step loop (scene, gist, puzzle with hint ladder, transfer, use with a character, delayed check) | `polyglot/engine/loop.py`, `prompts.py`, `placement.py`, `strategy.py` |
@@ -32,7 +32,7 @@ Left out on purpose: voice, accounts, a second language pack.
 
 Everything except the live tutor works with no internet and no API key.
 
-- **Learn**: 898 words, phrases and sentence patterns. A new word is met in a sentence first and worked out from
+- **Learn**: 907 words, phrases and sentence patterns. A new word is met in a sentence first and worked out from
   there. Each pattern has a "How it works" lesson: a few sentences side by side and the question what changes
   between them, then the rule, then the learner changes and builds sentences with it. Later lessons bring the
   pattern back with other words. Skipping ahead is a test, not a button.

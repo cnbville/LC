@@ -75,7 +75,8 @@ class Path:
         finished: dict[str, int] = {}
         for r in runs:
             if r.finished_at and (r.kind in ("lesson", "review", "grammar", "story") or r.passed):
-                finished[r.node_id] = finished.get(r.node_id, 0) + 1
+                n = self.node_of_run(r)
+                finished[n] = finished.get(n, 0) + 1
         tested = set((learner.preferences or {}).get("tested_out", []))
         usable = {li.item_id for li in self.profile.usable(learner)}
         done = set(finished)
@@ -84,6 +85,13 @@ class Path:
                 if nd.kind != "story" and (u.id in tested or (nd.kind == "lesson" and nd.items and all(i in usable for i in nd.items))):
                     done.add(nd.id)
         return done, tested, finished
+
+    def node_of_run(self, run: LessonRun) -> str:
+        """The step a run belongs to today. Grammar can move to another unit when the course is rearranged, and
+        its step goes by a number (s4u1.g2), so a finished grammar lesson is found by the pattern it taught."""
+        if run.kind == "grammar" and run.queue:
+            return self.course.grammar_node.get(run.queue[0]["item"], run.node_id)
+        return run.node_id
 
     def _next_node(self, done: set[str]) -> str | None:
         """The first step still to do. A scene the learner has already gone past doesn't call them back."""

@@ -88,7 +88,7 @@ everyday lines are checked against far less evidence.
 
 ## Grammar explanations (grammar.yaml)
 
-One short rule per sentence pattern (65), written by Claude from published descriptions of Papiamentu grammar
+One short rule per sentence pattern (74), written by Claude from published descriptions of Papiamentu grammar
 (APiCS survey chapter 47 on Papiamentu, and the official Curaçao spelling rules) and checked against the real
 sentences the pattern matcher finds. They are shown in the "How it works" lessons only after the learner has
 had a go at working the pattern out from examples, and in each unit's guidebook once the pattern has been met.
@@ -128,6 +128,12 @@ Every rule in `grammar.yaml` and every sentence in the pack was held against it.
   that the real text doesn't have was read again by hand. They are marked "written for the course" in the app.
 - **`grammar.yaml`** now also holds, for each pattern, the question that lets the learner find the rule, sentences
   built wrong on purpose, and changes to make. The wrong ones are only ever shown as choices with an explanation.
+- Nine everyday patterns came in later that day. What the real text shows for them: `e ... aki` 6,359 times and
+  `e ... ei` 445; `bisa / kere / sa / pensa / spera ku` + a sentence 515, and never without the `ku`; `mi konosé` 18
+  without `ta` and 0 with it; a number + `or di mainta / mèrdia / atardi / anochi` 714, and never with `na` in front
+  (the question `Kuant'or tin?` is from the locals' phrase list); `esun ku` 99 and `esnan ku` 545; about 60 different
+  words in `-dó` and as many in `-mente`; a plain verb as the subject about a dozen times (`Traha huntu ta éksito`,
+  `Paga ku kèsh no ta aseptá`).
 - **`lab.yaml`** holds the sentences of the grammar lab.
 - **The grammar check** (`engine/lint.py`) has about 25 rules. A rule is only in it if real text (almost) never does
   what it flags; on 36,000 lines of real text it flags about 1 in 350, most of them `-nan` after a number.

@@ -22,8 +22,8 @@ class GrammarMap:
         self.ex = path.ex
         self.pack = path.pack
         self.groups = load_groups(pack_name)
-        # Where the course teaches each pattern: its "How it works" lesson.
-        self.node_of = {p: n.id for n in path.course.nodes.values() if n.kind == "grammar" for p in n.items}
+        self.node_of = path.course.grammar_node  # where the course teaches each pattern: its "How it works" lesson
+        self.in_order = sorted(self.ex.grammar, key=lambda p: path.course.order.index(self.node_of[p]) if p in self.node_of else 10**6)
 
     def _state(self, li: LearnerItem | None) -> str:
         if li is None:
@@ -37,7 +37,8 @@ class GrammarMap:
         groups = []
         for gid, title in self.groups.items():
             rows = []
-            for p, g in self.ex.grammar.items():
+            for p in self.in_order:
+                g = self.ex.grammar[p]
                 if g["group"] != gid:
                     continue
                 pap, en = self.ex.shows(p)

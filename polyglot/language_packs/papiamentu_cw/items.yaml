@@ -11,6 +11,7 @@ items:
   - {id: danki, form: "danki", kind: word, gloss: "thanks", difficulty: 1, evidence: text}
   - {id: mi, form: "mi", kind: word, gloss: "I, me, my", difficulty: 1, evidence: text}
   - {id: ta_be, form: "ta", kind: word, gloss: "is, am, are (never changes with the person)", difficulty: 1, evidence: text}
+  - {id: ta_be_adj, form: "ta + describing word", kind: pattern, gloss: "is, am, are (e kas ta grandi)", difficulty: 1, evidence: grammar}
   - {id: bon, form: "bon", kind: word, gloss: "good, well", difficulty: 1, evidence: text}
   - {id: mi_ta_bon, form: "mi ta bon", kind: chunk, gloss: "I'm fine", difficulty: 1, requires: [mi], evidence: text_rare}
   - {id: bo, form: "bo", kind: word, gloss: "you (singular), your", difficulty: 1, evidence: text}
@@ -19,24 +20,22 @@ items:
   - {id: amigu, form: "amigu", kind: word, gloss: "friend", difficulty: 1, evidence: text}
   - {id: nomber, form: "nòmber", kind: word, gloss: "name", difficulty: 1, evidence: text}
   - {id: mi_nomber_ta, form: "mi nòmber ta + name", kind: pattern, gloss: "my name is ...", difficulty: 1, requires: [mi, ta_be, nomber], evidence: text}
-  - {id: pronouns, form: "mi, bo, e, nos, boso, nan", kind: pattern, gloss: "person words: one form for I / me / my", difficulty: 1, evidence: grammar}
-  - {id: ta_be_adj, form: "ta + describing word", kind: pattern, gloss: "is, am, are (e kas ta grandi)", difficulty: 1, evidence: grammar}
   - {id: dushi, form: "dushi", kind: word, gloss: "sweet, tasty, lovely; darling", difficulty: 1, evidence: text}
   - {id: e_he_she, form: "e", kind: word, gloss: "he, she, it; also 'the'", difficulty: 1, evidence: text}
   - {id: kas, form: "kas", kind: word, gloss: "house, home", difficulty: 1, evidence: text}
-  - {id: e_the, form: "e + noun", kind: pattern, gloss: "the (e kas = the house)", difficulty: 1, requires: [e_he_she, kas], evidence: text}
-  - {id: adj_after_noun, form: "noun + describing word", kind: pattern, gloss: "the describing word comes after the noun (un kas grandi)", difficulty: 1, evidence: grammar}
-  - {id: ke_verb, form: "ke / por / mester / sa + verb", kind: pattern, gloss: "want to, can, must, know how to (mi ke kome)", difficulty: 1, evidence: grammar}
   - {id: mama, form: "mama", kind: word, gloss: "mum, mother", difficulty: 1, evidence: text}
+  - {id: pronouns, form: "mi, bo, e, nos, boso, nan", kind: pattern, gloss: "person words: one form for I / me / my", difficulty: 1, evidence: grammar}
   - {id: tata, form: "tata", kind: word, gloss: "dad, father", difficulty: 1, evidence: text}
   - {id: kofi, form: "kòfi", kind: word, gloss: "coffee", difficulty: 1, evidence: text}
   - {id: bon_bini, form: "bon bini", kind: chunk, gloss: "welcome", difficulty: 1, evidence: text}
   - {id: kome, form: "kome", kind: word, gloss: "eat", difficulty: 1, evidence: text}
   - {id: bebe, form: "bebe", kind: word, gloss: "drink", difficulty: 1, evidence: text}
+  - {id: e_the, form: "e + noun", kind: pattern, gloss: "the (e kas = the house)", difficulty: 1, requires: [e_he_she, kas], evidence: text}
   - {id: pan, form: "pan", kind: word, gloss: "bread", difficulty: 1, evidence: text}
   - {id: awa, form: "awa", kind: word, gloss: "water", difficulty: 1, evidence: text}
   - {id: ke, form: "ke", kind: word, gloss: "want", difficulty: 1, evidence: text}
   - {id: un, form: "un", kind: word, gloss: "a, an", difficulty: 1, evidence: text}
+  - {id: ke_verb, form: "ke / por / mester / sa + verb", kind: pattern, gloss: "want to, can, must, know how to (mi ke kome)", difficulty: 1, evidence: grammar}
   - {id: hopi, form: "hopi", kind: word, gloss: "very, a lot of", difficulty: 1, evidence: text}
   - {id: hende, form: "hende", kind: word, gloss: "person, people", difficulty: 1, evidence: text}
   - {id: masha_danki, form: "masha danki", kind: chunk, gloss: "thank you very much", difficulty: 1, requires: [danki], evidence: text}
@@ -49,6 +48,7 @@ items:
   - {id: grandi, form: "grandi", kind: word, gloss: "big", difficulty: 1, evidence: text}
   - {id: chiki, form: "chikí", kind: word, gloss: "small", difficulty: 1, evidence: text}
   - {id: bon_tardi, form: "bon tardi", kind: chunk, gloss: "good afternoon", difficulty: 1, evidence: text_rare}
+  - {id: adj_after_noun, form: "noun + describing word", kind: pattern, gloss: "the describing word comes after the noun (un kas grandi)", difficulty: 1, evidence: grammar}
   - {id: bon_nochi, form: "bon nochi", kind: chunk, gloss: "good evening / good night", difficulty: 1, evidence: text}
   - {id: por_fabor, form: "por fabor", kind: chunk, gloss: "please", difficulty: 1, evidence: text}
   - {id: dia, form: "dia", kind: word, gloss: "day", difficulty: 1, evidence: text}
@@ -59,22 +59,21 @@ items:
   - {id: ayera, form: "ayera", kind: word, gloss: "yesterday", difficulty: 2, evidence: text}
   - {id: a_past, form: "a + verb", kind: pattern, gloss: "completed past action (mi a bai)", difficulty: 2, requires: [mi, bai, ayera], evidence: text}
   - {id: manan, form: "mañan", kind: word, gloss: "tomorrow", difficulty: 2, evidence: text}
-  - {id: lo_future, form: "lo + verb", kind: pattern, gloss: "future: will (lo mi bai, nos lo bai)", difficulty: 2, requires: [mi, bai, manan], evidence: text}
-  - {id: no_negation, form: "no + ta/a/tin + verb", kind: pattern, gloss: "negation goes before the marker (mi no ta traha)", difficulty: 2, requires: [ta_present], evidence: text}
-  - {id: tin_have, form: "tin", kind: pattern, gloss: "have; with no person: there is (tin awa)", difficulty: 2, evidence: grammar}
-  - {id: questions, form: "kiko / unda / ken ... first", kind: pattern, gloss: "questions: the question word goes first", difficulty: 2, evidence: grammar}
-  - {id: ban_lets, form: "ban + verb", kind: pattern, gloss: "let's ... (ban kome)", difficulty: 3, evidence: grammar}
   - {id: bini, form: "bini", kind: word, gloss: "come", difficulty: 2, evidence: text}
   - {id: ku, form: "ku", kind: word, gloss: "with; also 'that' (conjunction)", difficulty: 2, evidence: text}
+  - {id: lo_future, form: "lo + verb", kind: pattern, gloss: "future: will (lo mi bai, nos lo bai)", difficulty: 2, requires: [mi, bai, manan], evidence: text}
   - {id: na, form: "na", kind: word, gloss: "at, in, to (a place)", difficulty: 2, evidence: text}
   - {id: tin, form: "tin", kind: word, gloss: "have; there is", difficulty: 2, evidence: text}
   - {id: kiko, form: "kiko", kind: word, gloss: "what", difficulty: 2, evidence: text}
   - {id: nos, form: "nos", kind: word, gloss: "we, us, our", difficulty: 2, evidence: text}
+  - {id: no_negation, form: "no + ta/a/tin + verb", kind: pattern, gloss: "negation goes before the marker (mi no ta traha)", difficulty: 2, requires: [ta_present], evidence: text}
   - {id: papia, form: "papia", kind: word, gloss: "speak, talk", difficulty: 2, evidence: text}
+  - {id: questions, form: "kiko / unda / ken ... first", kind: pattern, gloss: "questions: the question word goes first", difficulty: 2, evidence: grammar}
   - {id: di, form: "di", kind: word, gloss: "of, from", difficulty: 2, evidence: text}
   - {id: esaki, form: "esaki", kind: word, gloss: "this, this one", difficulty: 2, evidence: text}
   - {id: esei, form: "esei", kind: word, gloss: "that, that one", difficulty: 2, evidence: text}
   - {id: i, form: "i", kind: word, gloss: "and", difficulty: 2, evidence: text}
+  - {id: e_aki, form: "e + noun + aki / ei", kind: pattern, gloss: "this ..., that ... (e kas aki = this house, e kas ei = that house)", difficulty: 2, requires: [e_the, esaki, esei], evidence: text}
   - {id: nan, form: "nan", kind: word, gloss: "they, them, their", difficulty: 2, evidence: text}
   - {id: mira, form: "mira", kind: word, gloss: "see, look", difficulty: 2, evidence: text}
   - {id: wak, form: "wak", kind: word, gloss: "look, watch", difficulty: 2, evidence: text}
@@ -83,14 +82,16 @@ items:
   - {id: kuminda, form: "kuminda", kind: word, gloss: "food, meal", difficulty: 2, evidence: text}
   - {id: piska, form: "piská", kind: word, gloss: "fish", difficulty: 2, evidence: text}
   - {id: serbes, form: "serbes", kind: word, gloss: "beer", difficulty: 2, evidence: text}
-  - {id: famia, form: "famia", kind: word, gloss: "family", difficulty: 2, evidence: text}
+  - {id: un_dos_tres, form: "un, dos, tres", kind: word, gloss: "one, two, three", difficulty: 2, evidence: text}
   - {id: kuater_sinku_seis, form: "kuater, sinku, seis", kind: word, gloss: "four, five, six", difficulty: 2, requires: [un_dos_tres], evidence: text}
   - {id: karni, form: "karni", kind: word, gloss: "meat", difficulty: 2, evidence: text}
   - {id: sen, form: "sèn", kind: word, gloss: "money", difficulty: 2, evidence: text}
+  - {id: tin_have, form: "tin", kind: pattern, gloss: "have; with no person: there is (tin awa)", difficulty: 2, evidence: grammar}
   - {id: kayente, form: "kayente", kind: word, gloss: "hot, warm", difficulty: 2, evidence: text}
   - {id: shete_ocho_nuebe_dies, form: "shete, ocho, nuebe, dies", kind: word, gloss: "seven, eight, nine, ten", difficulty: 2, requires: [kuater_sinku_seis], evidence: text}
   - {id: galina, form: "galiña", kind: word, gloss: "chicken", difficulty: 2, evidence: text}
   - {id: mucha, form: "mucha", kind: word, gloss: "child, kid", difficulty: 2, evidence: text}
+  - {id: imperative, form: "verb on its own = do it!", kind: pattern, gloss: "telling someone what to do (Bini aki! No kome esei!)", difficulty: 2, requires: [ta_present], evidence: text}
   - {id: friu, form: "friu", kind: word, gloss: "cold", difficulty: 2, evidence: text}
   - {id: te_manan, form: "te mañan", kind: chunk, gloss: "see you tomorrow", difficulty: 2, requires: [ayo], evidence: text_rare}
   - {id: aros, form: "aros", kind: word, gloss: "rice", difficulty: 2, evidence: text}
@@ -103,27 +104,30 @@ items:
   - {id: te_otro_biaha, form: "te otro biaha", kind: chunk, gloss: "until next time", difficulty: 2, requires: [ayo], evidence: web}
   - {id: fruta, form: "fruta", kind: word, gloss: "fruit", difficulty: 2, evidence: text}
   - {id: yu, form: "yu", kind: word, gloss: "child (son or daughter)", difficulty: 2, evidence: text}
+  - {id: plural_nan, form: "noun + -nan", kind: pattern, gloss: "plural (e muchanan = the kids)", difficulty: 2, requires: [mucha, nan], evidence: text}
   - {id: bieu, form: "bieu", kind: word, gloss: "old", difficulty: 2, evidence: text}
   - {id: lechi, form: "lechi", kind: word, gloss: "milk", difficulty: 2, evidence: text}
   - {id: ruman, form: "ruman", kind: word, gloss: "brother or sister", difficulty: 2, evidence: text}
-  - {id: un_dos_tres, form: "un, dos, tres", kind: word, gloss: "one, two, three", difficulty: 2, evidence: text}
+  - {id: famia, form: "famia", kind: word, gloss: "family", difficulty: 2, evidence: text}
   # --- level 3: asking questions; more verbs, times and places
   - {id: awor, form: "awor", kind: word, gloss: "now", difficulty: 3, evidence: text}
   - {id: biba, form: "biba", kind: word, gloss: "live", difficulty: 3, evidence: text}
   - {id: lanta, form: "lanta", kind: word, gloss: "get up, wake up", difficulty: 3, evidence: text}
   - {id: serka, form: "serka", kind: word, gloss: "near; at someone's place", difficulty: 3, evidence: text}
+  - {id: el_a, form: "el a + verb", kind: pattern, gloss: "he/she did (e becomes el before a)", difficulty: 3, requires: [a_past, e_he_she], evidence: text}
   - {id: boso, form: "boso", kind: word, gloss: "you (plural), your", difficulty: 3, evidence: text}
   - {id: yama, form: "yama", kind: word, gloss: "call; be called", difficulty: 3, evidence: text}
   - {id: kana, form: "kana", kind: word, gloss: "walk", difficulty: 3, evidence: text}
   - {id: leu, form: "leu", kind: word, gloss: "far", difficulty: 3, evidence: text}
   - {id: pa, form: "pa", kind: word, gloss: "for, to, in order to", difficulty: 3, evidence: text}
-  - {id: kon_ta_bo_nomber, form: "ki bo nòmber ta?", kind: chunk, gloss: "what's your name?", difficulty: 3, requires: [kon, nomber], evidence: text_rare}
+  - {id: kon_ta_bo_nomber, form: "ki bo nòmber ta?", kind: chunk, gloss: "what's your name?", difficulty: 3, requires: [nomber], evidence: text_rare}
   - {id: kore, form: "kore", kind: word, gloss: "run; drive", difficulty: 3, evidence: text}
   - {id: outo, form: "outo", kind: word, gloss: "car", difficulty: 3, evidence: text}
   - {id: den, form: "den", kind: word, gloss: "in, inside, into", difficulty: 3, evidence: text}
   - {id: kumpra, form: "kumpra", kind: word, gloss: "buy", difficulty: 3, evidence: text}
   - {id: yega, form: "yega", kind: word, gloss: "arrive", difficulty: 3, evidence: text}
   - {id: bus, form: "bùs", kind: word, gloss: "bus", difficulty: 3, evidence: text}
+  - {id: bai_verb, form: "bai + verb", kind: pattern, gloss: "go and do, going to", difficulty: 3, requires: [bai], evidence: text}
   - {id: riba, form: "riba", kind: word, gloss: "on, on top of", difficulty: 3, evidence: text}
   - {id: bende, form: "bende", kind: word, gloss: "sell", difficulty: 3, evidence: text}
   - {id: mainta, form: "mainta", kind: word, gloss: "morning", difficulty: 3, evidence: text}
@@ -135,6 +139,7 @@ items:
   - {id: unda, form: "unda", kind: word, gloss: "where", difficulty: 3, evidence: text}
   - {id: tuma, form: "tuma", kind: word, gloss: "take", difficulty: 3, evidence: text}
   - {id: atardi, form: "atardi", kind: word, gloss: "afternoon", difficulty: 3, evidence: text}
+  - {id: number_no_nan, form: "number + noun, no -nan", kind: pattern, gloss: "after a number the noun stays bare (dos mucha)", difficulty: 3, requires: [un_dos_tres, plural_nan], evidence: text}
   - {id: tienda, form: "tienda", kind: word, gloss: "shop", difficulty: 3, evidence: text}
   - {id: ken, form: "ken", kind: word, gloss: "who", difficulty: 3, evidence: text}
   - {id: hana, form: "haña", kind: word, gloss: "get, find", difficulty: 3, evidence: text}
@@ -143,10 +148,12 @@ items:
   - {id: ki_ora, form: "ki ora", kind: word, gloss: "what time, when", difficulty: 3, evidence: text}
   - {id: hasi, form: "hasi", kind: word, gloss: "do, make", difficulty: 3, evidence: text}
   - {id: siman, form: "siman", kind: word, gloss: "week", difficulty: 3, evidence: text}
+  - {id: clock, form: "number + or", kind: pattern, gloss: "o'clock (tres or di atardi = three in the afternoon)", difficulty: 3, requires: [un_dos_tres, kuater_sinku_seis, atardi], evidence: text}
   - {id: stat, form: "stat", kind: word, gloss: "town, city", difficulty: 3, evidence: text}
   - {id: pakiko, form: "pakiko", kind: word, gloss: "why", difficulty: 3, requires: [kiko], evidence: text}
   - {id: bisa, form: "bisa", kind: word, gloss: "say, tell", difficulty: 3, evidence: text}
   - {id: luna, form: "luna", kind: word, gloss: "month; moon", difficulty: 3, evidence: text}
+  - {id: tin_ku, form: "tin ku + verb", kind: pattern, gloss: "have to", difficulty: 3, requires: [tin], evidence: text}
   - {id: un_tiki, form: "un tiki", kind: chunk, gloss: "a little", difficulty: 3, evidence: text}
   - {id: kon, form: "kon", kind: word, gloss: "how", difficulty: 3, evidence: text}
   - {id: sa, form: "sa", kind: word, gloss: "know (a fact, how to)", difficulty: 3, evidence: text}
@@ -154,6 +161,7 @@ items:
   - {id: mi_tin_hamber, form: "mi tin hamber", kind: chunk, gloss: "I'm hungry", difficulty: 3, requires: [mi, tin], evidence: web}
   - {id: por, form: "por", kind: word, gloss: "can, be able to", difficulty: 3, evidence: text}
   - {id: konose, form: "konosé", kind: word, gloss: "know (a person, a place)", difficulty: 3, evidence: text}
+  - {id: bare_verbs, form: "ke, tin, por, sa, mester, konosé: no ta", kind: pattern, gloss: "verbs that never take ta (mi sa, mi konosé Djuna)", difficulty: 3, requires: [ta_present, tin_have, ke_verb], evidence: text}
   - {id: ora, form: "ora", kind: word, gloss: "hour; time; when", difficulty: 3, evidence: text}
   - {id: mi_tin_set, form: "mi tin set", kind: chunk, gloss: "I'm thirsty", difficulty: 3, requires: [mi, tin], evidence: text_rare}
   - {id: mester, form: "mester", kind: word, gloss: "must, need", difficulty: 3, evidence: text}
@@ -162,30 +170,29 @@ items:
   - {id: ban, form: "ban", kind: chunk, gloss: "let's go; come on", difficulty: 3, evidence: text}
   - {id: gusta, form: "gusta", kind: word, gloss: "like", difficulty: 3, evidence: text}
   - {id: tende, form: "tende", kind: word, gloss: "hear", difficulty: 3, evidence: text}
+  - {id: ban_lets, form: "ban + verb", kind: pattern, gloss: "let's ... (ban kome)", difficulty: 3, evidence: grammar}
   - {id: aki, form: "aki", kind: word, gloss: "here", difficulty: 3, evidence: text}
   - {id: stima, form: "stima", kind: word, gloss: "love", difficulty: 3, evidence: text}
   - {id: sinta, form: "sinta", kind: word, gloss: "sit", difficulty: 3, evidence: text}
   - {id: aya, form: "aya", kind: word, gloss: "there", difficulty: 3, evidence: text}
   # --- level 4: whose, how many; the home, the body, feelings
-  - {id: el_a, form: "el a + verb", kind: pattern, gloss: "he/she did (e becomes el before a)", difficulty: 4, requires: [a_past, e_he_she], evidence: text}
   - {id: despues, form: "despues", kind: word, gloss: "after, afterwards", difficulty: 4, evidence: text}
   - {id: laba, form: "laba", kind: word, gloss: "wash", difficulty: 4, evidence: text}
   - {id: bano, form: "baño", kind: word, gloss: "bathroom", difficulty: 4, evidence: text}
-  - {id: plural_nan, form: "noun + -nan", kind: pattern, gloss: "plural (e muchanan = the kids)", difficulty: 4, requires: [mucha, nan], evidence: text}
   - {id: kada, form: "kada", kind: word, gloss: "every, each", difficulty: 4, evidence: text}
   - {id: limpia, form: "limpia", kind: word, gloss: "to clean", difficulty: 4, evidence: text}
   - {id: porta, form: "porta", kind: word, gloss: "door", difficulty: 4, evidence: text}
-  - {id: number_no_nan, form: "number + noun, no -nan", kind: pattern, gloss: "after a number the noun stays bare (dos mucha)", difficulty: 4, requires: [un_dos_tres, plural_nan], evidence: text}
   - {id: semper, form: "semper", kind: word, gloss: "always", difficulty: 4, evidence: text}
   - {id: kushina_verb, form: "kushina", kind: word, gloss: "to cook", difficulty: 4, evidence: text}
   - {id: bentana, form: "bentana", kind: word, gloss: "window", difficulty: 4, evidence: text}
   - {id: su, form: "su", kind: word, gloss: "his, her, its", difficulty: 4, evidence: text}
   - {id: nunka, form: "nunka", kind: word, gloss: "never", difficulty: 4, evidence: text}
+  - {id: nunka_no, form: "nunka ... no", kind: pattern, gloss: "never (nunka keeps the no)", difficulty: 4, requires: [nunka, no_negation], evidence: text}
   - {id: lesa, form: "lesa", kind: word, gloss: "read", difficulty: 4, evidence: text}
   - {id: mesa, form: "mesa", kind: word, gloss: "table", difficulty: 4, evidence: text}
-  - {id: di_possession, form: "noun + di + owner", kind: pattern, gloss: "possession (e kas di mi mama)", difficulty: 4, requires: [di, kas, mama], evidence: text}
   - {id: kisas, form: "kisas", kind: word, gloss: "maybe", difficulty: 4, evidence: text}
   - {id: skirbi, form: "skirbi", kind: word, gloss: "write", difficulty: 4, evidence: text}
+  - {id: di_possession, form: "noun + di + owner", kind: pattern, gloss: "possession (e kas di mi mama)", difficulty: 4, requires: [di, kas, mama], evidence: text}
   - {id: stul, form: "stul", kind: word, gloss: "chair", difficulty: 4, evidence: text}
   - {id: ami_abo, form: "ami, abo", kind: word, gloss: "me, you (with emphasis)", difficulty: 4, requires: [mi, bo], evidence: text}
   - {id: lat, form: "lat", kind: word, gloss: "late", difficulty: 4, evidence: text}
@@ -204,6 +211,7 @@ items:
   - {id: yuda, form: "yuda", kind: word, gloss: "help", difficulty: 4, evidence: text}
   - {id: kabes, form: "kabes", kind: word, gloss: "head", difficulty: 4, evidence: text}
   - {id: mi_no_sa, form: "mi no sa", kind: chunk, gloss: "I don't know", difficulty: 4, requires: [sa, no_negation], evidence: text}
+  - {id: object_after_verb, form: "verb + mi/bo/nos/nan", kind: pattern, gloss: "object goes right after the verb (yuda mi)", difficulty: 4, requires: [yuda, mi], evidence: text}
   - {id: kansa, form: "kansá", kind: word, gloss: "tired", difficulty: 4, evidence: text}
   - {id: habri, form: "habri", kind: word, gloss: "open", difficulty: 4, evidence: text}
   - {id: man, form: "man", kind: word, gloss: "hand", difficulty: 4, evidence: text}
@@ -218,6 +226,7 @@ items:
   - {id: kuantu_word, form: "kuantu", kind: word, gloss: "how much, how many", difficulty: 4, evidence: text}
   - {id: malu, form: "malu", kind: word, gloss: "bad; ill", difficulty: 4, evidence: text}
   - {id: buska, form: "buska", kind: word, gloss: "look for, fetch", difficulty: 4, evidence: text}
+  - {id: verb_e_contraction, form: "bis'é, dun'é, hasié", kind: pattern, gloss: "it / him / her glued onto the verb", difficulty: 4, requires: [object_after_verb], evidence: text}
   - {id: boka, form: "boka", kind: word, gloss: "mouth", difficulty: 4, evidence: text}
   - {id: kua, form: "kua", kind: word, gloss: "which", difficulty: 4, evidence: text}
   - {id: bunita_mahos, form: "bunita, mahos", kind: word, gloss: "pretty, ugly", difficulty: 4, requires: [bunita], evidence: text}
@@ -237,6 +246,7 @@ items:
   - {id: polis, form: "polis", kind: word, gloss: "police", difficulty: 4, evidence: text}
   - {id: otro, form: "otro", kind: word, gloss: "other, another", difficulty: 4, evidence: text}
   - {id: blou, form: "blou", kind: word, gloss: "blue", difficulty: 4, evidence: text}
+  - {id: otro_reciprocal, form: "verb + otro", kind: pattern, gloss: "each other (nan ta yuda otro)", difficulty: 4, requires: [otro], evidence: text}
   - {id: bula, form: "bula", kind: word, gloss: "jump; fly", difficulty: 4, evidence: text}
   - {id: bisina, form: "bisiña", kind: word, gloss: "neighbour", difficulty: 4, evidence: text}
   - {id: mes, form: "mes", kind: word, gloss: "self; same", difficulty: 4, evidence: text}
@@ -247,6 +257,7 @@ items:
   - {id: hel, form: "hel", kind: word, gloss: "yellow", difficulty: 4, evidence: text}
   - {id: baila, form: "baila", kind: word, gloss: "dance", difficulty: 4, evidence: text}
   - {id: bientu, form: "bientu", kind: word, gloss: "wind", difficulty: 4, evidence: text}
+  - {id: asina_adj, form: "asina + adjective", kind: pattern, gloss: "so ... , this ...", difficulty: 4, requires: [asina], evidence: text}
   - {id: so, form: "so", kind: word, gloss: "only, alone", difficulty: 4, evidence: text}
   - {id: pretu, form: "pretu", kind: word, gloss: "black", difficulty: 4, evidence: text}
   - {id: kanta, form: "kanta", kind: word, gloss: "sing", difficulty: 4, evidence: text}
@@ -258,6 +269,7 @@ items:
   - {id: menos, form: "ménos", kind: word, gloss: "less", difficulty: 4, evidence: text}
   - {id: djaluna, form: "djaluna", kind: word, gloss: "Monday", difficulty: 4, evidence: text}
   - {id: hari, form: "hari", kind: word, gloss: "laugh", difficulty: 4, evidence: text}
+  - {id: no_mas, form: "no ... mas", kind: pattern, gloss: "not any more", difficulty: 4, requires: [no_negation, mas], evidence: text}
   - {id: mi_tin_sono, form: "mi tin soño", kind: chunk, gloss: "I'm sleepy", difficulty: 4, requires: [tin], evidence: spelling_only}
   - {id: muchu, form: "muchu", kind: word, gloss: "too (much)", difficulty: 4, evidence: text}
   - {id: djabierne, form: "djabièrnè", kind: word, gloss: "Friday", difficulty: 4, evidence: text}
@@ -286,33 +298,33 @@ items:
   - {id: korta, form: "kòrta", kind: word, gloss: "cut", difficulty: 5, evidence: text}
   - {id: kantika, form: "kantika", kind: word, gloss: "song", difficulty: 5, evidence: text}
   - {id: ainda, form: "ainda", kind: word, gloss: "still, yet", difficulty: 5, evidence: text}
+  - {id: ya_kaba, form: "ya ... kaba", kind: pattern, gloss: "already done (ya mi a kome kaba)", difficulty: 5, requires: [ya, a_past], evidence: text}
   - {id: desde, form: "desde", kind: word, gloss: "since", difficulty: 5, evidence: text}
   - {id: kibra, form: "kibra", kind: word, gloss: "break", difficulty: 5, evidence: text}
   - {id: musika, form: "músika", kind: word, gloss: "music", difficulty: 5, evidence: text}
-  - {id: ya_kaba, form: "ya ... kaba", kind: pattern, gloss: "already done (ya mi a kome kaba)", difficulty: 5, requires: [ya, a_past], evidence: text}
   - {id: durante, form: "durante", kind: word, gloss: "during", difficulty: 5, evidence: text}
+  - {id: ora_when, form: "ora + clause", kind: pattern, gloss: "when ... (ora mi yega kas)", difficulty: 5, requires: [ora], evidence: text}
   - {id: drecha, form: "drecha", kind: word, gloss: "fix, repair", difficulty: 5, evidence: text}
   - {id: historia, form: "historia", kind: word, gloss: "story; history", difficulty: 5, evidence: text}
   - {id: anto, form: "anto", kind: word, gloss: "so, then, and so", difficulty: 5, evidence: text}
   - {id: banda_di, form: "banda di", kind: word, gloss: "next to; around (a time)", difficulty: 5, requires: [di], evidence: text}
   - {id: usa, form: "usa", kind: word, gloss: "use", difficulty: 5, evidence: text}
   - {id: notisia, form: "notisia", kind: word, gloss: "news", difficulty: 5, evidence: text}
-  - {id: ora_when, form: "ora + clause", kind: pattern, gloss: "when ... (ora mi yega kas)", difficulty: 5, requires: [ora], evidence: text}
   - {id: spera, form: "spera", kind: word, gloss: "hope; wait for", difficulty: 5, evidence: text}
   - {id: splika, form: "splika", kind: word, gloss: "explain", difficulty: 5, evidence: text}
-  - {id: pregunta, form: "pregunta", kind: word, gloss: "question", difficulty: 5, evidence: text}
   - {id: si_if, form: "si + clause", kind: pattern, gloss: "if ...", difficulty: 5, evidence: text}
+  - {id: pregunta, form: "pregunta", kind: word, gloss: "question", difficulty: 5, evidence: text}
   - {id: kere, form: "kere", kind: word, gloss: "believe, think so", difficulty: 5, evidence: text}
   - {id: invita, form: "invitá", kind: word, gloss: "invite", difficulty: 5, evidence: text}
   - {id: kontesta_noun, form: "kontesta", kind: word, gloss: "answer (noun)", difficulty: 5, evidence: text}
-  - {id: pa_clause, form: "pa + subject + verb", kind: pattern, gloss: "so that / for someone to do (pa mi bai)", difficulty: 5, requires: [pa], evidence: text}
   - {id: pensa, form: "pensa", kind: word, gloss: "think", difficulty: 5, evidence: text}
   - {id: bishita, form: "bishitá", kind: word, gloss: "visit", difficulty: 5, evidence: text}
+  - {id: bisa_ku, form: "bisa / kere / sa + ku", kind: pattern, gloss: "say, think, know that ... (mi ta kere ku e ta bini)", difficulty: 5, requires: [ku, bisa, kere], evidence: text}
   - {id: palabra, form: "palabra", kind: word, gloss: "word", difficulty: 5, evidence: text}
-  - {id: mas_ku, form: "mas + adjective + ku", kind: pattern, gloss: "more ... than", difficulty: 5, requires: [mas, ku], evidence: text}
   - {id: sinti, form: "sinti", kind: word, gloss: "feel", difficulty: 5, evidence: text}
   - {id: enkontra, form: "enkontrá", kind: word, gloss: "meet, run into", difficulty: 5, evidence: text}
   - {id: idioma, form: "idioma", kind: word, gloss: "language", difficulty: 5, evidence: text}
+  - {id: mas_ku, form: "mas + adjective + ku", kind: pattern, gloss: "more ... than", difficulty: 5, requires: [mas, ku], evidence: text}
   - {id: miho, form: "mihó", kind: word, gloss: "better, best", difficulty: 5, evidence: text}
   - {id: korda, form: "kòrda", kind: word, gloss: "remember", difficulty: 5, evidence: text}
   - {id: topa, form: "topa", kind: word, gloss: "meet, bump into", difficulty: 5, evidence: text}
@@ -321,24 +333,23 @@ items:
   - {id: lubida, form: "lubidá", kind: word, gloss: "forget", difficulty: 5, evidence: text}
   - {id: pana, form: "paña", kind: word, gloss: "clothes", difficulty: 5, evidence: text}
   - {id: kos, form: "kos", kind: word, gloss: "thing", difficulty: 5, evidence: text}
-  - {id: esun_di_mas, form: "esun di mas + adjective", kind: pattern, gloss: "the most ...", difficulty: 5, requires: [mas_ku], evidence: text}
   - {id: purba, form: "purba", kind: word, gloss: "try, taste", difficulty: 5, evidence: text}
   - {id: sapatu, form: "sapatu", kind: word, gloss: "shoe", difficulty: 5, evidence: text}
   - {id: tempu, form: "tempu", kind: word, gloss: "time; weather", difficulty: 5, evidence: text}
-  - {id: object_after_verb, form: "verb + mi/bo/nos/nan", kind: pattern, gloss: "object goes right after the verb (yuda mi)", difficulty: 5, requires: [yuda, mi], evidence: text}
   - {id: kuminsa, form: "kuminsá", kind: word, gloss: "start", difficulty: 5, evidence: text}
   - {id: kunuku, form: "kunuku", kind: word, gloss: "countryside, farm", difficulty: 5, evidence: text}
   - {id: biaha, form: "biaha", kind: word, gloss: "trip; time (occasion)", difficulty: 5, evidence: text}
-  - {id: verb_e_contraction, form: "bis'é, dun'é, hasié", kind: pattern, gloss: "it / him / her glued onto the verb", difficulty: 5, requires: [object_after_verb], evidence: text}
   - {id: kaba, form: "kaba", kind: word, gloss: "finish; already", difficulty: 5, evidence: text}
   - {id: seru, form: "seru", kind: word, gloss: "hill", difficulty: 5, evidence: text}
   - {id: bida, form: "bida", kind: word, gloss: "life", difficulty: 5, evidence: text}
   - {id: kune, form: "kuné", kind: word, gloss: "with it, with him/her", difficulty: 5, requires: [ku], evidence: text}
   - {id: sigui, form: "sigui", kind: word, gloss: "continue, follow", difficulty: 5, evidence: text}
+  - {id: phase_verbs, form: "kuminsá / sigui / stòp di + verb", kind: pattern, gloss: "start / keep / stop doing", difficulty: 5, requires: [kuminsa, sigui], evidence: text}
   - {id: mondi, form: "mondi", kind: word, gloss: "bush, wild land", difficulty: 5, evidence: text}
   - {id: mundu, form: "mundu", kind: word, gloss: "world", difficulty: 5, evidence: text}
   - {id: akinan_einan, form: "akinan, einan", kind: word, gloss: "around here, there", difficulty: 5, evidence: text}
   - {id: stop, form: "stòp", kind: word, gloss: "stop", difficulty: 5, evidence: text}
+  - {id: esun_di_mas, form: "esun di mas + adjective", kind: pattern, gloss: "the most ...", difficulty: 5, requires: [mas_ku], evidence: text}
   - {id: palu, form: "palu", kind: word, gloss: "tree; wood; stick", difficulty: 5, evidence: text}
   - {id: pais, form: "pais", kind: word, gloss: "country", difficulty: 5, evidence: text}
   - {id: kaminda, form: "kaminda", kind: word, gloss: "road; place where", difficulty: 5, evidence: text}
@@ -352,6 +363,7 @@ items:
   - {id: robes, form: "robes", kind: word, gloss: "left (side); wrong", difficulty: 5, evidence: text}
   - {id: kambia, form: "kambia", kind: word, gloss: "change", difficulty: 5, evidence: text}
   - {id: kabritu, form: "kabritu", kind: word, gloss: "goat", difficulty: 5, evidence: text}
+  - {id: directional_serial, form: "verb + bai / bini", kind: pattern, gloss: "away / towards here (kana bini, kore bai)", difficulty: 5, requires: [bai, bini], evidence: text}
   - {id: pasa_un_bon_dia, form: "pasa un bon dia", kind: chunk, gloss: "have a nice day", difficulty: 5, requires: [bon_dia], evidence: text_rare}
   - {id: drechi, form: "drechi", kind: word, gloss: "right (side)", difficulty: 5, evidence: text}
   - {id: paga, form: "paga", kind: word, gloss: "pay", difficulty: 5, evidence: text}
@@ -365,6 +377,7 @@ items:
   - {id: perde, form: "pèrdè", kind: word, gloss: "lose", difficulty: 5, evidence: text}
   - {id: pushi, form: "pushi", kind: word, gloss: "cat", difficulty: 5, evidence: text}
   - {id: despensa, form: "despensa", kind: word, gloss: "excuse me, sorry", difficulty: 5, evidence: text}
+  - {id: laga_causative, form: "laga + person + verb", kind: pattern, gloss: "let / make someone do", difficulty: 5, requires: [laga], evidence: text}
   - {id: abou, form: "abou", kind: word, gloss: "down, below", difficulty: 5, evidence: text}
   - {id: manda, form: "manda", kind: word, gloss: "send", difficulty: 5, evidence: text}
   - {id: malesa, form: "malesa", kind: word, gloss: "illness", difficulty: 5, evidence: text}
@@ -375,11 +388,11 @@ items:
   - {id: trese, form: "trese", kind: word, gloss: "bring", difficulty: 5, evidence: text}
   - {id: mi_tin_dolo_di_kabes, form: "mi tin doló di kabes", kind: chunk, gloss: "I have a headache", difficulty: 5, requires: [dolo, kabes], evidence: spelling_only}
   # --- level 6: joining ideas; everyday detail
-  - {id: relative_ku, form: "noun + ku + clause", kind: pattern, gloss: "the ... that/who (e hende ku mi a mira)", difficulty: 6, requires: [ku, a_past], evidence: text}
   - {id: despues_ku, form: "despues ku", kind: word, gloss: "after (something happened)", difficulty: 6, requires: [despues, ku], evidence: text}
   - {id: gana_lie, form: "gaña", kind: word, gloss: "lie, deceive; a lie", difficulty: 6, evidence: text}
   - {id: airopuerto, form: "airopuerto", kind: word, gloss: "airport (the news also writes aeropuerto)", difficulty: 6, evidence: text}
   - {id: loke, form: "loke", kind: word, gloss: "what, that which", difficulty: 6, requires: [ku], evidence: text}
+  - {id: relative_ku, form: "noun + ku + clause", kind: pattern, gloss: "the ... that/who (e hende ku mi a mira)", difficulty: 6, requires: [ku, a_past], evidence: text}
   - {id: te_ora_ku, form: "te ora ku", kind: word, gloss: "until (something happens)", difficulty: 6, requires: [te, ora_when], evidence: text}
   - {id: skonde, form: "skonde", kind: word, gloss: "hide", difficulty: 6, evidence: text}
   - {id: baki, form: "baki", kind: word, gloss: "bucket, tub", difficulty: 6, evidence: text}
@@ -387,28 +400,25 @@ items:
   - {id: ana_pasa, form: "aña pasá", kind: word, gloss: "last year", difficulty: 6, requires: [ana], evidence: text}
   - {id: hisa, form: "hisa", kind: word, gloss: "lift, raise", difficulty: 6, evidence: text}
   - {id: kaha, form: "kaha", kind: word, gloss: "box", difficulty: 6, evidence: text}
-  - {id: gerund_ndo, form: "ta + verb-ndo", kind: pattern, gloss: "in the middle of doing (e ta trahando)", difficulty: 6, requires: [ta_present], evidence: text}
   - {id: otro_siman, form: "otro siman", kind: word, gloss: "next week", difficulty: 6, requires: [otro, siman], evidence: text}
   - {id: kai, form: "kai", kind: word, gloss: "fall", difficulty: 6, evidence: text}
   - {id: saku, form: "saku", kind: word, gloss: "bag, sack", difficulty: 6, evidence: text}
-  - {id: kaba_di, form: "a kaba di + verb", kind: pattern, gloss: "have just done", difficulty: 6, requires: [a_past, kaba], evidence: text}
   - {id: fout, form: "fout", kind: word, gloss: "mistake; wrong", difficulty: 6, evidence: text}
   - {id: subi, form: "subi", kind: word, gloss: "climb, go up", difficulty: 6, evidence: text}
   - {id: yabi, form: "yabi", kind: word, gloss: "key", difficulty: 6, evidence: text}
-  - {id: phase_verbs, form: "kuminsá / sigui / stòp di + verb", kind: pattern, gloss: "start / keep / stop doing", difficulty: 6, requires: [kuminsa, sigui], evidence: text}
+  - {id: kaba_di, form: "a kaba di + verb", kind: pattern, gloss: "have just done", difficulty: 6, requires: [a_past, kaba], evidence: text}
   - {id: difisil, form: "difísil", kind: word, gloss: "difficult", difficulty: 6, evidence: text}
   - {id: baha, form: "baha", kind: word, gloss: "go down, lower", difficulty: 6, evidence: text}
   - {id: kuchu, form: "kuchú", kind: word, gloss: "knife", difficulty: 6, evidence: text}
-  - {id: asina_adj, form: "asina + adjective", kind: pattern, gloss: "so ... , this ...", difficulty: 6, requires: [asina], evidence: text}
   - {id: fasil, form: "fásil", kind: word, gloss: "easy", difficulty: 6, evidence: text}
   - {id: kohe, form: "kohe", kind: word, gloss: "catch, take", difficulty: 6, evidence: text}
   - {id: kuchara, form: "kuchara", kind: word, gloss: "spoon", difficulty: 6, evidence: text}
-  - {id: hopi_mas, form: "muchu mas / hopi mas", kind: pattern, gloss: "much more", difficulty: 6, requires: [mas, hopi], evidence: text}
   - {id: importante, form: "importante", kind: word, gloss: "important", difficulty: 6, evidence: text}
   - {id: hinka, form: "hinka", kind: word, gloss: "stick in, put in", difficulty: 6, evidence: text}
   - {id: forki, form: "fòrki", kind: word, gloss: "fork", difficulty: 6, evidence: text}
   - {id: mes_ku, form: "mes ... ku", kind: word, gloss: "as ... as, the same ... as", difficulty: 6, requires: [mes, ku], evidence: text}
   - {id: diferente, form: "diferente", kind: word, gloss: "different", difficulty: 6, evidence: text}
+  - {id: pa_clause, form: "pa + subject + verb", kind: pattern, gloss: "so that / for someone to do (pa mi bai)", difficulty: 6, requires: [pa], evidence: text}
   - {id: saka, form: "saka", kind: word, gloss: "take out", difficulty: 6, evidence: text}
   - {id: tayo, form: "tayó", kind: word, gloss: "plate", difficulty: 6, evidence: text}
   - {id: ni, form: "ni", kind: word, gloss: "not even; neither, nor", difficulty: 6, evidence: text}
@@ -424,6 +434,7 @@ items:
   - {id: mishi, form: "mishi", kind: word, gloss: "touch", difficulty: 6, evidence: text}
   - {id: manteka, form: "manteka", kind: word, gloss: "butter", difficulty: 6, evidence: text}
   - {id: algun, form: "algun", kind: word, gloss: "some, a few", difficulty: 6, evidence: text}
+  - {id: hopi_mas, form: "muchu mas / hopi mas", kind: pattern, gloss: "much more", difficulty: 6, requires: [mas, hopi], evidence: text}
   - {id: pisa, form: "pisá", kind: word, gloss: "heavy", difficulty: 6, evidence: text}
   - {id: nenga, form: "nenga", kind: word, gloss: "refuse, deny", difficulty: 6, evidence: text}
   - {id: salu, form: "salu", kind: word, gloss: "salt", difficulty: 6, evidence: text}
@@ -443,6 +454,7 @@ items:
   - {id: yen, form: "yen", kind: word, gloss: "full (of)", difficulty: 6, evidence: text}
   - {id: yena, form: "yena", kind: word, gloss: "fill", difficulty: 6, evidence: text}
   - {id: funchi, form: "funchi", kind: word, gloss: "funchi (cornmeal dish)", difficulty: 6, evidence: text}
+  - {id: participle, form: "verb form with stressed end = done", kind: pattern, gloss: "participle: skirbí written, hasí done, pèrdí lost", difficulty: 6, requires: [a_past, skirbi], evidence: text}
   - {id: kasi, form: "kasi", kind: word, gloss: "almost", difficulty: 6, evidence: text}
   - {id: bashi, form: "bashí", kind: word, gloss: "empty", difficulty: 6, evidence: text}
   - {id: konta, form: "konta", kind: word, gloss: "count; tell (a story)", difficulty: 6, evidence: text}
@@ -454,6 +466,7 @@ items:
   - {id: sigur, form: "sigur", kind: word, gloss: "sure, certainly", difficulty: 6, evidence: text}
   - {id: sera_adj, form: "será", kind: word, gloss: "closed (adjective)", difficulty: 6, requires: [sera], evidence: text}
   - {id: skohe, form: "skohe", kind: word, gloss: "choose", difficulty: 6, evidence: text}
+  - {id: sea_of, form: "sea ... òf ...", kind: pattern, gloss: "either ... or ...", difficulty: 6, requires: [of], evidence: text}
   - {id: yuana, form: "yuana", kind: word, gloss: "iguana", difficulty: 6, evidence: text_rare}
   - {id: podise, form: "podisé", kind: word, gloss: "maybe, perhaps", difficulty: 6, evidence: text}
   - {id: fuerte, form: "fuerte", kind: word, gloss: "strong", difficulty: 6, evidence: text}
@@ -469,6 +482,7 @@ items:
   - {id: sangura, form: "sangura", kind: word, gloss: "mosquito", difficulty: 6, evidence: text}
   - {id: sino, form: "sino", kind: word, gloss: "but rather; otherwise", difficulty: 6, evidence: text}
   - {id: riku, form: "riku", kind: word, gloss: "rich", difficulty: 6, evidence: text}
+  - {id: komo_ku, form: "komo ku + clause", kind: pattern, gloss: "since, because", difficulty: 6, requires: [ku], evidence: text}
   - {id: debe, form: "debe", kind: word, gloss: "owe", difficulty: 6, evidence: text}
   - {id: kabai, form: "kabai", kind: word, gloss: "horse", difficulty: 6, evidence: text}
   - {id: sin, form: "sin", kind: word, gloss: "without", difficulty: 6, evidence: text}
@@ -484,6 +498,7 @@ items:
   - {id: hala, form: "hala", kind: word, gloss: "pull; pull up (a chair)", difficulty: 6, evidence: text}
   - {id: lenga, form: "lenga", kind: word, gloss: "tongue; language", difficulty: 6, evidence: text}
   - {id: tokante, form: "tokante", kind: word, gloss: "about, concerning", difficulty: 6, evidence: text}
+  - {id: ta_focus, form: "Ta + focus + clause", kind: pattern, gloss: "it's ... that (Ta awe mi ta bai)", difficulty: 6, requires: [ta_present], evidence: text}
   - {id: bo_tin_rason, form: "bo tin rason", kind: chunk, gloss: "you're right", difficulty: 6, requires: [rason, tin], evidence: text}
   - {id: pusha, form: "pusha", kind: word, gloss: "push", difficulty: 6, evidence: text}
   - {id: djente, form: "djente", kind: word, gloss: "tooth", difficulty: 6, evidence: text}
@@ -499,6 +514,7 @@ items:
   - {id: desishon, form: "desishon", kind: word, gloss: "decision", difficulty: 6, evidence: text}
   - {id: muri, form: "muri", kind: word, gloss: "die", difficulty: 6, evidence: text}
   - {id: lomba, form: "lomba", kind: word, gloss: "back (body)", difficulty: 6, evidence: text}
+  - {id: lo_ta, form: "lo + ta/tabata + verb", kind: pattern, gloss: "will be / would be doing", difficulty: 6, requires: [lo_future, tabata], evidence: text}
   - {id: huntu, form: "huntu", kind: word, gloss: "together", difficulty: 6, evidence: text}
   - {id: idea, form: "idea", kind: word, gloss: "idea", difficulty: 6, evidence: text}
   - {id: krese, form: "krese", kind: word, gloss: "grow", difficulty: 6, evidence: text}
@@ -514,6 +530,7 @@ items:
   - {id: direpiente, form: "diripiente", kind: word, gloss: "suddenly", difficulty: 6, evidence: text}
   - {id: konfiansa, form: "konfiansa", kind: word, gloss: "trust", difficulty: 6, evidence: text}
   - {id: barku, form: "barku", kind: word, gloss: "ship", difficulty: 6, evidence: text}
+  - {id: dje_forms, form: "riba dje, pa e, di dje", kind: pattern, gloss: "on it, for him/her, of it (dje after riba, di, den ...)", difficulty: 6, requires: [riba, di], evidence: text}
   - {id: kueru, form: "kueru", kind: word, gloss: "skin, leather", difficulty: 6, evidence: text}
   - {id: mesora, form: "mesora", kind: word, gloss: "right away, immediately", difficulty: 6, evidence: text}
   - {id: respet, form: "rèspèt", kind: word, gloss: "respect", difficulty: 6, evidence: text}
@@ -526,23 +543,19 @@ items:
   - {id: priminti, form: "primintí", kind: word, gloss: "promise", difficulty: 6, evidence: text}
   - {id: avion, form: "avion", kind: word, gloss: "plane", difficulty: 6, evidence: text}
   # --- level 7: passive, focus, making and letting; people and island life
-  - {id: participle, form: "verb form with stressed end = done", kind: pattern, gloss: "participle: skirbí written, hasí done, pèrdí lost", difficulty: 7, requires: [a_past, skirbi], evidence: text}
   - {id: hustu, form: "hustu", kind: word, gloss: "exactly, just right; fair", difficulty: 7, evidence: text}
   - {id: hefe, form: "hefe", kind: word, gloss: "boss", difficulty: 7, evidence: text}
   - {id: komunidat, form: "komunidat", kind: word, gloss: "community", difficulty: 7, evidence: text}
-  - {id: wordu_passive, form: "a wòrdu + participle", kind: pattern, gloss: "passive: was ...-ed", difficulty: 7, requires: [participle], evidence: text}
   - {id: manera, form: "manera", kind: word, gloss: "like, as", difficulty: 7, evidence: text}
+  - {id: wordu_passive, form: "a wòrdu + participle", kind: pattern, gloss: "passive: was ...-ed", difficulty: 7, requires: [participle], evidence: text}
   - {id: kliente, form: "kliente", kind: word, gloss: "customer", difficulty: 7, evidence: text}
   - {id: kultura, form: "kultura", kind: word, gloss: "culture", difficulty: 7, evidence: text}
-  - {id: keda_passive, form: "a keda + participle", kind: pattern, gloss: "got / ended up ...-ed", difficulty: 7, requires: [participle, keda], evidence: text}
   - {id: meskos, form: "meskos", kind: word, gloss: "the same", difficulty: 7, evidence: text}
   - {id: trahado, form: "trahadó", kind: word, gloss: "worker", difficulty: 7, requires: [traha], evidence: text}
   - {id: katibu, form: "katibu", kind: word, gloss: "slave", difficulty: 7, evidence: text}
-  - {id: ta_focus, form: "Ta + focus + clause", kind: pattern, gloss: "it's ... that (Ta awe mi ta bai)", difficulty: 7, requires: [ta_present], evidence: text}
   - {id: fuera_di, form: "fuera di", kind: word, gloss: "apart from", difficulty: 7, requires: [di], evidence: text}
   - {id: dosente, form: "dosente", kind: word, gloss: "teacher", difficulty: 7, evidence: text}
   - {id: libertat, form: "libertat", kind: word, gloss: "freedom", difficulty: 7, evidence: text}
-  - {id: directional_serial, form: "verb + bai / bini", kind: pattern, gloss: "away / towards here (kana bini, kore bai)", difficulty: 7, requires: [bai, bini], evidence: text}
   - {id: no_por_ta, form: "no por ta", kind: chunk, gloss: "it can't be, no way", difficulty: 7, requires: [por], evidence: text}
   - {id: alumno, form: "alumno", kind: word, gloss: "pupil", difficulty: 7, evidence: text}
   - {id: lucha, form: "lucha", kind: word, gloss: "struggle, fight", difficulty: 7, evidence: text}
@@ -550,31 +563,27 @@ items:
   - {id: kiko_a_pasa, form: "kiko a pasa?", kind: chunk, gloss: "what happened?", difficulty: 7, requires: [kiko, a_past], evidence: text}
   - {id: huma, form: "huma", kind: word, gloss: "smoke", difficulty: 7, evidence: text}
   - {id: orkan, form: "orkan", kind: word, gloss: "hurricane", difficulty: 7, evidence: text}
-  - {id: laga_causative, form: "laga + person + verb", kind: pattern, gloss: "let / make someone do", difficulty: 7, requires: [laga], evidence: text}
   - {id: kiko_ta_pasa, form: "kiko ta pasa?", kind: chunk, gloss: "what's going on?", difficulty: 7, requires: [kiko], evidence: text}
   - {id: kandela, form: "kandela", kind: word, gloss: "fire", difficulty: 7, evidence: text}
   - {id: strea, form: "strea", kind: word, gloss: "star", difficulty: 7, evidence: text}
-  - {id: no_mas, form: "no ... mas", kind: pattern, gloss: "not any more", difficulty: 7, requires: [no_negation, mas], evidence: text}
   - {id: no_wori, form: "no wòri", kind: chunk, gloss: "don't worry", difficulty: 7, evidence: text_rare}
   - {id: lus, form: "lus", kind: word, gloss: "light", difficulty: 7, evidence: text}
   - {id: shelu, form: "shelu", kind: word, gloss: "sky, heaven", difficulty: 7, evidence: text}
-  - {id: nunka_no, form: "nunka ... no", kind: pattern, gloss: "never (nunka keeps the no)", difficulty: 7, requires: [nunka, no_negation], evidence: text}
   - {id: sigur_ku_si, form: "sigur ku sí", kind: chunk, gloss: "of course", difficulty: 7, requires: [sigur, ku], evidence: text_rare}
   - {id: koriente, form: "koriente", kind: word, gloss: "electricity, current", difficulty: 7, evidence: text}
-  - {id: tera, form: "tera", kind: word, gloss: "soil, land", difficulty: 7, evidence: text}
   - {id: sin_verb, form: "sin + verb", kind: pattern, gloss: "without doing", difficulty: 7, requires: [sin], evidence: text}
+  - {id: tera, form: "tera", kind: word, gloss: "soil, land", difficulty: 7, evidence: text}
   - {id: pabien, form: "pabien", kind: chunk, gloss: "congratulations", difficulty: 7, evidence: text}
   - {id: kunukero, form: "kunukero", kind: word, gloss: "farmer", difficulty: 7, requires: [kunuku], evidence: text}
   - {id: baranka, form: "baranka", kind: word, gloss: "rock, cliff", difficulty: 7, evidence: text}
-  - {id: tin_ku, form: "tin ku + verb", kind: pattern, gloss: "have to", difficulty: 7, requires: [tin], evidence: text}
   - {id: pa_bo_mes, form: "pa bo mes", kind: chunk, gloss: "help yourself, enjoy", difficulty: 7, requires: [pa, mes], evidence: text}
   - {id: piskado, form: "piskadó", kind: word, gloss: "fisherman", difficulty: 7, requires: [piska], evidence: text}
   - {id: santu, form: "santu", kind: word, gloss: "sand; holy", difficulty: 7, evidence: text}
-  - {id: bai_verb, form: "bai + verb", kind: pattern, gloss: "go and do, going to", difficulty: 7, requires: [bai], evidence: text}
   - {id: ta_lastima, form: "ta lástima", kind: chunk, gloss: "it's a pity", difficulty: 7, requires: [ta_be], evidence: spelling_only}
   - {id: kosta, form: "kosta", kind: word, gloss: "coast; to cost", difficulty: 7, evidence: text}
   - {id: boto, form: "boto", kind: word, gloss: "boat", difficulty: 7, evidence: text}
   - {id: anto_emph, form: "antó", kind: word, gloss: "then, so (emphatic)", difficulty: 7, requires: [anto], evidence: text_rare}
+  - {id: maske, form: "maske + clause", kind: pattern, gloss: "even though, even if", difficulty: 7, evidence: text}
   - {id: kuidou, form: "kuidou", kind: word, gloss: "careful, watch out", difficulty: 7, evidence: text}
   - {id: preis, form: "preis", kind: word, gloss: "price", difficulty: 7, evidence: text}
   - {id: awa_di_laman, form: "awa di laman", kind: word, gloss: "sea water", difficulty: 7, requires: [awa, laman], evidence: text}
@@ -582,7 +591,6 @@ items:
   - {id: pura, form: "purá", kind: word, gloss: "in a hurry", difficulty: 7, evidence: text}
   - {id: barata, form: "barata", kind: word, gloss: "cheap", difficulty: 7, evidence: text}
   - {id: hasi_mal, form: "hasi mal", kind: word, gloss: "do wrong, do harm", difficulty: 7, requires: [hasi], evidence: text}
-  - {id: otro_reciprocal, form: "verb + otro", kind: pattern, gloss: "each other (nan ta yuda otro)", difficulty: 7, requires: [otro], evidence: text}
   - {id: trankil, form: "trankil", kind: word, gloss: "calm, relaxed", difficulty: 7, evidence: text}
   - {id: karu, form: "karu", kind: word, gloss: "expensive", difficulty: 7, evidence: text}
   - {id: tene, form: "tene", kind: word, gloss: "hold; keep", difficulty: 7, evidence: text}
@@ -590,6 +598,7 @@ items:
   - {id: ketu, form: "ketu", kind: word, gloss: "quiet, still", difficulty: 7, evidence: text}
   - {id: karta, form: "karta", kind: word, gloss: "letter; card", difficulty: 7, evidence: text}
   - {id: sosega, form: "sosegá", kind: word, gloss: "rest", difficulty: 7, evidence: text}
+  - {id: keda_passive, form: "a keda + participle", kind: pattern, gloss: "got / ended up ...-ed", difficulty: 7, requires: [participle, keda], evidence: text}
   - {id: kende_su, form: "kende su", kind: word, gloss: "whose", difficulty: 7, requires: [kende, su], evidence: text}
   - {id: orguyoso, form: "orguyoso", kind: word, gloss: "proud", difficulty: 7, evidence: text}
   - {id: mensahe, form: "mensahe", kind: word, gloss: "message", difficulty: 7, evidence: text}
@@ -605,6 +614,7 @@ items:
   - {id: tur_hende, form: "tur hende", kind: word, gloss: "everyone", difficulty: 7, requires: [tur, hende], evidence: text}
   - {id: sorpresa, form: "sorpresa", kind: word, gloss: "surprise", difficulty: 7, evidence: text}
   - {id: potret, form: "potrèt", kind: word, gloss: "photo", difficulty: 7, evidence: text}
+  - {id: gerund_ndo, form: "ta + verb-ndo", kind: pattern, gloss: "in the middle of doing (e ta trahando)", difficulty: 7, requires: [ta_present], evidence: text}
   - {id: skapa, form: "skapa", kind: word, gloss: "escape", difficulty: 7, evidence: text}
   - {id: niun_hende, form: "niun hende", kind: word, gloss: "nobody", difficulty: 7, requires: [niun, hende], evidence: text}
   - {id: legria, form: "legria", kind: word, gloss: "joy", difficulty: 7, evidence: text_rare}
@@ -624,6 +634,7 @@ items:
   - {id: respeta, form: "respetá", kind: word, gloss: "to respect", difficulty: 7, evidence: text}
   - {id: tin_biaha, form: "tin biaha", kind: word, gloss: "sometimes", difficulty: 7, requires: [tin, biaha], evidence: text}
   - {id: mayornan, form: "mayornan", kind: word, gloss: "parents", difficulty: 7, evidence: text}
+  - {id: kada_biaha_ku, form: "kada bes ku / kada biaha ku", kind: pattern, gloss: "every time that", difficulty: 7, requires: [kada, ku], evidence: text}
   - {id: baile, form: "baile", kind: word, gloss: "dance, ball", difficulty: 7, evidence: text}
   - {id: kuida, form: "kuida", kind: word, gloss: "look after", difficulty: 7, evidence: text}
   - {id: tio, form: "tio", kind: word, gloss: "uncle", difficulty: 7, evidence: text}
@@ -635,6 +646,7 @@ items:
   - {id: wega, form: "wega", kind: word, gloss: "game", difficulty: 7, evidence: text}
   - {id: merese, form: "meresé", kind: word, gloss: "deserve", difficulty: 7, evidence: text}
   - {id: un_ratu, form: "un ratu", kind: word, gloss: "a moment, a while", difficulty: 7, evidence: text}
+  - {id: do_doer, form: "verb + -dó", kind: pattern, gloss: "the one who does it (piska, piskadó)", difficulty: 7, requires: [traha], evidence: text}
   - {id: tanta, form: "tanta", kind: word, gloss: "aunt", difficulty: 7, evidence: text}
   - {id: deporte, form: "deporte", kind: word, gloss: "sport", difficulty: 7, evidence: text}
   - {id: imagina, form: "imaginá", kind: word, gloss: "imagine", difficulty: 7, evidence: text}
@@ -650,6 +662,7 @@ items:
   - {id: dams, form: "dams", kind: word, gloss: "girlfriend; lady", difficulty: 7, evidence: text_rare}
   - {id: regla, form: "regla", kind: word, gloss: "rule", difficulty: 7, evidence: text}
   - {id: gradisi, form: "gradisí", kind: word, gloss: "thank", difficulty: 7, evidence: text}
+  - {id: kuantu_mas, form: "mas ..., mas ...", kind: pattern, gloss: "the more ..., the more ...", difficulty: 7, requires: [mas], evidence: text}
   - {id: tog, form: "tòg", kind: word, gloss: "still, anyway; isn't it?", difficulty: 7, evidence: text}
   - {id: frei, form: "frei", kind: word, gloss: "boyfriend or girlfriend; to date", difficulty: 7, evidence: text_rare}
   - {id: lei, form: "lei", kind: word, gloss: "law", difficulty: 7, evidence: text}
@@ -662,60 +675,50 @@ items:
   - {id: dono, form: "doño", kind: word, gloss: "owner", difficulty: 7, evidence: text}
   - {id: bario, form: "bario", kind: word, gloss: "neighbourhood", difficulty: 7, evidence: text}
   # --- level 8: arguing a point: although, unless, therefore; society
-  - {id: lo_ta, form: "lo + ta/tabata + verb", kind: pattern, gloss: "will be / would be doing", difficulty: 8, requires: [lo_future, tabata], evidence: text}
   - {id: tuma_luga, form: "tuma lugá", kind: word, gloss: "take place", difficulty: 8, requires: [tuma, luga], evidence: text}
   - {id: oportunidat, form: "oportunidat", kind: word, gloss: "opportunity", difficulty: 8, evidence: text}
   - {id: violensia, form: "violensia", kind: word, gloss: "violence", difficulty: 8, evidence: text}
-  - {id: si_lo, form: "si + past, lo + ...", kind: pattern, gloss: "if ... would ...", difficulty: 8, requires: [si_if, lo_future], evidence: text}
   - {id: tuma_parti, form: "tuma parti", kind: word, gloss: "take part", difficulty: 8, requires: [tuma], evidence: text}
+  - {id: si_lo, form: "si + past, lo + ...", kind: pattern, gloss: "if ... would ...", difficulty: 8, requires: [si_if, lo_future], evidence: text}
   - {id: posibilidat, form: "posibilidat", kind: word, gloss: "possibility", difficulty: 8, requires: [posibel], evidence: text}
   - {id: ladron, form: "ladron", kind: word, gloss: "thief", difficulty: 8, evidence: text}
-  - {id: ounke, form: "ounke + clause", kind: pattern, gloss: "although", difficulty: 8, evidence: text}
   - {id: tuma_na_kuenta, form: "tuma na kuenta", kind: word, gloss: "take into account", difficulty: 8, requires: [tuma, na], evidence: text}
   - {id: responsabilidat, form: "responsabilidat", kind: word, gloss: "responsibility", difficulty: 8, requires: [responsabel], evidence: text}
   - {id: prizon, form: "prizòn", kind: word, gloss: "prison", difficulty: 8, evidence: text}
-  - {id: maske, form: "maske + clause", kind: pattern, gloss: "even though, even if", difficulty: 8, evidence: text}
   - {id: tene_kuenta_ku, form: "tene kuenta ku", kind: word, gloss: "bear in mind, consider", difficulty: 8, requires: [tene, ku], evidence: text}
   - {id: diferensia, form: "diferensia", kind: word, gloss: "difference", difficulty: 8, requires: [diferente], evidence: text}
   - {id: aksidente, form: "aksidente", kind: word, gloss: "accident", difficulty: 8, evidence: text}
-  - {id: mientras_ku, form: "miéntras ku + clause", kind: pattern, gloss: "while, as long as", difficulty: 8, requires: [ku], evidence: text}
   - {id: pone_atenshon, form: "pone atenshon", kind: word, gloss: "pay attention", difficulty: 8, requires: [pone], evidence: text}
   - {id: resultado, form: "resultado", kind: word, gloss: "result", difficulty: 8, evidence: text}
   - {id: peliger, form: "peliger", kind: word, gloss: "danger", difficulty: 8, evidence: text}
-  - {id: komo_ku, form: "komo ku + clause", kind: pattern, gloss: "since, because", difficulty: 8, requires: [ku], evidence: text}
   - {id: hasi_uso_di, form: "hasi uso di", kind: word, gloss: "make use of", difficulty: 8, requires: [hasi, di], evidence: text}
+  - {id: mientras_ku, form: "miéntras ku + clause", kind: pattern, gloss: "while, as long as", difficulty: 8, requires: [ku], evidence: text}
   - {id: meta, form: "meta", kind: word, gloss: "goal, aim", difficulty: 8, evidence: text}
   - {id: seguridat, form: "seguridat", kind: word, gloss: "safety, security", difficulty: 8, evidence: text}
-  - {id: sin_ku, form: "sin ku + clause", kind: pattern, gloss: "without (something happening)", difficulty: 8, requires: [sin, ku], evidence: text}
   - {id: hana_sa, form: "haña sa", kind: word, gloss: "find out", difficulty: 8, requires: [hana, sa], evidence: text}
   - {id: motibu, form: "motibu", kind: word, gloss: "reason, motive", difficulty: 8, evidence: text}
   - {id: duda, form: "duda", kind: word, gloss: "doubt", difficulty: 8, evidence: text}
-  - {id: asina_ku, form: "asina ku + clause", kind: pattern, gloss: "as soon as", difficulty: 8, requires: [asina, ku], evidence: text}
   - {id: bira_kla, form: "bira kla", kind: word, gloss: "get finished, get ready", difficulty: 8, requires: [bira], evidence: text_rare}
   - {id: situashon, form: "situashon", kind: word, gloss: "situation", difficulty: 8, evidence: text}
   - {id: sekreto, form: "sekreto", kind: word, gloss: "secret", difficulty: 8, evidence: text}
-  - {id: kada_biaha_ku, form: "kada bes ku / kada biaha ku", kind: pattern, gloss: "every time that", difficulty: 8, requires: [kada, ku], evidence: text}
   - {id: bai_laga, form: "bai laga", kind: word, gloss: "go and leave behind", difficulty: 8, requires: [bai, laga], evidence: text}
   - {id: kondishon, form: "kondishon", kind: word, gloss: "condition", difficulty: 8, evidence: text}
   - {id: konvense, form: "konvensé", kind: word, gloss: "convince", difficulty: 8, evidence: text}
-  - {id: kuantu_mas, form: "mas ..., mas ...", kind: pattern, gloss: "the more ..., the more ...", difficulty: 8, requires: [mas], evidence: text}
   - {id: kla, form: "kla", kind: word, gloss: "ready, done; clear", difficulty: 8, evidence: text}
+  - {id: no_solamente, form: "no solamente ... sino tambe", kind: pattern, gloss: "not only ... but also", difficulty: 8, requires: [no_negation, sino], evidence: text}
   - {id: relashon, form: "relashon", kind: word, gloss: "relationship", difficulty: 8, evidence: text}
   - {id: ofrese, form: "ofresé", kind: word, gloss: "offer", difficulty: 8, evidence: text}
-  - {id: no_solamente, form: "no solamente ... sino tambe", kind: pattern, gloss: "not only ... but also", difficulty: 8, requires: [no_negation, sino], evidence: text}
   - {id: disponibel, form: "disponibel", kind: word, gloss: "available", difficulty: 8, evidence: text}
   - {id: sosiedat, form: "sosiedat", kind: word, gloss: "society", difficulty: 8, evidence: text}
   - {id: propone, form: "proponé", kind: word, gloss: "suggest", difficulty: 8, evidence: text}
-  - {id: sea_of, form: "sea ... òf ...", kind: pattern, gloss: "either ... or ...", difficulty: 8, requires: [of], evidence: text}
   - {id: nesesario, form: "nesesario", kind: word, gloss: "necessary", difficulty: 8, evidence: text}
   - {id: siudadano, form: "siudadano", kind: word, gloss: "citizen", difficulty: 8, evidence: text}
   - {id: eksigi, form: "eksigí", kind: word, gloss: "demand", difficulty: 8, evidence: text}
-  - {id: ni_ni, form: "ni ... ni ...", kind: pattern, gloss: "neither ... nor ...", difficulty: 8, requires: [ni], evidence: text}
   - {id: posibel, form: "posibel", kind: word, gloss: "possible", difficulty: 8, evidence: text}
   - {id: derecho, form: "derecho", kind: word, gloss: "right (entitlement)", difficulty: 8, evidence: text}
   - {id: permiti, form: "pèrmití", kind: word, gloss: "allow", difficulty: 8, evidence: text}
-  - {id: dje_forms, form: "riba dje, pa e, di dje", kind: pattern, gloss: "on it, for him/her, of it (dje after riba, di, den ...)", difficulty: 8, requires: [riba, di], evidence: text}
   - {id: imposibel, form: "imposibel", kind: word, gloss: "impossible", difficulty: 8, evidence: text}
+  - {id: ni_ni, form: "ni ... ni ...", kind: pattern, gloss: "neither ... nor ...", difficulty: 8, requires: [ni], evidence: text}
   - {id: deber, form: "deber", kind: word, gloss: "duty", difficulty: 8, requires: [debe], evidence: text}
   - {id: prohibi, form: "prohibí", kind: word, gloss: "forbid", difficulty: 8, evidence: text}
   - {id: pesei, form: "pesei", kind: word, gloss: "that's why, therefore", difficulty: 8, requires: [esei], evidence: text}
@@ -730,6 +733,7 @@ items:
   - {id: strano, form: "straño", kind: word, gloss: "strange", difficulty: 8, evidence: text}
   - {id: minister, form: "minister", kind: word, gloss: "minister", difficulty: 8, evidence: text}
   - {id: proteha, form: "protehá", kind: word, gloss: "protect", difficulty: 8, evidence: text}
+  - {id: ounke, form: "ounke + clause", kind: pattern, gloss: "although", difficulty: 8, evidence: text}
   - {id: ademas, form: "ademas", kind: word, gloss: "besides, moreover", difficulty: 8, evidence: text}
   - {id: spesial, form: "spesial", kind: word, gloss: "special", difficulty: 8, evidence: text}
   - {id: elekshon, form: "elekshon", kind: word, gloss: "election", difficulty: 8, evidence: text}
@@ -745,6 +749,7 @@ items:
   - {id: na_prome_luga, form: "na promé lugá", kind: word, gloss: "in the first place", difficulty: 8, requires: [na, prome, luga], evidence: text}
   - {id: responsabel, form: "responsabel", kind: word, gloss: "responsible", difficulty: 8, evidence: text}
   - {id: empresa, form: "empresa", kind: word, gloss: "company", difficulty: 8, evidence: text}
+  - {id: asina_ku, form: "asina ku + clause", kind: pattern, gloss: "as soon as", difficulty: 8, requires: [asina, ku], evidence: text}
   - {id: kompara, form: "kompará", kind: word, gloss: "compare", difficulty: 8, evidence: text}
   - {id: na_final, form: "na final", kind: word, gloss: "in the end", difficulty: 8, requires: [na], evidence: text}
   - {id: orguyo, form: "orguyo", kind: word, gloss: "pride", difficulty: 8, requires: [orguyoso], evidence: text}
@@ -765,6 +770,7 @@ items:
   - {id: probablemente, form: "probablemente", kind: word, gloss: "probably", difficulty: 8, evidence: text}
   - {id: bergwensa, form: "bèrgwensa", kind: word, gloss: "shame", difficulty: 8, evidence: text}
   - {id: salario, form: "salario", kind: word, gloss: "wage", difficulty: 8, evidence: text}
+  - {id: mente_adverb, form: "describing word + -mente", kind: pattern, gloss: "-ly (normal, normalmente)", difficulty: 8, evidence: text}
   - {id: kontribui, form: "kontribuí", kind: word, gloss: "contribute", difficulty: 8, evidence: text}
   - {id: spesialmente, form: "spesialmente", kind: word, gloss: "especially", difficulty: 8, evidence: text}
   - {id: envidia, form: "envidia", kind: word, gloss: "envy", difficulty: 8, evidence: text}
@@ -777,6 +783,7 @@ items:
   - {id: kompletamente, form: "kompletamente", kind: word, gloss: "completely", difficulty: 8, evidence: text}
   - {id: speransa, form: "speransa", kind: word, gloss: "hope (noun)", difficulty: 8, requires: [spera], evidence: text}
   - {id: kontrakt, form: "kontrakt", kind: word, gloss: "contract", difficulty: 8, evidence: text}
+  - {id: ku_wish, form: "ku + subject + verb (wish)", kind: pattern, gloss: "may ... / let ... (ku Dios bendishoná bo)", difficulty: 8, requires: [ku], evidence: text}
   - {id: surgi, form: "surgi", kind: word, gloss: "arise, come up", difficulty: 8, evidence: text}
   - {id: aktualmente, form: "aktualmente", kind: word, gloss: "currently", difficulty: 8, evidence: text}
   - {id: sono, form: "soño", kind: word, gloss: "sleep; dream", difficulty: 8, evidence: text}
@@ -793,6 +800,7 @@ items:
   - {id: delaster, form: "delaster", kind: word, gloss: "last, final", difficulty: 8, evidence: text}
   - {id: karakter, form: "karakter", kind: word, gloss: "character", difficulty: 8, evidence: text}
   - {id: naturalesa, form: "naturalesa", kind: word, gloss: "nature", difficulty: 8, evidence: text}
+  - {id: sin_ku, form: "sin ku + clause", kind: pattern, gloss: "without (something happening)", difficulty: 8, requires: [sin, ku], evidence: text}
   - {id: konsidera, form: "konsiderá", kind: word, gloss: "consider", difficulty: 8, evidence: text}
   - {id: hopi_bia, form: "hopi bia", kind: word, gloss: "often", difficulty: 8, requires: [hopi, biaha], evidence: text}
   - {id: edukashon, form: "edukashon", kind: word, gloss: "education", difficulty: 8, evidence: text}
@@ -806,28 +814,24 @@ items:
   - {id: eksperensia, form: "eksperensia", kind: word, gloss: "experience", difficulty: 8, evidence: text}
   - {id: hustisia, form: "hustisia", kind: word, gloss: "justice", difficulty: 8, evidence: text}
   # --- level 9: fast speech, formal phrases, history and culture
-  - {id: lo_mi_a, form: "lo ... a + verb", kind: pattern, gloss: "would have (lo mi a bai = I would have gone)", difficulty: 9, requires: [lo_future, a_past], evidence: text}
   - {id: makamba, form: "makamba", kind: word, gloss: "European Dutch person (informal, can be rude)", difficulty: 9, evidence: spelling_only}
   - {id: outonomia, form: "outonomia", kind: word, gloss: "autonomy", difficulty: 9, evidence: text}
   - {id: fortifika, form: "fortifiká", kind: word, gloss: "strengthen", difficulty: 9, requires: [fuerte], evidence: text}
-  - {id: verb_fronting, form: "Ta + verb + subject + same verb", kind: pattern, gloss: "the verb said twice for emphasis (Ta bini mi ta bini = I really am coming)", difficulty: 9, requires: [ta_focus], evidence: grammar}
   - {id: loko, form: "loko", kind: word, gloss: "crazy", difficulty: 9, evidence: text}
+  - {id: lo_mi_a, form: "lo ... a + verb", kind: pattern, gloss: "would have (lo mi a bai = I would have gone)", difficulty: 9, requires: [lo_future, a_past], evidence: text}
   - {id: lanthuis, form: "lanthùis", kind: word, gloss: "plantation house (landhuis)", difficulty: 9, evidence: text}
   - {id: stimula, form: "stimulá", kind: word, gloss: "encourage", difficulty: 9, evidence: text}
-  - {id: n_contraction, form: "mi n' sa, mi n' por", kind: pattern, gloss: "no shortened to n' in fast speech", difficulty: 9, requires: [no_negation], evidence: text}
   - {id: kens, form: "kèns", kind: word, gloss: "silly, foolish, crazy", difficulty: 9, evidence: text}
   - {id: punda_otrobanda, form: "Punda, Otrobanda", kind: word, gloss: "the two halves of old Willemstad", difficulty: 9, evidence: text}
   - {id: garantisa, form: "garantisá", kind: word, gloss: "guarantee", difficulty: 9, evidence: text}
-  - {id: t_contraction, form: "t'asina, t'ami, t'esei", kind: pattern, gloss: "ta glued to the next word in speech", difficulty: 9, requires: [ta_be], evidence: text}
   - {id: frega, form: "fregá", kind: word, gloss: "scrub; pester, mess up", difficulty: 9, evidence: text}
   - {id: bandabou, form: "Bándabou", kind: word, gloss: "the western, rural side of the island", difficulty: 9, evidence: text}
   - {id: implementa, form: "implementá", kind: word, gloss: "implement", difficulty: 9, evidence: text}
-  - {id: reduplication, form: "reduplication (chikí chikí, ketu ketu)", kind: pattern, gloss: "doubling a word for emphasis", difficulty: 9, evidence: text}
   - {id: beheit, form: "beheit", kind: word, gloss: "fuss, trouble, monkey business", difficulty: 9, evidence: text}
   - {id: hofi, form: "hòfi", kind: word, gloss: "orchard, fruit garden", difficulty: 9, evidence: text}
   - {id: realisa, form: "realisá", kind: word, gloss: "realise, carry out", difficulty: 9, evidence: text}
-  - {id: ku_wish, form: "ku + subject + verb (wish)", kind: pattern, gloss: "may ... / let ... (ku Dios bendishoná bo)", difficulty: 9, requires: [ku], evidence: text}
   - {id: bochincha, form: "bochincha", kind: word, gloss: "gossip, row", difficulty: 9, evidence: text}
+  - {id: reduplication, form: "reduplication (chikí chikí, ketu ketu)", kind: pattern, gloss: "doubling a word for emphasis", difficulty: 9, evidence: text}
   - {id: trupial, form: "trupial", kind: word, gloss: "the orange and black island songbird", difficulty: 9, evidence: spelling_only}
   - {id: stipula, form: "stipulá", kind: word, gloss: "stipulate, set down", difficulty: 9, evidence: text}
   - {id: p_e, form: "p'é", kind: word, gloss: "for him/her/it (pa e)", difficulty: 9, requires: [pa], evidence: text}
@@ -841,6 +845,7 @@ items:
   - {id: pa_motibu_di, form: "pa motibu di", kind: word, gloss: "because of (formal)", difficulty: 9, requires: [motibu, di], evidence: text}
   - {id: kadushi, form: "kadushi", kind: word, gloss: "candle cactus; cactus soup", difficulty: 9, evidence: text}
   - {id: soberania, form: "soberania", kind: word, gloss: "sovereignty", difficulty: 9, evidence: text}
+  - {id: t_contraction, form: "t'asina, t'ami, t'esei", kind: pattern, gloss: "ta glued to the next word in speech", difficulty: 9, requires: [ta_be], evidence: text}
   - {id: refleha, form: "reflehá", kind: word, gloss: "reflect", difficulty: 9, evidence: text}
   - {id: den_kuadro_di, form: "den kuadro di", kind: word, gloss: "in the framework of", difficulty: 9, requires: [den, di], evidence: text}
   - {id: trankera, form: "trankera", kind: word, gloss: "wooden or cactus fence", difficulty: 9, evidence: text}
@@ -857,6 +862,7 @@ items:
   - {id: na_momentu_ku, form: "na momentu ku", kind: word, gloss: "at the moment that", difficulty: 9, requires: [na, ku], evidence: text}
   - {id: brua, form: "brua", kind: word, gloss: "witchcraft, folk magic", difficulty: 9, evidence: text_rare}
   - {id: desigualdat, form: "desigualdat", kind: word, gloss: "inequality", difficulty: 9, evidence: text}
+  - {id: verb_fronting, form: "Ta + verb + subject + same verb", kind: pattern, gloss: "the verb said twice for emphasis (Ta bini mi ta bini = I really am coming)", difficulty: 9, requires: [ta_focus], evidence: grammar}
   - {id: sostenibel, form: "sostenibel", kind: word, gloss: "sustainable", difficulty: 9, evidence: text}
   - {id: di_otro_banda, form: "di otro banda", kind: word, gloss: "on the other hand", difficulty: 9, requires: [di, otro], evidence: text}
   - {id: kompa_nanzi, form: "Kompa Nanzi", kind: word, gloss: "Anansi the spider, trickster of the folk tales", difficulty: 9, evidence: spelling_only}
@@ -872,6 +878,7 @@ items:
   - {id: estrecho, form: "estrecho", kind: word, gloss: "narrow, close", difficulty: 9, evidence: text}
   - {id: dikon, form: "dikon", kind: word, gloss: "why (everyday word)", difficulty: 9, requires: [pakiko], evidence: text}
   - {id: sklabitut, form: "sklabitut", kind: word, gloss: "slavery", difficulty: 9, requires: [katibu], evidence: text}
+  - {id: n_contraction, form: "mi n' sa, mi n' por", kind: pattern, gloss: "no shortened to n' in fast speech", difficulty: 9, requires: [no_negation], evidence: text}
   - {id: supsidio, form: "supsidio", kind: word, gloss: "subsidy", difficulty: 9, evidence: text}
   - {id: eksitoso, form: "eksitoso", kind: word, gloss: "successful", difficulty: 9, evidence: text}
   - {id: mucha_homber, form: "mucha hòmber", kind: word, gloss: "boy", difficulty: 9, requires: [mucha, homber], evidence: text}
@@ -889,6 +896,7 @@ items:
   - {id: resa_bo_mes_rosario, form: "resa bo mes rosario", kind: idiom, gloss: "mind your own business", difficulty: 10, requires: [bo, mes], evidence: web}
   - {id: pasenshi_ta_gana_gloria, form: "pasenshi ta gana gloria", kind: proverb, gloss: "patience pays off", difficulty: 10, requires: [pasenshi, gana], evidence: web}
   - {id: karne_ta_kana, form: "karné ta kana kabes abou, ma e sa kuant'or tin", kind: proverb, gloss: "the quiet one knows exactly what's going on", difficulty: 10, requires: [kana, kabes, abou], evidence: web}
+  - {id: esun_ku, form: "esun ku / esnan ku", kind: pattern, gloss: "the one who, the ones who", difficulty: 10, requires: [relative_ku], evidence: text}
   - {id: kana_frenta_ariba, form: "kana frenta ariba", kind: idiom, gloss: "hold your head high (nothing to be ashamed of)", difficulty: 10, requires: [kana, ariba], evidence: web}
   - {id: no_por_planta, form: "no por planta ku su awa", kind: idiom, gloss: "you can't count on them", difficulty: 10, requires: [no_negation, awa], evidence: web}
   - {id: no_laga_pa_manan, form: "no laga pa mañan loke bo por hasi awe", kind: proverb, gloss: "don't put off until tomorrow what you can do today", difficulty: 10, requires: [laga, loke], evidence: web}
@@ -907,6 +915,7 @@ items:
   - {id: yorado_no_sa_yora, form: "yoradó no sa yora largu", kind: proverb, gloss: "grief doesn't last forever", difficulty: 10, requires: [yora], evidence: web}
   - {id: hopi_skuma, form: "hopi skuma, poko chukulati", kind: idiom, gloss: "all talk, nothing behind it (lots of foam, little chocolate)", difficulty: 10, requires: [hopi], evidence: web}
   - {id: un_man_ta_laba_otro, form: "un man ta laba otro, tur dos ta bira limpi", kind: proverb, gloss: "people who help each other both win", difficulty: 10, requires: [man, laba, limpi], evidence: web}
+  - {id: verb_subject, form: "verb + ta ...", kind: pattern, gloss: "doing it is ... (landa ta bon = swimming is good)", difficulty: 10, evidence: text}
   - {id: kome_karni_nenga_wesu, form: "bo no por kome karni, nenga wesu", kind: proverb, gloss: "you can't take the good and refuse the hard part", difficulty: 10, requires: [karni, nenga], evidence: web}
   - {id: sali_foi_panchi, form: "sali fo'i panchi, kai den kandela", kind: idiom, gloss: "out of the frying pan into the fire", difficulty: 10, requires: [sali, kai, kandela], evidence: web}
   - {id: priminti_ta_debe, form: "primintí ta debe", kind: proverb, gloss: "a promise is a debt", difficulty: 10, requires: [priminti, debe], evidence: text_rare}

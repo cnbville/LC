@@ -78,6 +78,32 @@ def test_course_covers_every_item_once():
     assert teachable / len(pack.items) > 0.98  # nearly everything can be learned offline now
 
 
+def test_every_unit_teaches_some_grammar_and_nothing_comes_before_what_it_needs():
+    pack, c = load_pack(PACK), load_course(PACK)
+    for u in c.units.values():
+        n = sum(1 for x in u.nodes if x.kind == "grammar")
+        assert 1 <= n <= 3, (u.id, n)
+        # Never two new rules in a row: there is a lesson, or the start of the unit, between them.
+        kinds = [x.kind for x in u.nodes]
+        assert not any(a == b == "grammar" for a, b in zip(kinds, kinds[1:])), u.id
+    place = {i: k for k, i in enumerate(i for s in c.sections for u in s.units for i in u.items)}
+    for it in pack.items.values():
+        if it.kind == "pattern":
+            assert all(place[r] < place[it.id] for r in it.requires), (it.id, it.requires)
+            assert it.difficulty == int(re.match(r"s(\d+)u", c.item_unit[it.id]).group(1)), it.id
+    assert set(c.grammar_node) == {i.id for i in pack.items.values() if i.kind == "pattern"}
+
+
+def test_a_finished_grammar_lesson_counts_wherever_it_is_taught_now(tmp_path):
+    db, learner, p = path(tmp_path)
+    run, _ = play(db, learner, p, p.course.grammar_node["tin_ku"])
+    run.node_id = "s7u3.g3"  # the number it had before the grammar was spread over the course
+    db.flush()
+    done, _, finished = p._done(learner)
+    here = p.course.grammar_node["tin_ku"]
+    assert here in done and finished[here] == 1 and "s7u3.g3" not in done
+
+
 def test_every_pattern_is_found_in_sentences():
     pack = load_pack(PACK)
     bank = load_patterns(load_dictionary(PACK), PACK)

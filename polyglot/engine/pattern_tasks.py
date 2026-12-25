@@ -188,7 +188,6 @@ class PatternTasks:
 
     def _forms_beside(self, it: Item, word: str) -> list[str]:
         """The same word in the shapes it could be confused with: mucha, muchanan; kushina, kushiná."""
-        d = self.d.entries
         if it.id in ("plural_nan", "number_no_nan"):
             stem = word[:-3] if word.endswith("nan") and len(word) > 5 else word
             return [w for w in (stem, stem + "nan", stem + "s") if w != word]
@@ -200,14 +199,37 @@ class PatternTasks:
             if not verb:
                 return []
             stem = verb[:-1]
-            ndo = next((w for w in (verb + "ndo", stem + "iendo", stem + "endo") if w in d or self.pack._accepted(w)), None)
+            ndo = self._ndo(verb)
             done = next((w for w in (stem + {"a": "á", "e": "é", "i": "í", "o": "ó", "u": "ú"}.get(verb[-1], verb[-1]),) if w != verb), None)
             # "Mi ta traha" also says "I'm working", so the plain verb is no wrong answer for -ndo.
             shapes = [done, f"a {verb}"] if it.id == "gerund_ndo" else [verb, ndo or f"a {verb}"]
             return [w for w in shapes if w and w != word]
+        if it.id == "imperative":  # Bini!, not Ta bini!; for "No bini!" the no itself is the question
+            return ["ta", "lo"] if word == "no" else [f"ta {word}", f"a {word}"]
+        if it.id == "bare_verbs":
+            return [f"ta {word}", f"lo {word}"]
+        if it.id == "verb_subject":
+            return [w for w in (self._ndo(word), f"ta {word}", f"a {word}") if w]
+        if it.id == "do_doer":
+            verb = self.patterns.verb_of_doer(word)
+            return [w for w in (verb, self._ndo(verb), f"a {verb}") if w] if verb else []
+        if it.id == "mente_adverb":
+            plain = self._plain_of_mente(word)
+            return [plain, f"mas {plain}"] if plain else []
         out = self.pool.contrast(word)
         self.rng.shuffle(out)
         return out
+
+    def _ndo(self, verb: str) -> str | None:
+        """traha -> trahando, kome -> komiendo, if that form exists."""
+        d, stem = self.d.entries, verb[:-1]
+        return next((w for w in (verb + "ndo", stem + "iendo", stem + "endo") if w in d or self.pack._accepted(w)), None)
+
+    def _plain_of_mente(self, word: str) -> str | None:
+        """normalmente -> normal, probablemente -> probabel, kompletamente -> kompletu."""
+        stem = word.removesuffix("mente")
+        tries = [stem, re.sub(r"ble$", "bel", stem), stem[:-1] + "u", stem[:-1] + "o"]
+        return next((w for w in tries if (e := self.d.entries.get(w)) and "adjective" in e.pos), None)
 
     def _verb_of(self, word: str) -> str | None:
         """The plain verb behind mir'é, kushiná or trahando."""

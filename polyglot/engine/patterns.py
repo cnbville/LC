@@ -13,6 +13,8 @@ patterns.yaml, written as a row of tokens:
   PL           a plural noun (ends in -nan)
   NDO          a verb in -ndo (trahando, komiendo)
   'E           a verb with é glued on (bis'é, dun'é)
+  -dó          a person word made from a verb (trahadó, piskadónan)
+  -mente       a word made with that ending (normalmente)
   T'           ta glued on (t'asina, t'ami)
   =            the same word as the one before it (chikí chikí)
   *            any one word
@@ -35,13 +37,14 @@ from ..dictionary import Dictionary, Sentence
 from ..langpack import PACKS_DIR, _bare
 
 SUBJECTS = {"mi", "bo", "e", "el", "nos", "boso", "nan", "ami", "abo", "m"}
-NUMBERS = {"dos", "tres", "kuater", "sinku", "seis", "shete", "ocho", "nuebe", "dies", "binti", "trinta", "shen", "mil"}
+NUMBERS = {"dos", "tres", "kuater", "sinku", "seis", "shete", "ocho", "nuebe", "dies", "diesun", "diesdos", "binti", "trinta",
+           "kuarenta", "sinkuenta", "shen", "mil"}
 GAP = 5
 
 
 @dataclass
 class Tok:
-    kind: str  # lit | V | N | A | P | S | # | PL | NDO | E | T | = | * | ~ | ^ | $
+    kind: str  # lit | V | N | A | P | S | # | PL | NDO | E | T | DO | MENTE | = | * | ~ | ^ | $
     words: frozenset[str] = frozenset()
     key: bool = False
     classes: frozenset[str] = frozenset()  # for a mix of words and classes: ta|a|V
@@ -67,7 +70,7 @@ def parse(spec: str) -> list[Tok]:
         key = raw.startswith("[") and raw.endswith("]")
         t = raw.strip("[]")
         kind = {"V": "V", "N": "N", "A": "A", "AJ": "AJ", "P": "P", "S": "S", "#": "#", "PL": "PL", "NDO": "NDO", "'E": "E",
-                "T'": "T", "=": "=", "*": "*", "~": "~", "^": "^", "$": "$"}.get(t)
+                "T'": "T", "-dó": "DO", "-mente": "MENTE", "=": "=", "*": "*", "~": "~", "^": "^", "$": "$"}.get(t)
         if kind:
             out.append(Tok(kind, key=key))
         elif "|" in t and any(p in _CLASSES for p in t.split("|")):
@@ -131,9 +134,22 @@ class PatternBank:
             return bool(re.fullmatch(r"[^\W\d_]+'é", w))
         if k == "T":
             return w.startswith("t'") and len(w) > 2
+        if k == "DO":
+            return self.verb_of_doer(w) is not None
+        if k == "MENTE":
+            return w.endswith("mente") and len(w) > 7
         if k == "=":
             return prev is not None and w == prev
         return False
+
+    def verb_of_doer(self, w: str) -> str | None:
+        """trahadó -> traha, organisadónan -> organisá. None for rondó and the like, where no verb is left."""
+        w = w.removesuffix("nan")
+        if not w.endswith("dó") or len(w) < 5:
+            return None
+        stem = w[:-2]
+        accent = {"a": "á", "e": "é", "i": "í"}
+        return next((v for v in (stem, stem[:-1] + accent.get(stem[-1], stem[-1])) if v in self._verbs), None)
 
     # ------------------------------------------------------------------ matching
     def match(self, words: list[str], origs: list[str], toks: list[Tok]) -> Match | None:
@@ -207,6 +223,8 @@ class PatternBank:
                 if exclude & set(s.words[m.start:m.end]):
                     continue
                 if meta.get("comma_after_key") is False and m.keys[0] in commas:
+                    continue
+                if meta.get("commas") is False and any(m.start <= i < m.end - 1 for i in commas):
                     continue
                 return m
         return None

@@ -452,7 +452,7 @@ class Exercises(PatternTasks, OfflinePractice):
     def check_own(self, item_id: str, text: str, key: str = "own") -> dict:
         """A learner's own sentence: known words, the pattern in it, and none of the common slips. Offline, no model."""
         words = words_of(text)
-        least = 2 if item_id in ("ban_lets", "t_contraction", "verb_e_contraction") else 3
+        least = 2 if item_id in ("ban_lets", "t_contraction", "verb_e_contraction", "imperative") else 3
         if len(words) < least:
             return {"ok": False, "why": "short", "text": f"Write a whole sentence: at least {'two' if least == 2 else 'three'} words."}
         rep = self.proof.read(text)

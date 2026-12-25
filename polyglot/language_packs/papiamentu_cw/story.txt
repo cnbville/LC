@@ -225,12 +225,12 @@ E bieu: Mèrdia! E bùs ta bai awor! | Twelve o'clock! The bus is leaving now!
 ? What should you do? = Hurry / Have lunch with him / Come back in the evening
 ! Say goodbye to him. | ayó, danki, te | Ayó! Te otro biaha! | Bye! Till another time!
 
-# s3u3 | Ki ora? | What time is it?
+# s3u3 | Kuant'or tin? | What time is it?
 @ Shon Rudy doesn't wear a watch. He asks you instead. All day long.
-Shon Rudy: Ki ora ta? | What time is it?
+Shon Rudy: Kuant'or tin? | What time is it?
 @ The clock says seven.
-+ Tell him: "It's seven o'clock." | Ta shet'or. | Ta shete or.
-Shon Rudy: Shet'or di mainta! Unda e pan ta? Ken tin e pan? | Seven in the morning! Where's the bread? Who's got the bread?
++ Tell him: "It's seven o'clock." | Ta shete or. | Ta shet'or. | Shete or.
+Shon Rudy: Shete or di mainta! Unda e pan ta? Ken tin e pan? | Seven in the morning! Where's the bread? Who's got the bread?
 ? What is he looking for? = The bread / The time / A person called Ken
 ~ Ken = Who / Where / When
 @ At last the bread comes. Then the whole street comes.
@@ -615,7 +615,7 @@ x I ken a kome e kartanan? | And who ate the letters? | Not even the goat could 
 Tante Mira: Esei ta e problema. Mi a skonde e kaha mashá bon. | That's the problem. I hid the box very well.
 ? What's the matter? = She doesn't remember where it is / She doesn't want to tell / The box is too heavy
 @ You're looking behind the door, Djuna's looking on top of the wardrobe. Laman has his whole head in a bucket with old rags.
-+ Say what the dog is doing: "Laman is searching in the bucket!" (He's in the middle of it.) | Laman ta buskando den e baki!
++ Say what the dog is doing: "Laman is searching in the bucket!" | Laman ta buska den e baki!
 @ Under the rags is a metal box. Djuna lifts it with both hands.
 Djuna: Ata loke nos ta buska! | Here's what we're looking for!
 ~ loke = what, the thing that / who / the day that
@@ -637,7 +637,7 @@ Tante Mira: Mi a kaba di kòrda! E yabi ta den mi saku! | I've just remembered! 
 ~ a kaba di kòrda = have just remembered / will soon remember / never remember
 @ She empties the bag. Three combs, a rosary, half a sweet, a bus ticket from 1994. And a key no longer than your nail.
 ? Where was the key? = In her bag, with all the other things / In Elio's shoes / In the bucket
-+ Tell Djuna that this is much easier: "This is much easier!" | Esaki ta hopi mas fásil!
++ Tell Djuna that this one is easier: "This is easier!" | Esaki ta mas fásil!
 @ Click. Thirty envelopes, thirty years, one handwriting. Tante Mira doesn't touch them.
 Tante Mira: Djuna, kuminsá lesa. Mi no por. | Djuna, start reading. I can't.
 ? Why does she ask Djuna? = It's too hard for her to read them herself / She can't find her book / Djuna wrote them
@@ -1113,7 +1113,7 @@ Djuna: Miéntras ku e ta papia, nos ta lesa. | While he's talking, we'll read.
 ? What will happen to your street? = The old houses have to go / The old houses will be repaired / It'll get more trees
 Djuna: I nan ke hasi esei sin ku niun hende sa! | And they want to do that without anybody knowing!
 ~ sin ku niun hende sa = without anybody knowing / as soon as everybody knows / so that nobody pays
-+ Say quietly: "As soon as he comes back, we'll go." | Asina ku e bini bèk, nos ta bai.
++ Say quietly: "When he comes back, we'll go." | Ora e bini bèk, nos ta bai.
 @ The man comes back. He looks at the folder, and at the two of you. Then he leans forward.
 Hòmber: Mi mama ta biba den e kaya ei. Hasi uso di e reunion. | My mother lives in that street. Make use of the meeting.
 ? Whose side is he on? = Yours, in secret / The company's / Nobody's
