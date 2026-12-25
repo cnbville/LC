@@ -134,7 +134,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     webview.create_window(
-        APP_NAME, f"{url}/?token={token}", width=1360, height=880, min_size=(980, 640), background_color="#07080b"
+        # window=1: the page goes on with the last learner. A web view keeps nothing of a page that it could remember them by.
+        APP_NAME, f"{url}/?token={token}&window=1", width=1360, height=880, min_size=(980, 640), background_color="#07080b"
     )
     webview.start()
     return 0

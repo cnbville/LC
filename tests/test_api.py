@@ -64,6 +64,22 @@ def test_the_course_tells_the_tutor_the_level(tmp_path):
     assert c.get(f"/api/learners/{lid}/profile").json()["recent"][:3] == [ids[9], ids[4], ids[2]]
 
 
+def test_the_app_goes_on_where_it_was_closed(tmp_path):
+    """The window of the Mac app keeps nothing of a page: who was learning and what they were writing come from here."""
+    c = client(tmp_path)
+    ann, ben = (c.post("/api/learners", json={"name": n}).json()["id"] for n in ("Ann", "Ben"))
+    last = lambda: [r["name"] for r in c.get("/api/learners").json() if r["last"]]
+    assert last() == []
+    for lid, name in ((ann, "Ann"), (ben, "Ben"), (ann, "Ann")):
+        c.get(f"/api/learners/{lid}/path")
+        assert last() == [name]
+    drafts = {"qwho": "Mi ta", "last": "qwho"}
+    assert c.get(f"/api/learners/{ann}/texts").json()["drafts"] == {}
+    assert c.put(f"/api/learners/{ann}/texts/drafts", json=drafts).json()["ok"]
+    assert c.get(f"/api/learners/{ann}/texts").json()["drafts"] == drafts and c.get(f"/api/learners/{ben}/texts").json()["drafts"] == {}
+    assert c.put(f"/api/learners/{ann}/texts/drafts", json={"q": "x" * 9000}).status_code == 422
+
+
 def test_notes_and_content(tmp_path):
     c = client(tmp_path)
     lid = c.post("/api/learners", json={"name": "A"}).json()["id"]

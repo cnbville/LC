@@ -14,11 +14,17 @@ accentKeys($("#wr-accents"), paper);
 bindFinder($("#wr-find"), $("#wr-found"), () => paper, $("#wr-entry"), { short: true });
 const showWord = async (w) => renderEntry($("#wr-entry"), await lookup(w), { missing: w, short: true });
 
-// What is being written stays on this device until it is saved: one draft for every question and every saved text.
+// What is being written is kept until it is saved: one draft for every question and every saved text. It is kept on this
+// device and in the learner's data, because the window of the Mac app forgets what a page keeps once it is closed.
 const drafts = {
+  timer: 0,
   key: () => `pg_drafts_${state.learner.id}`,
-  all() { try { return JSON.parse(localStorage.getItem(drafts.key())) || {}; } catch { return {}; } },
-  put(name, text) { const d = drafts.all(); if (text?.trim()) d[name] = text; else delete d[name]; d.last = name; localStorage.setItem(drafts.key(), JSON.stringify(d)); },
+  all() { try { return JSON.parse(localStorage.getItem(drafts.key())) || { ...desk.home?.drafts }; } catch { return {}; } },
+  put(name, text) {
+    const d = drafts.all(), to = deskPath("/drafts"); if (text?.trim()) d[name] = text; else delete d[name]; d.last = name;
+    localStorage.setItem(drafts.key(), JSON.stringify(d));
+    clearTimeout(drafts.timer); drafts.timer = setTimeout(() => api(to, { method: "PUT", body: d }).catch(() => {}), 600);
+  },
   here: () => (desk.id ? `t${desk.id}` : `q${desk.prompt.id}`),
 };
 
@@ -286,5 +292,8 @@ $("#wr-share").onchange = async (e) => {
 };
 
 // ------------------------------------------------------------------ boot
-if (state.learner) setLearner(state.learner);
-show("path");
+(async () => {
+  if (state.learner) setLearner(state.learner);
+  else if (inWindow) { const l = (await api("/api/learners").catch(() => [])).find((x) => x.last); if (l) setLearner(l); }
+  show("path");
+})();

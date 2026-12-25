@@ -33,3 +33,12 @@ def test_every_id_the_scripts_look_for_exists():
 def test_the_offline_shell_has_every_file():
     shell = source("sw.js")
     assert all(f'"/static/{f}"' in shell for f in SCRIPTS)
+
+
+def test_the_styles_work_in_the_window_of_the_mac_app():
+    """Its engine is Safari's: that one skips a text-decoration with more than one value, and wants its own prefix for these."""
+    css = re.sub(r"/\*.*?\*/", "", source("app.css"), flags=re.S)
+    assert [m for m in re.findall(r"text-decoration:\s*([^;}]+)", css) if " " in m.strip()] == []
+    for name in ("user-select", "backdrop-filter", "appearance"):
+        plain, prefixed = (len(re.findall(rf"(?<![\w-]){p}{name}:", css)) for p in ("", "-webkit-"))
+        assert prefixed >= plain, name

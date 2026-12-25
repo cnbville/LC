@@ -1,6 +1,7 @@
 // Interactive Polyglot client. Plain JS, no build step. Showtime design system.
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const inWindow = new URLSearchParams(location.search).has("window");  // the Mac app, see desktop.py
 const token = new URLSearchParams(location.search).get("token") || localStorage.getItem("pg_token") || "";
 if (token) localStorage.setItem("pg_token", token);
 

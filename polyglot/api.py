@@ -5,16 +5,17 @@ from __future__ import annotations
 import logging
 from contextlib import contextmanager
 from pathlib import Path
+from typing import Annotated
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, RootModel
 from sqlalchemy import func, select
 
 from .adapters.llm import LLM, LLMError, make_llm
 from .config import Settings, settings as default_settings
-from .db import ContentItem, Episode, Learner, LearnerText, LessonRun, StudySession, Turn, make_session_factory
+from .db import ContentItem, Episode, Learner, LearnerText, LessonRun, StudySession, Turn, make_session_factory, utcnow
 from .dictionary import load_dictionary
 from .engine.course import load_course
 from .engine.desk import Desk
@@ -52,6 +53,10 @@ class LearnerPatch(BaseModel):
     overrides: dict | None = None
     daily_xp: int | None = Field(default=None, ge=10, le=200)
     tutor_reads_texts: bool | None = None  # the tutor may set its scenes in what the learner wrote
+
+
+class Drafts(RootModel[dict[Annotated[str, Field(max_length=60)], Annotated[str, Field(max_length=8000)]]]):
+    """Unsaved texts by question ("q" and its id) or saved text ("t" and its id); "last" says which one was open."""
 
 
 class StartLesson(BaseModel):
@@ -227,8 +232,10 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
 
     @app.get("/api/learners")
     def list_learners(s=Depends(db)):
-        p = course_path(s)
-        return [{"id": lr.id, "name": lr.name, "placed": lr.placed, "level": lr.level, "place": p.place(lr)} for lr in s.scalars(select(Learner))]
+        p, everyone = course_path(s), list(s.scalars(select(Learner)))
+        opened = {lr.id: (lr.preferences or {}).get("opened_at", "") for lr in everyone}
+        last = max(opened, key=opened.get) if any(opened.values()) else s.scalar(select(StudySession.learner_id).order_by(StudySession.id.desc()).limit(1))
+        return [{"id": lr.id, "name": lr.name, "placed": lr.placed, "level": lr.level, "place": p.place(lr), "last": lr.id == last} for lr in everyone]
 
     @app.post("/api/learners")
     def create_learner(body: NewLearner, s=Depends(db)):
@@ -515,6 +522,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     @app.get("/api/learners/{learner_id}/path")
     def path_status(learner_id: int, s=Depends(db)):
         lr = learner_or_404(s, learner_id)
+        lr.preferences = {**(lr.preferences or {}), "opened_at": utcnow().isoformat()}  # who the Mac app goes on with
         out = course_path(s).status(lr)
         out["writing"] = desk(s).brief(lr)
         out["read"] = library(s).suggestion(lr)
@@ -619,7 +627,16 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
 
     @app.get("/api/learners/{learner_id}/texts")
     def writing_home(learner_id: int, s=Depends(db)):
-        return desk(s).home(learner_or_404(s, learner_id))
+        lr = learner_or_404(s, learner_id)
+        return {**desk(s).home(lr), "drafts": (lr.preferences or {}).get("drafts", {})}
+
+    @app.put("/api/learners/{learner_id}/texts/drafts")
+    def keep_drafts(learner_id: int, body: Drafts, s=Depends(db)):
+        """What is being written and not saved yet, by question or text (see drafts in write.js)."""
+        lr = learner_or_404(s, learner_id)
+        lr.preferences = {**(lr.preferences or {}), "drafts": body.root}
+        s.commit()
+        return {"ok": True}
 
     @app.post("/api/learners/{learner_id}/texts/read")
     def read_over(learner_id: int, body: DeskText, s=Depends(db)):
