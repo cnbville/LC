@@ -68,7 +68,7 @@ def db():
 
 
 def placed_learner(db, level=3.0, known=("mi", "bai", "ayera", "traha", "awe", "manan", "kome", "bon_dia")):
-    lr = Learner(name="Cain", placed=True, level=level)
+    lr = Learner(name="Sam", placed=True, level=level)
     db.add(lr)
     db.flush()
     for k in known:
@@ -78,12 +78,126 @@ def placed_learner(db, level=3.0, known=("mi", "bai", "ayera", "traha", "awe", "
 
 
 def test_pack_loads_and_spelling_gate():
-    assert len(PACK.items) > 40
+    assert len(PACK.items) > 800
     flags = PACK.spelling_flags("Mi ta bai na cas cu mi mama. Papiamento ta dushi.")
     found = {f["found"].lower() for f in flags}
     assert {"cas", "cu", "papiamento"} <= found
     assert PACK.autocorrect("Mi ta bai cas cu bo") == "Mi ta bai kas ku bo"
     assert PACK.spelling_flags("Ayera mi a bai Punda. Mañan lo mi bai playa.") == []
+
+
+def test_every_course_item_passes_the_word_check():
+    for item in PACK.items.values():
+        if item.kind != "pattern":  # pattern forms contain English labels such as "verb"
+            assert PACK.spelling_flags(item.form) == [], item.form
+        assert PACK.spelling_flags(item.example) == [], item.example
+        for r in item.requires:
+            assert PACK.item(r).difficulty <= item.difficulty, (item.id, r)
+
+
+def test_word_check_flags_invented_words_and_fixes_accents():
+    flags = {f["found"]: f["suggest"] for f in PACK.spelling_flags("Mi ta blorfa prome cu bo.")}
+    assert flags == {"cu": "ku", "blorfa": None, "prome": "promé"}
+    # Names, contractions and participles are not mistakes.
+    assert PACK.spelling_flags("Djuna a dun'é e buki pagá na Punda.") == []
+
+
+def test_autocorrect_leaves_the_support_language_alone():
+    msg = 'Mi amigo dice: "Mi amigo ta biba cas." ¿Con quién?'
+    assert PACK.autocorrect_lines(msg, ["Mi amigo ta biba cas."]) == 'Mi amigo dice: "Mi amigu ta biba kas." ¿Con quién?'
+
+
+def test_scene_with_an_invented_word_is_rewritten_once(db):
+    lr = placed_learner(db)
+    bad = scene(papiamentu_lines=["Ayera mi a blorfa."])
+    llm = ScriptedLLM(Queue([], scenes=[bad, scene()]))
+    Tutor(db, llm, PACK, Settings(), rng=random.Random(1)).start_session(lr)
+    assert len(llm.calls) == 2
+    assert "blorfa" in llm.calls[1]["messages"][-1]["content"]
+
+
+def test_the_tutor_sees_a_real_example(db):
+    lr = placed_learner(db)
+    llm = ScriptedLLM(Queue([]))
+    Tutor(db, llm, PACK, Settings(), rng=random.Random(1)).start_session(lr)
+    ep = db.query(Episode).one()
+    example = PACK.item(ep.item_id).example
+    if example:
+        assert example in llm.calls[0]["messages"][-1]["content"]
+
+
+def test_level_rises_as_items_become_known(db):
+    lr = placed_learner(db, level=0.0, known=())
+    prof = Tutor(db, ScriptedLLM(Queue([])), PACK, Settings()).profile
+    prof.update_level(lr, PACK)
+    assert lr.level == 0.0
+    first = [i for i in PACK.items.values() if i.difficulty == 1]
+    for i in first[: len(first) // 2]:
+        db.add(LearnerItem(learner_id=lr.id, item_id=i.id, mastery=0.8))
+    db.flush()
+    prof.update_level(lr, PACK)
+    assert 0.4 <= lr.level <= 0.6
+    for i in first[len(first) // 2 :]:
+        db.add(LearnerItem(learner_id=lr.id, item_id=i.id, mastery=0.8))
+    db.flush()
+    prof.update_level(lr, PACK)
+    assert lr.level == 1.0
+    lr.level = 6.0  # placed higher than the item record shows: never pulled down
+    prof.update_level(lr, PACK)
+    assert lr.level == 6.0
+
+
+def finish_new_item(db, t, r, sess, lr):
+    """Answer one new item right at every step."""
+    for step in ("gist", "puzzle", "transfer", "use"):
+        assert r.step == step
+        r = t.respond(lr, sess, "x")
+    return t.next_scene(lr, sess) if r.more else r
+
+
+def test_words_from_the_first_day_can_be_used_at_once(db):
+    lr = placed_learner(db, level=0.0, known=())
+    llm = ScriptedLLM(lambda s, m, sc: scene() if "scene_lines" in sc["properties"] else turn(used=True))
+    t = Tutor(db, llm, PACK, Settings(), rng=random.Random(1))
+    r = t.start_session(lr, {"items_per_session": "10"})
+    sess = db.get(StudySession, r.session_id)
+    order = [p["item"] for p in sess.planned_items]
+    assert order.index("mi") < order.index("mi_ta_bon")  # built on a word from the same session
+    r = finish_new_item(db, t, r, sess, lr)
+    assert "Learned earlier in this session, so also on the known list now: bon dia." in llm.calls[-1]["messages"][-1]["content"]
+    t.end_session(sess, None, None)
+    r = t.start_session(lr)
+    assert "Already knows (use freely, anything else counts as unknown): bon dia" in llm.calls[-1]["system"]
+    assert lr.level == 0.0  # usable is not yet known: that takes a check on a later day
+
+
+def test_item_waits_when_what_it_builds_on_did_not_land(db):
+    lr = placed_learner(db, level=0.0, known=())
+    t = Tutor(db, ScriptedLLM(Queue([])), PACK, Settings(), rng=random.Random(1))
+    sess = StudySession(learner_id=lr.id, planned_items=[{"item": "mi_ta_bon", "kind": "new"}, {"item": "bo", "kind": "new"}])
+    db.add(sess)
+    db.flush()
+    assert t._next_episode(lr, sess).item_id == "bo"
+
+
+@pytest.mark.parametrize("n_due, n_checks, n_new", [(0, 0, 10), (4, 4, 10), (16, 16, 8), (200, 31, 3)])
+def test_new_items_make_room_when_checks_pile_up(db, n_due, n_checks, n_new):
+    lr = placed_learner(db, level=5.0, known=())
+    for i in PACK.items_by_difficulty()[:n_due]:
+        db.add(LearnerItem(learner_id=lr.id, item_id=i.id, mastery=0.6, next_due=utcnow() - timedelta(hours=1)))
+    db.flush()
+    t = Tutor(db, ScriptedLLM(Queue([])), PACK, Settings(), rng=random.Random(1))
+    plan = t._plan(lr, StudySession(learner_id=lr.id, dial_settings={"items_per_session": "10"}))
+    kinds = [p["kind"] for p in plan]
+    assert (kinds.count("check"), kinds.count("new")) == (n_checks, n_new)
+    assert len({p["item"] for p in plan}) == len(plan)
+    if n_due:
+        assert kinds[0] == "check"
+
+
+def test_a_beginner_meets_the_tenses_in_the_first_60_items():
+    first = [i.id for i in PACK.items_by_difficulty()[:60]]
+    assert {"ta_present", "a_past", "lo_future", "no_negation"} <= set(first)
 
 
 def test_placement_from_zero_settles_fast():
@@ -143,7 +257,9 @@ def test_full_six_step_loop_with_hints(db):
     assert li.mastery > 0 and li.next_due is not None and li.hint_history[0] == 2
     assert li.error_counts == {"ta_for_past": 1}
     assert lr.skills["reading"] > 0 and lr.skills["writing"] > 0
-    assert out.episode_id != ep.id and len(out.messages) == 2  # closing line + next scene
+    assert out.more and len(out.messages) == 1  # the closing line; the next scene is asked for apart
+    scene2 = t.next_scene(lr, sess)
+    assert scene2.episode_id != ep.id and scene2.messages and not scene2.more
     # the engine told the model which rung to use
     prompts_sent = [c["messages"][-1]["content"] for c in llm.calls]
     assert any("Point at where the problem is" in p for p in prompts_sent)

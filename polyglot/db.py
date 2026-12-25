@@ -136,7 +136,7 @@ class DialArm(Base):
 
 
 class ContentItem(Base):
-    """Authentic material Cain adds: song lyrics, clip transcripts, stories, with a link."""
+    """Authentic material the learner adds: song lyrics, clip transcripts, stories, with a link."""
 
     __tablename__ = "content"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -146,6 +146,64 @@ class ContentItem(Base):
     text: Mapped[str] = mapped_column(Text)
     tags: Mapped[list] = mapped_column(JSON, default=list)
     added_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class LessonRun(Base):
+    """One go at a node of the course path: a lesson, a unit review, a unit check or a jump-ahead test."""
+
+    __tablename__ = "lesson_runs"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    learner_id: Mapped[int] = mapped_column(ForeignKey("learners.id"))
+    session_id: Mapped[int | None] = mapped_column(ForeignKey("sessions.id"), nullable=True)
+    node_id: Mapped[str] = mapped_column(String(40))  # "s1u2.l3", "s1u2.story", "s1u2.review", "s1u2.check", "jump:s2u1", "read:mars"
+    kind: Mapped[str] = mapped_column(String(16))  # lesson | grammar | story | review | check | jump | read
+    queue: Mapped[list] = mapped_column(JSON, default=list)  # [{"item": id, "mode": intro|use|review|check|retry}]
+    pos: Mapped[int] = mapped_column(Integer, default=0)
+    episode_ids: Mapped[list] = mapped_column(JSON, default=list)  # one per queue entry, as they are built
+    results: Mapped[list] = mapped_column(JSON, default=list)  # [{"item", "type", "success", "rungs"}]
+    xp: Mapped[int] = mapped_column(Integer, default=0)
+    passed: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    day: Mapped[str] = mapped_column(String(10), default="")  # local date it was finished on, for the streak
+    started_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class LearnerText(Base):
+    """Something the learner wrote on the writing page and kept."""
+
+    __tablename__ = "texts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    learner_id: Mapped[int] = mapped_column(ForeignKey("learners.id"))
+    prompt: Mapped[str] = mapped_column(String(40), default="")  # the question it answers; "" for a text of their own
+    text: Mapped[str] = mapped_column(Text)
+    sentences: Mapped[int] = mapped_column(Integer, default=0)
+    words: Mapped[int] = mapped_column(Integer, default=0)
+    patterns: Mapped[list] = mapped_column(JSON, default=list)  # the course's patterns in its clean sentences
+    credited: Mapped[list] = mapped_column(JSON, default=list)  # items this text has already counted for
+    turned: Mapped[dict] = mapped_column(JSON, default=dict)  # "Turn it around": how each change went
+    xp: Mapped[int] = mapped_column(Integer, default=0)
+    day: Mapped[str] = mapped_column(String(10), default="")  # local date it was written on, for the streak
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class Spend(Base):
+    """One call to the model and what it cost, also when it failed. The monthly limit adds these up."""
+
+    __tablename__ = "spend"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    what: Mapped[str] = mapped_column(String(16), default="tutor")  # tutor | notes
+    model: Mapped[str] = mapped_column(String(64), default="")
+    cost_usd: Mapped[float] = mapped_column(Float, default=0.0)
+
+
+class AppSetting(Base):
+    """Settings changed inside the app, for everyone who learns on this computer."""
+
+    __tablename__ = "app_settings"
+    key: Mapped[str] = mapped_column(String(40), primary_key=True)
+    value: Mapped[dict] = mapped_column(JSON, default=dict)
 
 
 def _add_missing_columns(engine) -> None:

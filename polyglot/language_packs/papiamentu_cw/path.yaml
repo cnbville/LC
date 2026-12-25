@@ -1,0 +1,1307 @@
+# The course path: sections (one per level), units, and the items each unit teaches, in order.
+# Written by scripts/build_path.py; edit titles and the place of the grammar there. The engine splits each unit into lessons.
+sections:
+- n: 1
+  title: First words
+  goal: Greet people, say who you are, ask for coffee and say what you're doing today.
+  units:
+  - id: s1u1
+    title: Bon dia!
+    goal: Say hello and how you are
+    items:
+    - bon_dia
+    - danki
+    - mi
+    - ta_be
+    - ta_be_adj
+    - bon
+    - mi_ta_bon
+    - bo
+    - kon_ta_bai
+    - si_no
+    - amigu
+    - nomber
+  - id: s1u2
+    title: Who's who
+    goal: Name people and things around the house
+    items:
+    - mi_nomber_ta
+    - dushi
+    - e_he_she
+    - kas
+    - mama
+    - pronouns
+    - tata
+    - kofi
+    - bon_bini
+    - kome
+    - bebe
+  - id: s1u3
+    title: Coffee and bread
+    goal: Ask for food and drink
+    items:
+    - e_the
+    - pan
+    - awa
+    - ke
+    - un
+    - ke_verb
+    - hopi
+    - hende
+    - masha_danki
+    - ayo
+    - bai
+    - traha
+    - awe
+  - id: s1u4
+    title: A day by the sea
+    goal: Say what's happening today
+    items:
+    - ta_present
+    - laman
+    - grandi
+    - chiki
+    - bon_tardi
+    - adj_after_noun
+    - bon_nochi
+    - por_fabor
+    - dia
+    - solo
+    - kacho
+    - di_nada
+- n: 2
+  title: Yesterday and tomorrow
+  goal: Talk about what happened and what will happen, say no, ask, count, talk about food and family.
+  units:
+  - id: s2u1
+    title: Yesterday, tomorrow, no
+    goal: Talk about past and future, and say no
+    items:
+    - ayera
+    - a_past
+    - manan
+    - bini
+    - ku
+    - lo_future
+    - na
+    - tin
+    - kiko
+    - nos
+    - no_negation
+    - papia
+    - pero
+  - id: s2u2
+    title: This and that
+    goal: Ask questions, point at things and people
+    items:
+    - questions
+    - di
+    - esaki
+    - esei
+    - i
+    - e_aki
+    - nan
+    - mira
+    - wak
+    - drumi
+    - playa
+    - kuminda
+    - piska
+    - serbes
+  - id: s2u3
+    title: Counting and cooking
+    goal: Count to ten, say what there is, tell someone what to do
+    items:
+    - un_dos_tres
+    - kuater_sinku_seis
+    - karni
+    - sen
+    - tin_have
+    - kayente
+    - shete_ocho_nuebe_dies
+    - galina
+    - mucha
+    - imperative
+    - friu
+    - te_manan
+    - aros
+    - homber
+  - id: s2u4
+    title: Family
+    goal: Describe people in your family, one or more of them
+    items:
+    - bunita
+    - te_aworo
+    - webu
+    - muhe
+    - nobo
+    - te_otro_biaha
+    - fruta
+    - yu
+    - plural_nan
+    - bieu
+    - lechi
+    - ruman
+    - famia
+- n: 3
+  title: Getting around
+  goal: Ask where, when, who and why; get to places; tell the time; say what you can, must and like.
+  units:
+  - id: s3u1
+    title: Where do you live?
+    goal: Say where you live and how you get around
+    items:
+    - awor
+    - biba
+    - lanta
+    - serka
+    - el_a
+    - boso
+    - yama
+    - kana
+    - leu
+    - pa
+    - kon_ta_bo_nomber
+    - kore
+    - outo
+    - mi_ta_di
+  - id: s3u2
+    title: In town
+    goal: Go and buy, sell, go places
+    items:
+    - den
+    - kumpra
+    - yega
+    - bus
+    - bai_verb
+    - riba
+    - bende
+    - mainta
+    - skol
+    - for_di
+    - duna
+    - merdia
+    - siudat
+    - banko
+    - misa
+    - restorant
+    - baiskel
+  - id: s3u3
+    title: Times of day
+    goal: Ask where and who, tell the time
+    items:
+    - trabou
+    - unda
+    - tuma
+    - atardi
+    - number_no_nan
+    - tienda
+    - ken
+    - hana
+    - anochi
+    - kaya
+    - ki_ora
+    - hasi
+    - siman
+    - diesun_diesdos
+    - minut
+    - di_unda_bo_ta
+    - clock
+  - id: s3u4
+    title: Why and how
+    goal: Ask why and how, say what you know and have to do
+    items:
+    - stat
+    - pakiko
+    - bisa
+    - luna
+    - tin_ku
+    - un_tiki
+    - kon
+    - sa
+    - ana
+    - mi_tin_hamber
+    - por
+    - konose
+    - ingles_spano_hulandes
+    - kuantu_ana_bo_tin
+    - diestres_dieskuater_diessinku
+    - diesseis_diesshete
+    - bare_verbs
+  - id: s3u5
+    title: I like it here
+    goal: Say what you like, invite people along
+    items:
+    - ora
+    - mi_tin_set
+    - mester
+    - skucha
+    - tambe
+    - ban
+    - gusta
+    - tende
+    - ban_lets
+    - aki
+    - stima
+    - sinta
+    - aya
+    - keshi
+    - bolo
+    - bibida
+    - sopi
+- n: 4
+  title: Home and body
+  goal: Talk about the house, your body, how you feel, colours and days; say whose, never, each other.
+  units:
+  - id: s4u1
+    title: Around the house
+    goal: Every day, always and never
+    items:
+    - despues
+    - laba
+    - bano
+    - kada
+    - limpia
+    - porta
+    - semper
+    - kushina_verb
+    - bentana
+    - su
+    - nunka
+    - kura
+    - sala
+    - bek
+    - nunka_no
+  - id: s4u2
+    title: Reading and writing
+    goal: Whose is it? School things
+    items:
+    - lesa
+    - mesa
+    - kisas
+    - skirbi
+    - di_possession
+    - stul
+    - ami_abo
+    - lat
+    - sina
+    - kama
+    - ma
+    - trempan
+    - puntra
+    - buki
+    - of
+    - klas
+    - studia
+  - id: s4u3
+    title: Help!
+    goal: Ask people to help you, say you don't understand
+    items:
+    - lihe
+    - kontesta
+    - telefon
+    - pasobra
+    - pokopoko
+    - yuda
+    - kabes
+    - mi_no_sa
+    - object_after_verb
+    - kansa
+    - habri
+    - man
+    - mi_no_ta_kompronde
+    - kontentu
+    - sera
+    - diskulpa
+    - salu_health
+  - id: s4u4
+    title: How much?
+    goal: Prices, how you feel, the body; buy it, look for it
+    items:
+    - pia
+    - kuantu
+    - tristu
+    - warda
+    - wowo
+    - kuantu_word
+    - malu
+    - buska
+    - verb_e_contraction
+    - boka
+    - kua
+    - bunita_mahos
+    - laga
+    - barika
+    - algu
+    - limpi
+    - kuenta
+    - florin
+    - binti_trinta_kuarenta
+    - sinkuenta_sesenta_setenta
+    - ochenta_nobenta_shen
+    - mil
+    - tens_ones
+  - id: s4u5
+    title: Going out
+    goal: Go in and out, colours, the neighbours, each other
+    items:
+    - pone
+    - kurpa
+    - nada
+    - shushi
+    - sali
+    - dokter
+    - tur
+    - kora
+    - drenta
+    - polis
+    - otro
+    - blou
+    - otro_reciprocal
+    - bula
+    - bisina
+    - pidi
+    - hospital
+  - id: s4u6
+    title: Weather and fun
+    goal: Rain, wind, dancing and singing; so hot, so much
+    items:
+    - mes
+    - berde
+    - landa
+    - awaseru
+    - asina
+    - hel
+    - baila
+    - bientu
+    - asina_adj
+    - so
+    - pretu
+    - kanta
+    - kalor
+    - mas
+    - blanku
+    - hunga
+    - seku_muha
+  - id: s4u7
+    title: The week
+    goal: Days of the week, and what you don't do any more
+    items:
+    - mi_tin_kalor
+    - menos
+    - djaluna
+    - hari
+    - no_mas
+    - mi_tin_sono
+    - muchu
+    - djabierne
+    - yora
+    - basta
+    - djasabra
+    - kamber
+    - prome
+    - djadumingu
+    - kushina
+    - djamars_djarason_djaweps
+    - wikent
+- n: 5
+  title: Telling a story
+  goal: Tell what used to happen, what was going on, when and if; compare things; say what you think.
+  units:
+  - id: s5u1
+    title: Back then
+    goal: What used to be, what was going on
+    items:
+    - tabata_was
+    - paden
+    - hiba
+    - remedi
+    - tabata
+    - meimei
+    - kita
+    - fiesta
+    - tabatin
+    - te
+    - bisti
+    - regalo
+    - ya
+    - yanuari_februari_mart
+    - aprel_mei_yuni
+    - yuli_ougustus_september
+    - oktober_november_desember
+    - fecha
+  - id: s5u2
+    title: Already, still, since
+    goal: Say when, and what's done already
+    items:
+    - for
+    - korta
+    - kantika
+    - ainda
+    - ya_kaba
+    - desde
+    - kibra
+    - musika
+    - durante
+    - ora_when
+    - drecha
+    - historia
+    - anto
+    - banda_di
+    - hasi_ana
+    - selebra
+    - pronto
+  - id: s5u3
+    title: If you ask me
+    goal: Say if, and say what you think, know and hope
+    items:
+    - usa
+    - notisia
+    - spera
+    - splika
+    - si_if
+    - pregunta
+    - kere
+    - invita
+    - kontesta_noun
+    - pensa
+    - bishita
+    - konseho
+    - sita
+    - bisa_ku
+  - id: s5u4
+    title: Better or worse
+    goal: Compare things, remember and forget
+    items:
+    - palabra
+    - sinti
+    - enkontra
+    - idioma
+    - mas_ku
+    - miho
+    - korda
+    - topa
+    - problema
+    - pio
+    - lubida
+    - pana
+    - kos
+    - mesun
+    - persona
+    - skur
+  - id: s5u5
+    title: Starting out
+    goal: Start, go on, stop; the countryside
+    items:
+    - purba
+    - sapatu
+    - tempu
+    - kuminsa
+    - kunuku
+    - biaha
+    - kaba
+    - seru
+    - bida
+    - kune
+    - sigui
+    - karson_kamisa
+    - sombre
+    - phase_verbs
+  - id: s5u6
+    title: Out in the country
+    goal: 'Places and nature: the biggest, the most beautiful'
+    items:
+    - mondi
+    - mundu
+    - akinan_einan
+    - stop
+    - esun_di_mas
+    - palu
+    - pais
+    - kaminda
+    - bira
+    - mata
+    - isla
+    - luga
+    - keda
+    - flor
+    - piedra
+  - id: s5u7
+    title: Left and right
+    goal: Directions, away and towards you, paying, winning
+    items:
+    - no_tin_problema
+    - robes
+    - kambia
+    - kabritu
+    - directional_serial
+    - pasa_un_bon_dia
+    - drechi
+    - paga
+    - baka
+    - ki_dia
+    - dilanti
+    - gana
+    - para
+    - bo_por_yuda_mi
+    - trafiko
+    - sentro
+  - id: s5u8
+    title: Up and down
+    goal: Lost things, aches, letting someone do it
+    items:
+    - patras
+    - perde
+    - pushi
+    - despensa
+    - laga_causative
+    - abou
+    - manda
+    - malesa
+    - ariba
+    - risibi
+    - dolo
+    - pafo
+    - trese
+    - mi_tin_dolo_di_kabes
+    - edifisio
+    - ofisina
+- n: 6
+  title: Everyday detail
+  goal: Join ideas with 'that', 'after', 'since'; the kitchen, shopping, feelings and opinions.
+  units:
+  - id: s6u1
+    title: The one that ...
+    goal: Say which one with 'that', 'after', 'until'
+    items:
+    - despues_ku
+    - gana_lie
+    - airopuerto
+    - loke
+    - relative_ku
+    - te_ora_ku
+    - skonde
+    - baki
+    - kaminda_ku
+    - ana_pasa
+    - hisa
+    - kaha
+    - otro_siman
+    - kai
+    - karchi
+    - grupo
+  - id: s6u2
+    title: Just now
+    goal: What you've just done, easy and difficult
+    items:
+    - saku
+    - fout
+    - subi
+    - yabi
+    - kaba_di
+    - difisil
+    - baha
+    - kuchu
+    - fasil
+    - kohe
+    - kuchara
+    - importante
+    - eksamen
+    - tarea
+    - yamada
+  - id: s6u3
+    title: In the kitchen
+    goal: Knives, forks, plates; what you want someone to do
+    items:
+    - hinka
+    - forki
+    - mes_ku
+    - diferente
+    - pa_clause
+    - saka
+    - tayo
+    - ni
+    - nechi
+    - tira
+    - glas
+    - ningun
+    - sabroso
+    - dal
+    - boter
+    - niun
+    - berdura
+  - id: s6u4
+    title: Seasoning
+    goal: Taste, salt, sugar, some, most and much more
+    items:
+    - smak
+    - mishi
+    - manteka
+    - algun
+    - hopi_mas
+    - pisa
+    - nenga
+    - salu
+    - varios
+    - haltu
+    - asepta
+    - suku
+    - mayoria
+    - largu
+    - disidi
+    - siboyo
+    - batata
+  - id: s6u5
+    title: Funchi and stew
+    goal: Half, full, empty, cooked and open
+    items:
+    - mitar
+    - kortiku
+    - logra
+    - yerba
+    - tantu
+    - yen
+    - yena
+    - funchi
+    - participle
+    - kasi
+    - bashi
+    - konta
+    - stoba
+    - djis
+    - habri_adj
+    - mustra
+    - duru
+  - id: s6u6
+    title: Are you sure?
+    goal: Choose, prefer, maybe, one way or the other
+    items:
+    - pastechi
+    - sigur
+    - sera_adj
+    - skohe
+    - sea_of
+    - yuana
+    - podise
+    - fuerte
+    - prefera
+    - buriku
+    - berdat
+    - suak
+    - hur
+    - porko
+    - pues
+    - pober
+    - henter
+  - id: s6u7
+    title: Rich and poor
+    goal: Borrow, owe, save, and say because of what
+    items:
+    - fia
+    - sangura
+    - sino
+    - riku
+    - komo_ku
+    - debe
+    - kabai
+    - sin
+    - rabia
+    - spar
+    - orea
+    - kontra
+    - miedu
+    - benta
+    - nanishi
+    - entre
+    - gastu
+  - id: s6u8
+    title: You're right
+    goal: Opinions, blame, and exactly who it was
+    items:
+    - rason
+    - hala
+    - lenga
+    - tokante
+    - ta_focus
+    - bo_tin_rason
+    - pusha
+    - djente
+    - segun
+    - kulpa
+    - kasa
+    - kabei
+    - dor_di
+    - yudansa
+    - nase
+    - kara
+    - propio
+  - id: s6u9
+    title: Together
+    goal: Ideas, decisions, what you'll be doing
+    items:
+    - na_luga_di
+    - desishon
+    - muri
+    - lomba
+    - lo_ta
+    - huntu
+    - idea
+    - krese
+    - brasa
+    - tras_di
+    - opinion
+    - kria
+    - kurason
+    - ront
+    - kustumber
+    - kontrola
+    - komparti
+  - id: s6u10
+    title: Trust
+    goal: Trust and respect, on it, in it, for them
+    items:
+    - sanger
+    - direpiente
+    - konfiansa
+    - barku
+    - dje_forms
+    - kueru
+    - mesora
+    - respet
+    - haf
+    - dede
+    - aworaki
+    - kompronde
+    - brug
+    - prome_ku
+    - priminti
+    - avion
+    - kumpli
+- n: 7
+  title: Island life
+  goal: Say that things were done, again, without, even if; family, celebrations and island life.
+  units:
+  - id: s7u1
+    title: It was done
+    goal: Say that something was done; work and community
+    items:
+    - hustu
+    - hefe
+    - komunidat
+    - manera
+    - wordu_passive
+    - kliente
+    - kultura
+    - meskos
+    - trahado
+    - katibu
+    - fuera_di
+    - dosente
+    - servisio
+  - id: s7u2
+    title: Freedom
+    goal: Freedom and struggle, doing it again
+    items:
+    - libertat
+    - no_por_ta
+    - alumno
+    - lucha
+    - bolbe_verb
+    - kiko_a_pasa
+    - huma
+    - orkan
+    - kiko_ta_pasa
+    - kandela
+    - strea
+    - no_wori
+    - pueblo
+    - kontinua
+  - id: s7u3
+    title: Sky and land
+    goal: Light, soil and sand; without doing something
+    items:
+    - lus
+    - shelu
+    - sigur_ku_si
+    - koriente
+    - sin_verb
+    - tera
+    - pabien
+    - kunukero
+    - baranka
+    - pa_bo_mes
+    - piskado
+    - santu
+    - siglo
+    - forma
+  - id: s7u4
+    title: Prices
+    goal: Cheap, expensive, careful, even if
+    items:
+    - ta_lastima
+    - kosta
+    - boto
+    - anto_emph
+    - maske
+    - kuidou
+    - preis
+    - awa_di_laman
+    - mi_mes
+    - pura
+    - barata
+    - hasi_mal
+    - trankil
+    - karu
+    - tene
+    - kalidat
+    - kantidat
+  - id: s7u5
+    title: News and letters
+    goal: Messages, newspapers, and how it ended up
+    items:
+    - kende
+    - ketu
+    - karta
+    - sosega
+    - keda_passive
+    - kende_su
+    - orguyoso
+    - mensahe
+    - bati
+    - tal
+    - nervioso
+    - korant
+    - pasa
+    - kualke
+    - yalurs
+    - radio
+    - informashon
+  - id: s7u6
+    title: Surprise!
+    goal: Everyone, nobody, everywhere, right in the middle of it
+    items:
+    - resulta
+    - tur_hende
+    - sorpresa
+    - potret
+    - gerund_ndo
+    - skapa
+    - niun_hende
+    - legria
+    - karnaval
+    - hera
+    - tur_kaminda
+    - beibi
+    - pasku
+    - protesta
+    - tur_loke
+    - hoben
+    - eksito
+  - id: s7u7
+    title: Family ties
+    goal: Parents, grandparents, every time that ...
+    items:
+    - tambu
+    - keha
+    - tur_ora
+    - hende_grandi
+    - tumba
+    - respeta
+    - tin_biaha
+    - mayornan
+    - kada_biaha_ku
+    - baile
+    - kuida
+    - tio
+    - wela
+    - weganan
+    - trata
+    - mi_ta_kere_ku
+    - edat
+  - id: s7u8
+    title: Games and sport
+    goal: Cousins, football, and the one who does it
+    items:
+    - welo
+    - wega
+    - merese
+    - un_ratu
+    - do_doer
+    - tanta
+    - deporte
+    - imagina
+    - ultimo
+    - primu
+    - futbol
+    - pretende
+    - siguiente
+    - kasa_spouse
+    - ehempel
+    - konfia
+    - tim
+  - id: s7u9
+    title: Rules and law
+    goal: Thanks, forgiveness, government; the more, the more
+    items:
+    - resien
+    - dams
+    - regla
+    - gradisi
+    - kuantu_mas
+    - tog
+    - frei
+    - lei
+    - pordona
+    - numa
+    - kolega
+    - gobiernu
+    - desea
+    - bon_mes
+    - dono
+    - bario
+    - publiko
+- n: 8
+  title: Making a point
+  goal: If only, although, not only ... but also, as soon as; society, news and work.
+  units:
+  - id: s8u1
+    title: If only
+    goal: What you would do if ...; chances and dangers
+    items:
+    - tuma_luga
+    - oportunidat
+    - violensia
+    - tuma_parti
+    - si_lo
+    - posibilidat
+    - ladron
+    - tuma_na_kuenta
+    - responsabilidat
+    - prizon
+    - tene_kuenta_ku
+    - diferensia
+    - aksidente
+    - solushon
+    - riesgo
+    - kousa
+    - balor
+  - id: s8u2
+    title: Meanwhile
+    goal: While, pay attention, find out, get ready
+    items:
+    - pone_atenshon
+    - resultado
+    - peliger
+    - hasi_uso_di
+    - mientras_ku
+    - meta
+    - seguridat
+    - hana_sa
+    - motibu
+    - duda
+    - bira_kla
+    - situashon
+    - sekreto
+    - proseso
+    - sistema
+    - prepara
+    - reunion
+  - id: s8u3
+    title: Not only that
+    goal: Not only ... but also; conditions and offers
+    items:
+    - bai_laga
+    - kondishon
+    - konvense
+    - kla
+    - no_solamente
+    - relashon
+    - ofrese
+    - disponibel
+    - sosiedat
+    - propone
+    - nesesario
+    - siudadano
+    - eksigi
+    - miembro
+    - organisashon
+    - aktividat
+    - programa
+  - id: s8u4
+    title: Rights and duties
+    goal: Neither ... nor, possible, forbidden
+    items:
+    - posibel
+    - derecho
+    - permiti
+    - imposibel
+    - ni_ni
+    - deber
+    - prohibi
+    - pesei
+    - korekto
+    - outoridat
+    - evita
+    - p_esei
+    - serio
+    - parlamento
+    - defende
+    - partido
+    - forsa
+  - id: s8u5
+    title: However
+    goal: Although, besides, on the contrary
+    items:
+    - sinembargo
+    - strano
+    - minister
+    - proteha
+    - ounke
+    - ademas
+    - spesial
+    - elekshon
+    - mehora
+    - al_kontrario
+    - konosi
+    - ekonomia
+    - desaroya
+    - apesar_di
+    - sufisiente
+    - negoshi
+    - ekonomiko
+    - nashonal_internashonal
+  - id: s8u6
+    title: In the end
+    goal: As soon as, finally, business and tourism
+    items:
+    - oumenta
+    - na_prome_luga
+    - responsabel
+    - empresa
+    - asina_ku
+    - kompara
+    - na_final
+    - orguyo
+    - merkado
+    - deskubri
+    - finalmente
+    - entusiasmo
+    - turista
+    - partisipa
+    - solamente
+    - kurashi
+    - turismo
+  - id: s8u7
+    title: Probably
+    goal: Probably, really, mainly; feelings, wages, taxes
+    items:
+    - organisa
+    - prinsipalmente
+    - pasenshi
+    - bibienda
+    - influensia
+    - probablemente
+    - bergwensa
+    - salario
+    - mente_adverb
+    - kontribui
+    - spesialmente
+    - envidia
+    - belasting
+    - rekonose
+    - realmente
+    - rabia_noun
+    - seguro
+  - id: s8u8
+    title: Hope
+    goal: Wishes, agreements, memory, projects
+    items:
+    - sosode
+    - kompletamente
+    - speransa
+    - kontrakt
+    - ku_wish
+    - surgi
+    - aktualmente
+    - sono
+    - akuerdo
+    - depende_di
+    - unabes
+    - memoria
+    - proyekto
+    - konsisti_di
+    - tanten_ku
+    - konsenshi
+    - desaroyo
+  - id: s8u9
+    title: Education and health
+    goal: In case, I agree, without anyone knowing
+    items:
+    - nifika
+    - delaster
+    - karakter
+    - naturalesa
+    - sin_ku
+    - konsidera
+    - hopi_bia
+    - edukashon
+    - medio_ambiente
+    - sospecha
+    - den_kaso_ku
+    - konosementu
+    - salubridat
+    - lamenta
+    - di_akuerdo_ku
+    - eksperensia
+    - hustisia
+- n: 9
+  title: Like a local
+  goal: Fast speech, emphasis, culture, history and the words you only hear on the island.
+  units:
+  - id: s9u1
+    title: Would have
+    goal: What would have happened; the island's places
+    items:
+    - makamba
+    - outonomia
+    - fortifika
+    - loko
+    - lo_mi_a
+    - lanthuis
+    - stimula
+    - kens
+    - punda_otrobanda
+    - garantisa
+    - frega
+    - bandabou
+    - implementa
+    - maneho
+    - sektor
+    - area
+    - futuro
+  - id: s9u2
+    title: Gossip
+    goal: Doubling words, gossip, island birds
+    items:
+    - beheit
+    - hofi
+    - realisa
+    - bochincha
+    - reduplication
+    - trupial
+    - stipula
+    - p_e
+    - redu
+    - chuchubi
+    - menshona
+    - m_a
+    - watapana
+    - tula
+    - krea
+    - alabes
+    - tema
+  - id: s9u3
+    title: History
+    goal: Culture, history, festivals, and ta in fast speech
+    items:
+    - demostra
+    - pa_motibu_di
+    - kadushi
+    - soberania
+    - t_contraction
+    - refleha
+    - den_kuadro_di
+    - trankera
+    - prosperidat
+    - komplika
+    - en_konekshon_ku
+    - seu
+    - solidaridat
+    - profundo
+    - relashona_ku
+    - wiri
+    - toleransia
+  - id: s9u4
+    title: Nanzi
+    goal: Stories, folk beliefs, 'how lovely!', and saying it with force
+    items:
+    - relevante
+    - na_momentu_ku
+    - brua
+    - desigualdat
+    - verb_fronting
+    - sostenibel
+    - di_otro_banda
+    - kompa_nanzi
+    - pobresa
+    - intimo
+    - esta_dushi
+    - kuenta_di_nanzi
+    - desempleo
+    - amplio
+    - ata
+    - antepasado
+  - id: s9u5
+    title: Yu di Kòrsou
+    goal: Identity and heritage, and no in fast speech
+    items:
+    - medida
+    - estrecho
+    - dikon
+    - sklabitut
+    - n_contraction
+    - supsidio
+    - eksitoso
+    - mucha_homber
+    - herensia
+    - presupuesto
+    - inolvidabel
+    - mucha_muhe
+    - identidat
+    - enfatisa
+    - yu_di_korsou
+    - origen
+    - enfrenta
+- n: 10
+  title: Sayings
+  goal: The idioms and proverbs people actually use.
+  units:
+  - id: s10u1
+    title: Sayings I
+    goal: Idioms people use every day, and the one who ...
+    items:
+    - den_un_frega_di_wowo
+    - resa_bo_mes_rosario
+    - pasenshi_ta_gana_gloria
+    - karne_ta_kana
+    - esun_ku
+    - kana_frenta_ariba
+    - no_por_planta
+    - no_laga_pa_manan
+    - para_bou_di_palu
+    - perde_kabes
+    - kada_porko
+    - galina_ta_laba
+    - konsenshi_limpi
+    - dal_un_boltu
+    - sopi_pura
+  - id: s10u2
+    title: Sayings II
+    goal: Proverbs and what they mean; doing as a thing
+    items:
+    - pushi_ku_hanskun
+    - rama_di_palu
+    - bai_gana_baka
+    - muchu_amen
+    - pa_un_bon_hamber
+    - yorado_no_sa_yora
+    - hopi_skuma
+    - un_man_ta_laba_otro
+    - verb_subject
+    - kome_karni_nenga_wesu
+    - sali_foi_panchi
+    - priminti_ta_debe
+    - kanado_no_sa_yora
+    - kara_di_angel
+    - awe_ta_awe
+    - tempu_di_guera

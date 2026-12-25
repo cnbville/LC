@@ -1,0 +1,76 @@
+# The sentence lab: the parts a plain Papiamentu sentence is built from. engine/lab.py puts them together.
+# Every verb and thing here is taught in the course, and the pairs come from the course's own sentences.
+#
+#   who     pap, en, and as: which English verb form goes with it (I / she / we)
+#   when    the words between the person and the verb. item: the pattern of the course that teaches them
+#   verbs   en: eat, eats, eating, ate, eaten. it: the verb with e glued on, only where real text has that form
+#           what: [Papiamentu, English, kind]. kind: thing | place | person. habit: "speaks", not "is speaking"
+#   time    fits: the when-words it goes with
+who:
+  - {id: mi, pap: mi, en: I, as: I, label: I}
+  - {id: bo, pap: bo, en: you, as: we, label: you}
+  - {id: she, pap: e, en: she, as: she, label: she}
+  - {id: he, pap: e, en: he, as: she, label: he}
+  - {id: djuna, pap: Djuna, en: Djuna, as: she, label: Djuna}
+  - {id: mama, pap: mi mama, en: my mum, as: she, label: my mum}
+  - {id: nos, pap: nos, en: we, as: we, label: we}
+  - {id: boso, pap: boso, en: you all, as: we, label: you all}
+  - {id: nan, pap: nan, en: they, as: we, label: they}
+  - {id: kids, pap: e muchanan, en: the children, as: we, label: the children}
+
+when:
+  - {id: now, pap: ta, label: "now, or usually", item: ta_present}
+  - {id: past, pap: a, label: it happened, item: a_past}
+  - {id: will, pap: lo, label: will, item: lo_future}
+  - {id: was, pap: tabata, label: was doing, item: tabata}
+  - {id: going, pap: ta bai, label: going to, item: bai_verb}
+  - {id: just, pap: a kaba di, label: have just, item: kaba_di}
+  - {id: want, pap: ke, label: want to, item: ke_verb}
+  - {id: can, pap: por, label: can, item: ke_verb}
+  - {id: must, pap: mester, label: have to, item: ke_verb}
+  - {id: wanted, pap: tabata ke, label: wanted to, item: ke_verb}
+  - {id: could, pap: por a, label: could, item: ke_verb}
+  - {id: hadto, pap: mester a, label: had to, item: ke_verb}
+
+verbs:
+  - {id: kome, en: [eat, eats, eating, ate, eaten], what: [[piská, fish, thing], [pan, bread, thing], [na kas, at home, place]]}
+  - {id: bebe, en: [drink, drinks, drinking, drank, drunk], what: [[awa, water, thing], [kòfi, coffee, thing], [lechi, milk, thing]]}
+  - {id: kushina, en: [cook, cooks, cooking, cooked, cooked], what: [[piská, fish, thing], [na kas, at home, place]]}
+  - {id: kumpra, it: "kumpr'é", en: [buy, buys, buying, bought, bought], what: [[pan, bread, thing], [un outo, a car, thing], [fruta, fruit, thing]]}
+  - {id: bende, it: "bend'é", en: [sell, sells, selling, sold, sold], what: [[e kas, the house, thing], [fruta, fruit, thing]]}
+  - {id: wak, en: [watch, watches, watching, watched, watched], what: [[televishon, TV, thing], [un pelíkula, a film, thing]]}
+  - {id: lesa, it: "les'é", en: [read, reads, reading, read, read], what: [[un buki, a book, thing], [korant, the paper, thing]]}
+  - {id: skirbi, it: skirbié, en: [write, writes, writing, wrote, written], what: [[un karta, a letter, thing], [un mensahe, a message, thing]]}
+  - {id: traha, en: [work, works, working, worked, worked], habit: true, what: [[na Punda, in Punda, place], [na kas, at home, place]]}
+  - {id: bai, en: [go, goes, going, went, gone], what: [[playa, to the beach, place], [skol, to school, place], [kas, home, place]]}
+  - {id: bini, en: [come, comes, coming, came, come], what: [[kas, home, place], [na e fiesta, to the party, place]]}
+  - {id: drumi, en: [sleep, sleeps, sleeping, slept, slept], what: [[na kas, at home, place], [pafó, outside, place]]}
+  - {id: yuda, it: "yud'é", person: true, en: [help, helps, helping, helped, helped], what: [[mi mama, my mum, person], [Djuna, Djuna, person]]}
+  - {id: yama, it: "yam'é", person: true, en: [call, calls, calling, called, called], what: [[mi mama, my mum, person], [polis, the police, person]]}
+  - {id: papia, en: [speak, speaks, speaking, spoke, spoken], habit: true, what: [[Papiamentu, Papiamentu, thing]]}
+  - {id: buska, en: [look for, looks for, looking for, looked for, looked for], what: [[mi yabi, my key, thing], [un kas, a house, thing]]}
+  - {id: laba, en: [wash, washes, washing, washed, washed], what: [[paña, clothes, thing], [e outo, the car, thing]]}
+  - {id: habri, it: habrié, en: [open, opens, opening, opened, opened], what: [[e porta, the door, thing], [e bentana, the window, thing]]}
+  - {id: sera, it: "ser'é", en: [close, closes, closing, closed, closed], what: [[e porta, the door, thing], [e bentana, the window, thing]]}
+  - {id: paga, it: "pag'é", en: [pay, pays, paying, paid, paid], what: [[e kuenta, the bill, thing], [belasting, tax, thing]]}
+  - {id: drecha, it: "drech'é", en: [fix, fixes, fixing, fixed, fixed], what: [[e outo, the car, thing], [mi telefòn, my phone, thing]]}
+  - {id: hunga, en: [play, plays, playing, played, played], what: [[futbòl, football, thing], [pafó, outside, place]]}
+  - {id: limpia, en: [clean, cleans, cleaning, cleaned, cleaned], what: [[e kas, the house, thing], [mi kamber, my room, thing]]}
+  - {id: kanta, en: [sing, sings, singing, sang, sung], what: [[un kantika, a song, thing], [na e fiesta, at the party, place]]}
+
+time:
+  - {id: awor, pap: awor, en: now, fits: [now]}
+  - {id: awe, pap: awe, en: today, fits: [now, past, will, going, want, can, must, could, hadto, wanted]}
+  - {id: tonight, pap: awe nochi, en: tonight, fits: [now, will, going, want, can, must]}
+  - {id: tomorrow, pap: mañan, en: tomorrow, fits: [now, will, going, want, can, must]}
+  - {id: daily, pap: tur dia, en: every day, habit: true, fits: [now, was, want, can, must, hadto]}
+  - {id: yesterday, pap: ayera, en: yesterday, fits: [past, was, wanted, could, hadto]}
+  - {id: lastweek, pap: siman pasá, en: last week, fits: [past, was, wanted, could, hadto]}
+
+ask:
+  - {id: yesno, label: "yes or no?", en: ""}
+  - {id: kiko, pap: Kiko, label: what, en: What}
+  - {id: unda, pap: Unda, label: where, en: Where}
+  - {id: kiora, pap: Ki ora, label: what time, en: What time}
+  - {id: pakiko, pap: Pakiko, label: why, en: Why}
+  - {id: ken, pap: Ken, label: who, en: Who}

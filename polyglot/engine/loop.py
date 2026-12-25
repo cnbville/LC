@@ -21,9 +21,11 @@ from sqlalchemy.orm import Session
 
 from ..adapters.llm import LLM, LLMResult
 from ..config import Settings
-from ..db import ContentItem, Episode, Learner, StudySession, Turn, utcnow
+from ..db import ContentItem, Episode, Learner, LearnerText, StudySession, Turn, utcnow
+from ..dictionary import load_dictionary
 from ..langpack import LanguagePack
 from . import prompts
+from .lint import Lint
 from .placement import Placement
 from .profile import CREDIT, Profile, puzzle_credit
 from .strategy import StrategyLearner
@@ -32,7 +34,15 @@ log = logging.getLogger(__name__)
 
 HINT_TOKEN = "[hint]"
 SUCCESS = {"correct", "partial"}
-HISTORY_MESSAGES = 40  # recent API messages kept in context
+CHECKS_PER_NEW = 3  # how many due checks replace one new item when checks pile up
+HISTORY_MESSAGES = 40  # recent API messages kept in context, at least
+HISTORY_STEP = 20  # older ones go this many at a time: the calls in between start the same, so the cache holds
+
+
+def _papiamentu(scene: dict) -> list[str]:
+    """The Papiamentu lines of a scene, including the transfer line that is shown later. The use
+    prompt is left out: for beginners it can be partly in the support language."""
+    return [*scene.get("papiamentu_lines", []), scene.get("transfer_line", "")]
 
 
 @dataclass
@@ -43,6 +53,7 @@ class TutorReply:
     step: str
     session_over: bool = False
     break_offered: bool = False
+    more: bool = False  # the next scene is still to be written: ask for it with next_scene()
     spelling_flags: list[dict] = field(default_factory=list)
     kind: str = ""  # new | check | probe, for the current episode
     hint_rung: int = 0
@@ -66,6 +77,7 @@ class Tutor:
         self.profile = Profile(db, settings)
         self.strategy = StrategyLearner(db, settings, self.rng)
         self.placement = Placement(pack, settings)
+        self.lint = Lint(load_dictionary(settings.language_pack))
 
     # ------------------------------------------------------------------ sessions
     def start_session(self, learner: Learner, overrides: dict | None = None) -> TutorReply:
@@ -75,6 +87,7 @@ class Tutor:
         for s in open_sessions:
             self._close(s, abandoned=True)
 
+        learner.placed = self.profile.knows_level(learner)
         mode = "lesson" if learner.placed else "placement"
         sess = StudySession(learner_id=learner.id, mode=mode)
         self.db.add(sess)
@@ -129,29 +142,49 @@ class Tutor:
 
     # ------------------------------------------------------------------ planning
     def _known_forms(self, learner: Learner) -> list[str]:
-        ids = {li.item_id for li in self.profile.known(learner)}
+        ids = {li.item_id for li in self.profile.usable(learner)}
         return [self.pack.items[i].form for i in sorted(ids) if i in self.pack.items]
 
+    def _learned_now(self, sess: StudySession) -> list[str]:
+        """Forms learned in this session. The system prompt is frozen, so its list misses them."""
+        eps = self.db.scalars(
+            select(Episode).where(Episode.session_id == sess.id, Episode.kind == "new", Episode.finished.is_(True)).order_by(Episode.id)
+        )
+        return [self.pack.items[e.item_id].form for e in eps if e.outcome.get("success") and e.item_id in self.pack.items]
+
     def _plan(self, learner: Learner, sess: StudySession) -> list[dict]:
-        """Due checks first (at most a third of the session), then new items at the frontier."""
+        """New items at the frontier, with the due checks spread between them. A check takes about
+        one reply and a new item about four, so when checks pile up, new items make room for them."""
         n_new = int(sess.dial_settings.get("items_per_session", "10"))
-        plan: list[dict] = []
-        for li in self.profile.due(learner)[: max(2, n_new // 2)]:
-            if li.item_id in self.pack.items:
-                plan.append({"item": li.item_id, "kind": "check"})
-        known = {li.item_id for li in self.profile.known(learner)}
+        due = [li.item_id for li in self.profile.due(learner) if li.item_id in self.pack.items]
+        n_checks = min(len(due), n_new)
+        swap = min((len(due) - n_checks) // CHECKS_PER_NEW, n_new - max(1, n_new // 3))
+        n_checks += swap * CHECKS_PER_NEW
+        n_new -= swap
+
+        offset = self.profile.difficulty_offset(learner)
+        ceiling = max(1, learner.level + 1 + offset)
         seen = {li.item_id for li in self.profile.all(learner)}
-        ceiling = learner.level + 1 + self.profile.difficulty_offset(learner)
-        candidates = [
-            it
-            for it in self.pack.items_by_difficulty()
-            if it.id not in seen and all(r in known for r in it.requires)
-        ]
-        in_reach = [it for it in candidates if it.difficulty <= max(1, ceiling)]
-        pool = in_reach or candidates[:n_new]
-        for it in pool[:n_new]:
-            plan.append({"item": it.id, "kind": "new"})
-        return plan
+        ready = {li.item_id for li in self.profile.usable(learner)}
+        new: list[str] = []
+        for it in self.pack.items_by_difficulty():
+            if len(new) == n_new:
+                break
+            # Easiest first, so going past the ceiling only happens when the level is used up.
+            # Someone who is struggling gets a shorter session instead of harder items.
+            if it.difficulty > ceiling and offset < 0 and new:
+                break
+            if it.id not in seen and all(r in ready for r in it.requires):
+                new.append(it.id)
+                ready.add(it.id)  # a later item in this session may build on it
+
+        plan: list[dict] = []
+        checks = due[:n_checks]
+        for i, item_id in enumerate(new):
+            upto = -(-len(checks) * (i + 1) // len(new))  # rounded up, so checks lean early
+            plan += [{"item": c, "kind": "check"} for c in checks[len(plan) - i : upto]]
+            plan.append({"item": item_id, "kind": "new"})
+        return plan or [{"item": c, "kind": "check"} for c in checks]
 
     def _next_episode(self, learner: Learner, sess: StudySession) -> Episode | None:
         if sess.mode == "placement":
@@ -166,9 +199,12 @@ class Tutor:
             (e.item_id, e.kind)
             for e in self.db.scalars(select(Episode).where(Episode.session_id == sess.id))
         }
+        ready = {li.item_id for li in self.profile.usable(learner)}
         for p in sess.planned_items:
             if (p["item"], p["kind"]) in done:
                 continue
+            if p["kind"] == "new" and not all(r in ready for r in self.pack.item(p["item"]).requires):
+                continue  # it builds on something that did not land today; it comes back later
             origin = None
             if p["kind"] == "check":
                 origin = self.db.scalars(
@@ -205,9 +241,20 @@ class Tutor:
         r = self.rng.choice(matches)
         return {"title": r.title, "kind": r.kind, "url": r.url, "text": r.text}
 
+    def _own_text(self, learner: Learner, sess: StudySession) -> LearnerText | None:
+        """Something from the Write page to set a scene in, if the learner lets the tutor read it. About every other
+        scene, and no text twice in one session."""
+        if not (learner.preferences or {}).get("tutor_reads_texts") or self.rng.random() < 0.4:
+            return None
+        seen = {(e.scene or {}).get("own_text") for e in self.db.scalars(select(Episode).where(Episode.session_id == sess.id))}
+        rows = self.db.scalars(select(LearnerText).where(LearnerText.learner_id == learner.id).order_by(LearnerText.id.desc()).limit(12)).all()
+        fresh = [t for t in rows if t.id not in seen and (t.sentences or 0) >= 2]
+        return self.rng.choice(fresh) if fresh else None
+
     # ------------------------------------------------------------------ model calls
     def _history(self, sess: StudySession) -> list[dict]:
-        msgs = list(sess.transcript)[-HISTORY_MESSAGES:]
+        extra = max(0, len(sess.transcript) - HISTORY_MESSAGES)
+        msgs = list(sess.transcript)[extra - extra % HISTORY_STEP :]
         while msgs and msgs[0]["role"] != "user":
             msgs = msgs[1:]
         return msgs
@@ -223,12 +270,13 @@ class Tutor:
         return result
 
     def _gate(self, data: dict) -> tuple[str, list[dict]]:
-        """Spelling gate: auto-fix known Aruban forms in the shown message, flag the rest."""
-        lines = " \n".join(data.get("papiamentu_lines", []))
-        flags = self.pack.spelling_flags(lines)
+        """Spelling gate: auto-fix Aruban forms and missing accents in the Papiamentu lines of the
+        shown message (never in the support language around them), flag the rest."""
+        lines = data.get("papiamentu_lines", [])
+        flags = self.pack.spelling_flags(" \n".join(lines))
         msg = data.get("message", "")
         if any(f["suggest"] for f in flags):
-            msg = self.pack.autocorrect(msg)
+            msg = self.pack.autocorrect_lines(msg, lines)
         return msg, flags
 
     def _compose(self, learner: Learner, sess: StudySession, ep: Episode) -> tuple[list[str], list[dict]]:
@@ -239,6 +287,7 @@ class Tutor:
             # No real material for this item yet: never fake a song or clip. Log what was used.
             pres = "character_chat"
             ep.dial_settings = {**ep.dial_settings, "presentation": pres, "presentation_wanted": ep.dial_settings.get("presentation")}
+        own = self._own_text(learner, sess) if content is None and ep.kind != "probe" else None
         li = self.profile.get(learner, item.id, create=False)
         instruction = prompts.compose_instruction(
             kind=ep.kind,
@@ -246,23 +295,45 @@ class Tutor:
             target_gloss=item.gloss,
             dials=ep.dial_settings,
             content=content,
-            known_forms=self._known_forms(learner),
+            learned_now=self._learned_now(sess),
             grammar_tag=self.profile.grammar_due(li) if li else None,
             placement_level=self.placement.current_level(learner) if ep.kind == "probe" else None,
+            real_example=item.example,
+            own_text=own.text if own else "",
         )
         res = self._call(sess, instruction, prompts.SCENE_SCHEMA)
         scene = res.data
+        problems = []
         if scene.get("unknown_words_besides_target") and ep.kind == "new":
-            # An unsolvable scene teaches guessing. Ask once for a fix.
-            fix = (
-                "<engine>The scene uses words the learner does not know: "
+            # An unsolvable scene teaches guessing.
+            problems.append(
+                "The scene uses words the learner does not know: "
                 + ", ".join(scene["unknown_words_besides_target"])
-                + ". Rewrite the whole scene so only the target is new (swap or explain those words). Same schema.</engine>"
+                + ". Rewrite the whole scene so only the target is new (swap or explain those words)."
             )
-            res = self._call(sess, fix, prompts.SCENE_SCHEMA)
+        invented = [
+            f["found"]
+            for f in self.pack.spelling_flags(" \n".join(_papiamentu(scene)))
+            if not f["suggest"] and f["found"] == f["found"].lower()  # capitalised words are names
+        ]
+        if invented:
+            problems.append(
+                "These words are not in the official Curaçao word list and not in common use on Curaçao: "
+                + ", ".join(invented)
+                + ". Rewrite with words you are sure of."
+            )
+        slips = [s for line in _papiamentu(scene) for s in self.lint.check(line)]
+        if slips:
+            problems.append(
+                "These parts of the Papiamentu are wrong: "
+                + " ".join(f'"{s.said}" should be "{s.better}": {s.why}' if s.better else f'"{s.said}": {s.why}' for s in slips)
+            )
+        if problems:
+            # Ask once for a fix, whatever the number of problems.
+            res = self._call(sess, "<engine>" + " ".join(problems) + " Same schema.</engine>", prompts.SCENE_SCHEMA)
             scene = res.data
         msg, flags = self._gate(scene)
-        ep.scene = {**scene, "content_title": content["title"] if content else None}
+        ep.scene = {**scene, "content_title": content["title"] if content else None, **({"own_text": own.id} if own else {})}
         self.db.add(
             Turn(
                 episode_id=ep.id, session_id=sess.id, role="tutor", text=msg, step=ep.step,
@@ -274,11 +345,13 @@ class Tutor:
 
     # ------------------------------------------------------------------ the learner speaks
     def respond(self, learner: Learner, sess: StudySession, text: str) -> TutorReply:
-        ep = self.db.scalars(
-            select(Episode).where(Episode.session_id == sess.id, Episode.finished.is_(False)).order_by(Episode.id.desc())
-        ).first()
+        """Judge what the learner said and answer it. The next scene is a separate step (`more`), so the answer
+        is there at once, and a scene that fails can be asked for again without judging the answer twice."""
+        ep = self._open_episode(sess)
         if ep is None:
             return TutorReply([self._nothing_to_do_message(learner)], sess.id, None, "done", True)
+        if not ep.scene:  # nothing to answer yet
+            return self.next_scene(learner, sess)
         forced_stuck = text.strip().lower() == HINT_TOKEN
         self.db.add(Turn(episode_id=ep.id, session_id=sess.id, role="learner", text=text, step=ep.step))
 
@@ -312,8 +385,7 @@ class Tutor:
         if not forced_stuck and a.get("verdict") != "off_task" and step_before != "probe":
             self.profile.update_skill(learner, self._skill(step_before), a)
         messages = [msg]
-        session_over = False
-        break_offered = False
+        session_over = break_offered = more = False
         finished_item = None
         if finished and ep.kind != "probe":
             li = self.profile.get(learner, ep.item_id, create=False)
@@ -335,23 +407,22 @@ class Tutor:
                 session_over = True
                 if sess.mode == "placement":
                     messages.append(self._after_placement(learner))
-            elif not break_offered:
-                more, more_flags = self._compose(learner, sess, nxt)
-                messages += more
-                flags += more_flags
-                ep = nxt
             else:
-                ep = nxt  # composed when the learner says they want to continue
+                ep, more = nxt, not break_offered  # after a break, only when the learner wants to go on
         self.db.commit()
         return TutorReply(
-            messages, sess.id, ep.id, ep.step, session_over, break_offered, flags,
+            messages, sess.id, ep.id, ep.step, session_over, break_offered, more, flags,
             kind=ep.kind, hint_rung=ep.hint_rung, finished_item=finished_item,
         )
 
-    def continue_after_break(self, learner: Learner, sess: StudySession) -> TutorReply:
-        ep = self.db.scalars(
+    def _open_episode(self, sess: StudySession) -> Episode | None:
+        return self.db.scalars(
             select(Episode).where(Episode.session_id == sess.id, Episode.finished.is_(False)).order_by(Episode.id.desc())
         ).first()
+
+    def next_scene(self, learner: Learner, sess: StudySession) -> TutorReply:
+        """Write the scene the session has got to, or show it again if it is there."""
+        ep = self._open_episode(sess)
         if ep is None:
             ep = self._next_episode(learner, sess)
         if ep is None:
@@ -487,6 +558,7 @@ class Tutor:
             success=success,
             error_tag=(a.get("error_tag") or (errors[-1] if errors else None)) or None,
         )
+        self.profile.update_level(learner, self.pack)
 
     def _finish(self, ep: Episode, outcome: dict) -> None:
         ep.outcome = outcome

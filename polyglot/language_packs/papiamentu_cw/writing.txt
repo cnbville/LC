@@ -1,0 +1,677 @@
+// Questions for the writing page, each about the learner's own life, and how somebody from the story answered it.
+// The format is described in polyglot/engine/desk.py. Written by Claude on 25 December 2026, for this course;
+// every word is checked against the official spelling list, like the story.
+
+# who | s1u2 | Ken bo ta? | Who are you?
+? Say your name and how you are. Then say something about where you are, one short sentence at a time.
+> Mi nòmber ta … | My name is …
+> Mi ta … | I am …
+> E kas ta … | The house is …
+* mi_nomber_ta, ta_be_adj
+@ Djuna | on the first page of a new notebook
+Mi nòmber ta Djuna. | My name is Djuna.
+Mi ta bon, danki. | I'm fine, thanks.
+Tante Mira ta dushi. | Tante Mira is lovely.
+E kòfi ta dushi. E kas ta dushi. | The coffee is delicious. The house is nice.
+Nos ta bon! | We're fine!
+
+# order | s1u3 | Kiko bo ke? | What would you like?
+? You're at Shon Rudy's counter. Ask for what you want, and say what you have to do today.
+> Mi ke un … | I want a …
+> Mi ke bebe … | I want to drink …
+> Awe mi mester … | Today I have to …
+* ke_verb
+@ Shon Rudy | if he could sit at his own counter
+Bon dia! Mi ke un kòfi. | Good morning! I want a coffee.
+Mi ke kome pan. Hopi pan! | I want to eat bread. Lots of bread!
+Awe mi mester traha. | Today I have to work.
+Traha, traha, traha! | Work, work, work!
+Ayó! | Bye!
+
+# now | s1u4 | Kiko bo ta hasi awor? | What are you doing now?
+? Look around you. Where are you, what are you doing, and what do you see?
+> Mi ta kome … | I'm eating …
+> E solo ta … | The sun is …
+> Un … chikí ta … | A small … is …
+* ta_present, adj_after_noun
+@ Mener Eduard | on the sea wall, engine off
+Awe ta un dia dushi. | Today is a lovely day.
+E laman ta grandi i e solo ta fuerte. | The sea is big and the sun is strong.
+Mi ta bebe un kòfi. | I'm drinking a coffee.
+Un kachó chikí ta kome mi pan. | A small dog is eating my bread.
+E kachó ta dushi. E pan tambe! | The dog is lovely. So is the bread!
+
+# yesterday | s2u1 | Kiko bo a hasi ayera? | What did you do yesterday?
+? Three or four things you did, in order. And one thing you didn't do.
+> Ayera mi a … | Yesterday I …
+> Mi a papia ku … | I talked to …
+> Mi no a … | I didn't …
+* a_past, no_negation
+@ Tante Mira | who had a visitor
+Ayera mi a traha na kas. | Yesterday I worked at home.
+Mi a kome pan i mi a bebe kòfi. | I ate bread and drank coffee.
+Despues Mener Eduard a bini. | Then Mener Eduard came.
+El a papia, papia, papia. | He talked and talked and talked.
+Mi no a papia. Mi a drumi! | I didn't talk. I slept!
+
+# tomorrow | s2u1 | Kiko lo bo hasi mañan? | What will you do tomorrow?
+? What will you do tomorrow, and what won't you do? With mi, lo comes first.
+> Mañan lo mi … | Tomorrow I'll …
+> Lo mi bai … | I'll go …
+> Lo mi no … | I won't …
+* lo_future, no_negation
+@ Shon Rudy | with a plan
+Mañan lo mi no traha! | Tomorrow I won't work!
+Lo mi bai laman. | I'll go to the sea.
+Lo mi kome piská i lo mi bebe un serbes. | I'll eat fish and I'll drink a beer.
+Lo mi drumi na playa. | I'll sleep on the beach.
+Ma ken lo traha e kòfi? | But who will make the coffee?
+Bon. Mañan lo mi traha. | Right. Tomorrow I'll work.
+
+# meal | s2u3 | Kiko tin di kome? | What is there to eat?
+? What did you eat today, or yesterday? With how many people, and was it good?
+> Mi a kome … ku … | I ate … with …
+> Nos tabata … hende. | There were … of us.
+> E kuminda tabata … | The food was …
+* a_past, tin_have
+@ Boi | who always comes when his mother has cooked
+Awe mi a kome serka mi mama. | Today I ate at my mum's.
+Tin galiña, aros i piská. | There's chicken, rice and fish.
+Nos ta shete hende na mesa. | There are seven of us at the table.
+E kuminda ta kayente i e serbes ta friu. | The food is hot and the beer is cold.
+Mi mama ta bisa: kome, kome! | My mum says: eat, eat!
+Awor mi no por kana mas. | Now I can't walk any more.
+
+# family | s2u4 | Ken ta bo famia? | Who are your family?
+? Take two or three people you know well. Who are they, and what are they like?
+> Mi tin un … | I have a …
+> Mi ruman ta … | My brother or sister is …
+> E ta … i … | He or she is … and …
+* tin_have, ta_be_adj
+@ Djuna | for school
+Mi tin un mama, un tata i un tanta. | I have a mum, a dad and an aunt.
+Mi tanta ta bieu, ma e ta fuerte. | My aunt is old, but she's strong.
+Boi ta su yu. E ta grandi i dushi. | Boi is her son. He's big and kind.
+E yu di Boi ta chikí. | Boi's child is small.
+E ta kome tur kos! | He eats everything!
+
+# home | s3u1 | Unda bo ta biba? | Where do you live?
+? Where do you live, and who with? What is near, what is far, and how do you get there?
+> Mi ta biba na … | I live in …
+> E tienda ta serka. | The shop is near.
+> Mi ta bai … ku … | I go to … by …
+* ta_present, tin_have
+@ Mener Eduard | taxi driver
+Mi ta biba na Otrobanda, den un kas chikí. | I live in Otrobanda, in a small house.
+E laman no ta leu. | The sea isn't far.
+Mi tin un outo bieu. E outo ta mi kas tambe! | I have an old car. The car is my home too!
+Tur dia mi ta kore for di Otrobanda pa Punda. | Every day I drive from Otrobanda to Punda.
+Despues mi ta kore for di Punda pa Otrobanda. | Then I drive from Punda to Otrobanda.
+Yama mi, i mi ta bini. | Call me, and I'll come.
+
+# shopping | s3u2 | Kiko bo mester kumpra? | What do you have to buy?
+? You're going to the shops. What do you need, and what have you still got at home?
+> Mi mester kumpra … | I have to buy …
+> Mi no tin … | I haven't got any …
+> Mi tin … na kas. | I've got … at home.
+* ke_verb, no_negation
+@ Tante Mira | with her bag
+Awe mi mester bai Punda. | Today I have to go to Punda.
+Mi no tin webu i mi no tin lechi. | I haven't got any eggs and I haven't got any milk.
+Mi ke kumpra piská, ma no esun di ayera! | I want to buy fish, but not yesterday's!
+Dos florin pa un piská? | Two guilders for a fish?
+Nò, nò, nò. Un florin! | No, no, no. One guilder!
+
+# clock | s3u3 | Kon bo dia ta? | What is your day like?
+? An ordinary day, from the morning to the night. What do you do, and when?
+> Mi ta lanta … or di mainta. | I get up at … in the morning.
+> … or mi ta … | At … o'clock I …
+> Anochi mi ta … | In the evening I …
+* clock, ta_present
+@ Shon Rudy | who doesn't wear a watch
+Mi ta lanta sinku or di mainta. | I get up at five in the morning.
+Promé mi ta traha kòfi, despues mi ta habri e snèk. | First I make coffee, then I open the snack bar.
+Mèrdia tur hende tin hamber. | At midday everybody is hungry.
+Atardi mi ta sinta un tiki. | In the afternoon I sit down for a bit.
+Anochi mi ta konta e sèn. | In the evening I count the money.
+I tur dia mi ta puntra: kuant'or tin? | And every day I ask: what time is it?
+
+# why | s3u4 | Pakiko bo ta hasi esei? | Why do you do that?
+? Something you do every week. Why do you do it, and what can you do now that you couldn't before?
+> Tur … mi ta … | Every … I …
+> Mi por …, ma mi no por … | I can …, but I can't …
+> Mi ke … pasobra … | I want to … because …
+* ke_verb, questions
+@ Djuna | on a page that nobody was meant to find
+Tur djaluna mi ta baila. | Every Monday I dance.
+Pakiko? Mi no por bisa bo pakiko. | Why? I can't tell you why.
+Mi ta tende e músika, i mi pianan sa kiko nan mester hasi. | I hear the music, and my feet know what they have to do.
+Un dia lo mi baila na televishon. | One day I'll dance on television.
+Por fabor, no bisa Tante Mira! | Please, don't tell Tante Mira!
+
+# like | s3u5 | Kiko bo gusta? | What do you like?
+? What do you like, what don't you like, and what do you love?
+> Mi gusta … | I like …
+> Mi no gusta … | I don't like …
+> Mi ta stima … | I love …
+* ke_verb, ban_lets
+@ Mener Eduard | who has all the time in the world
+Mi gusta papia, i mi gusta skucha tambe. | I like talking, and I like listening too.
+Mi gusta sinta serka laman ku un kòfi. | I like to sit by the sea with a coffee.
+Mi no gusta kore lihé. | I don't like driving fast.
+Mi outo ta bieu, ma mi ta stima mi outo. | My car is old, but I love my car.
+Ban sinta! Mi tin un historia pa bo. | Let's sit down! I have a story for you.
+
+# room | s4u1 | Kon bo kas ta? | What is your home like?
+? Walk through your home in your head. What is there, who cleans, and what do you never do?
+> Mi kas tin … | My house has …
+> Kada siman mi ta … | Every week I …
+> Mi no ta … nunka. | I never …
+* plural_nan, number_no_nan, no_negation
+@ Tante Mira | on a Saturday
+Mi kas ta bieu, ma e ta limpi. | My house is old, but it's clean.
+E portanan ta blou i e bentananan ta grandi. | The doors are blue and the windows are big.
+Kada djasabra nos ta limpia tur kos. | Every Saturday we clean everything.
+Djuna ta laba e bentananan, i despues e ta kansá. | Djuna washes the windows, and afterwards she's tired.
+Ami no ta kansá nunka. | Me, I'm never tired.
+
+# table | s4u2 | Kiko tin riba bo mesa? | What's on your table?
+? Look at the table in front of you. What is on it, and whose is it?
+> Riba mi mesa tin … | On my table there's …
+> E … ta di … | The … is …'s
+> Kisas … | Maybe …
+* di_possession, tin_have, number_no_nan
+@ Djuna | who should be reading
+Riba mi mesa tin tres buki i un glas di awa. | On my table there are three books and a glass of water.
+E bukinan ta di skol, e glas ta di Tante Mira. | The books are the school's, the glass is Tante Mira's.
+Bou di e mesa tin un kachó. | Under the table there's a dog.
+E kachó ta di nos tur. | The dog belongs to all of us.
+Mi mester lesa awor. Òf kisas mañan. | I have to read now. Or maybe tomorrow.
+
+# unwell | s4u4 | Kon bo ta sinti bo? | How are you feeling?
+? A day when you weren't well. What hurt, what did you do, and who helped you?
+> Mi … ta hasi mi doló. | My … hurts.
+> Mi mester a … | I had to …
+> … a yuda mi. | … helped me.
+* a_past, tin_have, el_a
+@ Tante Mira | who isn't ill
+Mi no ta malu! | I'm not ill!
+Mi kabes ta hasi mi doló un tiki. | My head hurts a little.
+Mi a bai serka dòkter, i nos a warda dos ora. | I went to the doctor's, and we waited two hours.
+El a wak mi wowo i mi boka. | She looked at my eyes and my mouth.
+El a bisa: drumi bon, i no traha. | She said: sleep well, and don't work.
+No traha? I ken ta kushina anto? | Don't work? And who's going to cook, then?
+
+# neighbours | s4u5 | Kon bo bisiñanan ta? | What are your neighbours like?
+? Who lives next door? What do you see, what do you hear, and what do they know about you?
+> Mi bisiña ta … | My neighbour is …
+> E ta biba den e kas … | He or she lives in the … house.
+> Tur mainta … | Every morning …
+* adj_after_noun, plural_nan
+@ E bisiña | from the red house, who isn't curious at all
+Mi no ta wak hende. | I don't watch people.
+Ma mi bentana ta habrí, i mi wowonan ta bon. | But my window is open, and my eyes are good.
+Den e kas di Mira tin un hende nobo. | In Mira's house there's somebody new.
+Tur mainta e ta sali lat, i e ta kore bai. | Every morning that one leaves late, and runs.
+Djuna ta kanta den baño. E no ta kanta bon! | Djuna sings in the bathroom. She doesn't sing well!
+Ma mi no a bisa bo nada. | But I haven't told you anything.
+
+# weather | s4u6 | Kon ta e tempu awe? | What's the weather like today?
+? What is it doing outside, and what do people do in weather like this?
+> Awe ta hasi kalor. | It's hot today.
+> Awe tin … | Today there's …
+> E muchanan ta … | The children are …
+* ta_present, ta_be_adj
+@ Mener Eduard | with all his windows open
+Tres siman kaba ta hasi kalor. | It's been hot for three weeks now.
+E solo ta fuerte i no tin bientu. | The sun is strong and there's no wind.
+Den mi outo bo por kushina un webu. | In my car you can cook an egg.
+E muchanan ta landa i e kachónan ta drumi. | The children swim and the dogs sleep.
+Ma wak einan: awa ta bai kai! | But look over there: it's going to rain!
+Awor tur hende ta sali pa baila. | Now everybody is coming out to dance.
+
+# week | s4u7 | Bo siman | Your week
+? From Monday to Sunday. What is different about each day, and which one do you like best?
+> Djaluna mi ta … | On Monday I …
+> Djabièrnè anochi … | On Friday evening …
+> Mi gusta djasabra, pasobra … | I like Saturday, because …
+* ta_present, ke_verb
+@ Boi | who has a job, a small child and a mother
+Djaluna mi no ke lanta. | On Monday I don't want to get up.
+Djamars i djárason mi ta traha te lat. | On Tuesday and Wednesday I work until late.
+Djaweps mi ta kansá kaba. | By Thursday I'm tired already.
+Djasabra mi yu ke hunga, i djadumingu mi mama ke kushina. | On Saturday my child wants to play, and on Sunday my mother wants to cook.
+I ki dia mi ta drumi? | And which day do I sleep?
+
+# child | s5u1 | Ora bo tabata chikí | When you were small
+? What was it like where you grew up? Who was there, and what did you do all day?
+> Ora mi tabata chikí, … | When I was small, …
+> Tabatin … | There was … / There were …
+> Nos tabata … | We used to …
+* tabata, no_negation
+@ Shon Rudy | who grew up two streets away
+Ora mi tabata chikí, nos no tabatin frishidèr. | When I was small, we had no fridge.
+Mi mama tabata kumpra piská tur mainta. | My mother bought fish every morning.
+Nos tabata hunga riba kaya te anochi. | We played in the street until the evening.
+Mi tabatin un par di sapatu, so pa djadumingu. | I had one pair of shoes, only for Sundays.
+Mi ruman i mi tabata drumi den un kama. | My brother and I slept in one bed.
+Nos no tabatin nada, i nos tabata kontentu. | We had nothing, and we were happy.
+
+# already | s5u2 | Bo a kaba kaba? | Have you finished already?
+? What have you already done today, and what haven't you done yet?
+> Mi a … kaba. | I've already …
+> Mi no a … ainda. | I haven't … yet.
+> Desde … mi ta … | Since … I've been …
+* ya_kaba, a_past
+@ Djuna | who has been in her room since four o'clock
+Mi a laba e tayónan kaba. | I've already done the dishes.
+Mi a drecha e bentana kaba tambe, ma Tante Mira no sa ainda. | I've already fixed the window too, but Tante Mira doesn't know yet.
+Mi no a lesa e buki di skol ainda. | I haven't read the school book yet.
+Desde kuater or mi ta tende e mesun kantika. | Since four o'clock I've been hearing the same song.
+Durante e kantika mi no por lesa. | During the song I can't read.
+Anto mi ta baila. | So I dance.
+
+# if | s5u3 | Si tin áwaseru | If it rains
+? You have a plan for Saturday. What will you do if it rains? If nobody comes? If everybody comes?
+> Si tin áwaseru, … | If it rains, …
+> Si … bini, … | If … comes, …
+> Ora … yega, mi ta … | When … arrives, I …
+* si_if, ora_when
+@ Tante Mira | who is thinking about a party, a small one
+Djasabra mi ke hasi un fiesta chikí. | On Saturday I want to have a small party.
+Si tin áwaseru, nos ta sinta paden. | If it rains, we'll sit inside.
+Si Mener Eduard bini, nos no ta drumi promé ku tres or. | If Mener Eduard comes, we won't sleep before three.
+Si tur hende bini, nos mester di mas stul. | If everybody comes, we'll need more chairs.
+I si niun hende no bini? | And if nobody comes?
+Anto mi ta kome tur kos mi so! | Then I'll eat everything on my own!
+
+# better | s5u4 | Kiko ta mihó? | Which is better?
+? Compare two things you know well: two towns, two jobs, tea and coffee. Which is better, and why?
+> … ta mas … ku … | … is more … than …
+> Mi ta kere ku … ta mihó. | I think … is better.
+> Pasobra … | Because …
+* mas_ku, adj_after_noun
+@ Mener Eduard | on a question that hurts: bus or taxi?
+Un bùs ta mas grandi ku un taksi. | A bus is bigger than a taxi.
+E ta mas barata tambe. Mi sa. | It's cheaper too. I know.
+Ma den bùs niun hende no ta papia ku bo. | But on the bus nobody talks to you.
+Den mi outo bo ta haña un historia, i esei no ta kosta nada. | In my car you get a story, and that costs nothing.
+Ku mi e kaminda ta mas largu, ma mas dushi. | With me the road is longer, but nicer.
+Anto, kiko ta mihó? | So, which is better?
+
+# first | s5u5 | E promé biaha | The first time
+? The first time you cooked, drove a car, or spoke another language. How did it start, and how did it end?
+> E promé biaha ku mi a … | The first time I …
+> Mi a purba … | I tried …
+> Mi a sigui … | I went on …
+* a_past, ora_when
+@ Boi | about rice
+E promé biaha ku mi a kushina, mi mama a yora. | The first time I cooked, my mother cried.
+Mi a kuminsá bon: awa, salu, aros. | I started well: water, salt, rice.
+Despues un amigu a yama, i mi a sigui papia. | Then a friend called, and I went on talking.
+E aros a bira pretu, i e kushina tambe. | The rice turned black, and so did the kitchen.
+Mi a purba limpia tur kos promé ku mi mama a yega. | I tried to clean everything before my mother arrived.
+Awor mi ta kumpra pan. | Now I buy bread.
+
+# place | s5u6 | Un lugá ku bo gusta | A place you like
+? A place where you like to be. What do you see and hear there? What has changed?
+> Mi lugá ta … | My place is …
+> Einan tin … | There you find …
+> … a bira … | … has become …
+* tin_have, plural_nan
+@ E bisiña | who doesn't need to go far
+Mi lugá ta mi bentana. | My place is my window.
+For di einan mi ta mira henter e kaya. | From there I see the whole street.
+Banda di e porta tin un palu grandi ku flor kòrá. | Next to the door there's a big tree with red flowers.
+Mainta e paranan ta kanta, i atardi e muchanan ta hunga. | In the morning the birds sing, and in the afternoon the children play.
+Anochi mi ta mira otro kos, ma esei ta un sekreto. | At night I see other things, but that's a secret.
+E mundu ta grandi. Mi mundu ta keda aki. | The world is big. My world stays here.
+
+# route | s5u7 | Kon mi ta yega bo kas? | How do I get to your house?
+? Explain the way from the bus stop or the station to your door. Left, right, and what you pass.
+> Bai robes na … | Go left at …
+> Despues bai drechi na … | Then go right at …
+> Mi kas ta banda di … | My house is next to …
+* imperative, di_possession
+@ Tante Mira | who has explained this before
+For di e brùg, kana te na e snèk di Shon Rudy. | From the bridge, walk as far as Shon Rudy's snack bar.
+No bebe kòfi einan, òf bo no ta yega nunka. | Don't drink coffee there, or you'll never arrive.
+Bai robes na e palu grandi. | Go left at the big tree.
+Pasa e kas kòrá. E bisiña ta wak bo kaba. | Go past the red house. The neighbour is watching you already.
+Mi porta ta blou. No bati duru, e ta habrí. | My door is blue. Don't knock hard, it's open.
+
+# lost | s5u8 | Kiko bo a pèrdè? | What did you lose?
+? Something you lost. Where did you look, who helped you, and did you find it?
+> Mi a pèrdè … | I lost …
+> Mi a buska … | I looked …
+> … tabata … | … was …
+* a_past, tabata, object_after_verb
+@ Nelis | who lives with a cat, or the other way round
+Un dia mi pushi a bai i e no a bini bèk. | One day my cat went off and didn't come back.
+Mi a buska ariba, abou i patras di e kas. | I looked up, down and behind the house.
+Mi a yam'é. Mi a pone piská den su tayó. Nada! | I called him. I put fish in his dish. Nothing!
+Mi pia tabata hasi mi doló, i mi a bai drumi un tiki. | My leg was hurting, and I went to sleep for a bit.
+Ora mi a lanta, e pushi tabata riba mi barika. | When I woke up, the cat was on my belly.
+
+# someone | s6u1 | Un hende ku bo konosé | Someone you know
+? Describe somebody without giving the name, so well that a friend would know who it is.
+> E ta un hende ku … | It's someone who …
+> E tin … ku … | He or she has … that …
+> Loke mi gusta ta … | What I like is …
+* relative_ku
+@ Djuna | about somebody with a hat
+E ta un hende ku semper tin un historia. | It's someone who always has a story.
+E tin un outo ku ta mas bieu ku mi. | He has a car that's older than me.
+Ora bo ta purá, e ta kore pokopoko. | When you're in a hurry, he drives slowly.
+Despues ku bo yega kas, e ta sigui papia te ora ku bo tin hamber. | After you get home, he goes on talking until you're hungry.
+Loke mi gusta ta ku e no ta laga niun hende para den áwaseru. | What I like is that he doesn't leave anybody standing in the rain.
+Bo sa kaba ken e ta? | Do you know yet who it is?
+
+# recipe | s6u3 | Kon bo ta traha esaki? | How do you make this?
+? A dish you can make. Explain it step by step, for somebody who can't cook.
+> Promé bo ta … | First you …
+> Despues bo ta pone … den … | Then you put … in …
+> Ora … ta kla, … | When … is ready, …
+* verb_e_contraction, ora_when
+@ Tante Mira | on funchi
+Pa traha funchi bo no mester di hopi kos. | To make funchi you don't need much.
+Promé bo ta pone awa ku salu riba kandela. | First you put water with salt on the fire.
+Ora e awa ta kayente kayente, bo ta pone e hariña di maishi den dje, pokopoko. | When the water is very hot, you put the cornmeal in it, slowly.
+Bo ta traha ku un palu, i bo no ta stòp. | You work with a stick, and you don't stop.
+Bo man lo hasi bo doló. Asina mester ta. | Your hand will hurt. That's how it should be.
+Pon'é riba un tayó i kom'é mesora, ku piská. | Put it on a plate and eat it at once, with fish.
+
+# choice | s6u6 | Un desishon difísil | A hard decision
+? A choice you had to make. What could you choose from, what did you do, and was it the right thing?
+> Mi mester a skohe entre … i … | I had to choose between … and …
+> Mi no tabata sigur, pasobra … | I wasn't sure, because …
+> Mi a disidí di … | I decided to …
+* pa_clause, tabata
+@ Shon Rudy | about soup
+Tur siman un hòmber ta puntra mi si tin sòpi di yuana. | Every week a man asks me if there's iguana soup.
+Mi por bende hopi sòpi asina, i mi mester di e sèn. | I could sell a lot of soup like that, and I need the money.
+Ma patras di mi snèk ta biba un yuana bieu. | But behind my snack bar lives an old iguana.
+Kada mainta e ta sinta den solo i e ta wak mi. | Every morning he sits in the sun and looks at me.
+Mi a pensa dos dia, i mi a disidí. | I thought for two days, and I decided.
+Nos ta bende sòpi di galiña. E yuana ta haña pan. | We sell chicken soup. The iguana gets bread.
+
+# money | s6u7 | Kiko lo bo no bende nunka? | What would you never sell?
+? What are you saving for? What do you spend too much on? And what would you never sell?
+> Mi ta spar pa … | I'm saving for …
+> Mi debe … | I owe …
+> Lo mi no bende … nunka. | I'll never sell …
+* lo_future, no_negation
+@ Mener Eduard | when somebody asked him for a price
+Un hòmber tabata ke kumpra mi outo pa dies mil florin. | A man wanted to buy my car for ten thousand guilders.
+Mi no ta riku, i mi debe Shon Rudy hopi kòfi. | I'm not rich, and I owe Shon Rudy a lot of coffees.
+Ma mi a bisa nò. | But I said no.
+Mi yu a nase den e outo ei, meimei di e brùg. | My child was born in that car, in the middle of the bridge.
+Esei no ta un outo. Ta un kamber di mi kas. | That isn't a car. It's a room of my house.
+
+# opinion | s6u8 | Kiko bo ta pensa? | What do you think?
+? Something people don't agree about: phones at school, dogs on the beach, work on Sunday. What do you think, and why?
+> Mi ta kere ku … | I think that …
+> Segun … | According to …
+> Bo tin rason, ma … | You're right, but …
+* bisa_ku, pa_clause
+@ Djuna | about phones at school
+Nos dosente ke pa nos laga nos telefòn na kas. | Our teacher wants us to leave our phones at home.
+Segun nos dosente, nos no ta skucha. | According to our teacher, we don't listen.
+E tin rason: mi no ta skucha. | She's right: I don't listen.
+Ma ta kulpa di e kalor, no di e telefòn! | But it's the fault of the heat, not of the phone!
+Laga nos bai landa promé. Despues nos lo skucha bon. | Let us go for a swim first. Then we'll listen well.
+
+# trip | s6u10 | Un biaha ku bo no por lubidá | A trip you can't forget
+? Where did you go, how did you get there, and what went wrong?
+> Promé ku nos a sali, … | Before we left, …
+> Diripiente … | Suddenly …
+> Mesora mi a … | Straight away I …
+* a_past, ora_when, relative_ku
+@ Nelis | about a day long ago
+Un mainta Elio i mi a sali ku e boto pa piska. | One morning Elio and I went out in the boat to fish.
+Promé ku mèrdia nos a kohe dies piská. | Before midday we caught ten fish.
+Diripiente e bientu a kambia. | Suddenly the wind changed.
+E boto tabata bai ariba i abou, i Elio a kuminsá kanta. | The boat was going up and down, and Elio started to sing.
+Mi a bis'é: stòp di kanta i saka e awa! | I told him: stop singing and get the water out!
+E piskánan a bai bèk den laman, ma nos a yega kas. | The fish went back into the sea, but we got home.
+
+# change | s7u2 | Kiko bo no ta hasi mas? | What don't you do any more?
+? Something you used to do, and don't do any more. When did you stop, and do you miss it?
+> Ántes mi tabata … | I used to …
+> Awor mi no ta … mas. | Now I don't … any more.
+> Mi ke bolbe … | I want to … again.
+* no_mas, tabata, bolbe_verb
+@ Tante Mira | who thought nobody knew
+Ántes mi tabata huma un sigaria tur anochi. | I used to smoke a cigarette every evening.
+Mi tabata kere ku niun hende no sa. | I thought nobody knew.
+Un dia Djuna a bisa mi: tanta, huma no sa skonde. | One day Djuna told me: aunt, smoke can't hide.
+For di e dia ei mi no ta huma mas. | Since that day I don't smoke any more.
+Awor mi ta kome un mango na lugá di esei. | Now I eat a mango instead.
+I ora no tin mango? No puntra mi nada e dia ei. | And when there are no mangoes? Don't ask me anything that day.
+
+# dark | s7u3 | Sin koriente | Without power
+? The power is off for a whole evening. What can't you do, what do you have to do, and who is there?
+> Sin koriente mi no por … | Without power I can't …
+> Nos tin ku … | We have to …
+> Mi ta bai … | I'm going to …
+* sin_verb, tin_ku, bai_verb
+@ Boi | about last night
+Ayera nochi koriente a bai. | Last night the power went off.
+Mi yu a puntra si e mundu a kaba. | My child asked if the world was over.
+Nos a sende un bela i nos a bai sinta pafó. | We lit a candle and went to sit outside.
+Sin lus bo ta mira mas strea. | Without light you see more stars.
+Mi mama a bisa: sin frishidèr nos tin ku kome tur kos awe nochi! | My mother said: without a fridge we have to eat everything tonight!
+Ora koriente a bini bèk, mi yu a bisa: tata, paga e lus! | When the power came back, my child said: Dad, turn off the light!
+
+# letter | s7u5 | Un karta | A letter
+? Write to somebody you haven't spoken to for a long time. What do you ask, and what do you tell?
+> Dushi …, | Dear …,
+> Ta hopi tempu kaba ku … | It's been a long time since …
+> Kon ta bai ku bo? | How are you?
+* relative_ku, no_negation
+@ Mener Eduard | to his sister in a cold country
+Dushi ruman, | Dear sister,
+Ta hopi tempu kaba ku mi no a skirbi bo. | It's been a long time since I wrote to you.
+Aki tur kos ta meskos: e outo ta bieu, i ami tambe. | Everything is the same here: the car is old, and so am I.
+Kon ta bai ku bo? Ta hopi friu einan? | How are you? Is it very cold there?
+Mi ta manda un potrèt di e laman pa bo pone riba bo mesa. | I'm sending a photo of the sea for you to put on your table.
+Skirbi mi bèk, ma no riba telefòn. Mi ke warda e karta. | Write back to me, but not on the phone. I want to keep the letter.
+Bo ruman, Eduard | Your brother, Eduard
+
+# party | s7u6 | Un fiesta | A party
+? The best or the worst party you've been to. Who was there, what was there to eat, and how did it end?
+> Tur hende tabata … | Everybody was …
+> Niun hende no a … | Nobody …
+> Tabatin … | There was … / There were …
+* tabata, nunka_no
+@ E bisiña | who only tells what she has seen
+Mi no ta papia malu di hende, ma e fiesta tabata straño. | I don't speak ill of people, but it was a strange party.
+Tabatin kuminda pa sinkuenta hende, i nos tabata nuebe. | There was food for fifty people, and there were nine of us.
+Niun hende no a baila, pasobra e radio tabata kibrá. | Nobody danced, because the radio was broken.
+Diripiente un kachó a drenta i el a kome henter e bolo. | Suddenly a dog came in and ate the whole cake.
+Tur hende a hari, i e ora ei e fiesta a kuminsá. | Everybody laughed, and that's when the party began.
+Nos a bai kas trempan: sinku or di mainta. | We went home early: five in the morning.
+
+# elder | s7u7 | Un hende grandi | Someone older
+? Someone older who taught you something. What was it, and did they know that they were teaching you?
+> El a siña mi … | He or she taught me …
+> Tin biaha … | Sometimes …
+> Ora mi a puntr'é …, el a bisa … | When I asked …, he or she said …
+* object_after_verb, verb_e_contraction, ora_when
+@ Elio | about his friend's father
+Nelis su tata a siña mi lesa e laman. | Nelis's father taught me to read the sea.
+E no tabata papia hopi. | He didn't talk much.
+Tin biaha e tabata mustra ku su man so: ei, piská. | Sometimes he only pointed with his hand: there, fish.
+Mi a puntr'é: kon bo sa? | I asked him: how do you know?
+El a bisa: keda ketu i warda. | He said: keep quiet and wait.
+Mi ta warda ainda. | I'm still waiting.
+
+# game | s7u8 | Un wega | A game
+? Explain a game or a sport to somebody who has never seen it. What do you have to do, and what is not allowed?
+> Bo tin ku … | You have to …
+> Bo no por … | You can't …
+> Esun ku … ta gana. | The one who … wins.
+* tin_ku, relative_ku
+@ Boi | about dominoes
+Dominó ta un wega pa kuater hende. | Dominoes is a game for four people.
+Kada hende ta haña shete piedra. | Everybody gets seven stones.
+Bo tin ku pone un piedra kontra un otro ku e mesun number. | You have to put a stone against another one with the same number.
+Si bo no por, bo tin ku warda. | If you can't, you have to wait.
+Bo no por papia ku otro, ni ku bo wowonan. | You can't talk to each other, not even with your eyes.
+Esun ku no tin niun piedra mas ta gana. | The one who has no stones left wins.
+I esun ku gana tin ku dal e mesa duru. Sin esei e no ta konta. | And whoever wins has to bang on the table hard. Without that it doesn't count.
+
+# eightday | s8u1 | Si e siman tabatin ocho dia | If the week had eight days
+? What would you do with one extra day? Who would you see, and what would you finally finish?
+> Si mi tabatin …, lo mi … | If I had …, I would …
+> Lo mi … | I would …
+> Ounke … | Although …
+* si_lo, lo_future
+@ Shon Rudy | who has thought about this
+Si e siman tabatin ocho dia, lo mi sera e snèk riba e di ocho dia. | If the week had eight days, I'd close the snack bar on the eighth day.
+Lo mi lanta lat, i lo mi no traha kòfi pa niun hende. | I'd get up late, and I wouldn't make coffee for anybody.
+Kisas lo mi bai piska, ounke mi no sa piska. | Maybe I'd go fishing, although I can't fish.
+Ma mi konosé mi klientenan. | But I know my customers.
+Riba e di ocho dia nan lo para dilanti di mi porta. | On the eighth day they'd stand in front of my door.
+Nan lo puntra: Shon Rudy, ki ora bo ta habri? | They'd ask: Shon Rudy, what time do you open?
+
+# everytime | s8u3 | Kada biaha ku … | Every time …
+? Something that goes wrong every time, or right every time. What do you do about it?
+> Kada biaha ku mi …, … | Every time I …, …
+> Mas mi …, mas … | The more I …, the more …
+> Asina ku … | As soon as …
+* kada_biaha_ku, kuantu_mas
+@ Djuna | about her key
+Kada biaha ku mi ta purá, mi ta pèrdè mi yabi. | Every time I'm in a hurry, I lose my key.
+Mas mi ta buska, mas rabiá mi ta bira. | The more I look, the angrier I get.
+Asina ku mi sinta i stòp di buska, mi ta hañ'é. | As soon as I sit down and stop looking, I find it.
+E ta den mi man. | It's in my hand.
+Tante Mira ta bisa ku mi mester tin dos yabi. | Tante Mira says I should have two keys.
+Anto lo mi pèrdè tur dos! | Then I'd lose both!
+
+# complaint | s8u5 | Un keho | A complaint
+? Something you bought doesn't work, or a bill is wrong. Write to the company: friendly, but don't give in.
+> Mi ta skirbi boso tokante … | I'm writing to you about …
+> Sinembargo, … | However, …
+> Mi ta spera ku … | I hope that …
+* no_solamente, komo_ku
+@ E bisiña | to the bus company
+Mi ta skirbi boso tokante e bùs di shete or. | I'm writing to you about the seven o'clock bus.
+Riba papel e ta yega shete or. Sinembargo, e ta yega ocho or. | On paper it comes at seven. However, it comes at eight.
+No solamente mi ta pèrdè un ora, sino tambe mi ta haña awa riba mi kabes. | Not only do I lose an hour, I also get rain on my head.
+Ademas, e shofùr ta kanta. | Besides, the driver sings.
+Kambia e papel, òf kambia e bùs. | Change the paper, or change the bus.
+E shofùr por keda. | The driver can stay.
+
+# work | s8u6 | Kiko ta bo trabou? | What is your work?
+? Explain your work, or what you're learning, to a child of eight. What do you do all day, and what is it good for?
+> Mi trabou ta pa … | My job is to …
+> Na promé lugá … | In the first place …
+> Finalmente … | Finally …
+* pa_clause, relative_ku
+@ Mener Eduard | to a small boy on the back seat
+Mi ta hiba hende for di un lugá pa otro. | I take people from one place to another.
+Na promé lugá mi mester konosé tur kaminda. | In the first place I have to know every road.
+Ma esei no ta sufisiente. | But that's not enough.
+Un hende tristu mester di un kaminda largu i ketu. | A sad person needs a long, quiet road.
+Un hende ku ta purá mester di un kaminda kòrtiku, i un historia kòrtiku. | Someone in a hurry needs a short road, and a short story.
+Finalmente bo tin ku sa ki ora bo mester keda ketu. Esei mi ta siña ainda. | Finally you have to know when you should keep quiet. That I'm still learning.
+
+# advice | s8u9 | Dies aña pasá | Ten years ago
+? What would you tell yourself of ten years ago? What did you worry about for nothing?
+> Dies aña pasá mi tabata … | Ten years ago I was …
+> No wòri, … | Don't worry, …
+> Awor mi sa ku … | Now I know that …
+* bisa_ku, tabata
+@ Tante Mira | to somebody she knows well
+Mira, skucha bon. | Mira, listen carefully.
+Dies aña pasá bo tabata kere ku bo mester hasi tur kos bo so. | Ten years ago you thought you had to do everything on your own.
+Pidi yudansa. Hende gusta yuda. | Ask for help. People like to help.
+No warda e tayónan bunita pa un dia spesial. Kome for di nan awe. | Don't keep the good plates for a special day. Eat from them today.
+Ora un hende bati na porta, habri. | When somebody knocks at the door, open it.
+I kumpra un sombré mihó. | And buy a better hat.
+
+# wouldhave | s9u1 | Kiko lo bo a hasi? | What would you have done?
+? Something that happened to you, or in the news. What did they do, and what would you have done?
+> Lo mi a … | I would have …
+> Lo mi no a … | I wouldn't have …
+> Mi ta kere ku … | I think that …
+* lo_mi_a, bisa_ku
+@ Shon Rudy | about a plate
+Ayera un hòmber a kome, el a bisa “te mañan”, i el a bai sin paga. | Yesterday a man ate, said “see you tomorrow”, and left without paying.
+E bisiña a bisa: lo mi a yama polis! | The neighbour said: I would have called the police!
+Mener Eduard a bisa: lo mi a kore tras di e hòmber. | Mener Eduard said: I would have run after the man.
+Ami? Mi n' sa. Mi a laba su tayó. | Me? I dunno. I washed his plate.
+Awe mainta el a bini bèk, ku e sèn i ku flor. | This morning he came back, with the money and with flowers.
+Ku polis lo mi no a haña flor. | With the police I wouldn't have got any flowers.
+
+# gossip | s9u2 | Bo a tende kaba? | Have you heard?
+? What are people talking about where you live or work? No names. Well, hardly any names.
+> Nan ta bisa ku … | They say that …
+> Mi no a bisa bo nada, ma … | I haven't told you anything, but …
+> … ketu ketu … | … ever so quietly …
+* reduplication, relative_ku
+@ E bisiña | whose window was closed, almost
+Ami no gusta redu, bo sa. | I don't like gossip, you know.
+Ma nan ta bisa ku Boi tin un frei nobo. | But they say Boi has a new girlfriend.
+Mi no a mira nada. Mi bentana tabata será, kasi será. | I didn't see anything. My window was closed, almost closed.
+Nan tabata kana ketu ketu, man den man, te na e brùg. | They were walking ever so quietly, hand in hand, as far as the bridge.
+Ken e ta? M'a primintí di no bisa niun hende. | Who is she? I've promised not to tell anybody.
+Puntra mi mañan. | Ask me tomorrow.
+
+# nanzi | s9u4 | Un kuenta di Nanzi | A Nanzi story
+? Nanzi is small, lazy and clever. Give him a problem, and let him talk his way out of it.
+> Un dia Nanzi … | One day Nanzi …
+> E tabatin hamber, ma … | He was hungry, but …
+> I asina Nanzi … | And so Nanzi …
+* el_a, a_past, asina_ku
+@ Elio | to eleven children on the stairs
+Un dia Nanzi tabatin hamber, ma e no tabatin gana di traha. | One day Nanzi was hungry, but he didn't feel like working.
+El a bai serka Kompa Buriku ku un piedra den su man. | He went to Brother Donkey with a stone in his hand.
+“Ku e piedra aki mi por traha sòpi,” Nanzi a bisa. | “With this stone I can make soup,” said Nanzi.
+Kompa Buriku a hari: “Sòpi di piedra? Laga mi wak!” | Brother Donkey laughed: “Stone soup? Let me see!”
+“E ta kasi kla. Ta falta un tiki salu, i un tiki yerba, i un tiki karni.” | “It's almost ready. It just needs a little salt, and a few herbs, and a little meat.”
+Kompa Buriku a trese tur kos. Nanzi a kome e sòpi, i el a duna Kompa Buriku e piedra. | Brother Donkey brought everything. Nanzi ate the soup, and gave Brother Donkey the stone.
+I asina Nanzi a kome sin traha. | And so Nanzi ate without working.
+
+# visitor | s9u5 | Un bishitante | A visitor
+? Somebody comes to see you for the first time. What do you show them, what do they have to taste, and what don't you tell them?
+> Promé mi ta mustra … | First I show …
+> Bo tin ku purba … | You have to try …
+> Mi no ta bisa nan ku … | I don't tell them that …
+* verb_e_contraction, tin_ku, reduplication
+@ Djuna | who has a plan for everything
+Ora un amiga bishitá mi, nos no ta bai playa promé. | When a friend visits me, we don't go to the beach first.
+Nos ta bai para riba e brùg, i nos ta warda te ora ku e habri. | We go and stand on the bridge, and we wait until it opens.
+Despues e tin ku purba un pastechi serka Shon Rudy, kayente kayente. | Then she has to try a pastechi at Shon Rudy's, piping hot.
+Anochi nos ta skucha e tambú for di mi bentana. | In the evening we listen to the drums from my window.
+Mi no ta bis'é nada tokante e sanguranan. | I don't tell her anything about the mosquitoes.
+Esei e ta deskubrí su so. | That she finds out for herself.
+
+# saying | s10u1 | Un dicho | A saying
+? Pick a saying you know, in any language, and tell when it came true for you.
+> Nan ta bisa: … | They say: …
+> Un biaha … | Once …
+> Awor mi ta komprondé: … | Now I understand: …
+* tabata, bisa_ku
+@ Nelis | outside the white house
+“Pasenshi ta gana gloria,” mi mama tabata bisa. | “Patience wins the glory,” my mother used to say.
+Mi tabata kere ku esei ta algu pa hende bieu. | I thought that was something for old people.
+Awor mi ta un hende bieu. | Now I am old people.
+Tur mainta mi a pone mi stul pafó, i mi a warda riba un amigu. | Every morning I put my chair outside, and I waited for a friend.
+Mi kòfi a bira friu, mi pushi a bira gordo, i el a bini. | My coffee went cold, my cat got fat, and he came.
+Kuarenta aña no ta nada, si bo tin un bon stul. | Forty years is nothing, if you have a good chair.
+
+# taught | s10u2 | Loke bida a siña mi | What life has taught me
+? Something you know now that nobody told you. Keep it short: the best ones fit on one line.
+> Bida a siña mi ku … | Life has taught me that …
+> Ántes mi tabata kere ku … | I used to think that …
+> Mihó … ku … | Better … than …
+* bisa_ku, verb_subject
+@ Elio | on the last page
+Bo por bai leu i tòg keda na kas den bo kabes. | You can go far and still stay at home in your head.
+Un karta sin kontesta ta papia tambe. | A letter without an answer talks too.
+Pordoná ta tuma mas tempu ku lubidá, ma e ta dura mas. | Forgiving takes more time than forgetting, but it lasts longer.
+Keda sintá na mesa, maske e sòpi ta salu. | Stay at the table, even if the soup is salty.
+Si bo no sa kiko pa bisa, bisa bon dia. | If you don't know what to say, say good morning.
+Bati na e porta. Mas ku esei no ta nesesario. | Knock on the door. More than that isn't necessary.

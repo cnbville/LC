@@ -6,25 +6,62 @@ then use it with a character. The system measures how much help you needed and l
 learner, which ways of teaching actually make things stick.
 
 The first language is **Papiamentu as written on Curaçao** (not Aruban Papiamento).
-The design doc is the source of truth for the method; this repo is phase 1 of its build order.
+The course works on its own, offline. The live tutor is an extra on top of it.
 
-## What is in phase 1
+## What is in it
 
 | Part | Where |
 |---|---|
-| The six-step teaching loop (scene, gist, puzzle with hint ladder, transfer, use with a character, delayed check) | `polyglot/engine/loop.py` |
-| Learner profile: mastery per item, skills, hint dependence, spacing, 70-85% success band | `polyglot/engine/profile.py` |
-| Placement from zero or from fluent (staircase, settles in 10-15 exchanges) | `polyglot/engine/placement.py` |
-| Strategy learner: 7 dials, Thompson sampling, 1 in 5 explore, 1-2 dials at a time, starts after 14 days of data, rewarded by the delayed check | `polyglot/engine/strategy.py` |
-| Prompts and structured-output schemas for the live tutor | `polyglot/engine/prompts.py` |
+| **Learn**: the course path, 10 sections, 63 units, 313 lessons (75 of them on how a sentence is built, at least one in every unit), unit reviews, checks and jump-ahead tests | `polyglot/engine/course.py`, `lesson.py`, `exercises.py`, `pattern_tasks.py`, `typed.py` |
+| **Story**: one story in 63 scenes, a scene at the end of each unit | `polyglot/engine/story.py`, `scene_play.py` |
+| **Grammar**: a sentence lab, a map of all 75 patterns, and "Change one thing" | `polyglot/engine/lab.py`, `grammar_map.py` |
+| **Write**: short texts about your own days, read over offline and turned around as practice | `polyglot/engine/desk.py`, `proof.py`, `lint.py` |
+| **Read**: a library of real texts, the story so far, and texts of your own | `polyglot/engine/readings.py` |
+| **Dictionary** and **Practice** | `polyglot/dictionary.py`, `polyglot/engine/offline.py` |
+| **Progress**: the last seven days, what stuck and what slipped | `polyglot/engine/week.py` |
+| **Tutor**: the live six-step loop (scene, gist, puzzle with hint ladder, transfer, use with a character, delayed check) | `polyglot/engine/loop.py`, `prompts.py`, `placement.py`, `strategy.py` |
+| What the tutor costs, the monthly limit, and what the app says when a call fails | `polyglot/spend.py`, `polyglot/trouble.py` |
+| Learner profile: mastery per item, skills, hint dependence, spacing | `polyglot/engine/profile.py` |
 | Swappable model adapter (Claude, plus an offline scripted one) | `polyglot/adapters/llm.py` |
-| Language pack: 59 starter items, characters, hint ladder, Curaçao spelling gate | `polyglot/language_packs/papiamentu_cw/` |
-| Weekly review that writes each learner's teaching notes (Batch API, half price) | `polyglot/review.py` |
-| Papiamentu quality audit + sample sheet for a native speaker | `polyglot/audit.py` |
+| Weekly review that writes the learner's teaching notes | `polyglot/review.py` |
+| Language pack: words, patterns, sentences, story and questions ([where it all comes from](polyglot/language_packs/papiamentu_cw/SOURCES.md)) | `polyglot/language_packs/papiamentu_cw/` |
 | The interface, in the Showtime design system | `polyglot/web/` |
 | Mac app: native window around the same app, built by GitHub Actions | `polyglot/desktop.py`, `packaging/`, `.github/workflows/mac-app.yml` |
 
-Left out on purpose: voice (Cain decided the tutor stays text only), accounts, a second language pack.
+Left out on purpose: voice, accounts, a second language pack.
+
+## What works offline
+
+Everything except the live tutor works with no internet and no API key.
+
+- **Learn**: 1,012 words, phrases and sentence patterns, about three quarters of the running words in a real text. A new word is met in a sentence first and worked out from
+  there. Each pattern has a "How it works" lesson: a few sentences side by side and the question what changes
+  between them, then the rule, then the learner changes and builds sentences with it. Later lessons bring the
+  pattern back with other words. What a learner knows well comes back as a whole sentence to type, checked word by
+  word (`polyglot/engine/typed.py`). Each unit has a guidebook that starts with its grammar. Skipping ahead is a
+  test, not a button.
+- **The story**: "Un aña na Otrobanda". The learner is in every scene and has things to say in it. A scene uses
+  only what the course has taught by then, plus a few words that are explained on the spot. A scene that has been
+  read can be played again from memory: the learner types the lines, their own and a few of the others'.
+- **Grammar**: in the lab a sentence stands in its parts, and changing one part (who, when, not, asking) shows what
+  else moves. The map has every pattern in ten groups with how well it sits. "Change one thing" is a chain of eight
+  sentences, each the one before with one thing different.
+- **Write**: 49 questions about the learner's own life, from "Who are you?" to "What did somebody teach you?", each
+  also answered by somebody from the story. The text is read over while it is being typed: spelling, accents and
+  about 25 common grammar slips. A slip gets a hint first and the answer only on request. A saved text comes back
+  as practice: the learner's own sentences, now in the past, about somebody else, or as a question.
+- **Dictionary**: 24,300 words and word forms, 10,100 of them with English (many also Dutch and Spanish), word
+  class, how common a word is, the Aruban spelling, and example sentences. Forms are explained: kumprá is "bought",
+  from kumpra. Aruban spellings (cas, amigo) and missing accents (manan) find the Curaçao word.
+- **Read**: 21 short texts from the Papiamentu Wikipedia, about places, animals, music and people of the island, with
+  how much of each one the learner has met the words of. A tap looks a word up and the English of each sentence is one
+  tap away. A few questions follow; a wrong answer marks the sentence to read again. The scenes of the story that
+  have been played can be read back here, and so can any text that is pasted in.
+- **Practice**: single words in real sentences, or eight whole sentences to write from the English, for a spare minute.
+
+The grammar check was held against four million words of real Curaçao text. It knows spelling and common slips; it
+can't tell whether a sentence says what the learner meant, and the app says so. Translations marked "unchecked" are
+Claude's own; the rest come from published lists.
 
 ## The Mac app
 
@@ -50,7 +87,7 @@ profile carries over. To point it at a specific file, start it once with
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 
-# Without an API key: the offline demo responder (exercises the app, does not really teach)
+# Without an API key: dictionary, reader and practice work fully; the tutor tab runs a scripted demo
 POLYGLOT_LLM_PROVIDER=scripted uvicorn polyglot.api:app --reload
 
 # With Claude
@@ -79,39 +116,43 @@ Every setting in `polyglot/config.py` can be set with an environment variable
 |---|---|---|
 | `LIVE_MODEL` | `claude-opus-5-6` | Week-one comparison model. `claude-sonnet-5-6` costs about half. |
 | `LIVE_EFFORT` | `medium` | `low` is cheaper and faster; test before switching. |
-| `REVIEW_MODEL` | `claude-opus-5-6` | Weekly notes, through the Batch API. |
+| `REVIEW_MODEL` | `claude-opus-5-6` | Teaching notes: Progress → "Write new notes from this week", or weekly from Terminal through the Batch API. |
+| `MONTHLY_LIMIT_USD` | 30 | The live tutor stops at this total until the 1st. Change it on the Tutor page; 0 = no limit. |
 | `SUCCESS_BAND_LOW/HIGH` | 0.70 / 0.85 | The sweet spot the planner aims for. |
 | `REWARD_RETENTION/ENGAGEMENT/RATING` | 0.60 / 0.25 / 0.15 | What "working" means to the strategy learner. |
 | `EXPLORE_RATE` | 0.20 | Share of teaching decisions that try an alternative. |
 | `STRATEGY_START_AFTER_DAYS` | 14 | Experiments start once there is data. Logging starts on day one. |
 | `DATABASE_URL` | SQLite file | Any SQLAlchemy URL, e.g. Postgres, when it outgrows SQLite. |
 
-Set a monthly spending cap in the Claude Console before daily use.
+The app counts what every call to Claude costs (also a failed one) and stops the tutor at the monthly limit. For a hard
+stop on Anthropic's side as well, set a cap in the Claude Console.
 
 ## Adding real material
 
-The Material tab takes song lyrics, clip transcripts or stories with a link. When the
+"Add a text" on the Read page takes song lyrics, clip transcripts or stories with a link. When the
 strategy learner picks "song" or "clip" for an item, the tutor builds the scene from a piece
 of material that contains the item. If none does, it falls back to a character chat and logs
 that, so it never invents a fake song.
 
 ## Fine-tuning a learner
 
-The Profile tab shows the level, success rate, hints needed, every item's mastery, what the
-strategy learner currently thinks works, and the model cost so far. Pinned notes there go into
+The Progress page shows the week, every word and pattern with how well it sits, and, under "The AI
+tutor's notes about you", what the strategy learner currently thinks works. Pinned notes there go into
 every session and are never overwritten; the weekly notes are rewritten by the review.
 
 ## Adding a language
 
 Copy `polyglot/language_packs/papiamentu_cw/`, change `pack.yaml` (spelling rules,
 characters, support languages, hint ladder) and `items.yaml`, and set
-`POLYGLOT_LANGUAGE_PACK`. The engine does not change.
+`POLYGLOT_LANGUAGE_PACK`. The engine does not change. `examples.yaml`, `official_words.txt`,
+`attested_words.txt` and the Aruban list are optional; without a word list the word check is off.
 
 ## Known limits
 
-- All Papiamentu in the pack and in the tutor's lines is written by Claude and has not been
-  checked by a native speaker. Run the audit and get the sample checked.
-- The spelling gate catches known Aruban spellings; it cannot judge whether a phrase is
-  natural. That needs a native speaker.
+- The course was checked against the official word list, about four million words of real text and two
+  translation lists, but not by a native speaker. `evidence: spelling_only` in `items.yaml`
+  marks the items to look at first.
+- The spelling gate catches Aruban spellings, wrong accents and words nobody on Curaçao seems to
+  use. It cannot judge whether a sentence sounds natural.
 - With one learner the strategy learner learns slowly, because each reward arrives at the
   delayed check days later. It needs weeks of sessions before its leanings mean much.

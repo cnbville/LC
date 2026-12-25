@@ -23,6 +23,8 @@ class Settings:
     live_effort: str = "medium"
     review_model: str = "claude-opus-5-6"
     review_use_batch: bool = True
+    # What the live tutor may cost in a calendar month, in USD. 0 = no limit. The app can change it.
+    monthly_limit_usd: float = 30.0
 
     # Teaching defaults (design doc, "Defaults to fine-tune").
     success_band_low: float = 0.70

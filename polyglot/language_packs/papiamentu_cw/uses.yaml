@@ -1,0 +1,398 @@
+# Which sentences really show a word in the meaning the course teaches (read by polyglot/engine/pool.py).
+# Written by Claude on 25 December 2026 after reading every word of the course next to its sentences.
+
+# Fixed phrases with a meaning of their own. A word inside one of these is not an example of that word:
+# "bon bini" says nothing about coming, "di nada" nothing about nothing.
+opaque:
+  - bon bini
+  - bon biní
+  - bon pasku
+  - kon ta bai
+  - di nada
+  - por fabor
+  - masha danki
+  - te mañan
+  - te aworó
+  - te otro biaha
+  - ayó te mañan
+  - sigur ku sí
+  - pabien ku
+  - for di
+  - kaba di
+  - kaba ku
+  - banda di
+  - serka di
+  - tras di
+  - fuera di
+  - dor di
+  - na lugá di
+  - apesar di
+  - en konekshon ku
+  - relashoná ku
+  - den kuadro di
+  - den kaso ku
+  - di akuerdo ku
+  - pa motibu di
+  - di otro banda
+  - na promé lugá
+  - na final
+  - na momentu ku
+  - al kontrario
+  - promé ku
+  - despues ku
+  - tuma na kuenta
+  - tuma parti
+  - tuma lugá
+  - tene kuenta
+  - pone atenshon
+  - hasi uso di
+  - haña sa
+  - bira kla
+  - bai laga
+  - hasi mal
+  - gaña baka
+  - tur hende
+  - niun hende
+  - tur kaminda
+  - tur loke
+  - tur ora
+  - tur kos
+  - tin biaha
+  - hopi bia
+  - hopi biaha
+  - hende grandi
+  - hende grandinan
+  - mucha hòmber
+  - mucha muhé
+  - mucha hòmbernan
+  - mucha muhénan
+  - awa di laman
+  - bo mes
+  - mi mes
+  - su mes
+  - pa bo mes
+  - bon mes
+  - otro siman
+  - otro luna
+  - otro aña
+  - aña pasá
+  - siman pasá
+  - luna pasá
+  - esta dushi
+  - yu di kòrsou
+  - no por ta
+  - ki dia
+  - ki ora
+  - tanten ku
+  - medio ambiente
+  - kompa nanzi
+  - shon rudy
+  - dal un bòltu
+
+# Names of people and places: never counted as unknown words.
+names: [Tante Mira, Shon Rudy, Djuna, Mener Eduard, "Kòrsou", Papiamentu, Aruba, Boneiru, Hulanda, Willemstad, Punda, Otrobanda, Nanzi]
+
+items:
+  mi_ta_di: {next_not: [akuerdo, opinion], en: "\\bfrom\\b"}
+  kuenta: {only: own}
+  kura: {en: "\\b(yard|garden)"}
+  banko: {en: "\\bbank"}
+  sita: {en: "\\bappointment"}
+  bibida: {en: "\\bdrink"}
+  bek: {en: "\\bback\\b"}
+  sala: {en: "\\bliving room"}
+  misa: {en: "\\b(church|mass)\\b"}
+  sentro: {en: "\\bcent(re|er)"}
+  partido: {en: "\\bpart(y|ies)\\b"}
+  forma: {en: "\\b(way|form|shape)s?\\b"}
+  mes_ku: {forms: [mes], pap: "\\bmes [^ ]+ ku\\b"}
+  mes: {not_pap: "\\bmes [^ ]+ ku\\b", en: "self|same"}
+  bon_dia: {en: "morning"}
+  mi: {next_not: [mes]}
+  ta_be: {no_verb_next: true, next_not: [bai, ku], en: "\\b(am|is|are)\\b|'m\\b|'re\\b|'s\\b", not_en: "year|name|called|\\w+ing\\b", next_ok: [bon, dushi, limpi, sera, kontentu, na, pa, friu, seku, kla, mi, bo]}
+  bon: {not_pap: "bon (mes|bini)|pasa un bon", en: "good|well|fine|great|nice"}
+  si_no: {forms: ["sí", "nò"], not_pap: "no (tin|wòri|por|ta)\\b", en: "^(yes|no)\\b|\\b(yes|no)[,.!?]"}
+  e_he_she: {next: [ta, tin, ke, por, sa, mester, gusta, tabata, tabatin, "no", lo, stima, konosé, a], en: "\\b(he|she|it)\\b|\\b(he|she|it)'"}
+  ke: {next_not: [men]}
+  un: {not_pap: "un (tiki|ratu|dia di)", en: "\\b(a|an)\\b"}
+  hopi: {next_not: [mas], en: "\\b(very|really|a lot|lots|many|much|so)\\b"}
+  hende: {en: "person|people|man|someone"}
+  bai: {next_not: [ku, laga], en: "\\b(go|goes|going|went|gone|been|leave|leaving|left|get|off)\\b|let's", not_en: "went well|be fine"}
+  traha: {en: "work|mak|made|build|built"}
+  dia: {en: "\\bdays?\\b", not_pap: "bon dia,|ki dia"}
+  solo: {en: "\\bsun"}
+  bini: {en: "\\b(come|comes|coming|came)\\b", not_en: "came up"}
+  ku: {not_pap: "(mas|mes|ménos|mihó|pió) (\\w+ )?ku|(asina|despues|promé|ora|pabien|sigur|kaba|spera|kere|bisa|bisa mi|kaminda|biaha|bes|manera|kuadro|kuenta|akuerdo) ku", en: "\\bwith\\b|\\bby (bus|car|boat|plane)\\b|\\band\\b"}
+  na: {en: "\\b(at|in|to|on)\\b|home", not_pap: "na (promé|final|momentu|kuenta)"}
+  tin: {next_not: [hamber, set, kalor, "soño", "áwaseru", bientu, miedu, ku, rason, biaha], not_pap: "tin (hopi )?(áwaseru|bientu|kalor|gana|mester)|\\baña\\b"}
+  nos: {en: "\\b(we|us|our|ours)\\b|we'|let's"}
+  di: {next_not: [mas, ku], not_pap: "(kaba|for|banda|serka|doló|tras|fuera|kuminsá|sigui|stòp|dependé|trata|uso|kla|dilanti|patras|bou|konsistí|gradisí|skapa|motibu) di", en: "\\b(of|from)\\b|'s\\b|s'"}
+  mira: {en: "\\b(see|sees|saw|seen|look|looks|looking|looked|watch|watching)\\b"}
+  i: {en: "\\band\\b"}
+  nan: {en: "\\b(they|them|their)\\b|they'"}
+  esaki: {en: "\\bthis\\b|these"}
+  esei: {en: "\\bthat\\b|those"}
+  un_dos_tres: {en: "\\b(one|two|three|first)\\b"}
+  karni: {en: "meat"}
+  sen: {en: "money|cent"}
+  yama: {en: "call|name|phone"}
+  pa: {not_pap: "pa motibu|pa bo mes", en: "\\b(for|to|so)\\b"}
+  kore: {en: "\\b(run|runs|running|ran|drive|drives|driving|drove|ride|rides)\\b"}
+  den: {en: "\\b(in|into|inside|through)\\b"}
+  riba: {en: "\\b(on|onto|over|on top|in the tree|about)\\b"}
+  hasi: {not_pap: "hasi (hopi )?(kalor|kèns|un pregunta|pregunta|friu)|doló", en: "\\b(do|does|did|done|doing|make|makes|made|making)\\b"}
+  sa: {en: "\\b(know|knows|knew|can|can't|how to)\\b"}
+  por: {en: "\\b(can|can't|could|couldn't|able|may)\\b"}
+  kon: {en: "\\bhow\\b"}
+  ana: {en: "year"}
+  biaha: {en: "trip|time|journey|travel"}
+  otro: {en: "\\b(other|another|others|else|next)\\b"}
+  kos: {en: "thing|something|stuff"}
+  tempu: {en: "\\b(time|times|weather)\\b"}
+  te: {en: "\\b(until|till|as far as|to)\\b"}
+  ya: {en: "already|now"}
+  kaba: {en: "finish|already|end|done|over"}
+  para: {en: "\\b(bird|birds|stop|stops|stopped|stand|stands|standing|stood|parked)\\b"}
+  baka: {en: "\\bcows?\\b"}
+  mata: {en: "plant|kill"}
+  palu: {en: "tree|wood|stick"}
+  gana: {en: "\\b(win|wins|won|winning|earn|earns|earned|earning)\\b"}
+  robes: {en: "left|wrong"}
+  drechi: {en: "right"}
+  kaminda: {en: "road|way|path|where"}
+  bira: {en: "turn|become|became|get|gets|got|grown|go bad"}
+  keda: {en: "stay|stayed|staying|remain|left|keep|be quiet"}
+  bisti: {en: "wear|put on|dress"}
+  so: {en: "only|alone|just"}
+  mas: {next_not: [ku], en: "\\bmore\\b|\\bmost\\b|er\\b"}
+  prome: {en: "first|before"}
+  laga: {en: "\\b(let|lets|leave|leaves|left)\\b"}
+  tuma: {en: "\\b(take|takes|taking|took|taken|have|drink|catch)\\b"}
+  duna: {en: "\\b(give|gives|giving|gave|given)\\b"}
+  hana: {en: "\\b(get|gets|got|find|finds|found|receive)\\b"}
+  loke: {en: "what|everything|whatever"}
+  gana_lie: {en: "\\b(lie|lies|lying|lied|tricks?|deceive)"}
+  kasa: {en: "marr"}
+  salu: {en: "salt"}
+  tumba: {en: "tumba|grave"}
+  kosta: {en: "cost|coast"}
+  santu: {en: "sand|holy|saint"}
+  pasa: {not_pap: "pasa un bon", en: "pass|happen|drop|came by|come by|going on|spend|spent"}
+  hera: {en: "miss|mistake|wrong"}
+  hustu: {en: "exactly|just right|fair"}
+  sono: {en: "dream|sleep"}
+  seguro: {en: "insurance|sure"}
+  frega: {en: "scrub|pester|mess|bother|annoy"}
+  loko: {en: "crazy|mad"}
+  resien: {en: "recent|new|just"}
+  tal: {en: "such"}
+  derecho: {en: "right"}
+  sino: {en: "but|otherwise|or else"}
+
+# Words that can stand in for each other. They are never offered against each other in a question, and
+# writing one where the other was asked for counts as right.
+same:
+  - [mira, wak]
+  - ["ayó", "te aworó", "te otro biaha", "te mañan"]
+  - [aki, akinan]
+  - [aya, einan]
+  - [awor, aworaki]
+  - ["kisas", "podisé", probablemente]
+  - [algun, "vários"]
+  - [hopi, masha]
+  - [tantu, hopi]
+  - [bunita, nechi]
+  - [dushi, sabroso]
+  - [bochincha, redu]
+  - [ken, kende]
+  - [pakiko, dikon]
+  - [topa, "enkontrá"]
+  - [demostrá, mustra]
+  - ["kontestá", kontesta]
+  - [puntra, pregunta]
+  - [solamente, so, djis]
+  - ["finalmente", "na final"]
+  - [sinembargo, ma]
+  - [pero, ma]
+  - [pero, sinembargo]
+  - [persona, hende]
+  - ["diskulpá", despensa]
+  - [forma, manera]
+  - ["kontinuá", sigui]
+  - [karchi, karta]
+  - [tarea, trabou]
+  - [kousa, motibu]
+  - [pidi, puntra]
+  - [servisio, yudansa]
+  - [ounke, maske]
+  - [pesei, "p'esei"]
+  - [anto, "antó", pues]
+  - [sigur, seguro]
+  - [trankil, ketu, sosegá]
+  - [ningun, niun]
+  - [mata, palu]
+  - [kohe, tuma, haña, risibí]
+  - ["partisipá", "tuma parti", "kontribuí"]
+  - ["lihé", mesora, "purá"]
+  - [pasobra, "komo ku", "dor di", "pa motibu di"]
+  - [kontentu, legria, orguyoso]
+  - [karu, haltu]
+  - ["desaroyá", "mehorá", krese]
+  - [hiba, trese, manda]
+  - [skohe, "preferá", "disidí"]
+  - [spera, warda]
+  - [kere, pensa, "imaginá"]
+  - [bisa, papia, konta]
+  - ["rabiá", rabia]
+  - [yuda, yudansa]
+  - ["kushina", "kushiná"]
+  - ["será", sera]
+  - ["habrí", habri]
+  - [beibi, yu, mucha]
+  - [dams, frei, "kasá"]
+  - [malu, "pió", fout]
+  - [bon, "mihó"]
+  - [stat, Punda]
+  - ["kunuku", mondi, "hòfi"]
+  - [motibu, rason]
+  - [posibel, posibilidat]
+  - [stimulá, "fortifiká"]
+  - [implementá, "realisá", organisá]
+  - ["menshoná", bisa]
+  - [importante, nesesario]
+  - [negoshi, empresa]
+  - [salario, sèn]
+  - ["katibu", sklabitut]
+  - [tira, benta]
+  - [subi, hisa]
+  - [baha, kai]
+  - [kai, "pèrdè"]
+  - [wela, welo]
+  - [tio, tanta]
+  - [kaba, ya]
+  - [stòp, para, kaba]
+  - ["kuminsá", habri]
+  - [sigui, keda]
+  - [fiesta, baile, karnaval]
+  - [korant, notisia]
+  - [karta, mensahe]
+  - [idioma, lenga, palabra]
+  - [kuidou, "pone atenshon"]
+  - [regla, lei]
+  - [problema, situashon]
+  - [duda, sospechá]
+
+# Families of words that are easy to mix up: a wrong option from the same family makes a fair question.
+contrast:
+  - [ta, a, lo, tabata, "no"]
+  - [mi, bo, e, nos, boso, nan]
+  - [ami, abo, mi, bo]
+  - [un, e, dos]
+  - [un, dos, tres]
+  - [kuater, sinku, seis]
+  - [shete, ocho, nuebe, dies]
+  - [ayera, awe, "mañan", awor]
+  - [mainta, "mèrdia", atardi, anochi]
+  - ["bon dia", "bon tardi", "bon nochi", "bon bini"]
+  - [djaluna, "djabièrnè", djasabra, djadumingu]
+  - [siman, luna, "aña", dia, ora]
+  - [kiko, ken, unda, pakiko, kon, kuantu, kua, "ki ora"]
+  - [esaki, esei, e]
+  - [aki, aya, leu, serka]
+  - [na, den, riba, di, pa, ku]
+  - [pa, di, ku, sin]
+  - [dilanti, patras, paden, "pafó", abou, ariba, meimei]
+  - [robes, drechi, dilanti, patras]
+  - [ke, por, mester, sa, gusta]
+  - [tin, ke, gusta, ta]
+  - [semper, nunka, kada, tur]
+  - [hopi, "un tiki", muchu, basta]
+  - [mas, "ménos", muchu, mes]
+  - [tur, algun, ningun, "vários"]
+  - [i, "òf", ma, pasobra]
+  - [pero, i, "òf", pasobra]
+  - [ingles, "spañó", hulandes]
+  - [dies, diesun, diesdos, diestres, dieskuater, diessinku, diesseis, diesshete, diesocho, diesnuebe]
+  - [dies, binti, trinta, kuarenta, sinkuenta, sesenta, setenta, ochenta, nobenta, shen, mil]
+  - [djaluna, djamars, "djárason", djaweps, "djabièrnè"]
+  - ["yanüari", "febrüari", mart, aprel, mei, "yüni", "yüli", "ougùstùs", "sèptèmber", "òktober", "novèmber", "desèmber"]
+  - ["minüt", ora, dia, siman]
+  - [siudat, banko, misa, restorant, tienda, skol]
+  - [sala, kura, kamber, kushina, "baño"]
+  - [keshi, bolo, "sòpi", pan]
+  - [seku, "muhá", limpi, shushi]
+  - [karson, kamisa, sapatu, "sombré"]
+  - [kalidat, kantidat, preis]
+  - [ora, si, ma, pasobra]
+  - [promé, despues, "último"]
+  - ["promé ku", "despues ku", "te ora ku"]
+  - ["ounke", pasobra, sinembargo, ademas]
+  - ["kòrá", blou, "bèrdè", hel, pretu, blanku]
+  - [grandi, "chikí", haltu, "kòrtiku", largu]
+  - [kayente, friu]
+  - [nobo, bieu, "hóben"]
+  - [bon, malu, "mihó", "pió"]
+  - [bunita, mahos, limpi, shushi]
+  - [limpi, shushi, "bashí", yen]
+  - [kontentu, tristu, "rabiá", "kansá", "nèrvioso"]
+  - [riku, pober, karu, barata]
+  - ["difísil", "fásil", importante, posibel]
+  - [fuerte, suak, "pisá"]
+  - [mama, tata, ruman, yu, wela, welo]
+  - [tio, tanta, primu, wela, welo]
+  - ["hòmber", "muhé", mucha, hende]
+  - [bisiña, amigu, famia, kolega]
+  - [kabes, pia, man, wowo, boka, barika]
+  - [orea, nanishi, djente, lenga, kabei]
+  - [lomba, brasa, dede, kara]
+  - ["kòfi", awa, lechi, serbes]
+  - [pan, "piská", karni, "galiña", aros, webu, fruta]
+  - [salu, suku, manteka, siboyo]
+  - ["kuchú", kuchara, "fòrki", "tayó", glas, "bòter"]
+  - [kas, skol, tienda, playa, stat]
+  - [porta, bentana, mesa, stul, kama]
+  - ["kamber", "kushina", "baño", porta]
+  - ["bùs", outo, avion, boto, barku]
+  - ["kachó", pushi, baka, kabritu, kabai, buriku, porko]
+  - [para, yuana, sangura, "piská"]
+  - [trupial, chuchubi, yuana, watapana]
+  - [solo, bientu, "áwaseru", kalor, laman]
+  - [luna, strea, solo, shelu]
+  - [kome, bebe, "kushina", kumpra]
+  - [bai, bini, "keda", sali, drenta, yega]
+  - [kana, kore, bula, landa, baila]
+  - [papia, skucha, bisa, puntra, "kontestá"]
+  - [lesa, skirbi, "siña"]
+  - [mira, skucha, tende]
+  - [kumpra, bende, paga, "fia"]
+  - [habri, sera, pone, saka]
+  - [subi, baha, sali, drenta]
+  - [tuma, duna, hiba, trese]
+  - ["kuminsá", kaba, sigui, "stòp"]
+  - ["lubidá", "kòrda", sa]
+  - [hari, yora, kanta]
+  - [gana, "pèrdè", spar, debe]
+  - [kibra, drecha, limpia, laba]
+  - [lanta, drumi, sinta, para]
+  - [stima, gusta, "respetá"]
+  - [kere, sa, duda, spera]
+  - [hala, pusha, hisa, tira]
+  - [hinka, saka, tira]
+  - [nase, krese, kria, muri, kasa]
+  - [polis, "dòkter", dosente, ladron]
+  - [doño, "trahadó", hefe, kliente]
+  - ["kunukero", "piskadó", dosente, "dòkter"]
+  - [lei, derecho, deber, regla]
+  - [minister, parlamento, "gobièrnu", elekshon]
+  - [violensia, aksidente, ladron, "prizòn"]
+  - [turista, turismo, merkado, ekonomia]
+  - [salario, belasting, kontrakt, preis]
+  - [legria, rabia, envidia, "bèrgwensa", miedu, orguyo]
+  - [kurashi, speransa, pasenshi, konfiansa]
+  - ["tambú", tumba, "seú", karnaval]
+  - ["músika", kantika, baile, fiesta]
+  - [Punda, Otrobanda, "Bándabou"]
+  - [libertat, sklabitut, lucha, hustisia]
+  - [pobresa, prosperidat, desempleo, desigualdat]
+  - [mondi, kunuku, seru, stat, playa]
+  - [ku, di, pa, na]
