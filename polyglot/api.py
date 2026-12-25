@@ -234,7 +234,10 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     def list_learners(s=Depends(db)):
         p, everyone = course_path(s), list(s.scalars(select(Learner)))
         opened = {lr.id: (lr.preferences or {}).get("opened_at", "") for lr in everyone}
-        last = max(opened, key=opened.get) if any(opened.values()) else s.scalar(select(StudySession.learner_id).order_by(StudySession.id.desc()).limit(1))
+        if any(opened.values()):
+            last = max(opened, key=opened.get)
+        else:  # nobody since this is kept: the only one there is, or who had the latest session
+            last = everyone[0].id if len(everyone) == 1 else s.scalar(select(StudySession.learner_id).order_by(StudySession.id.desc()).limit(1))
         return [{"id": lr.id, "name": lr.name, "placed": lr.placed, "level": lr.level, "place": p.place(lr), "last": lr.id == last} for lr in everyone]
 
     @app.post("/api/learners")
@@ -523,6 +526,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     def path_status(learner_id: int, s=Depends(db)):
         lr = learner_or_404(s, learner_id)
         lr.preferences = {**(lr.preferences or {}), "opened_at": utcnow().isoformat()}  # who the Mac app goes on with
+        s.commit()  # right away: a text that is being saved meanwhile writes to the same field
         out = course_path(s).status(lr)
         out["writing"] = desk(s).brief(lr)
         out["read"] = library(s).suggestion(lr)

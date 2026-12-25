@@ -69,7 +69,7 @@ def test_the_app_goes_on_where_it_was_closed(tmp_path):
     c = client(tmp_path)
     ann, ben = (c.post("/api/learners", json={"name": n}).json()["id"] for n in ("Ann", "Ben"))
     last = lambda: [r["name"] for r in c.get("/api/learners").json() if r["last"]]
-    assert last() == []
+    assert last() == []  # two learners, and nobody has opened anything yet
     for lid, name in ((ann, "Ann"), (ben, "Ben"), (ann, "Ann")):
         c.get(f"/api/learners/{lid}/path")
         assert last() == [name]
