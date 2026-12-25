@@ -104,17 +104,22 @@ class Path:
             return self.course.grammar_node.get(run.queue[0]["item"], run.node_id)
         return run.node_id
 
-    def _next_node(self, done: set[str]) -> str | None:
+    def _far(self, done: set[str], tested: set[str], finished: dict[str, int]) -> int:
+        """Where on the path the learner has come: the last step done in a unit they have worked in or tested out of.
+        With words from the tutor a lesson much further on can count as done, but they haven't been there."""
+        nodes = self.course.nodes
+        been = tested | {nodes[n].unit for n in finished if n in nodes}
+        return max((i for i, n in enumerate(self.course.order) if n in done and nodes[n].unit in been), default=-1)
+
+    def _next_node(self, done: set[str], far: int) -> str | None:
         """The first step still to do. A scene the learner has already gone past doesn't call them back."""
-        far = max((i for i, n in enumerate(self.course.order) if n in done), default=-1)
         return next((n for i, n in enumerate(self.course.order)
                      if n not in done and not (i < far and self.course.nodes[n].kind == "story")), None)
 
-    def _added_behind(self, done: set[str], cur: str | None) -> dict | None:
+    def _added_behind(self, done: set[str], far: int, cur: str | None) -> dict | None:
         """Steps that came into units the learner has already been through, when the course was extended:
         how many are left, and where the learner goes on after them."""
         order = self.course.order
-        far = max((i for i, n in enumerate(order) if n in done), default=-1)
         left = [n for i, n in enumerate(order) if n not in done and self.course.nodes[n].kind != "story" and i < far]
         if not cur or cur not in left:
             return None
@@ -122,14 +127,15 @@ class Path:
         return {"steps": len(left), "then": then}
 
     def current(self, learner: Learner) -> str | None:
-        done, _, _ = self._done(learner)
-        return self._next_node(done)
+        done, tested, finished = self._done(learner)
+        return self._next_node(done, self._far(done, tested, finished))
 
     def place(self, learner: Learner) -> dict | None:
         """The unit they are in, for the list of learners. None before the first lesson; no unit after the last one."""
-        done, _, _ = self._done(learner)
-        cur = self._next_node(done)
-        return self._place(done, cur, self._added_behind(done, cur))
+        done, tested, finished = self._done(learner)
+        far = self._far(done, tested, finished)
+        cur = self._next_node(done, far)
+        return self._place(done, cur, self._added_behind(done, far, cur))
 
     def _place(self, done: set[str], cur: str | None, added: dict | None) -> dict | None:
         node = added["then"] if added else cur
@@ -138,7 +144,8 @@ class Path:
 
     def status(self, learner: Learner) -> dict:
         done, tested, finished = self._done(learner)
-        cur = self._next_node(done)
+        far = self._far(done, tested, finished)
+        cur = self._next_node(done, far)
         cur_idx = self.course.order.index(cur) if cur else len(self.course.order)
         lis = {li.item_id: li for li in self.profile.all(learner)}
         due = {li.item_id for li in self.profile.due(learner)}
@@ -170,7 +177,7 @@ class Path:
                              "learned": sum(u["learned"] for u in units),
                              "state": "done" if all(u["state"] == "done" for u in units) else
                                       "locked" if all(u["state"] == "locked" for u in units) else "current"})
-        added = self._added_behind(done, cur)
+        added = self._added_behind(done, far, cur)
         return {"current": cur, "sections": sections, "stats": self.stats(learner), "due": len(self.due_in_path(learner)),
                 "story": self._story_so_far(learner, finished, cur_idx), "added": added, "place": self._place(done, cur, added),
                 "totals": {"sections": len(sections), "units": len(self.course.units), "lessons": sum(1 for n in self.course.nodes.values() if n.kind in ("lesson", "grammar")),

@@ -169,7 +169,7 @@ class Week:
         """Everything since the start, for the strip under the week."""
         course, pack = self.path.course, self.pack
         done, _, finished = self.path._done(learner)
-        cur = self.path._next_node(done)
+        cur = self.path.current(learner)
         usable = [li for li in self.path.profile.usable(learner) if li.item_id in pack.items]
         lessons = [n.id for n in course.nodes.values() if n.kind in ("lesson", "grammar")]
         scenes = [n.id for n in course.nodes.values() if n.kind == "story"]

@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from polyglot.api import create_app
 from polyglot.config import Settings
-from polyglot.db import Episode, Learner, LessonRun, make_session_factory, utcnow
+from polyglot.db import Episode, Learner, LearnerItem, LessonRun, make_session_factory, utcnow
 from polyglot.dictionary import load_dictionary
 from polyglot.engine.course import load_course
 from polyglot.engine.exercises import CHOICE
@@ -124,6 +124,20 @@ def test_steps_added_behind_the_learner_are_announced(tmp_path):
     db.flush()
     st = p.status(learner)
     assert st["added"] is None and st["current"] == order[far]
+
+
+def test_words_from_the_tutor_are_not_a_place_on_the_path(tmp_path):
+    """A lesson counts as done when its words are known already. That alone doesn't mean they have been there."""
+    db, learner, p = path(tmp_path)
+    ahead = next(n for n in p.course.order if n.startswith("s3u1.") and p.course.nodes[n].kind == "lesson")
+    db.add_all([LearnerItem(learner_id=learner.id, item_id=i, mastery=0.8) for i in p.course.nodes[ahead].items])
+    db.flush()
+    st = p.status(learner)
+    assert ahead in p._done(learner)[0] and st["current"] == "s1u1.l1" and st["added"] is None
+    assert (st["place"]["section"], st["place"]["unit"]) == (1, 1)
+    for n in p.course.order[:p.course.order.index("s1u1.story")]:
+        play(db, learner, p, n)
+    assert p.current(learner) == "s1u1.story"  # and no scene is left out on the way there
 
 
 def test_every_pattern_is_found_in_sentences():
