@@ -29,13 +29,13 @@ find:
   mi_nomber_ta: "my name is your name what's your name introduce yourself"
   pronouns: "I me my you your he she it his her we us our they them their pronoun possessive"
   e_the: "the a an un article"
-  ke_verb: "want can must need know how to modal infinitive"
-  ta_present: "present tense -ing doing now usually"
+  ke_verb: "want can must need know how to modal infinitive should could would like cannot usually"
+  ta_present: "present tense -ing doing now usually progressive continuous do does"
   adj_after_noun: "adjective word order big house"
-  a_past: "past tense did -ed yesterday went have done perfect"
+  a_past: "past tense did -ed yesterday went have done perfect had"
   lo_future: "future tense will shall won't going to tomorrow"
-  no_negation: "not don't doesn't didn't negation negative"
-  tin_have: "have has got there is there are"
+  no_negation: "not don't doesn't didn't negation negative can't isn't aren't wasn't won't"
+  tin_have: "have has got there is there are hungry thirsty"
   questions: "question what where who why how when which how much"
   ban_lets: "let's let us suggestion"
   el_a: "he she past"
@@ -43,17 +43,17 @@ find:
   number_no_nan: "plural two three how many"
   tens_ones: "numbers counting twenty-one thirty-five"
   di_possession: "of whose possession 's belongs"
-  tabata: "was were doing used to past continuous imperfect"
+  tabata: "was were doing used to past continuous imperfect progressive had there was there were"
   ya_kaba: "already yet perfect"
   ora_when: "when time"
   si_if: "if condition conditional yes"
   pa_clause: "so that in order to want somebody to"
-  mas_ku: "more than bigger better comparative comparison -er"
+  mas_ku: "more than bigger better comparative comparison -er less"
   esun_di_mas: "the most biggest best superlative -est"
-  object_after_verb: "me him them us object word order"
+  object_after_verb: "me him them us object word order give me tell him"
   verb_e_contraction: "him her it object contraction short form"
   relative_ku: "that who which relative clause"
-  gerund_ndo: "-ing in the middle of gerund continuous"
+  gerund_ndo: "-ing in the middle of gerund continuous progressive"
   kaba_di: "have just done recently"
   phase_verbs: "start begin continue keep on stop"
   asina_adj: "so such that big"
@@ -66,7 +66,7 @@ find:
   bolbe_verb: "again once more redo"
   laga_causative: "let make allow have somebody do"
   no_mas: "not any more no longer"
-  nunka_no: "never ever double negation"
+  nunka_no: "never ever double negation nothing nobody anything anybody no one"
   sin_verb: "without doing"
   tin_ku: "have to must obligation"
   bai_verb: "go and do go to do"
@@ -92,7 +92,7 @@ find:
   reduplication: "twice repeat slowly little by little"
   ku_wish: "may hope wish blessing"
   e_aki: "this that these those here there demonstrative"
-  imperative: "command imperative do it please don't"
+  imperative: "command imperative do it please don't tell someone"
   clock: "what time o'clock clock hour"
   bare_verbs: "without ta want can have know stative"
   bisa_ku: "say that think that believe reported speech"
@@ -460,8 +460,8 @@ grammar:
     ask: "a and tabata are both about the past. What does tabata add?"
     right: "It was going on, or it used to happen"
     wrong: ["It was a very long time ago", "It happened only once"]
-    rule: "tabata + verb is something that was going on, or used to happen: mi tabata traha = I was working, or I used to work. tabata on its own is 'was / were': e tabata malu = he was ill."
-    table: [["mi ta traha", "I'm working"], ["mi tabata traha", "I was working / I used to work"], ["mi a traha", "I worked"]]
+    rule: "tabata + verb is something that was going on, or used to happen: mi tabata traha = I was working, or I used to work. tabata on its own is 'was / were': e tabata malu = he was ill. With tin it grows into one word, tabatin: mi tabatin un pushi = I had a cat."
+    table: [["mi ta traha", "I'm working"], ["mi tabata traha", "I was working / I used to work"], ["mi a traha", "I worked"], ["mi tabatin un pushi", "I had a cat"], ["tabatin hopi hende", "there were lots of people"]]
     fill: ["ta", "a", "lo"]
     own:
       - ["What did you use to do when you were a child?", "Mi tabata hunga den kaya tur dia.", "I used to play in the street every day."]
@@ -911,8 +911,8 @@ grammar:
     ask: "\"Not\" and \"never\" in one sentence. What do they say together?"
     right: "Just \"never\": after the verb, nunka needs the no"
     wrong: ["\"Always\": they cancel each other out", "\"Not now, but later\""]
-    rule: "nunka means never. At the end of the sentence it needs no as well: e no ta yama mi nunka = he never calls me. The two don't cancel each other out. nunka can also come at the front, with or without no: nunka mi no a bai Hulanda, nunka lo mi lubidá bo."
-    table: [["e no ta yama mi nunka", "he never calls me"], ["nunka mi no a bai Hulanda", "I've never been to the Netherlands"], ["nunka lo mi lubidá bo", "I'll never forget you"]]
+    rule: "nunka means never. At the end of the sentence it needs no as well: e no ta yama mi nunka = he never calls me. The two don't cancel each other out. nunka can also come at the front, with or without no: nunka mi no a bai Hulanda, nunka lo mi lubidá bo. nada (nothing) and niun hende (nobody) need the no as well: mi no tin nada = I have nothing."
+    table: [["e no ta yama mi nunka", "he never calls me"], ["nunka mi no a bai Hulanda", "I've never been to the Netherlands"], ["nunka lo mi lubidá bo", "I'll never forget you"], ["mi no tin nada", "I have nothing"], ["niun hende no a bini", "nobody came"]]
     fill: {"nunka": ["semper", "ainda", "awor"], "no": ["ya", "ku", "si"]}
     judge:
       - {en: "He never calls me.", right: "E no ta yama mi nunka.", wrong: ["E ta yama mi nunka.", "E no nunka ta yama mi."], why: "nunka comes at the end and the no stays where it always is."}

@@ -126,7 +126,7 @@ function gramMap() {
       dot.title = { new: "Not met yet", learning: "Learning", solid: "Solid" }[p.state];
       const t = el("span", "gm-t"); t.append(el("b", "", p.title));
       const ex = el("small"); ex.lang = "pap"; p.example.split("*").forEach((x, k) => ex.append(k % 2 ? el("i", "", x) : x)); t.append(ex);
-      b.append(dot, t); li.dataset.find = " " + bare([p.title, p.example.replace(/\*/g, ""), p.en, p.find, g.title].join(" "));
+      b.append(dot, t); li.dataset.find = " " + bare([p.title, p.example.replace(/\*/g, ""), p.en, p.find].join(" ")); li.dataset.group = " " + bare(g.title);
       if (p.due) b.append(el("span", "st-pill gold", "due"));
       b.onclick = () => openPattern(p.id);
       li.append(b); ul.append(li);
@@ -136,17 +136,18 @@ function gramMap() {
   findRule();
 }
 
-// Every word typed has to start a word of the rule: "was do" finds tabata, "plural" the two about -nan.
 const bare = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\d'-]+/gu, " ").trim();
+// Every word typed has to start a word of the rule: "was do" finds tabata, "plural" the two about -nan.
+// If no rule has them all, "tenses" counts as "tense", and after that the name of the group counts too.
 function findRule() {
-  const q = bare($("#gm-find").value).split(" ").filter(Boolean); let n = 0;
-  $$("#gram-map .gm-group").forEach((card) => {
-    let here = 0;
-    $$("li", card).forEach((li) => { li.hidden = !q.every((w) => li.dataset.find.includes(" " + w) || li.dataset.find.includes("-" + w)); here += !li.hidden; });
-    card.hidden = !here; n += here;
-  });
-  $("#gm-none").hidden = n > 0;
-  if (!n) $("#gm-none").textContent = "No rule has that in it. Try one word, or look the word up in the Dictionary.";
+  const typed = bare($("#gm-find").value).split(" ").filter(Boolean), single = typed.map((w) => (w.length > 3 ? w.replace(/s$/, "") : w));
+  const rules = $$("#gram-map li"), own = (li) => li.dataset.find, group = (li) => li.dataset.find + li.dataset.group;
+  const having = ([words, of]) => rules.filter((li) => words.every((w) => of(li).includes(" " + w) || of(li).includes("-" + w)));
+  const found = [[typed, own], [single, own], [single, group]].map(having).find((x) => x.length) || [];
+  rules.forEach((li) => { li.hidden = !found.includes(li); });
+  $$("#gram-map .gm-group").forEach((card) => { card.hidden = !$$("li", card).some((li) => !li.hidden); });
+  $("#gm-none").hidden = found.length > 0;
+  if (!found.length) $("#gm-none").textContent = "No rule has that in it. Try one word, or look the word up in the Dictionary.";
 }
 $("#gm-find").addEventListener("input", findRule);
 
