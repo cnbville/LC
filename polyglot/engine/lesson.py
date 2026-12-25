@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 
 from ..config import Settings
 from ..db import Episode, Learner, LessonRun, StudySession, utcnow
-from ..dictionary import Dictionary
+from ..dictionary import Dictionary, words_of
 from ..langpack import LanguagePack
 from .course import Course, Node
 from .exercises import Exercises
@@ -47,6 +47,7 @@ class Path:
         self.s = settings
         self.rng = rng or random.Random()
         self.ex = Exercises(db, pack, d, settings, self.rng, pack_name)
+        self._words_of: dict[str, set[str]] = {}
         self.profile = Profile(db, settings)
 
     # ------------------------------------------------------------------ where the learner is
@@ -277,6 +278,30 @@ class Path:
     def _known(self, learner: Learner) -> set[str]:
         return self.ex._known(learner)
 
+    def _met(self, learner: Learner, run: LessonRun) -> set[str]:
+        """Every word the learner has come across so far: taught in the path before this lesson, or met anywhere."""
+        out = set(self.ex.pool.names)
+        if run.node_id in self.course.nodes:
+            for nid in self.course.order:
+                if nid == run.node_id:
+                    break
+                for i in self.course.nodes[nid].items:
+                    out.update(self._item_words(i))
+        for li in self.profile.all(learner):
+            if li.item_id in self.pack.items:
+                out.update(self._item_words(li.item_id))
+        return out
+
+    def _item_words(self, item_id: str) -> set[str]:
+        got = self._words_of.get(item_id)
+        if got is None:
+            it = self.pack.items[item_id]
+            ws = {w for f in self.ex.pool.forms(it) for w in words_of(f)}
+            if it.kind == "pattern":
+                ws |= self.ex.patterns.key_words(item_id)
+            got = self._words_of[item_id] = ws
+        return got
+
     def exercise(self, learner: Learner, run: LessonRun) -> dict:
         """The exercise at the run's position, built when first asked for."""
         if run.finished_at or run.pos >= len(run.queue):
@@ -287,8 +312,10 @@ class Path:
             entry = run.queue[len(ids)]
             used = self._used_sentences(ids)
             mates = [q["item"] for q in run.queue if q["item"] != entry["item"]]
-            ep = self.ex.make(learner, entry["item"], entry["mode"], self._known(learner), used,
-                              {"mode": entry["mode"], "mates": mates, "kind": entry.get("kind")})
+            met = self._met(learner, run)
+            ep = self.ex.make(learner, entry["item"], entry["mode"], met, used,
+                              {"mode": entry["mode"], "mates": mates, "kind": entry.get("kind"), "met": met,
+                               "recent": self.ex._recent_sentences(learner)})
             if ep is None:  # nothing to build it from: drop it from this run
                 q = list(run.queue)
                 q.pop(len(ids))
@@ -307,7 +334,7 @@ class Path:
         if not ids:
             return set()
         eps = self.db.scalars(select(Episode).where(Episode.id.in_(ids))).all()
-        return {e.scene.get("sentence") for e in eps}
+        return {sid for e in eps for sid in [e.scene.get("sentence"), *(e.scene.get("also") or [])]}
 
     def _episode(self, run: LessonRun) -> Episode | None:
         if run.pos < len(run.episode_ids):
@@ -377,7 +404,7 @@ class Path:
                 hits = [h for h in self.ex.patterns.sentences_for(item_id) if h[0].authored and h[0].en]
                 sents = [h[0] for h in hits]
             else:
-                sents = [x for f in self.ex._forms(it) for x in self.ex._sentences_for(f) if x.authored and x.en]
+                sents = [u.s for u in self.ex.pool.uses(item_id) if u.s.authored and u.s.en]
             sents = sorted((x for x in sents if x.id not in seen), key=lambda x: len(x.words))
             if sents:
                 seen.add(sents[0].id)

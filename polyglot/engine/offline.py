@@ -17,14 +17,16 @@ from __future__ import annotations
 import random
 import re
 from datetime import timedelta
+from functools import lru_cache
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..config import Settings
 from ..db import Episode, Learner, StudySession, utcnow
-from ..dictionary import Dictionary, Sentence, words_of
+from ..dictionary import TOKEN, WORDLIKE, Dictionary, Sentence, words_of
 from ..langpack import Item, LanguagePack, _bare
+from .pool import Use, load_pool
 from .profile import Profile, puzzle_credit
 
 SESSION_GAP = timedelta(minutes=20)  # a pause longer than this starts a new offline session
@@ -41,15 +43,18 @@ def _stem(w: str) -> str:
     return _EN_STEM.sub("", w) if len(w) > 4 else w
 
 
-def _content_words(text: str) -> set[str]:
-    return {_stem(w) for w in re.findall(r"[a-zà-ÿ]+", text.lower()) if w not in _STOP}
+@lru_cache(maxsize=8192)
+def _content_words(text: str) -> frozenset[str]:
+    return frozenset(_stem(w) for w in re.findall(r"[a-zà-ÿ]+", text.lower()) if w not in _STOP)
 
 
 class OfflinePractice:
-    def __init__(self, db: Session, pack: LanguagePack, dictionary: Dictionary, settings: Settings, rng: random.Random | None = None):
+    def __init__(self, db: Session, pack: LanguagePack, dictionary: Dictionary, settings: Settings, rng: random.Random | None = None,
+                 pack_name: str = "papiamentu_cw"):
         self.db = db
         self.pack = pack
         self.d = dictionary
+        self.pool = load_pool(pack, dictionary, pack_name)
         self.s = settings
         self.profile = Profile(db, settings)
         self.rng = rng or random.Random()
@@ -71,13 +76,7 @@ class OfflinePractice:
 
     def _forms(self, it: Item) -> list[str]:
         """The written forms of an item that can be found in a sentence."""
-        if it.kind == "pattern" or "+" in it.form:
-            return []
-        f = it.form.lower().strip(" ?!.")
-        if "..." in f:
-            return []
-        sep = r"[/,]" if it.kind == "word" else r"/"
-        return [p.strip(" ?!.") for p in re.split(sep, f) if p.strip(" ?!.")]
+        return self.pool.forms(it)
 
     def _known(self, learner: Learner) -> set[str]:
         out: set[str] = set()
@@ -88,22 +87,27 @@ class OfflinePractice:
         return out
 
     def _practisable(self, it: Item) -> bool:
-        """The item has a written form that turns up in at least one sentence of the bank."""
-        cache = self.d.__dict__.setdefault("_practisable", {})
-        if it.id not in cache:
-            cache[it.id] = any(self._sentences_for(f) for f in self._forms(it))
-        return cache[it.id]
+        """The bank has at least one sentence that shows the item in the meaning the course teaches."""
+        return bool(self.pool.uses(it.id))
 
-    def _sentences_for(self, form: str) -> list[Sentence]:
-        if " " in form:
-            pat = re.compile(rf"(?<!\w){re.escape(form)}(?!\w)")
-            ws = words_of(form)
-            pool = set(self.d.sentence_index.get(ws[0], [])) if ws else set()
-            for w in ws[1:]:
-                pool &= set(self.d.sentence_index.get(w, []))
-            return [self.d.sentences[i] for i in sorted(pool) if pat.search(self.d.sentences[i].pap.lower())]
-        idx = self.d.sentence_index.get(form, []) + self.d.sentence_index.get(form + "nan", [])
-        return [self.d.sentences[i] for i in sorted(set(idx))]
+    def _recent_sentences(self, learner: Learner, n: int = 80) -> dict[str, int]:
+        """The sentences of the last exercises, with how long ago each one was (0 = the last one)."""
+        rows = self.db.scalars(
+            select(Episode.scene).where(Episode.learner_id == learner.id, Episode.kind.in_(("lesson", "offline")))
+            .order_by(Episode.id.desc()).limit(n)
+        ).all()
+        out: dict[str, int] = {}
+        for i, sc in enumerate(rows):
+            for sid in [(sc or {}).get("sentence"), *((sc or {}).get("also") or [])]:
+                if sid:
+                    out.setdefault(sid, i)
+        return out
+
+    @staticmethod
+    def _seen_cost(recent: dict[str, int], sid: str) -> float:
+        """A sentence met a moment ago teaches little the second time: wait before showing it again."""
+        ago = recent.get(sid)
+        return 0.0 if ago is None else 0.9 if ago < 15 else 0.5 if ago < 40 else 0.25
 
     def _recent_targets(self, learner: Learner, n: int = 6) -> list[str]:
         rows = self.db.scalars(
@@ -148,18 +152,23 @@ class OfflinePractice:
         return {"task": None, "message": "Nothing to practise right now: every word at your level is learned and nothing is due. "
                 "Read something in the Reader, or come back tomorrow for the checks."}
 
-    def _pick_sentence(self, form: str, known: set[str], need_en: bool, exclude: set[str] = frozenset(),
-                       level: float = 0) -> Sentence | None:
-        sents = [s for s in self._sentences_for(form) if s.id not in exclude and (s.en or not need_en)]
-        if not sents:
+    def _pick_sentence(self, it: Item, known: set[str], need_en: bool, exclude: set[str] = frozenset(),
+                       level: float = 0, recent: dict[str, int] | None = None, cue: bool = False) -> Use | None:
+        uses = [u for u in self.pool.uses(it.id) if u.s.id not in exclude and (u.s.en or not need_en)]
+        if cue:
+            uses = [u for u in uses if self._cue(it, u.s)]
+        if not uses:
             return None
         target_len = 7 + 2 * min(level, 6)  # beginners get short sentences, so the context stays small
+        recent = recent or {}
 
-        def cost(s: Sentence) -> float:
+        def cost(u: Use) -> float:
+            s = u.s
             unknown = sum(1 for w in s.words if w not in known and (w not in self.d.entries or self.d.entries[w].count < 3000))
-            return unknown / max(1, len(s.words)) + 0.04 * max(0, len(s.words) - target_len) + self.rng.random() * 0.05
+            return (unknown / max(1, len(s.words)) + 0.04 * max(0, len(s.words) - target_len) + self._seen_cost(recent, s.id)
+                    + (0.0 if s.en else 0.3) + self.rng.random() * 0.1)
 
-        return min(sents, key=cost)
+        return min(uses, key=cost)
 
     def _cue(self, it: Item, s: Sentence) -> str | None:
         """An English word from the translation that stands for the item, so "which word means X" is fair."""
@@ -181,18 +190,12 @@ class OfflinePractice:
     def _build(self, learner: Learner, it: Item, known: set[str], kind: str | None, is_new: bool) -> dict | None:
         li = self.profile.get(learner, it.id, create=False)
         done_kinds = {c.split(":", 1)[1] for c in (li.contexts if li else []) if c.startswith("offline:")}
-        for form in self._forms(it):
-            kinds = [kind] if kind else self._kind_order(learner, is_new, done_kinds)
-            for k in kinds:
-                s = self._pick_sentence(form, known, need_en=(k == "spot"), level=learner.level or 0)
-                if not s:
-                    continue
-                if k == "spot" and not self._cue(it, s):
-                    alt = [x for x in self._sentences_for(form) if x.en and self._cue(it, x)]
-                    if not alt:
-                        continue
-                    s = min(alt, key=lambda x: len(x.words))
-                return self._create(learner, it, form, s, k)
+        recent = self._recent_sentences(learner)
+        kinds = [kind] if kind else self._kind_order(learner, is_new, done_kinds)
+        for k in kinds:
+            u = self._pick_sentence(it, known, need_en=(k == "spot"), level=learner.level or 0, recent=recent, cue=(k == "spot"))
+            if u:
+                return self._create(learner, it, u, k)
         return None
 
     def _kind_order(self, learner: Learner, is_new: bool, done: set[str]) -> list[str]:
@@ -206,18 +209,21 @@ class OfflinePractice:
             base = fresh + [k for k in base if k in done]
         return base
 
-    def _create(self, learner: Learner, it: Item, form: str, s: Sentence, kind: str) -> dict:
+    def _create(self, learner: Learner, it: Item, u: Use, kind: str) -> dict:
         ss = self._session(learner)
-        tokens = self._tokens(s.pap, form)
-        scene = {"type": kind, "form": form, "sentence": s.id, "pap": s.pap, "en": s.en, "source": s.origin,
+        s, form = u.s, u.form
+        tokens = self._tokens(s.pap, form, u.at)
+        scene = {"type": kind, "form": form, "at": list(u.at), "sentence": s.id, "pap": s.pap, "en": s.en, "source": s.origin,
                  "cue": self._cue(it, s) if kind == "spot" else None, "tries": 0, "answered": False}
         ep = Episode(session_id=ss.id, learner_id=learner.id, item_id=it.id, kind="offline", step=kind, scene=scene)
         self.db.add(ep)
         self.db.flush()
         return {"task": self._public(ep, tokens)}
 
-    def _tokens(self, text: str, form: str) -> list[dict]:
+    def _tokens(self, text: str, form: str, at: list[int] | tuple[int, ...] | None = None) -> list[dict]:
         """Tokens of the sentence, with the target's tokens marked, for display."""
+        if at:
+            return self._tokens_at(text, set(at))
         toks = re.findall(r"[^\W\d_]+(?:['’][^\W\d_]+)*|\d+|\s+|[^\w\s]", text)
         target = form.split()
         out = []
@@ -239,6 +245,23 @@ class OfflinePractice:
             i += 1
         return out
 
+    @staticmethod
+    def _tokens_at(text: str, at: set[int]) -> list[dict]:
+        """The same, when it is known which words are the target; a phrase becomes one marked piece."""
+        out: list[dict] = []
+        wi = -1
+        for t in TOKEN.findall(text):
+            word = bool(WORDLIKE.match(t))
+            wi += word
+            hit = word and wi in at
+            if hit and out and out[-1].get("target") and wi - 1 in at:
+                out[-1]["t"] += t
+            elif not word and out and out[-1].get("target") and wi + 1 in at and wi in at:
+                out[-1]["t"] += t  # the space inside "bon dia"
+            else:
+                out.append({"t": t, "target": True} if hit else {"t": t})
+        return out
+
     def _is_form(self, tok: str, form: str) -> bool:
         w = tok.lower().replace("’", "'")
         if w == form or w == form + "nan":
@@ -248,7 +271,7 @@ class OfflinePractice:
     def _public(self, ep: Episode, tokens: list[dict] | None = None) -> dict:
         sc = ep.scene
         it = self.pack.items[ep.item_id]
-        tokens = tokens or self._tokens(sc["pap"], sc["form"])
+        tokens = tokens or self._tokens(sc["pap"], sc["form"], sc.get("at"))
         if sc["type"] == "gap":
             shown = [{"t": "_____", "gap": True} if t.get("target") else {"t": t["t"]} for t in tokens]
         elif sc["type"] == "spot":
@@ -297,10 +320,10 @@ class OfflinePractice:
             out["narrow"] = sorted(others + [sc["form"]], key=lambda w: self.rng.random())
             out["text"] = "It's one of these: " + ", ".join(out["narrow"])
         elif step == "another":
-            s2 = self._pick_sentence(sc["form"], self._known(learner), need_en=False, exclude={sc["sentence"]},
+            u2 = self._pick_sentence(it, self._known(learner), need_en=False, exclude={sc["sentence"]},
                                      level=learner.level or 0)
-            if s2:
-                out["sentence"] = {"tokens": self._tokens(s2.pap, sc["form"]), "source": s2.origin}
+            if u2:
+                out["sentence"] = {"tokens": self._tokens(u2.s.pap, u2.form, u2.at), "source": u2.s.origin}
                 out["text"] = "Here it is in another sentence."
             else:
                 return self.hint(learner, ep)
@@ -331,14 +354,52 @@ class OfflinePractice:
         return {"hint": out}
 
     def _options(self, it: Item, kind: str) -> list[str]:
-        pool = [o for o in self.pack.items.values() if o.id != it.id and o.kind == it.kind and abs(o.difficulty - it.difficulty) <= 2]
-        picks = self.rng.sample(pool, min(3, len(pool)))
+        """The right answer among three wrong ones of the same sort (a day among days, a verb among verbs)."""
+        forms = self._forms(it)
+        picks = self._rivals(it, forms[0] if forms else it.form)
         if kind == "gap":
-            opts = [self._forms(o)[0] if self._forms(o) else o.form for o in picks] + [self._forms(it)[0]]
+            opts = [f for _, f in picks] + [forms[0] if forms else it.form]
         else:
-            opts = [o.gloss for o in picks] + [it.gloss]
+            opts = [o.gloss for o, _ in picks] + [it.gloss]
+        opts = list(dict.fromkeys(opts))
         self.rng.shuffle(opts)
         return opts
+
+    def _pos(self, form: str) -> str:
+        e = self.d.entries.get(form)
+        return e.pos.split(",")[0].strip() if e and e.pos else ""
+
+    def _rivals(self, it: Item, form: str, n: int = 3, known: set[str] | None = None, near: list[str] | None = None,
+                skip: set[str] | None = None) -> list[tuple[Item, str]]:
+        """Items that make fair wrong options: the same family first (days, colours, little words), then the
+        same kind of word, words the learner has met before others. Never one that could also be right."""
+        family = set(self.pool.contrast(form))
+        pos = self._pos(form)
+        near_ids = set(near or [])
+        skip = skip or set()
+        gloss = _content_words(it.gloss)
+        rows = []
+        for o in self.pack.items.values():
+            if o.id == it.id or o.kind == "pattern" or (o.kind != it.kind and not (o.kind in ("word", "chunk") and it.kind in ("word", "chunk"))):
+                continue
+            for f in self._forms(o):
+                if f == form or f in skip or self.pool.alike(f, form) or (gloss and gloss & _content_words(o.gloss)):
+                    continue
+                fam = f in family
+                if not fam and (abs(o.difficulty - it.difficulty) > 2 or (" " in f) != (" " in form)):
+                    continue
+                met = known is None or all(w in known for w in f.split())
+                same = bool(pos) and self._pos(f) == pos
+                rank = (0 if fam else 1 if same else 3) + (0 if met else 1.5) - (0.5 if o.id in near_ids else 0)
+                rows.append((rank, self.rng.random(), o, f))
+        rows.sort(key=lambda r: r[:2])
+        out: list[tuple[Item, str]] = []
+        for _, _, o, f in rows:
+            if all(o.id != x.id and not self.pool.alike(f, y) for x, y in out):
+                out.append((o, f))
+            if len(out) == n:
+                break
+        return out
 
     # ------------------------------------------------------------------ answers
     def answer(self, learner: Learner, ep: Episode, answer: str | None = None, token: str | None = None,
@@ -362,6 +423,8 @@ class OfflinePractice:
         elif sc["type"] == "gap":
             a = (answer or "").strip().lower().strip(".!?")
             right = a == sc["form"] or self._is_form(a, sc["form"])
+            if not right and self.pool.alike(a, sc["form"]) and a:
+                right, note = True, f"“{a}” works here too. The sentence has “{sc['form']}”."
             if not right and _bare(a) == _bare(sc["form"]):
                 right, note = True, f"Right word. Written with its accents it's “{sc['form']}”."
         if right:
@@ -395,7 +458,7 @@ class OfflinePractice:
         words = set(re.findall(r"[a-z']+", answer.lower()))
         if any(p in words for p in parts if " " not in p) and len(words) <= 3:
             return True
-        want = _content_words(it.gloss)
+        want = set(_content_words(it.gloss))
         e = self.d.entries.get(self._forms(it)[0]) if self._forms(it) else None
         if e:
             for g in e.en + e.nl + e.es:
@@ -426,7 +489,8 @@ class OfflinePractice:
         return {
             "done": True, "verdict": verdict, "success": success,
             "answer": {"form": it.form, "gloss": it.gloss, "word": sc["form"]},
-            "full": {"pap": sc["pap"], "en": sc["en"], "source": sc["source"], "tokens": self._tokens(sc["pap"], sc["form"])},
+            "full": {"pap": sc["pap"], "en": sc["en"], "source": sc["source"],
+                     "tokens": self._tokens(sc["pap"], sc["form"], sc.get("at"))},
             "entry": self.d.lookup(sc["form"]),
             "mastery": round(li.mastery, 2), "mastered": li.mastered,
             "next_due": li.next_due.isoformat() if li.next_due else None,

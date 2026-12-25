@@ -75,6 +75,8 @@ class Sentence:
     words: list[str]  # lower-case tokens
     level: int | None = None  # set for the course's own graded sentences
     authored: bool = False  # written for the course (by Claude), not found in real text
+    items: tuple[str, ...] = ()  # course items the sentence was written to show
+    alt: tuple[str, ...] = ()  # other word orders that are just as right
 
     @property
     def origin(self) -> str:
@@ -84,26 +86,38 @@ class Sentence:
 COURSE_SOURCE = "Written for the course by Claude; not yet checked by a native speaker"
 
 
-def read_course_sentences(path: Path) -> list[Sentence]:
-    """course_sentences.txt: "## level N" headers, then "Papiamentu | English" lines."""
-    out: list[Sentence] = []
-    if not path.exists():
-        return out
-    level, seen = 1, set()
-    for line in path.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"##\s*level\s+(\d+)", line)
-        if m:
-            level = int(m.group(1))
+def read_course_sentences(*paths: Path, levels: dict[str, int] | None = None) -> list[Sentence]:
+    """The course's own sentences, one per line: "Papiamentu | English", or with a third part for other
+    word orders that are just as right: "Papiamentu | English | other order".
+
+    Headers say what follows: "## level 3" (graded sentences, course_sentences.txt) or "## item_id"
+    (sentences written to show that item, item_sentences.txt). A sentence in both files is kept once,
+    with every item it was written for.
+    """
+    found: dict[str, Sentence] = {}
+    levels = levels or {}
+    for path in paths:
+        if not path.exists():
             continue
-        if not line.strip() or line.startswith("#") or " | " not in line:
-            continue
-        pap, en = (p.strip() for p in line.split(" | ", 1))
-        if pap.lower() in seen:
-            continue
-        seen.add(pap.lower())
-        sid = "c-" + hashlib.sha1(pap.encode("utf-8")).hexdigest()[:8]
-        out.append(Sentence(sid, pap, en, "course", words_of(pap), level=level, authored=True))
-    return out
+        level, item = 1, ""
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"##\s*(?:level\s+(\d+)|([\w']+))\s*$", line)
+            if m:
+                item = m.group(2) or ""
+                level = int(m.group(1)) if m.group(1) else levels.get(item, 1)
+                continue
+            if not line.strip() or line.startswith("#") or " | " not in line:
+                continue
+            pap, en, *alt = (p.strip() for p in line.split(" | "))
+            key = pap.lower()
+            s = found.get(key)
+            if s is None:
+                sid = "c-" + hashlib.sha1(pap.encode("utf-8")).hexdigest()[:8]
+                s = found[key] = Sentence(sid, pap, en, "course", words_of(pap), level=level, authored=True)
+            if item and item not in s.items:
+                s.items += (item,)
+            s.alt += tuple(a for a in alt if a and a not in s.alt)
+    return list(found.values())
 
 
 def _rows(path: Path):
@@ -142,7 +156,8 @@ class Dictionary:
             self.by_aruba.setdefault(wrong.lower(), right.lower())
         self.sentences = [
             Sentence(r["id"], r["pap"], r["en"], r["source"], words_of(r["pap"])) for r in _rows(base / "sentences.tsv")
-        ] + read_course_sentences(base / "course_sentences.txt")
+        ] + read_course_sentences(base / "course_sentences.txt", base / "item_sentences.txt",
+                                  levels={i.id: i.difficulty for i in pack.items.values()})
         self.sentence_by_id = {s.id: s for s in self.sentences}
         self.sentence_index: dict[str, list[int]] = {}
         for i, s in enumerate(self.sentences):
@@ -199,6 +214,14 @@ class Dictionary:
         out["examples"] = self.examples((main or e).word, 4)
         out["related"] = self.related((main or e).word)
         return out
+
+    def lookup_brief(self, word: str, lang: str = "en") -> str:
+        """A short translation, or nothing."""
+        key, _ = self.resolve(word)
+        e = self.entries.get(key) if key else None
+        if e and e.plural_of:
+            e = self.entries.get(e.plural_of, e)
+        return e.brief(lang) if e else ""
 
     def examples(self, word: str, n: int = 4, with_en_first: bool = True) -> list[dict]:
         w = word.lower()

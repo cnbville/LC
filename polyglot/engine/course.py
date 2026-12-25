@@ -16,6 +16,7 @@ import yaml
 from ..dictionary import load_dictionary
 from ..langpack import PACKS_DIR, LanguagePack, load_pack
 from .patterns import load_patterns
+from .pool import load_pool
 
 LESSON_SIZE = 4  # new items per lesson
 
@@ -68,15 +69,11 @@ class Course:
 
 def teachable(pack: LanguagePack, item_id: str, pack_name: str) -> bool:
     """The item can be taught offline: a word with a sentence to find it in, or a pattern that shows up somewhere."""
-    from .offline import OfflinePractice
-
     d = load_dictionary(pack_name)
     it = pack.items[item_id]
     if it.kind == "pattern":
         return load_patterns(d, pack_name).has(item_id)
-    op = OfflinePractice.__new__(OfflinePractice)
-    op.pack, op.d = pack, d
-    return op._practisable(it)
+    return bool(load_pool(pack, d, pack_name).uses(item_id))
 
 
 @lru_cache(maxsize=4)

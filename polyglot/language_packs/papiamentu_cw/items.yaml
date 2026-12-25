@@ -15,7 +15,7 @@ items:
   - {id: mi_ta_bon, form: "mi ta bon", kind: chunk, gloss: "I'm fine", difficulty: 1, requires: [mi], evidence: text_rare}
   - {id: bo, form: "bo", kind: word, gloss: "you (singular), your", difficulty: 1, evidence: text}
   - {id: kon_ta_bai, form: "kon ta bai?", kind: chunk, gloss: "how are you? / how's it going?", difficulty: 1, requires: [bon_dia], evidence: text}
-  - {id: si_no, form: "si / no", kind: word, gloss: "yes / no", difficulty: 1, evidence: text}
+  - {id: si_no, form: "sí / no", kind: word, gloss: "yes / no", difficulty: 1, evidence: text}
   - {id: amigu, form: "amigu", kind: word, gloss: "friend", difficulty: 1, evidence: text}
   - {id: nomber, form: "nòmber", kind: word, gloss: "name", difficulty: 1, evidence: text}
   - {id: mi_nomber_ta, form: "mi nòmber ta + name", kind: pattern, gloss: "my name is ...", difficulty: 1, requires: [mi, ta_be, nomber], evidence: text}
