@@ -16,10 +16,13 @@ from .config import Settings, settings as default_settings
 from .db import ContentItem, Episode, Learner, LessonRun, StudySession, Turn, make_session_factory
 from .dictionary import load_dictionary
 from .engine.course import load_course
+from .engine.grammar_map import GrammarMap
+from .engine.lab import Lab
 from .engine.lesson import Path as CoursePath
 from .engine.loop import HINT_TOKEN, Tutor, TutorReply
 from .engine.offline import OfflinePractice
 from .engine.profile import Profile
+from .engine.proof import Proof
 from .engine.strategy import StrategyLearner
 from .langpack import load_pack
 
@@ -51,6 +54,12 @@ class LessonAnswer(BaseModel):
     token: str | None = Field(default=None, max_length=80)
     option: str | None = Field(default=None, max_length=300)
     order: list[str] | None = Field(default=None, max_length=40)
+
+
+class LabChoice(BaseModel):
+    """The parts picked in the sentence lab, and what they were before the last change."""
+    now: dict
+    before: dict | None = None
 
 
 class Say(BaseModel):
@@ -436,7 +445,10 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     def lesson_start(learner_id: int, body: StartLesson, s=Depends(db)):
         lr = learner_or_404(s, learner_id)
         p = course_path(s)
-        if body.node != "refresh" and not body.node.startswith("jump:") and body.node not in p.course.nodes:
+        beside = body.node in ("refresh", "chain", "patterns") or body.node.startswith("jump:")
+        if body.node.startswith("drill:"):
+            beside = body.node[6:] in p.ex.grammar
+        if not beside and body.node not in p.course.nodes:
             raise HTTPException(404, "no such lesson")
         if body.node.startswith("jump:") and body.node[5:] not in p.course.units:
             raise HTTPException(404, "no such unit")
@@ -487,6 +499,32 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         if unit_id not in p.course.units:
             raise HTTPException(404, "no such unit")
         return p.guide(lr, unit_id)
+
+    # ------------------------------------------------------------------ the Grammar page
+    @app.get("/api/learners/{learner_id}/grammar")
+    def grammar_map(learner_id: int, s=Depends(db)):
+        lr = learner_or_404(s, learner_id)
+        return GrammarMap(course_path(s), cfg.language_pack).overview(lr)
+
+    @app.get("/api/learners/{learner_id}/grammar/{pattern}")
+    def grammar_card(learner_id: int, pattern: str, s=Depends(db)):
+        lr = learner_or_404(s, learner_id)
+        gm = GrammarMap(course_path(s), cfg.language_pack)
+        if pattern not in gm.ex.grammar:
+            raise HTTPException(404, "no such pattern")
+        return gm.card(lr, pattern)
+
+    def lab() -> Lab:
+        return Lab(Proof(pack, dictionary()), cfg.language_pack)
+
+    @app.get("/api/lab")
+    def lab_options():
+        return lab().options()
+
+    @app.post("/api/lab")
+    def lab_say(body: LabChoice):
+        """The sentence for these choices, or why two of them don't go together."""
+        return lab().show(body.now, body.before)
 
     @app.get("/api/content/{content_id}")
     def get_content(content_id: int, s=Depends(db)):

@@ -16,6 +16,7 @@
     <span class="st-brand">Polyglot <span id="lang">Papiamentu</span></span>
     <div class="st-tabs" role="tablist" id="tabs">
       <button role="tab" data-view="path" aria-selected="true">Learn</button>
+      <button role="tab" data-view="grammar">Grammar</button>
       <button role="tab" data-view="practice">Practice</button>
       <button role="tab" data-view="dictionary">Dictionary</button>
       <button role="tab" data-view="material">Read</button>
@@ -101,6 +102,7 @@
             <div class="scene-log" id="sc-log" role="log" aria-live="polite"></div>
             <div class="scene-act" id="sc-act"></div>
           </div>
+          <div class="chain" id="ls-chain" hidden></div>
           <div class="summary" id="ls-sum" hidden></div>
         </div>
         <aside class="lesson-side">
@@ -124,6 +126,30 @@
         </div>
       </footer>
     </section>
+
+    <!-- Grammar: the sentence lab and the map of all patterns -->
+    <section id="view-grammar" class="view gram-view" hidden>
+      <div class="st-wrap gram-grid">
+        <div class="lab st-glass">
+          <header class="lab-head">
+            <div><span class="st-label">Sentence lab</span><h1>Change a part, see what moves</h1></div>
+            <div class="lab-tools"><button class="st-btn glass small" id="lab-guess" type="button" aria-pressed="false" title="New words stay covered until you tap them">Guess first</button><button class="st-btn glass small" id="lab-reset" type="button">Start over</button></div>
+          </header>
+          <div class="lab-stage"><div class="lab-line" id="lab-line" aria-live="polite"></div><p class="lab-en" id="lab-en"></p><p class="lab-note" id="lab-note"></p></div>
+          <div class="lab-picks" id="lab-picks"></div>
+        </div>
+        <aside class="gram-side">
+          <div class="st-glass st-panel gm-card"><h2>Change one thing</h2><p class="st-muted">Eight quick steps. Each sentence is the one before with one thing different, and you type it.</p><button class="st-btn primary block" id="gm-chain" type="button">Start</button></div>
+          <div class="st-glass st-panel gm-card"><h2>What's due or shaky</h2><p class="st-muted" id="gm-mix-text"></p><button class="st-btn glass block" id="gm-mix" type="button">Practise</button></div>
+          <div class="st-glass st-panel"><h2>Where you are <small id="gm-total"></small></h2><div class="st-tiles mini"><div><b id="gm-met">0</b><small>Met</small></div><div><b id="gm-solid">0</b><small>Solid</small></div><div><b id="gm-due">0</b><small>Due</small></div></div></div>
+        </aside>
+      </div>
+      <div class="st-wrap gram-below">
+        <div class="gram-title"><h2>How the language is put together</h2><p class="st-muted">Every pattern of the course in ten groups. Open one to see it at work, and practise it any time.</p></div>
+        <div class="gram-map" id="gram-map"></div>
+      </div>
+    </section>
+    <div class="st-sheet st-glass guide-sheet gc-sheet" id="gc-sheet" role="dialog" aria-label="Pattern" hidden></div>
 
     <!-- Guidebook -->
     <div class="st-scrim" id="g-scrim" hidden></div>
@@ -284,7 +310,7 @@
           <ol class="d-results" id="d-results"></ol>
           <button class="st-btn glass small" id="d-more" hidden>More</button>
         </div>
-        <div class="st-panel card entry sticky" id="d-entry"><p class="st-muted">Pick a word to see what it means, how it's used in real sentences, and the Aruban spelling.</p></div>
+        <div class="st-panel card entry sticky" id="d-entry"><p class="st-muted">Pick a word to see what it means, how it's used in sentences, and the Aruban spelling.</p></div>
       </div>
     </section>
 
@@ -384,6 +410,7 @@
   <div class="toasts" id="toasts"></div>
   <script src="/static/app.js"></script>
   <script src="/static/story.js"></script>
+  <script src="/static/grammar.js"></script>
   <script src="/static/path.js"></script>
 </body>
 </html>

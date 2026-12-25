@@ -12,6 +12,7 @@ import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 
+from .. import english
 from ..dictionary import TOKEN, Dictionary
 from ..langpack import LanguagePack, _bare
 from .lint import Lint, Slip
@@ -23,7 +24,7 @@ class Report:
     text: str  # as typed, spaces tidied
     fixed: str  # with the missing accents put in
     accents: list[tuple[str, str]] = field(default_factory=list)  # (as typed, with accents)
-    unknown: list[dict] = field(default_factory=list)  # {"word", "suggest": [...], "lang": "English" or ""}
+    unknown: list[dict] = field(default_factory=list)  # {"word", "suggest": [...], "lang": "English", "the Aruban spelling" or ""}
     slips: list[Slip] = field(default_factory=list)  # places in `fixed`
     better: str = ""  # `fixed` with the slips put right too
 
@@ -36,7 +37,9 @@ class Report:
         out = []
         for u in self.unknown[:3]:
             w, near = u["word"], u["suggest"]
-            if u["lang"] and near:
+            if u["lang"] == "the Aruban spelling":
+                out.append(f"“{w}” is the Aruban spelling. On Curaçao: {_or(near)}.")
+            elif u["lang"] and near:
                 out.append(f"“{w}” is {u['lang']}. In Papiamentu: {_or(near)}.")
             elif near:
                 out.append(f"I don't know “{w}”. Did you mean {_or(near)}?")
@@ -70,6 +73,10 @@ class Proof:
         fixed, accents, unknown = text, [], []
         for i, w in enumerate(origs):
             lw = w.lower()
+            rather = self.pack.learner_slips.get(lw)
+            if rather:
+                unknown.append({"word": w, "suggest": [rather], "lang": "not the everyday word"})
+                continue
             if (self.pack._accepted(lw) or lw.endswith("nan") and self.pack._accepted(lw[:-3]) or "'" in lw or lw in names or lw.isdigit()
                     or lw == "n" and re.search(r"(?i)\bn['’]", text)):
                 continue
@@ -89,24 +96,44 @@ class Proof:
     # ------------------------------------------------------------------ what was meant?
     def suggest(self, w: str) -> tuple[list[str], str]:
         """Up to two words the learner may have meant, and the language the word is in if it's another one."""
-        for lang, field_ in (("English", "en"), ("Dutch", "nl"), ("Spanish", "es")):
-            hits = self._means(w, field_)
-            if hits:
-                return hits[:2], lang
+        aruban = self._aruban(w)
+        foreign = [(hits, lang) for lang, field_ in (("English", "en"), ("Dutch", "nl"), ("Spanish", "es")) if (hits := self._means(w, field_))]
+        for hits, lang in foreign:  # "casa" is Spanish for kas before it is Aruban for kasá
+            if any(self.d.entries[h.lower()].items for h in hits):  # "come" is English for bini and Aruban for kome
+                return [*hits[:1], *(a for a in aruban[:1] if a not in hits and self.d.entries.get(a.lower()) and self.d.entries[a.lower()].items),
+                        *hits[1:]][:2], lang
+        if aruban:
+            return aruban, "the Aruban spelling"
+        if foreign:
+            return foreign[0][0][:2], foreign[0][1]
         return [x for _, _, x in self._close(w)[:2]], ""
+
+    def _aruban(self, w: str) -> list[str]:
+        """Curaçao words that Aruba writes this way: pisca is both piská (fish) and piska (to fish)."""
+        if w in self.d.entries or w not in self.d.by_aruba:
+            return []
+        same = [e for e in self.d.entries.values() if e.aruba and e.aruba.lower() == w and not e.plural_of]
+        same = [e for e in same if e.items or e.word[-1] not in "áéí" or not any(_bare(e.word) == x.word for x in same)]
+        return [e.word for e in sorted(same, key=lambda e: (not e.items, -e.count))][:2] or [self.d.by_aruba[w]]
 
     def _means(self, w: str, lang: str) -> list[str]:
         """Words whose translation is exactly this word: "house" gives kas. Words from the course first."""
         out = []
         for k in self.d.en_index.get(w, ()):
             e = self.d.entries[k]
-            if " " in k or e.plural_of:
+            if " " in k or e.plural_of or e.form_of:
                 continue
             parts = [re.sub(r"^(to|the|a|an|de|het|een|el|la) ", "", p.strip()) for g in getattr(e, lang) for p in re.split(r"[,;/]", re.sub(r"\(.*?\)", "", g.lower()))]
             if w in parts:
                 out.append((parts.index(w) > 0, not e.items, -e.count, e.word))
         words = [x[-1] for x in sorted(out)]
-        return [x for x in words if x[-1] not in "áéí" or _bare(x) not in words]  # kome, not komé
+        if lang == "en" and (base := english.bases(frozenset(self.d.english_verbs)).get(w)):
+            # "bought" and "eating" are buy and eat: kumpra, kome. But a meeting is a reunion first.
+            own = [x for x in words if self.d.entries[x.lower()].items]
+            words = list(dict.fromkeys([*own, *self._means(base, lang), *words]))
+        # kome, not komé; but fish is piská, which the course teaches, and not only piska (to fish).
+        taught = lambda x: bool(self.d.entries[x.lower()].items)
+        return [x for x in words if x[-1] not in "áéí" or _bare(x) not in words or taught(x) and not taught(_bare(x))]
 
     def _close(self, w: str) -> list[tuple[int, int, str]]:
         b = _bare(w)

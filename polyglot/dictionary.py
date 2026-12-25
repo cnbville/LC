@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
+from . import english
 from .langpack import PACKS_DIR, LanguagePack, _bare
 
 TOKEN = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*|\d+|\s+|[^\w\s]+", re.UNICODE)
@@ -22,7 +23,11 @@ SOURCE_LABELS = {
     "gatitos": "Google GATITOS word list",
     "aruba": "Aruban word list, machine translated there",
     "claude": "Claude, unchecked",
+    "form": "worked out from the verb",
 }
+_FORMS = ["done", "glued", "doing", "act", "doer"]  # the order they're listed in
+_ACCENT = {"a": "á", "e": "é", "i": "í"}
+_NOT_A_FORM = {"awá", "mafiá", "mashá", "firmamentu", "temperamentu", "partidó"}  # end like one of a verb's forms and aren't one
 
 
 @dataclass
@@ -39,6 +44,8 @@ class Entry:
     level: int | None = None
     count: int = 0
     official: bool = False
+    form_of: str = ""  # the verb this is a form of: kumprá, kumpr'é and kumprando are all kumpra
+    form: str = ""  # done, glued, doing, act or doer
 
     def brief(self, lang: str = "en") -> str:
         g = {"nl": self.nl, "es": self.es}.get(lang) or self.en
@@ -51,7 +58,24 @@ class Entry:
             "unchecked": self.en_source == ["claude"],
             "plural_of": self.plural_of, "aruba": self.aruba, "items": self.items, "level": self.level,
             "count": self.count, "frequency": frequency_band(self.count), "official": self.official,
+            "form_of": self.form_of, "form": self.form,
         }
+
+
+def _once(glosses: list[str]) -> list[str]:
+    """The lists repeat each other ("eat", "to eat"). Each sense once, the way it's put first."""
+    seen, out = set(), []
+    for g in glosses:
+        senses = {re.sub(r"^to |\s*\(.*?\)", "", p.strip().lower()) for p in g.split(",")}
+        if not senses <= seen:
+            out.append(g)
+        seen |= senses
+    return out
+
+
+def _glosses(e: Entry) -> list[str]:
+    """The English of an entry in separate words, bare: "to close, shut (a door)" is close and shut."""
+    return [re.sub(r"^to |\s*\(.*?\)", "", p.strip()) for g in e.en for p in g.lower().split(",")]
 
 
 def frequency_band(n: int) -> str:
@@ -143,17 +167,23 @@ class Dictionary:
                 items=[s for s in r["items"].split(",") if s], level=int(r["level"]) if r["level"] else None,
                 count=int(r["count"] or 0), official=r["official"] == "yes",
             )
+            e.en = _once(e.en)
             self.entries[r["word"].lower()] = e
+        self.english_verbs = english.VERBS | {m.group(1) for e in self.entries.values() for g in e.en if (m := re.match(r"to ([a-z]+)", g))}
+        self.family: dict[str, list[Entry]] = {}  # kumpra: kumprá, kumpr'é, kumprando, kumpramentu, kumpradó
+        for e in self.entries.values():
+            self._add_form(e)
+            if e.form_of:
+                self.family.setdefault(e.form_of.lower(), []).append(e)
         self.by_bare: dict[str, list[str]] = {}
         self.by_loose: dict[str, list[str]] = {}  # also without the tilde, for typing on a plain keyboard
-        self.by_aruba: dict[str, str] = {}
+        self.by_aruba: dict[str, str] = {wrong.lower(): right.lower() for wrong, right in pack.aruban_to_curacao.items()}
         for k, e in self.entries.items():
             self.by_bare.setdefault(_bare(k), []).append(k)
             self.by_loose.setdefault(_loose(k), []).append(k)
-            if e.aruba:
+        for k, e in sorted(self.entries.items(), key=lambda x: -x[1].count):  # two words with one Aruban form: the common one
+            if e.aruba and e.aruba.lower() not in self.entries:
                 self.by_aruba.setdefault(e.aruba.lower(), k)
-        for wrong, right in pack.aruban_to_curacao.items():
-            self.by_aruba.setdefault(wrong.lower(), right.lower())
         self.sentences = [
             Sentence(r["id"], r["pap"], r["en"], r["source"], words_of(r["pap"])) for r in _rows(base / "sentences.tsv")
         ] + read_course_sentences(base / "course_sentences.txt", base / "item_sentences.txt",
@@ -171,6 +201,65 @@ class Dictionary:
                     if len(w) > 1 and w not in _EN_STOP:
                         self.en_index.setdefault(w, set()).add(k)
 
+    # ------------------------------------------------------------------ forms of a verb
+    def _verb_behind(self, w: str) -> tuple[str, str] | None:
+        """The verb a word is made from, and how: kumprá (done), kumpr'é (glued to it), kumprando (doing), kumpramentu (act), kumpradó (doer)."""
+        if w in _NOT_A_FORM:
+            return None
+        if w.endswith("'é"):
+            stems, how = [w[:-2] + v for v in "aeiáéíou"], "glued"
+            if w.endswith("gu'é"):  # laga + e is written lagu'é, to keep the sound of the g
+                stems += [w[:-3] + "a", w[:-3] + "á"]
+        elif w.endswith("ié"):
+            stems, how = [w[:-1], w[:-2] + "í"], "glued"
+        elif w.endswith("ando"):
+            stems, how = [w[:-4] + "a", w[:-4] + "á"], "doing"
+        elif w.endswith("iendo"):
+            stems, how = [w[:-5] + v for v in "ieíé"], "doing"
+        elif w.endswith("mentu"):
+            stems, how = [w[:-5], w[:-6] + _ACCENT.get(w[-6:-5], "")], "act"
+        elif w.endswith("dó"):
+            stems, how = [w[:-2], w[:-3] + _ACCENT.get(w[-3:-2], "")], "doer"
+        elif w[-1:] in "áéí":
+            stems, how = [w[:-1] + _bare(w[-1])], "done"
+        else:
+            return None
+        verb = next((s for s in stems if s != w and (e := self.entries.get(s)) and "verb" in e.pos.split(", ")), None)
+        return (verb, how) if verb else None
+
+    def verb_gloss(self, verb: str) -> str:
+        """The verb in English without its to: buy, look for. Empty if the lists only have a noun for it."""
+        for g in sorted(self.entries[verb].en, key=lambda g: not g.startswith("to ")) if "noun" in self.entries[verb].pos else self.entries[verb].en:
+            g = re.split(r"[;,(/]", re.sub(r"^to ", "", g.lower()))[0].strip()
+            if g and g.split()[0] in self.english_verbs:
+                return g
+        return ""
+
+    def _add_form(self, e: Entry) -> None:
+        """The word lists give kumprá the same translation as kumpra, or none. Say what the form means."""
+        found = self._verb_behind(e.word.lower())
+        if " " in e.word or e.plural_of or not found or e.pos in ("noun", "adverb") and found[1] not in ("act", "doer"):
+            return
+        verb, how = found
+        same = set(e.en) <= {*self.entries[verb].en, *("to " + g for g in self.entries[verb].en)} or all(g.startswith("to ") for g in e.en)
+        e.form_of, e.form = self.entries[verb].word, how
+        gloss = self.verb_gloss(verb)
+        if how == "done" and any(not g.startswith("to ") for g in e.en):  # kansá: tired, and not also "to tire"
+            e.en = [g for g in e.en if not g.startswith("to ")]
+        if gloss and same and not e.items:
+            e.en = [{"done": re.sub(r"^been ", "", english.done(gloss)), "doing": english.doing(gloss), "act": english.doing(gloss),
+                     "doer": "someone who " + english.does(gloss), "glued": english.with_object(gloss, "it / him / her")}[how]]
+            e.en_source, e.nl, e.es = ["form"], [], []
+
+    def _form_note(self, word: str, verb: str, how: str) -> str:
+        g = self.verb_gloss(verb.lower())
+        of = f"{verb} ({g})" if g else verb
+        return {"done": f"{word} is the done-form of {of}: the stress moves to the end.",
+                "glued": f"{word} is {of} with e (it, him, her) melted onto it.",
+                "doing": f"{word} is {of} + ndo: right in the middle of it.",
+                "act": f"{word} is {of} + mentu: the doing of it, as a thing you can talk about.",
+                "doer": f"{word} is {of} + dó: the one who does it."}[how]
+
     # ------------------------------------------------------------------ lookup
     def resolve(self, word: str) -> tuple[str | None, str]:
         """The headword a written form belongs to, and how it was matched."""
@@ -179,8 +268,8 @@ class Dictionary:
             return None, ""
         if w in self.entries:
             return w, "exact"
-        if w[-1:] in "áéí" and (w[:-1] + _bare(w[-1])) in self.entries:
-            return w[:-1] + _bare(w[-1]), "participle"
+        if found := self._verb_behind(w):
+            return found
         if w in self.by_aruba and self.by_aruba[w] in self.entries:
             return self.by_aruba[w], "aruban"
         cands = self.by_bare.get(_bare(w), []) or self.by_loose.get(_loose(w), [])
@@ -209,10 +298,14 @@ class Dictionary:
             out["note"] = f"{word} is the Aruban spelling; on Curaçao it's {e.word}"
         elif how == "accents":
             out["note"] = f"Written with accents: {e.word}"
-        elif how == "participle":
-            out["note"] = f"{word} is {e.word} with the stress moved to the end (a done action or state)"
-        out["examples"] = self.examples((main or e).word, 4)
+        elif how in ("done", "glued", "doing", "act", "doer"):
+            out["note"] = self._form_note(word.lower(), e.word, how)
+        elif e.form_of:
+            out["note"] = self._form_note(e.word, e.form_of, e.form)
+        out["examples"] = self.examples((main or e).word, 4) or (self.examples(e.form_of, 4) if e.form_of else [])
         out["related"] = self.related((main or e).word)
+        verb = (e.form_of or e.word).lower()
+        out["family"] = [{"word": x.word, "en": x.brief(), "form": x.form} for x in sorted(self.family.get(verb, []), key=lambda x: _FORMS.index(x.form)) if x is not e and x.en]
         return out
 
     def lookup_brief(self, word: str, lang: str = "en") -> str:
@@ -270,11 +363,19 @@ class Dictionary:
                     hits.setdefault(k, 1e6 + e.count + (5e5 if b == bq else 0))
         words = [w for w in re.findall(r"[a-zà-ÿ]+", q) if w not in _EN_STOP]
         if words:
-            sets = [self.en_index.get(w, set()) for w in words]
+            base = english.bases(frozenset(self.english_verbs))  # "went" finds bai, "bought" kumpra
+            plain = " ".join(base.get(w, w) for w in q.split())
+            sets = [self.en_index.get(w, set()) | self.en_index.get(base.get(w, w), set()) for w in words]
             for k in set.intersection(*sets) if sets else set():
                 e = self.entries[k]
-                exact = any(re.sub(r"^to ", "", g.lower()) == q for g in e.en)
-                hits.setdefault(k, (2e6 if exact else 0) + e.count + (1e3 if e.items else 0))
+                glosses = _glosses(e)
+                if "form" in e.en_source:
+                    exact = 0
+                else:
+                    exact = 1.3 if q in glosses[:1] else 1.25 if q in glosses else plain in glosses and not e.form_of
+                hits.setdefault(k, 2e6 * exact + e.count + (1e3 if e.items else 0))
+        elif q in _EN_STOP:  # "I", "the", "not": too common to index, but the course has them
+            hits.update({k: 3e6 + e.count for k, e in self.entries.items() if e.items and " " not in k and q in _glosses(e)})
         ranked = sorted(hits, key=lambda k: -hits[k])[:limit]
         return [
             {"word": self.entries[k].word, "pos": self.entries[k].pos, "brief": self.entries[k].brief(),
@@ -329,7 +430,7 @@ class Dictionary:
         return out
 
 
-_EN_STOP = {"the", "a", "an", "to", "of", "be", "is", "and", "or", "in", "on", "for", "it", "as", "at", "by", "with", "de", "het", "een", "el", "la", "un", "una", "lo", "los", "las"}
+_EN_STOP = {"i", "the", "a", "an", "to", "of", "be", "is", "and", "or", "in", "on", "for", "it", "as", "at", "by", "with", "de", "het", "een", "el", "la", "un", "una", "lo", "los", "las"}
 
 
 def _loose(w: str) -> str:

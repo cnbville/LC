@@ -261,8 +261,9 @@ async function resumeRun(id) { enterLesson(await api(`/api/lessons/${id}`)); }
 
 function enterLesson(r) {
   lesson.finished = false; lesson.hints = 0;
-  leaveScene();
+  leaveScene(); leaveChain();
   $("#ls-sum").hidden = true; $("#ls-ex").hidden = false; $("#ls-foot").hidden = false;
+  lesson.run = r.run;
   show("lesson");
   applyStep(r);
 }
@@ -272,6 +273,7 @@ function applyStep(r) {
   updateBar(r.run);
   if (r.summary) return showSummary(r.summary);
   if (r.scene) return enterScene(r);
+  if (r.chain) return enterChain(r);
   lesson.ex = r.exercise; lesson.result = null; lesson.picked = null; lesson.order = [...(r.exercise.placed || [])];
   renderExercise();
 }
@@ -602,6 +604,7 @@ function showSummary(s) {
   $("#ls-bar").style.width = "100%";
   const box = $("#ls-sum"); box.innerHTML = ""; box.hidden = false;
   if (s.kind === "story") { leaveScene(); $("#ls-tally").hidden = true; sceneSummary(box, s); return summaryButtons(box, s); }
+  if (s.kind === "chain") { leaveChain(); $("#ls-tally").hidden = true; chainSummary(box, s); return summaryButtons(box, s); }
   const title = s.kind === "jump" ? (s.passed ? "Jumped ahead" : "Not quite yet")
     : s.kind === "check" ? (s.passed ? "Unit checked" : "Almost there")
     : s.accuracy === 1 ? "Perfect lesson" : "Lesson done";
@@ -630,26 +633,31 @@ function showSummary(s) {
   summaryButtons(box, s);
 }
 
+const BESIDE = new Set(["chain", "drill", "patterns"]);  // runs that start from the Grammar page
+const homeOf = (kind) => (BESIDE.has(kind) ? "grammar" : "path");
+
 function summaryButtons(box, s) {
   const row = el("div", "st-actions");
-  const next = el("button", "st-btn primary", !s.next ? "Back to the path" : s.next.endsWith(".story") ? "Next: the story" : "Next lesson"); next.append(el("kbd", "", " ↵"));
-  next.onclick = () => (s.next ? startNode(s.next) : show("path"));
-  const back = el("button", "st-btn glass", "Back to the path"); back.onclick = () => show("path");
+  const again = BESIDE.has(s.kind);
+  const next = el("button", "st-btn primary", again ? "Another round" : !s.next ? "Back to the path" : s.next.endsWith(".story") ? "Next: the story" : "Next lesson"); next.append(el("kbd", "", " ↵"));
+  next.onclick = () => (again ? startNode(s.node) : s.next ? startNode(s.next) : show("path"));
+  const back = el("button", "st-btn glass", again ? "Back to Grammar" : "Back to the path"); back.onclick = () => show(homeOf(s.kind));
   row.append(next, back);
   // A scene's read-through is long: its buttons sit under the title, not at the far end.
-  if (s.kind === "story") box.firstChild.append(row); else box.append(row);
+  if (s.kind === "story" || s.kind === "chain") box.firstChild.append(row); else box.append(row);
   if (s.stats.xp_today >= s.stats.goal && s.stats.xp_today - s.xp < s.stats.goal) toast(["Daily goal met: ", el("b", "", `${s.stats.goal} XP`)]);
   next.focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
 
-$("#ls-quit").onclick = () => { lesson.run = null; leaveScene(); show("path"); };
+$("#ls-quit").onclick = () => { const to = homeOf(lesson.run?.kind); lesson.run = null; leaveScene(); leaveChain(); show(to); };
 
 document.addEventListener("keydown", (e) => {
   if (state.view !== "lesson") return;
   if (e.key === "Escape") { if (!$("#g-sheet").hidden) return closeSheet(); return $("#ls-quit").click(); }
   if (lesson.finished) { if (e.key === "Enter") { e.preventDefault(); document.activeElement?.click(); } return; }
   if (scene.data) return sceneKey(e);
+  if (link.data) return chainKey(e);
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "h") { e.preventDefault(); return hintLesson(); }
   const typing = document.activeElement?.tagName === "INPUT";
   if (!typing && lesson.ex?.options && !lesson.result && /^[1-4]$/.test(e.key)) {

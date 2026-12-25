@@ -46,6 +46,7 @@ class LanguagePack:
     needs_native_check: bool = True
     words: frozenset[str] = frozenset()  # every accepted word, lower case; empty = no word check
     accent_fixes: dict[str, str] = field(default_factory=dict)  # "prome" -> "promé"
+    learner_slips: dict[str, str] = field(default_factory=dict)  # "familia" -> "famia": exists, but not what a learner means
 
     def item(self, item_id: str) -> Item:
         return self.items[item_id]
@@ -69,6 +70,9 @@ class LanguagePack:
 
     def _accepted(self, w: str) -> bool:
         if w in self.words or (w.endswith("nan") and w[:-3] in self.words):
+            return True
+        # e (it, him, her) glued onto a verb in -i: hasi -> hasié, skirbi -> skirbié.
+        if w.endswith("ié") and w[:-1] in self.words:
             return True
         # Past participles move the stress to the last vowel (paga -> pagá); the list omits many.
         return w[-1] in "áéí" and w[:-1] + _bare(w[-1]) in self.words
@@ -197,4 +201,5 @@ def load_pack(name: str) -> LanguagePack:
         needs_native_check=bool(meta.get("needs_native_check", True)),
         words=frozenset(words),
         accent_fixes=_accent_fixes(official),
+        learner_slips=meta.get("learner_slips", {}),
     )

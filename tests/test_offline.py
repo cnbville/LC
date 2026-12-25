@@ -1,5 +1,6 @@
 """Offline mode: dictionary, reader and practice, with no model at all."""
 
+import pytest
 from fastapi.testclient import TestClient
 
 from polyglot.api import create_app
@@ -103,3 +104,32 @@ def test_hint_ladder_ends_in_the_answer_and_claim(tmp_path):
                  and d.resolve(x["t"])[0] not in forms)
     r = c.post(f"/api/practice/{t2['id']}/answer", json={"token": wrong}).json()
     assert r["done"] is False and r["verdict"] == "not_yet"
+
+
+def test_forms_of_a_verb_say_what_they_mean():
+    """The word lists give every form the verb's own translation, or none."""
+    d = load_dictionary("papiamentu_cw")
+    for word, en, of in [("kumprá", "bought", "kumpra"), ("kumpr'é", "buy it / him / her", "kumpra"), ("trahando", "working", "traha"), ("nasé", "born", "nase"),
+                         ("kit'é", "take it / him / her off", "kita"), ("habrié", "open it / him / her", "habri"), ("kansá", "tired", "kansa")]:
+        r = d.lookup(word)
+        assert r["en"][0] == en and r["form_of"] == of and of in r["note"], r
+    # Not in the lists: the verb's own entry, with a line on how the form is made.
+    assert d.lookup("bendé")["note"].startswith("bendé is the done-form of bende (sell)")
+    assert d.lookup("skirbié")["word"] == "skirbi" and "melted onto it" in d.lookup("skirbié")["note"]
+    assert d.lookup("piská")["en"] == ["fish"] and not d.lookup("piská")["form_of"]
+
+
+@pytest.mark.parametrize("q,first", [("went", "bai"), ("bought", "kumpra"), ("sang", "kanta"), ("looked for", "buska"), ("tired", "kansá"), ("closed", "será"),
+                                     ("i", "mi"), ("not", "no"), ("house", "kas"), ("fish", "piská")])
+def test_search_from_english_finds_the_right_word_first(q, first):
+    words = [r["word"] for r in load_dictionary("papiamentu_cw").search(q)]
+    assert first in words[:2], words[:5]
+
+
+def test_forms_of_english_verbs():
+    from polyglot import english as en
+    assert [f("put on") for f in (en.past, en.done, en.doing, en.does)] == ["put on", "put on", "putting on", "puts on"]
+    assert [f("write") for f in (en.past, en.done, en.doing, en.does)] == ["wrote", "written", "writing", "writes"]
+    assert [en.doing(v) for v in ("stop", "lie", "see", "dye", "begin", "open")] == ["stopping", "lying", "seeing", "dyeing", "beginning", "opening"]
+    assert en.done("carry") == "carried" and en.done("play") == "played" and en.does("watch") == "watches" and en.does("cry") == "cries"
+    assert en.with_object("look for", "it") == "look for it" and en.with_object("take off", "it") == "take it off"

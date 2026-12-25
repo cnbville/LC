@@ -203,7 +203,7 @@ class Lint:
     def _question(self, ws, i, w, nxt, two, prev, add):
         if w.t in QUESTION and nxt and nxt.t in ("ta", "a", "tabata") and two and two.t in PERSON - {"e"} and i + 3 < len(ws):
             verb = ws[i + 3]
-            if verb.part == w.part and self._verb(verb.t) and not self._noun(verb.t):
+            if verb.part == w.part and verb.t not in MARKERS and self._verb(verb.t) and not self._noun(verb.t):
                 add(i + 1, i + 3, f"{two.t} {nxt.t}", f"After {w.t} the order stays the same as in a normal sentence: {w.t} {two.t} {nxt.t} {verb.t}.", "question")
 
     def _doubled(self, ws, i, w, nxt, two, prev, add):

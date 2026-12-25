@@ -1,0 +1,15 @@
+# Rows where the source lists give the wrong word class or sense: a done-form glossed like its verb (trahá: to work),
+# a verb given its noun's meaning (piska: fish). build_dictionary.py puts these over what it finds in the lists.
+word	pos	en	en_source	nl	es
+alabá	adjective, verb	praise, worship	gatitos		
+drama	noun, verb	to spill, shed; drama	gatitos		
+kansa	verb	to tire, get tired	aruba	moe; vermoeien	cansado; cansar
+mata	noun, verb	plant, tree; to kill; bush	course,gatitos	plant; doden	planta; matar
+namorá	adjective, verb	to fall in love; in love; crush	aruba,gatitos	verliefd worden; verliefd	enamorarse; enamorado
+pidi	verb	to ask for; to order; to request	aruba,gatitos	vragen; verzoeken	pedir
+piska	verb	to fish	aruba	vissen	pescar
+putri	verb	to rot, spoil	gatitos		
+salta	verb	to jump; skip	gatitos		
+sintá	adjective	sitting, seated	claude	zittend	sentado
+trahá	adjective	made; built	aruba	gemaakt; gebouwd	hecho; construido
+zundrá	adjective	scolded; insulted	aruba	uitschelden; schelden	insultar; regañar

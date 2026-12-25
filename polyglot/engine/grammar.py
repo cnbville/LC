@@ -32,11 +32,19 @@ TENSE_LABEL = {"present": "now (ta)", "past": "it happened (a)", "future": "it w
 
 
 @lru_cache(maxsize=4)
-def load_grammar(pack_name: str) -> dict:
+def _grammar_file(pack_name: str) -> dict:
     path = PACKS_DIR / pack_name / "grammar.yaml"
-    if not path.exists():
-        return {}
-    return yaml.safe_load(path.read_text(encoding="utf-8")).get("grammar", {})
+    return yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def load_grammar(pack_name: str) -> dict:
+    """pattern id -> its lesson: question, rule, tasks."""
+    return _grammar_file(pack_name).get("grammar", {})
+
+
+def load_groups(pack_name: str) -> dict[str, str]:
+    """group id -> title, in the order of the grammar map."""
+    return _grammar_file(pack_name).get("groups", {})
 
 
 @dataclass

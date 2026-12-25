@@ -75,6 +75,7 @@ def main() -> None:
 
     official = [ln.strip() for ln in (PACK / "official_words.txt").read_text(encoding="utf-8").splitlines()
                 if ln.strip() and not ln.startswith("#")]
+    # Three wrong matches this script once made were taken out by hand: años (Spanish for years), ko (only co-) and bano (baño).
     attested = [ln.strip() for ln in (PACK / "attested_words.txt").read_text(encoding="utf-8").splitlines()
                 if ln.strip() and not ln.startswith("#")]
     items = yaml.safe_load((PACK / "items.yaml").read_text(encoding="utf-8"))["items"]
@@ -214,6 +215,12 @@ def main() -> None:
             "count": counts.get(w, 0),
             "official": "yes" if w in {x.lower() for x in official} else "",
         })
+
+    # Corrections by hand, over whatever the lists said.
+    fixes = (PACK / "dictionary_corrections.tsv").read_text(encoding="utf-8").splitlines()
+    fixed = {r["word"]: r for r in csv.DictReader((ln for ln in fixes if not ln.startswith("#")), delimiter="\t")}
+    for r in rows:
+        r.update(fixed.get(r["word"], {}))
 
     with open(PACK / "dictionary.tsv", "w", encoding="utf-8", newline="") as fh:
         fh.write("# Offline dictionary, Curaçao spelling. Built by scripts/build_dictionary.py; see SOURCES.md.\n")

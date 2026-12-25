@@ -13,7 +13,7 @@
 groups:
   basics: "Making a sentence"
   time: "Now, before, later"
-  no: "Saying no"
+  negation: "Saying no"
   things: "Describing things and people"
   who: "Who does what to whom"
   can: "Want, can, must, start, stop"
@@ -165,7 +165,7 @@ grammar:
       - ["Say that it will happen.", "Nos ta kome piská.", "Nos lo kome piská."]
     own: "Say one thing you'll do tomorrow."
   no_negation:
-    group: no
+    group: negation
     title: "no comes before the marker"
     look: [["Mi ta traha.", "I'm working."], ["Mi *no* ta traha.", "I'm not working."], ["Mi *no* a traha.", "I didn't work."]]
     ask: "Where does no go?"
@@ -613,7 +613,7 @@ grammar:
       - ["Say that they should be allowed to.", "E muchanan ta hunga.", "Laga e muchanan hunga."]
     own: "Ask somebody to let you do something."
   no_mas:
-    group: no
+    group: negation
     title: "no ... mas: not any more"
     look: [["Mi ta huma.", "I smoke."], ["Mi *no* ta huma *mas*.", "I don't smoke any more."]]
     ask: "Where does \"any more\" go?"
@@ -628,7 +628,7 @@ grammar:
       - ["Say that it's over: not any more.", "E ta biba aki.", "E no ta biba aki mas."]
     own: "Say one thing you don't do any more."
   nunka_no:
-    group: no
+    group: negation
     title: "nunka ... no: never"
     look: [["E *no* ta yama mi.", "He doesn't call me."], ["E *no* ta yama mi *nunka*.", "He never calls me."]]
     ask: "\"Not\" and \"never\" in one sentence. What do they say together?"
@@ -643,7 +643,7 @@ grammar:
       - ["Say that it never happens.", "E ta yama mi.", "E no ta yama mi nunka."]
     own: "Say one thing you never do."
   sin_verb:
-    group: no
+    group: negation
     title: "sin + verb: without doing"
     look: [["El a sali. E no a kome.", "He left. He didn't eat."], ["El a sali *sin* kome.", "He left without eating."]]
     ask: "What does the verb look like after sin?"
@@ -873,7 +873,7 @@ grammar:
       - ["Leave both days open.", "Lo mi bini awe. Lo mi bini mañan.", "Lo mi bini, sea awe òf mañan."]
     own: "Say something you'll do on one of two days."
   ni_ni:
-    group: no
+    group: negation
     title: "ni ... ni: neither ... nor"
     look: [["Mi mama *i* mi tata ta aki.", "My mum and dad are here."], ["*Ni* mi mama *ni* mi tata no ta aki.", "Neither my mum nor my dad is here."]]
     ask: "Who is here in the second sentence?"
