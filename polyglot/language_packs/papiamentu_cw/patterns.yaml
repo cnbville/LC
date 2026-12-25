@@ -6,7 +6,7 @@
 patterns:
   pronouns: {find: ["^ [mi|bo|e|nos|boso|nan] ta|a|tin|ke|no|por|sa|mester|gusta|tabata"], note: "mi, bo, e, nos, boso, nan: the same word for I / me / my, and so on."}
   ta_be_adj: {find: ["S|N [ta] AJ", "S|N [ta] hopi|masha|muchu AJ"], note: "ta joins a person or thing to a description: e kas ta grandi = the house is big."}
-  adj_after_noun: {find: ["un|e N [AJ]"], exclude: [hopi, masha, promé, mas], note: "The describing word comes after the noun: un kas grandi = a big house."}
+  adj_after_noun: {find: ["un|e N [AJ]"], exclude: [hopi, masha, promé, mas, bon, mal, gran, mihó, siguiente, último, otro, mes], note: "The describing word comes after the noun: un kas grandi = a big house."}
   ke_verb: {find: ["S [ke|por|mester|sa] V", "S no [ke|por|mester|sa] V"], exclude: [awa, kòfi, pan, serbes], note: "ke, por, mester, sa go straight before the verb, with no ta and no 'to': mi ke kome."}
   tin_have: {find: ["S [tin] *", "^ [tin] N", "^ no [tin] N"], note: "tin = have; with no person in front, tin = there is."}
   questions: {find: ["^ [kiko|ken|kon|pakiko|kuantu|kua|dikon] *", "^ [unda] *", "^ [ki] ora|dia|kos"], note: "The question word goes first; the rest stays as in a normal sentence."}
@@ -37,16 +37,16 @@ patterns:
   asina_adj: {find: ["[asina] A"], note: "asina + adjective = so ...: asina bunita."}
   hopi_mas: {find: ["[muchu|hopi] [mas]"], note: "muchu mas / hopi mas = much more."}
   participle: {find: ["ta|a|keda|wòrdu|tabata [P]"], note: "Stress moved to the end makes 'done': skirbí = written, pèrdí = lost."}
-  wordu_passive: {find: ["a [wòrdu] P", "ta [wòrdu] P"], note: "a wòrdu + participle = was ...-ed: e kas a wòrdu bende."}
+  wordu_passive: {find: ["a [wòrdu] P", "ta [wòrdu] P"], note: "a wòrdu + participle = was ...-ed: e kas a wòrdu bendé."}
   keda_passive: {find: ["a [keda] P"], note: "a keda + participle = got / ended up ...-ed."}
   ta_focus: {find: ["^ [ta] * ~ S ta|a|tabata|V"], note: "Ta at the very start puts the spotlight on one thing: Ta awe mi ta bai = it's today I'm going."}
   directional_serial: {find: ["kore|kana|bula|subi|baha|hala|tira|hiba|trese|bolbe|bai|landa [bai|bini]"], note: "bai / bini after a verb says which way: kore bini = come running."}
   bolbe_verb: {find: ["[bolbe] V"], note: "bolbe + verb = do it again."}
   laga_causative: {find: ["[laga] mi|bo|e|nos|nan|boso V", "[laga] e N V"], note: "laga + person + verb = let (or make) someone do it."}
   no_mas: {find: ["[no] ~ [mas] $"], note: "no ... mas at the end = not any more."}
-  nunka_no: {find: ["[nunka] ~ [no] $"], note: "nunka ... no: a second no at the end, for 'never'."}
+  nunka_no: {find: ["[nunka] [no]", "[nunka] S [no]", "[no] ~ [nunka] $"], note: "nunka keeps the no: nunka mi no a bai = I've never gone."}
   sin_verb: {find: ["[sin] V"], note: "sin + verb = without doing."}
-  tin_ku: {find: ["[tin] [ku] V"], note: "tin ku + verb = have to."}
+  tin_ku: {find: ["[tin] [ku|di] V"], note: "tin ku (or tin di) + verb = have to."}
   bai_verb: {find: ["ta|a|lo|ban [bai] V", "S ta [bai] V"], exclude: [kaba, kas, aki, aya, awor, tambe, mañan, awe], note: "bai + verb = go and do, or be going to do."}
   otro_reciprocal: {find: ["V [otro] $", "V ku [otro]"], note: "verb + otro = each other: nan ta yuda otro."}
   lo_ta: {find: ["[lo] S [ta|tabata] V|NDO"], note: "lo + ta: will be (doing)."}

@@ -511,7 +511,7 @@ items:
   - {id: kustumber, form: "kustumber", kind: word, gloss: "habit, custom", difficulty: 6, evidence: text}
   - {id: kontrola, form: "kontrolá", kind: word, gloss: "check", difficulty: 6, evidence: text}
   - {id: sanger, form: "sanger", kind: word, gloss: "blood", difficulty: 6, evidence: text}
-  - {id: direpiente, form: "direpiente", kind: word, gloss: "suddenly", difficulty: 6, evidence: text}
+  - {id: direpiente, form: "diripiente", kind: word, gloss: "suddenly", difficulty: 6, evidence: text}
   - {id: konfiansa, form: "konfiansa", kind: word, gloss: "trust", difficulty: 6, evidence: text}
   - {id: barku, form: "barku", kind: word, gloss: "ship", difficulty: 6, evidence: text}
   - {id: kueru, form: "kueru", kind: word, gloss: "skin, leather", difficulty: 6, evidence: text}
@@ -558,7 +558,7 @@ items:
   - {id: no_wori, form: "no wòri", kind: chunk, gloss: "don't worry", difficulty: 7, evidence: text_rare}
   - {id: lus, form: "lus", kind: word, gloss: "light", difficulty: 7, evidence: text}
   - {id: shelu, form: "shelu", kind: word, gloss: "sky, heaven", difficulty: 7, evidence: text}
-  - {id: nunka_no, form: "nunka ... no", kind: pattern, gloss: "never, with double negation", difficulty: 7, requires: [nunka, no_negation], evidence: text}
+  - {id: nunka_no, form: "nunka ... no", kind: pattern, gloss: "never (nunka keeps the no)", difficulty: 7, requires: [nunka, no_negation], evidence: text}
   - {id: sigur_ku_si, form: "sigur ku sí", kind: chunk, gloss: "of course", difficulty: 7, requires: [sigur, ku], evidence: text_rare}
   - {id: koriente, form: "koriente", kind: word, gloss: "electricity, current", difficulty: 7, evidence: text}
   - {id: tera, form: "tera", kind: word, gloss: "soil, land", difficulty: 7, evidence: text}

@@ -130,7 +130,7 @@ grammar:
     rule: "a kaba di + verb = have just done it: mi a kaba di yega = I've just arrived."
   phase_verbs:
     title: "kuminsá, sigui, stòp: start, keep, stop"
-    rule: "kuminsá (start), sigui (keep on) and stòp di (stop) go before another verb: e a kuminsá yora = she started crying, mi a stòp di huma = I stopped smoking."
+    rule: "kuminsá (start), sigui (keep on) and stòp di (stop) go before another verb: el a kuminsá yora = she started crying, mi a stòp di huma = I stopped smoking."
   relative_ku:
     title: "ku: that, who, which"
     rule: "To add a whole sentence about a noun, put ku after it: e hende ku mi a mira = the person (that) I saw. English can leave 'that' out; Papiamentu keeps ku."
@@ -154,7 +154,7 @@ grammar:
     rule: "no before the verb and mas after it = not any more: mi no ta huma mas = I don't smoke any more."
   nunka_no:
     title: "nunka ... no: never"
-    rule: "nunka means never. In speech a second no at the end often adds weight: mi nunka a bai Hulanda no. Both no's together still mean just 'never'."
+    rule: "nunka means never, and it usually keeps the no as well: nunka mi no a bai Hulanda = I've never been to the Netherlands. nunka stands at the front or at the very end: e no ta yama mi nunka = he never calls me. The two don't cancel each other out."
   otro_reciprocal:
     title: "otro: each other"
     rule: "otro after the verb means 'each other': nan ta yuda otro = they help each other."
@@ -171,10 +171,10 @@ grammar:
     rule: "To stress one part, put Ta in front of it: Ta awe mi ta bai = it's today that I'm going."
   tin_ku:
     title: "tin ku + verb: have to"
-    rule: "tin ku + verb = have to: mi tin ku traha = I have to work. It's a little stronger than mester."
+    rule: "tin ku + verb = have to: mi tin ku traha = I have to work. You'll also hear tin di, which means the same: mi tin di traha. Both say much the same as mester."
   wordu_passive:
     title: "wòrdu + done-form: was ...-ed"
-    rule: "wòrdu + the done-form makes the passive: e kas a wòrdu bende = the house was sold."
+    rule: "wòrdu + the done-form makes the passive: e kas a wòrdu bendé = the house was sold."
   asina_ku:
     title: "asina ku: as soon as"
     rule: "asina ku + sentence = as soon as: asina ku mi yega, lo mi yama bo."

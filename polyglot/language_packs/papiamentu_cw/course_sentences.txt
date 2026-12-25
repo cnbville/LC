@@ -54,8 +54,7 @@ Un kachó grandi. | A big dog.
 Un kas chikí. | A small house.
 E laman ta grandi. | The sea is big.
 E laman ta dushi. | The sea is lovely.
-E solo ta grandi. | The sun is big.
-E dia ta bon. | The day is good.
+E solo ta kayente. | The sun is hot.
 Un bon dia. | A good day.
 E kòfi ta dushi. | The coffee is tasty.
 E pan ta dushi. | The bread is tasty.
@@ -98,8 +97,8 @@ Mama ta bai kas. | Mum is going home.
 Mi ke bai laman. | I want to go to the sea.
 Mi ke bai kas. | I want to go home.
 Awe mi ta bai laman. | Today I'm going to the sea.
-Awe e solo ta grandi. | Today the sun is big.
-E hende ta bon. | The person is good.
+Awe e solo ta fuerte. | Today the sun is strong.
+E hende ei ta bon. | That person is good.
 Hopi hende ta bai laman. | A lot of people go to the sea.
 Hopi hende ta traha awe. | A lot of people are working today.
 Mi tin hopi amigu. | I have a lot of friends.
@@ -118,7 +117,7 @@ E ta un kas grandi. | It's a big house.
 E ta un bon hende. | He's a good person.
 Bo ta un bon amigu. | You're a good friend.
 Mi tata ta un bon hende. | My dad is a good person.
-E dia ta dushi. | The day is lovely.
+E dia tabata dushi. | The day was lovely.
 Awe ta un bon dia. | Today is a good day.
 Awe ta un dia dushi. | Today is a lovely day.
 Shon Rudy ta traha awe. | Shon Rudy is working today.
@@ -476,8 +475,8 @@ Sera e bentana, tin bientu. | Close the window, it's windy.
 Habri e bentana, ta hasi kalor. | Open the window, it's hot.
 Mi semper ta bebe kòfi mainta. | I always drink coffee in the morning.
 E semper ta lat. | He's always late.
-E nunka ta lat. | She's never late.
-Mi nunka a bai Aruba. | I've never been to Aruba.
+Nunka e ta lat. | She's never late.
+Nunka mi a bai Aruba. | I've never been to Aruba.
 Mi ta kushina pa mi famia. | I cook for my family.
 Mama ta kushina den kushina. | Mum is cooking in the kitchen.
 Kiko bo ta kushina awe? | What are you cooking today?
@@ -1010,7 +1009,7 @@ Nos a kana rònt di e isla. | We walked around the island.
 Esaki ta un kustumber di Kòrsou. | This is a Curaçao custom.
 Kontrolá bo saku. | Check your bag.
 Su kurpa tin hopi sanger. | His body has lots of blood.
-Direpiente e lus a bai. | Suddenly the lights went out.
+Diripiente e lus a bai. | Suddenly the lights went out.
 Mi tin konfiansa den bo. | I trust you.
 Un barku grandi a yega den haf. | A big ship arrived in the harbour.
 E saku ta di kueru. | The bag is made of leather.
@@ -1033,8 +1032,8 @@ E karta ta skirbí na Papiamentu. | The letter is written in Papiamentu.
 E trabou ta hasí kaba. | The work is done.
 Mi telefòn ta pèrdí. | My phone is lost.
 E porta ta habrí. | The door is open.
-E kas a wòrdu bende. | The house was sold.
-E ladron a wòrdu kohe. | The thief was caught.
+E kas a wòrdu bendé. | The house was sold.
+E ladron a wòrdu kohí. | The thief was caught.
 E skol a wòrdu habrí aña pasá. | The school was opened last year.
 E outo a keda kibrá. | The car ended up broken.
 Mi a keda sorprendí. | I was surprised.
@@ -1054,8 +1053,6 @@ Mi mama no ta laga mi sali. | My mum doesn't let me go out.
 Mi no ta huma mas. | I don't smoke any more.
 E no ta biba aki mas. | She doesn't live here any more.
 Mi no ke mas. | I don't want any more.
-Mi nunka a bai Hulanda no. | I've never been to the Netherlands.
-E nunka ta lat no. | He's never late.
 El a bai sin bisa nada. | He left without saying anything.
 No sali sin kome. | Don't go out without eating.
 Mi tin ku traha mañan. | I have to work tomorrow.
