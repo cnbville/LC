@@ -140,7 +140,9 @@ class Path:
                 for nd in u.nodes:
                     idx = self.course.order.index(nd.id)
                     state = "done" if nd.id in done else "current" if nd.id == cur else "open" if idx < cur_idx else "locked"
-                    nodes.append({"id": nd.id, "kind": nd.kind, "title": nd.title, "state": state, "times": finished.get(nd.id, 0),
+                    # "lo + verb" to start with; "lo: it will happen" once they have worked that out.
+                    title = "How it works: " + self.ex.grammar[nd.items[0]]["title"] if nd.kind == "grammar" and state == "done" else nd.title
+                    nodes.append({"id": nd.id, "kind": nd.kind, "title": title, "state": state, "times": finished.get(nd.id, 0),
                                   "items": [self._item_brief(i, lis) for i in nd.items] if nd.kind in ("lesson", "grammar") else [],
                                   "size": len(nd.items)})
                 learned = sum(1 for i in u.items if i in lis and lis[i].mastery >= USABLE)
@@ -593,34 +595,30 @@ class Path:
         return {**out, "run": self._run_json(run)}
 
     def guide(self, learner: Learner, unit_id: str) -> dict:
-        """The unit's guidebook: key sentences, and the words and patterns already met.
-        Nothing is explained before the learner has had a go at working it out."""
+        """The unit's guidebook: how its sentences work, a sentence for each word, and the words already met.
+        Nothing is explained before the learner has had a go at working it out: until then a pattern comes
+        without its rule, and a sentence says that its word is new, so the page can keep the English back."""
         u = self.course.units[unit_id]
         lis = {li.item_id: li for li in self.profile.all(learner)}
-        phrases, seen = [], set()
-        for item_id in u.items:
-            it = self.pack.items[item_id]
-            if it.kind == "pattern":
-                hits = [h for h in self.ex.patterns.sentences_for(item_id) if h[0].authored and h[0].en]
-                sents = [h[0] for h in hits]
-            else:
-                sents = [u.s for u in self.ex.pool.uses(item_id) if u.s.authored and u.s.en]
-            sents = sorted((x for x in sents if x.id not in seen), key=lambda x: len(x.words))
+        rules = []
+        for p in (i for nd in u.nodes if nd.kind == "grammar" for i in nd.items):
+            pap, en = self.ex.shows(p)
+            rules.append({"id": p, "title": self.ex.grammar[p]["title"] if p in lis else self.pack.items[p].form, "example": pap, "en": en, "met": p in lis,
+                          "rule": self.ex.grammar[p]["rule"] if p in lis else ""})
+        phrases, met, seen = [], [], set()
+        words = [i for i in u.items if self.pack.items[i].kind != "pattern"]
+        for item_id in words:
+            it, li = self.pack.items[item_id], lis.get(item_id)
+            sents = sorted((x.s for x in self.ex.pool.uses(item_id) if x.s.authored and x.s.en and x.s.id not in seen), key=lambda x: len(x.words))
             if sents:
-                seen.add(sents[0].id)
-                phrases.append({"pap": sents[0].pap, "en": sents[0].en, "item": item_id})
-        met = []
-        for item_id in u.items:
-            li = lis.get(item_id)
-            if not li:
-                continue
-            it = self.pack.items[item_id]
-            met.append({"id": it.id, "form": it.form, "gloss": it.gloss, "kind": it.kind, "mastery": round(li.mastery, 2),
-                        "note": self.ex.patterns.note(item_id) if it.kind == "pattern" else "",
-                        "rule": self.ex.grammar.get(item_id, {}).get("rule", "") if it.kind == "pattern" else "",
-                        "rule_title": self.ex.grammar.get(item_id, {}).get("title", "") if it.kind == "pattern" else ""})
-        return {"id": u.id, "title": u.title, "goal": u.goal, "phrases": phrases[:12], "met": met,
-                "coming": len(u.items) - len(met),
+                # Three words or more say something about the word; "Bon." doesn't.
+                best = next((x for x in sents if len(x.words) >= 3), sents[-1])
+                seen.add(best.id)
+                phrases.append({"pap": best.pap, "en": best.en, "item": item_id, "met": li is not None})
+            if li:
+                met.append({"id": it.id, "form": it.form, "gloss": it.gloss, "mastery": round(li.mastery, 2)})
+        return {"id": u.id, "section": u.section, "index": u.index, "title": u.title, "goal": u.goal, "rules": rules, "phrases": phrases, "met": met,
+                "coming": len(words) - len(met),
                 "tutor_items": [{"id": i, "form": self.pack.items[i].form} for i in u.tutor_items]}
 
     def advance(self, learner: Learner, run: LessonRun) -> dict:

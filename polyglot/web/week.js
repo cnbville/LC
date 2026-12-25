@@ -1,5 +1,5 @@
 // The Progress page's look back on seven days: what was done, what stuck, what slipped, and the sentences made.
-// Loads after path.js and grammar.js, whose helpers (startNode, openSheet, openPattern) it uses when called.
+// Loads after path.js and grammar.js, whose helpers (startNode, openSheet, sheetHead, openPattern) it uses when called.
 
 const week = { back: 0, seq: 0, now: null };
 const dayName = (iso, how) => new Date(iso + "T12:00").toLocaleDateString(undefined, how);
@@ -175,7 +175,7 @@ async function openItem(x) {
   if (x.pattern) return openPattern(x.id);
   const parts = x.form.split(/\s*[/,]\s*/), group = parts.every((w) => !/\s/.test(w)); // "un, dos, tres" are three words
   const found = await Promise.all((group ? parts : [x.form]).map(lookup));
-  const sheet = $("#g-sheet"); sheet.innerHTML = ""; sheet.append(el("div", "st-grab"));
+  const sheet = $("#g-sheet"); sheet.innerHTML = ""; sheet.append(sheetHead(group && parts.length > 1 ? "Words" : "Word", x.form));
   if (found.every(Boolean)) found.forEach((e) => { const box = el("div", "entry"); renderEntry(box, e, { short: true }); sheet.append(box); });
   else { const box = el("div", "entry"), h = el("h2", "entry-word", x.form); h.lang = "pap"; box.append(h, el("p", "", x.gloss)); sheet.append(box); }
   openSheet();

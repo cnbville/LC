@@ -30,6 +30,7 @@
   <main>
     <!-- Learn: the course path -->
     <section id="view-path" class="view path-view" hidden>
+      <h1 class="sr-only">Learn</h1>
       <div class="path-grid st-wrap">
         <nav class="path-rail" aria-label="Sections">
           <div class="st-label">Course <small id="pa-total"></small></div>
@@ -44,6 +45,11 @@
             <p class="next-new small" id="pa-next-new" hidden></p>
             <button class="st-btn primary block" id="pa-go"><svg viewBox="0 0 24 24" width="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="pa-go-label">Start</span> <kbd>↵</kbd></button>
             <button class="st-btn glass block" id="pa-refresh" hidden>↻ <span id="pa-refresh-label"></span></button>
+          </div>
+          <div class="st-glass st-panel guide-card" id="pa-guide">
+            <h2>Grammar in this unit <small id="pa-guide-unit"></small></h2>
+            <ul class="phrases" id="pa-phrases"></ul>
+            <button class="st-btn glass block" id="pa-guide-open" type="button">Open the guidebook</button>
           </div>
           <div class="st-glass st-panel">
             <div class="streak-row">
@@ -69,11 +75,6 @@
             <h2>Write a little <small id="pa-write-n"></small></h2>
             <div><p class="write-q" id="pa-write-ask" lang="pap"></p><p class="st-muted small" id="pa-write-en"></p></div>
             <button class="st-btn glass block" id="pa-write-go" type="button">Write about it</button>
-          </div>
-          <div class="st-glass st-panel guide-card" id="pa-guide">
-            <h2>Guidebook <small id="pa-guide-unit"></small></h2>
-            <ul class="phrases" id="pa-phrases"></ul>
-            <button class="st-btn glass small" id="pa-guide-open">Open the guidebook</button>
           </div>
         </aside>
       </div>
@@ -162,7 +163,7 @@
         <div class="gram-map" id="gram-map"></div>
       </div>
     </section>
-    <div class="st-sheet st-glass guide-sheet gc-sheet" id="gc-sheet" role="dialog" aria-label="Pattern" hidden></div>
+    <div class="st-sheet st-glass guide-sheet gc-sheet" id="gc-sheet" role="dialog" aria-modal="true" aria-label="Pattern" tabindex="-1" hidden></div>
 
     <!-- Write: a short text about your own days, read over while you type -->
     <section id="view-writing" class="view write-view" hidden>
@@ -232,7 +233,7 @@
 
     <!-- Guidebook -->
     <div class="st-scrim" id="g-scrim" hidden></div>
-    <div class="st-sheet st-glass guide-sheet" id="g-sheet" hidden></div>
+    <div class="st-sheet st-glass guide-sheet" id="g-sheet" role="dialog" aria-modal="true" aria-label="Details" tabindex="-1" hidden></div>
 
     <!-- Who is learning -->
     <section id="view-pick" class="view st-room pick" hidden>
@@ -330,6 +331,7 @@
     <!-- Practice: offline, no model -->
     <section id="view-practice" class="view st-room practice" hidden>
       <i></i><i></i><i></i>
+      <h1 class="sr-only">Practice</h1>
       <div class="practice-grid st-wrap">
         <div class="st-glass task" id="task">
           <div class="task-head">

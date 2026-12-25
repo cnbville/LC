@@ -211,6 +211,8 @@ def test_path_api_offline(tmp_path):
     assert c.get(f"/api/lessons/{rid}").json()["run"]["id"] == rid
     g = c.get(f"/api/learners/{lid}/units/s1u1").json()
     assert g["phrases"] and g["coming"] > 0
+    assert [r["title"] for r in g["rules"]] == ["ta + describing word"] and not g["rules"][0]["met"] and not g["rules"][0]["rule"]  # the rule comes after a go at it
+    assert not any(p["met"] for p in g["phrases"] if p["item"] not in {m["id"] for m in g["met"]})
     assert c.patch(f"/api/learners/{lid}", json={"daily_xp": 50}).json()["ok"]
     assert c.get(f"/api/learners/{lid}/path").json()["stats"]["goal"] == 50
     assert c.post(f"/api/learners/{lid}/lessons", json={"node": "jump:s3u1"}).json()["run"]["kind"] == "jump"

@@ -5,7 +5,8 @@ const KIND_LABEL = {
   translate: "Read it", fill: "Fill the gap", build: "Say it", notice: "Look closely", pfill: "Fill the gap",
   rule: "How it works", judge: "Which is right", transform: "Change it", write: "Your own sentence",
 };
-const pathState = { data: null, pop: null };
+const NODE_STATE = { done: "done", current: "next", open: "still to do", locked: "locked" };
+const pathState = { data: null, pop: null, opened: new Set() };
 
 // ------------------------------------------------------------------ the path
 async function loadPath() {
@@ -14,6 +15,7 @@ async function loadPath() {
   try { d = await api(`/api/learners/${who}/path`); }
   catch (e) { $("#pa-main").textContent = "Could not load the course: " + e.message; return; }
   if (state.learner?.id !== who) return; // somebody else took over while it was loading
+  if (pathState.who !== who) { pathState.who = who; pathState.scrolled = false; pathState.opened.clear(); }
   pathState.data = d;
   setLearner({ ...state.learner, place: d.place });
   renderRail(d); renderMain(d); renderSide(d);
@@ -71,7 +73,7 @@ function firstRun(d) {
 function openJumpPicker() {
   const d = pathState.data;
   const sheet = $("#g-sheet"); sheet.innerHTML = "";
-  sheet.append(el("div", "st-grab"), el("h3", "", "Jump ahead"), el("p", "st-muted", "Pick the section you think you're at. You get 15 questions on everything before it; 80% opens the path up to there."));
+  sheet.append(sheetHead("", "Jump ahead", "Pick the section you think you're at. You get 15 questions on everything before it; 80% opens the path up to there."));
   const list = el("div", "st-rows");
   d.sections.slice(1).forEach((s) => {
     const b = el("button", "st-row");
@@ -91,22 +93,41 @@ function renderUnit(s, u) {
   left.append(el("div", "st-label", `Unit ${u.index}`), el("h3", "", u.title), el("p", "", u.goal));
   const meta = el("div", "unit-meta");
   meta.append(el("span", "st-pill", `${u.learned}/${u.items} learned`));
-  if (u.due) meta.append(el("span", "st-pill live", `${u.due} to refresh`));
+  if (u.due) meta.append(el("span", "st-pill gold", `${u.due} to refresh`));
+  const undone = u.state === "locked" ? 0 : u.nodes.filter((n) => n.state === "open" && n.kind !== "story").length;
+  if (undone) meta.append(el("span", "st-pill gold", undone === 1 ? "1 step still to do" : `${undone} steps still to do`));
   if (u.checked) meta.append(el("span", "st-pill gold", "Checked"));
   if (u.tested_out) meta.append(el("span", "st-pill good", "Tested out"));
   if (u.tutor_items.length) meta.append(el("span", "st-pill", `+${u.tutor_items.length} with the tutor`));
+  const rules = u.nodes.filter((n) => n.kind === "grammar");
+  if (rules.length) {
+    const p = el("p", "unit-rules"); p.append(el("b", "", "Aa"), el("span", "sr-only", "Grammar: "));
+    rules.forEach((n) => p.append(el("span", "", n.title.replace(/^How it works: /, "")))); left.append(p);
+  }
   left.append(meta);
   const right = el("div", "unit-actions");
   const g = el("button", "st-btn glass small", "Guidebook"); g.onclick = () => openGuide(u.id); right.append(g);
   if (u.state === "locked") { const j = el("button", "st-btn glass small", "Jump here"); j.onclick = () => startNode(`jump:${u.id}`); right.append(j); }
   card.append(left, right);
-  wrap.append(card);
-  const trail = el("div", "trail");
+  // Only the unit they are in shows its steps. The rest is a list to look over, and opens on a click.
+  const here = u.nodes.some((n) => n.state === "current");
+  const steps = el("button", "st-btn glass small unit-steps", "Steps"), trail = el("div", "trail"); steps.type = "button";
+  const fold = (shut) => {
+    if (!shut && !trail.childElementCount) fillTrail(trail, s, u);
+    trail.hidden = shut; steps.setAttribute("aria-expanded", String(!shut));
+  };
+  steps.onclick = () => { fold(!trail.hidden); pathState.opened[trail.hidden ? "delete" : "add"](u.id); };
+  right.append(steps); fold(!here && !pathState.opened.has(u.id));
+  wrap.append(card, trail);
+  return wrap;
+}
+
+function fillTrail(trail, s, u) {
   u.nodes.forEach((n, i) => {
     const b = el("button", `node ${n.kind} ${n.state}`);
     b.style.setProperty("--x", String(Math.round(Math.sin(i * 0.95) * 100) / 100));
     b.dataset.id = n.id;
-    b.title = n.title;
+    b.title = n.title; b.setAttribute("aria-label", `${n.title}, ${NODE_STATE[n.state]}`);
     const icon = n.kind === "lesson" ? String(n.id.split(".l")[1]) : n.kind === "grammar" ? "Aa" : n.kind === "story" ? "“”" : n.kind === "review" ? "↻" : "★";
     b.append(el("span", "node-face", icon));
     if (n.state === "current") b.append(el("span", "node-tag", "Start"));
@@ -114,8 +135,6 @@ function renderUnit(s, u) {
     b.onclick = (e) => { e.stopPropagation(); openPop(b, s, u, n); };
     trail.append(b);
   });
-  wrap.append(trail);
-  return wrap;
 }
 
 function openPop(anchor, s, u, n) {
@@ -147,8 +166,13 @@ function openPop(anchor, s, u, n) {
   pop.style.left = `${Math.max(12, Math.min(host.width - pop.offsetWidth - 12, r.left - host.left + (r.width - pop.offsetWidth) / 2))}px`;
   pop.style.top = `${r.bottom - host.top + 12}px`;
   pathState.pop = n.id;
+  $(".st-actions button", pop).focus({ preventScroll: true });
 }
 document.addEventListener("click", (e) => { if (!$("#pa-pop").hidden && !e.target.closest("#pa-pop")) $("#pa-pop").hidden = true; });
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape" || state.view !== "path" || $("#pa-pop").hidden) return;
+  $("#pa-pop").hidden = true; $(`.node[data-id="${pathState.pop}"]`)?.focus({ preventScroll: true });
+});
 
 function renderSide(d) {
   const st = d.stats;
@@ -237,38 +261,84 @@ async function loadGuidePreview(unitId) {
   const g = await api(`/api/learners/${state.learner.id}/units/${unitId}`);
   $("#pa-guide-unit").textContent = g.title;
   const ul = $("#pa-phrases"); ul.innerHTML = "";
-  g.phrases.slice(0, 5).forEach((p) => { const li = el("li"); li.append(el("b", "", p.pap), el("small", "", p.en)); ul.append(li); });
+  g.rules.forEach((r) => { const li = el("li"); li.append(el("b", "", r.title), marked(r.example)); ul.append(li); });
   $("#pa-guide-open").onclick = () => openGuide(unitId);
 }
+// "E kas *ta* grandi." with the part it is about picked out.
+function marked(pap) {
+  const p = el("span", "marked"); p.lang = "pap";
+  pap.split("*").forEach((x, k) => p.append(k % 2 ? el("i", "", x) : x));
+  return p;
+}
 
+// The unit on one page: how its sentences work first, then sentences to read, then the words worked out so far.
 async function openGuide(unitId) {
   const g = await api(`/api/learners/${state.learner.id}/units/${unitId}`);
-  const sheet = $("#g-sheet"); sheet.innerHTML = "";
-  sheet.append(el("div", "st-grab"), el("div", "st-label", "Guidebook"), el("h3", "", g.title), el("p", "st-muted", g.goal));
-  if (g.phrases.length) {
-    sheet.append(el("div", "st-label", "Key sentences"));
-    const ul = el("ul", "phrases"); g.phrases.forEach((p) => { const li = el("li"); li.append(el("b", "", p.pap), el("small", "", p.en)); ul.append(li); }); sheet.append(ul);
+  const sheet = $("#g-sheet"); sheet.innerHTML = ""; sheet.classList.add("wide");
+  sheet.append(sheetHead(`Guidebook · section ${g.section}, unit ${g.index}`, g.title, g.goal));
+  if (g.rules.length) {
+    sheet.append(el("h3", "gc-h", "How the sentences work"));
+    const box = el("div", "guide-rules");
+    g.rules.forEach((r) => {
+      const b = el("button", "guide-rule"); b.type = "button";
+      b.append(el("b", "", r.title), marked(r.example), el("small", "", r.met ? r.en : "Not met yet. Open it and see if you can work it out."));
+      if (r.rule) b.append(el("span", "guide-why", r.rule));
+      b.onclick = () => { closeSheet(); openPattern(r.id); };
+      box.append(b);
+    });
+    sheet.append(box);
   }
-  if (g.met.length) {
-    sheet.append(el("div", "st-label", "What you've worked out here"));
-    const ul = el("ul", "met");
-    g.met.forEach((m) => {
-      const li = el("li");
-      const top = el("div"); top.append(el("b", "", m.rule_title || m.form), el("span", "", m.rule_title ? "" : " " + m.gloss)); li.append(top);
-      if (m.rule) li.append(el("small", "", m.rule));
-      else if (m.note) li.append(el("small", "", m.note));
-      const bar = el("span", "mbar"); const i = el("i"); i.style.width = `${Math.round(m.mastery * 100)}%`; bar.append(i); li.append(bar);
-      ul.append(li);
+  if (g.phrases.length) {
+    sheet.append(el("h3", "gc-h", "Sentences to read"));
+    if (g.phrases.some((p) => !p.met)) sheet.append(el("p", "st-muted small guide-tip", "Work out what they say. Tap one for the English."));
+    const ul = el("ul", "phrases two");
+    g.phrases.forEach((p) => {
+      const li = el("li"), b = el("button"), en = el("small", "", p.en), pap = el("b", "", p.pap); b.type = "button"; pap.lang = "pap";
+      const tell = (on) => { en.classList.toggle("shut", !on); b.setAttribute("aria-expanded", String(on)); en.setAttribute("aria-hidden", String(!on)); };
+      tell(p.met); b.onclick = () => tell(en.classList.contains("shut"));
+      b.append(pap, en); li.append(b); ul.append(li);
     });
     sheet.append(ul);
   }
-  if (g.coming) sheet.append(el("p", "st-muted small", `${g.coming} more to work out in the lessons. Their meaning shows here once you've had a go: no spoilers.`));
+  if (g.met.length) {
+    sheet.append(el("h3", "gc-h", "Words you've worked out here"));
+    const ul = el("ul", "met");
+    g.met.forEach((m) => {
+      const li = el("li"), w = el("b", "", m.form); w.lang = "pap";
+      const bar = el("span", "mbar"); const i = el("i"); i.style.width = `${Math.round(m.mastery * 100)}%`; bar.append(i);
+      li.append(w, el("small", "", m.gloss), bar); ul.append(li);
+    });
+    sheet.append(ul);
+  }
+  if (g.coming) sheet.append(el("p", "st-muted small", `${g.coming} ${g.met.length ? "more " : ""}${g.coming === 1 ? "word" : "words"} to work out in the lessons. What ${g.coming === 1 ? "it means" : "they mean"} shows here once you've had a go.`));
   if (g.tutor_items.length) sheet.append(el("p", "st-muted small", "Only with the tutor (no sentence to work from yet): " + g.tutor_items.map((t) => t.form).join(", ")));
-  sheet.append(el("p", "st-muted small", "Sentences marked as written for the course were written by Claude and checked against the official Curaçao word list, but no native speaker has read them yet."));
+  sheet.append(el("p", "st-muted small", "Claude wrote these sentences for the course and checked them against the official Curaçao word list and real texts. No native speaker has read them."));
   openSheet();
 }
-function openSheet() { $("#g-scrim").hidden = false; $("#g-sheet").hidden = false; }
-function closeSheet() { $("#g-scrim").hidden = true; $("#g-sheet").hidden = true; }
+function sheetHead(label, title, sub) {
+  const head = el("header", "gc-head"), t = el("div"), x = el("button", "st-icon-btn", "✕");
+  if (label) t.append(el("div", "st-label", label));
+  t.append(el("h2", "", title)); if (sub) t.append(el("p", "st-muted", sub));
+  x.type = "button"; x.setAttribute("aria-label", "Close"); x.onclick = closeSheet;
+  head.append(t, x); return head;
+}
+// While a sheet is up, Tab and screen readers stay in it. Closing it puts the focus back where it was.
+let sheetFrom = null;
+function raiseSheet(sheet) {
+  sheetFrom ??= document.activeElement;
+  $$(".app-top, main > .view").forEach((n) => (n.inert = true));
+  $("#g-scrim").hidden = false; sheet.hidden = false; sheet.scrollTop = 0;
+  if (!sheet.contains(document.activeElement)) sheet.focus({ preventScroll: true });
+}
+function dropSheet(sheet) {
+  if (sheet.hidden) return;
+  sheet.hidden = true; sheet.classList.remove("wide"); $("#g-scrim").hidden = true;
+  $$(".app-top, main > .view").forEach((n) => (n.inert = false));
+  const from = sheetFrom; sheetFrom = null;
+  if (from?.isConnected) from.focus({ preventScroll: true });
+}
+function openSheet() { raiseSheet($("#g-sheet")); }
+function closeSheet() { dropSheet($("#g-sheet")); }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.view !== "lesson" && !$("#g-sheet").hidden) closeSheet(); });
 $("#g-scrim").onclick = closeSheet;
 

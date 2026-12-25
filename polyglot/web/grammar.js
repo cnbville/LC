@@ -1,5 +1,5 @@
 // The Grammar page: the sentence lab, the map of all patterns, and "change one thing", a chain of quick steps.
-// Loads after app.js and story.js and before path.js, whose helpers (lesson, startNode, openSheet, lessonToken) it uses when called.
+// Loads after app.js and story.js and before path.js, whose helpers (lesson, startNode, raiseSheet, dropSheet, lessonToken) it uses when called.
 
 const gram = { options: null, now: null, before: null, guess: false, seq: 0, map: null };
 const LAB_START = { who: "mi", when: "now", neg: false, verb: "kome", what: "0", time: "", ask: "" };
@@ -188,11 +188,11 @@ async function openPattern(id) {
   const go = el("button", "st-btn primary", c.state === "new" ? "Learn it now" : "Practise this"); go.type = "button"; go.onclick = () => { closePattern(); startNode(`drill:${c.id}`); };
   row.append(go);
   sheet.append(row);
-  $("#g-scrim").hidden = false; $("#g-scrim").onclick = closePattern; sheet.hidden = false; sheet.scrollTop = 0;
+  raiseSheet(sheet); $("#g-scrim").onclick = closePattern;
   x.focus({ preventScroll: true });
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#gc-sheet").hidden) { e.stopPropagation(); closePattern(); } });
-function closePattern() { $("#gc-sheet").hidden = true; $("#g-scrim").hidden = true; $("#g-scrim").onclick = closeSheet; }
+function closePattern() { dropSheet($("#gc-sheet")); $("#g-scrim").onclick = closeSheet; }
 
 // A word in the sheet: marked where it's the point, no lookup.
 function plainToken(k) { return el("span", (k.mark || k.target ? "w mark" : ""), k.t); }
