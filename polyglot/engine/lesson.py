@@ -99,6 +99,17 @@ class Path:
         return next((n for i, n in enumerate(self.course.order)
                      if n not in done and not (i < far and self.course.nodes[n].kind == "story")), None)
 
+    def _added_behind(self, done: set[str], cur: str | None) -> dict | None:
+        """Steps that came into units the learner has already been through, when the course was extended:
+        how many are left, and where the learner goes on after them."""
+        order = self.course.order
+        far = max((i for i, n in enumerate(order) if n in done), default=-1)
+        left = [n for i, n in enumerate(order) if n not in done and self.course.nodes[n].kind != "story" and i < far]
+        if not cur or cur not in left:
+            return None
+        then = next((n for n in order[far:] if n not in done and self.course.nodes[n].kind != "story"), None)
+        return {"steps": len(left), "then": then}
+
     def current(self, learner: Learner) -> str | None:
         done, _, _ = self._done(learner)
         return self._next_node(done)
@@ -136,7 +147,7 @@ class Path:
                              "state": "done" if all(u["state"] == "done" for u in units) else
                                       "locked" if all(u["state"] == "locked" for u in units) else "current"})
         return {"current": cur, "sections": sections, "stats": self.stats(learner), "due": len(self.due_in_path(learner)),
-                "story": self._story_so_far(finished, cur_idx),
+                "story": self._story_so_far(finished, cur_idx), "added": self._added_behind(done, cur),
                 "totals": {"sections": len(sections), "units": len(self.course.units), "lessons": sum(1 for n in self.course.nodes.values() if n.kind in ("lesson", "grammar")),
                            "grammar": sum(1 for n in self.course.nodes.values() if n.kind == "grammar"),
                            "items": sum(len(u.items) for u in self.course.units.values()),

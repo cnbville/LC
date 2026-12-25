@@ -149,6 +149,7 @@ document.addEventListener("click", (e) => { if (!$("#pa-pop").hidden && !e.targe
 
 function renderSide(d) {
   const st = d.stats;
+  $("#pa-next-new").hidden = Boolean(d.open_run) || !d.added;
   const cur = d.current && nodeById(d, d.current);
   if (d.open_run) {
     $("#pa-next-label").textContent = "Unfinished lesson";
@@ -162,6 +163,9 @@ function renderSide(d) {
     $("#pa-next-sub").textContent = cur.n.kind === "lesson" ? `Lesson ${cur.n.id.split(".l")[1]} · ${cur.u.goal}` : cur.n.title;
     $("#pa-go-label").textContent = d.totals.done_lessons ? "Continue" : "Start";
     $("#pa-go").onclick = () => startNode(d.current);
+    const then = d.added?.then && nodeById(d, d.added.then);
+    $("#pa-next-new").textContent = d.added ? `New since you were here: ${d.added.steps === 1 ? "one step" : `${d.added.steps} steps`} in units you've done.`
+      + (then ? ` After that you go on with ${then.s.title}, unit ${then.u.index}.` : "") : "";
   } else {
     $("#pa-next-title").textContent = "The whole course is done";
     $("#pa-go").onclick = () => show("practice");

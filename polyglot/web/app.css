@@ -25,7 +25,7 @@ kbd { font: inherit; font-size: 12px; opacity: .55; margin-left: 2px; }
   box-shadow: inset 0 0 0 1px var(--hair); padding: 11px 14px; width: 100%; box-sizing: border-box;
   transition: box-shadow .2s var(--ease), background .2s;
 }
-.st textarea { resize: vertical; line-height: 1.45; }
+.st textarea { resize: vertical; line-height: 1.45; text-wrap: pretty; }
 .st input:focus, .st select:focus, .st textarea:focus { outline: none; background: var(--fill-2); box-shadow: inset 0 0 0 1px var(--fg2); }
 .st ::placeholder { color: var(--fg3); }
 .st select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--fg2) 50%), linear-gradient(135deg, var(--fg2) 50%, transparent 50%);
@@ -177,7 +177,7 @@ kbd { font: inherit; font-size: 12px; opacity: .55; margin-left: 2px; }
 .senses { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 17px; }
 .entry-other p { margin: 2px 0; color: var(--fg2); }
 .examples { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.examples li { display: grid; gap: 3px; font-size: 15px; line-height: 1.45; }
+.examples li { display: grid; gap: 3px; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
 .examples small { color: var(--fg2); }
 .examples mark { background: none; color: var(--accent-2); font-weight: 700; }
 .examples .src { font-size: 12px; color: var(--fg3); }
@@ -281,6 +281,7 @@ kbd { font: inherit; font-size: 12px; opacity: .55; margin-left: 2px; }
 .node-pop h3 { margin: 0; font-size: 22px; }
 .node-pop p { margin: 0; }
 .continue-card .next-title { font-size: clamp(24px, 2vw, 32px); line-height: 1; margin: 0; letter-spacing: -.02em; }
+.next-new { margin: 0; padding-left: 12px; border-left: 2px solid var(--accent-2); line-height: 1.45; text-wrap: pretty; }
 .continue-card .st-btn.block, .st-btn.block { width: 100%; }
 .streak-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .streak { display: flex; align-items: flex-end; gap: 12px; }

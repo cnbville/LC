@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 
 from polyglot.api import create_app
 from polyglot.config import Settings
-from polyglot.db import Episode, Learner, make_session_factory
+from polyglot.db import Episode, Learner, LessonRun, make_session_factory, utcnow
 from polyglot.dictionary import load_dictionary
 from polyglot.engine.course import load_course
 from polyglot.engine.exercises import CHOICE
@@ -102,6 +102,26 @@ def test_a_finished_grammar_lesson_counts_wherever_it_is_taught_now(tmp_path):
     done, _, finished = p._done(learner)
     here = p.course.grammar_node["tin_ku"]
     assert here in done and finished[here] == 1 and "s7u3.g3" not in done
+
+
+def test_steps_added_behind_the_learner_are_announced(tmp_path):
+    db, learner, p = path(tmp_path)
+    assert p.status(learner)["added"] is None  # nobody has been anywhere yet
+    order = [n for n in p.course.order if p.course.nodes[n].kind != "story"]
+    far = order.index("s2u2.g1") if "s2u2.g1" in order else 30
+    new = [n for n in order[:far] if p.course.nodes[n].kind == "grammar"][:2]  # the course got two steps since
+    for n in order[:far]:
+        if n not in new:
+            nd = p.course.nodes[n]
+            db.add(LessonRun(learner_id=learner.id, node_id=n, kind=nd.kind, queue=[{"item": i} for i in nd.items[:1]],
+                             passed=True, finished_at=utcnow()))
+    db.flush()
+    st = p.status(learner)
+    assert st["current"] == new[0] and st["added"] == {"steps": 2, "then": order[far]}
+    learner.preferences = {**(learner.preferences or {}), "tested_out": [p.course.nodes[n].id.split(".")[0] for n in new]}
+    db.flush()
+    st = p.status(learner)
+    assert st["added"] is None and st["current"] == order[far]
 
 
 def test_every_pattern_is_found_in_sentences():
