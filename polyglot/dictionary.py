@@ -80,6 +80,11 @@ def _glosses(e: Entry) -> list[str]:
     return [re.sub(r"^to |\s*\(.*?\)", "", p.strip()) for g in e.en for p in g.lower().split(",")]
 
 
+def _dutch_spanish(e: Entry) -> set[str]:
+    """Its Dutch and Spanish, bare: "het huis" is huis."""
+    return {re.sub(r"^(de|het|een|el|la|un|una) |\s*\(.*?\)", "", p.strip()) for g in e.nl + e.es for p in re.split(r"[,;/]", g.lower())}
+
+
 def frequency_band(n: int) -> str:
     if n >= 2000:
         return "very common"
@@ -430,7 +435,7 @@ class Dictionary:
                 if "form" in e.en_source:
                     exact = 0
                 else:
-                    exact = 1.3 if q in glosses[:1] else 1.25 if q in glosses else plain in glosses and not e.form_of
+                    exact = 1.3 if q in glosses[:1] else 1.25 if q in glosses else 1.1 if q in _dutch_spanish(e) else plain in glosses and not e.form_of
                 hit(k, 2e6 * exact + e.count + (1e3 if e.items else 0))
                 in_course |= bool(exact) and taught(k, q)
         elif q in _EN_STOP:  # "I", "the", "not": too common to index, but the course has them
