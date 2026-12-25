@@ -398,8 +398,7 @@ class Path:
             mates = [q["item"] for q in run.queue if q["item"] != entry["item"]]
             met = self._met(learner, run)
             ep = self.ex.make(learner, entry["item"], entry["mode"], met, used,
-                              {"mode": entry["mode"], "mates": mates, "kind": entry.get("kind"), "met": met,
-                               "recent": self.ex._recent_sentences(learner)})
+                              {"mode": entry["mode"], "mates": mates, "kind": entry.get("kind"), "met": met})
             if ep is None:  # nothing to build it from: drop it from this run
                 q = list(run.queue)
                 q.pop(len(ids))
@@ -485,9 +484,9 @@ class Path:
             return {"done": True, "already": True, "run": self._run_json(run)}
         act = run.queue[run.pos]
         scene = self._scene(run)
-        out = self.play.check(scene, act["step"], act.get("tries", 0), self._met(learner, run), **kw)
+        out = self.play.check(scene, act["step"], act.get("tries", 0), self._met(learner, run), names=self.ex.names_for(learner), **kw)
         q = list(run.queue)
-        q[run.pos] = {**act, "tries": act.get("tries", 0) + (0 if out["done"] else 1)}
+        q[run.pos] = {**act, "tries": act.get("tries", 0) + (0 if out["done"] or out.get("free") else 1)}
         run.queue = q
         if out["done"]:
             kind = scene.steps[act["step"]].kind

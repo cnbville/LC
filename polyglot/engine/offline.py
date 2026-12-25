@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import random
 import re
+from dataclasses import dataclass, field
 from datetime import timedelta
 from functools import lru_cache
 
@@ -46,6 +47,20 @@ def _stem(w: str) -> str:
 @lru_cache(maxsize=8192)
 def _content_words(text: str) -> frozenset[str]:
     return frozenset(_stem(w) for w in re.findall(r"[a-zà-ÿ]+", text.lower()) if w not in _STOP)
+
+
+@dataclass(frozen=True)
+class Shown:
+    """The sentences a learner has met, with how long ago each one was (0 = in the last exercise)."""
+    lately: dict[str, int] = field(default_factory=dict)  # in the last exercises, whatever they were about
+    here: dict[str, int] = field(default_factory=dict)  # in the exercises about this word or pattern
+
+    def cost(self, sid: str) -> float:
+        """A sentence met a moment ago teaches little the second time, and a word that comes back days later is
+        only known if it's understood in a new sentence. So a new one comes first, then the one longest ago."""
+        ago, turns = self.lately.get(sid), self.here.get(sid)
+        return ((0.0 if ago is None else 0.9 if ago < 15 else 0.5 if ago < 40 else 0.25)
+                + (0.0 if turns is None else max(0.1, 0.45 - 0.03 * turns)))
 
 
 class OfflinePractice:
@@ -90,24 +105,21 @@ class OfflinePractice:
         """The bank has at least one sentence that shows the item in the meaning the course teaches."""
         return bool(self.pool.uses(it.id))
 
-    def _recent_sentences(self, learner: Learner, n: int = 80) -> dict[str, int]:
-        """The sentences of the last exercises, with how long ago each one was (0 = the last one)."""
-        rows = self.db.scalars(
-            select(Episode.scene).where(Episode.learner_id == learner.id, Episode.kind.in_(("lesson", "offline")))
-            .order_by(Episode.id.desc()).limit(n)
-        ).all()
-        out: dict[str, int] = {}
-        for i, sc in enumerate(rows):
-            for sid in [(sc or {}).get("sentence"), *((sc or {}).get("also") or [])]:
-                if sid:
-                    out.setdefault(sid, i)
-        return out
+    def _shown(self, learner: Learner, item_id: str) -> Shown:
+        """What the learner has seen in the last exercises, and in all the ones about this word or pattern."""
+        def places(n: int, *where) -> dict[str, int]:
+            rows = self.db.scalars(
+                select(Episode.scene).where(Episode.learner_id == learner.id, Episode.kind.in_(("lesson", "offline")), *where)
+                .order_by(Episode.id.desc()).limit(n)
+            ).all()
+            out: dict[str, int] = {}
+            for i, sc in enumerate(rows):
+                for sid in [(sc or {}).get("sentence"), *((sc or {}).get("also") or [])]:
+                    if sid:
+                        out.setdefault(sid, i)
+            return out
 
-    @staticmethod
-    def _seen_cost(recent: dict[str, int], sid: str) -> float:
-        """A sentence met a moment ago teaches little the second time: wait before showing it again."""
-        ago = recent.get(sid)
-        return 0.0 if ago is None else 0.9 if ago < 15 else 0.5 if ago < 40 else 0.25
+        return Shown(places(80), places(30, Episode.item_id == item_id))
 
     def _recent_targets(self, learner: Learner, n: int = 6) -> list[str]:
         rows = self.db.scalars(
@@ -153,19 +165,19 @@ class OfflinePractice:
                 "Read something in the Reader, or come back tomorrow for the checks."}
 
     def _pick_sentence(self, it: Item, known: set[str], need_en: bool, exclude: set[str] = frozenset(),
-                       level: float = 0, recent: dict[str, int] | None = None, cue: bool = False) -> Use | None:
+                       level: float = 0, shown: Shown | None = None, cue: bool = False) -> Use | None:
         uses = [u for u in self.pool.uses(it.id) if u.s.id not in exclude and (u.s.en or not need_en)]
         if cue:
             uses = [u for u in uses if self._cue(it, u.s)]
         if not uses:
             return None
         target_len = 7 + 2 * min(level, 6)  # beginners get short sentences, so the context stays small
-        recent = recent or {}
+        shown = shown or Shown()
 
         def cost(u: Use) -> float:
             s = u.s
             unknown = sum(1 for w in s.words if w not in known and (w not in self.d.entries or self.d.entries[w].count < 3000))
-            return (unknown / max(1, len(s.words)) + 0.04 * max(0, len(s.words) - target_len) + self._seen_cost(recent, s.id)
+            return (unknown / max(1, len(s.words)) + 0.04 * max(0, len(s.words) - target_len) + shown.cost(s.id)
                     + (0.0 if s.en else 0.3) + self.rng.random() * 0.1)
 
         return min(uses, key=cost)
@@ -190,10 +202,10 @@ class OfflinePractice:
     def _build(self, learner: Learner, it: Item, known: set[str], kind: str | None, is_new: bool) -> dict | None:
         li = self.profile.get(learner, it.id, create=False)
         done_kinds = {c.split(":", 1)[1] for c in (li.contexts if li else []) if c.startswith("offline:")}
-        recent = self._recent_sentences(learner)
+        shown = self._shown(learner, it.id)
         kinds = [kind] if kind else self._kind_order(learner, is_new, done_kinds)
         for k in kinds:
-            u = self._pick_sentence(it, known, need_en=(k == "spot"), level=learner.level or 0, recent=recent, cue=(k == "spot"))
+            u = self._pick_sentence(it, known, need_en=(k == "spot"), level=learner.level or 0, shown=shown, cue=(k == "spot"))
             if u:
                 return self._create(learner, it, u, k)
         return None

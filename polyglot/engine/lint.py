@@ -140,7 +140,7 @@ class Lint:
             prev = ws[i - 1] if i and ws[i - 1].part == w.part else None
             for rule in (self._ta_bare, self._no_place, self._el, self._plural_twice, self._adjective, self._question, self._doubled,
                          self._between, self._object_first, self._accent, self._link, self._last_word, self._opener,
-                         self._mester_di, self._to_place, self._have, self._than, self._fish):
+                         self._mester_di, self._to_place, self._have, self._than, self._better, self._fish):
                 rule(ws, i, w, nxt, two, prev, add)
         self._no_marker(ws, add)
         self._time(ws, add)
@@ -327,6 +327,11 @@ class Lint:
         """"Mas grandi ke mi": than is ku."""
         if w.t in ("mas", "ménos") and nxt and two and two.t == "ke" and "adjective" in self._pos(nxt.t) and i + 3 < len(ws) and ws[i + 3].part == w.part:
             add(i + 2, i + 3, "ku", f"Than is ku: {w.t} {nxt.t} ku {ws[i + 3].o}.", "than")
+
+    def _better(self, ws, i, w, nxt, two, prev, add):
+        """"Esaki ta mas bon": better is mihó. "Mas bon dosente", more good teachers, is fine."""
+        if w.t == "mas" and nxt and nxt.t == "bon" and not (two and (self._noun(two.t) or self._plural(two.t))):
+            add(i, i + 2, "mihó", "Better is a word of its own: mihó.", "better")
 
     def _fish(self, ws, i, w, nxt, two, prev, add):
         if w.t == "piska" and prev and prev.t in ("kome", "kumpra", "bende", "kushina", "hasa", "un", "hopi", "ku"):

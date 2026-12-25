@@ -9,6 +9,7 @@ patterns.yaml, written as a row of tokens:
   AJ           an adjective that is not also a verb (grandi, kansá; not ofresé)
   P            a participle: a verb with the stress moved to the end (skirbí, hasí), or í for e (konosí, sorprendí, kohí)
   S            a subject: mi bo e el nos boso nan, or a capitalised name
+  W            the last word of any subject: as S, or a noun (mi mama), a plural, or aki/ei after a thing
   #            a number word or digits
   PL           a plural noun (ends in -nan)
   NDO          a verb in -ndo (trahando, komiendo)
@@ -37,6 +38,8 @@ from ..dictionary import Dictionary, Sentence
 from ..langpack import PACKS_DIR, _bare
 
 SUBJECTS = {"mi", "bo", "e", "el", "nos", "boso", "nan", "ami", "abo", "m"}
+MARKERS = {"ta", "a", "lo", "tabata"}  # they say when; a verb comes after them
+POINTING = {"aki", "ei", "aya", "akinan", "einan", "ayanan", "esaki", "esei", "tur", "hende"}
 NUMBERS = {"dos", "tres", "kuater", "sinku", "seis", "shete", "ocho", "nuebe", "dies", "diesun", "diesdos", "binti", "trinta",
            "kuarenta", "sinkuenta", "shen", "mil"}
 GAP = 5
@@ -44,7 +47,7 @@ GAP = 5
 
 @dataclass
 class Tok:
-    kind: str  # lit | V | N | A | P | S | # | PL | NDO | E | T | DO | MENTE | = | * | ~ | ^ | $
+    kind: str  # lit | V | N | A | P | S | W | # | PL | NDO | E | T | DO | MENTE | = | * | ~ | ^ | $
     words: frozenset[str] = frozenset()
     key: bool = False
     classes: frozenset[str] = frozenset()  # for a mix of words and classes: ta|a|V
@@ -57,7 +60,7 @@ class Match:
     keys: list[int]  # word indices of the key tokens
 
 
-_CLASSES = {"V": "V", "N": "N", "A": "A", "AJ": "AJ", "P": "P", "S": "S", "#": "#", "PL": "PL", "NDO": "NDO"}
+_CLASSES = {"V": "V", "N": "N", "A": "A", "AJ": "AJ", "P": "P", "S": "S", "W": "W", "#": "#", "PL": "PL", "NDO": "NDO", "'E": "E"}
 
 
 def _pos_set(pos: str) -> set[str]:
@@ -69,7 +72,7 @@ def parse(spec: str) -> list[Tok]:
     for raw in spec.split():
         key = raw.startswith("[") and raw.endswith("]")
         t = raw.strip("[]")
-        kind = {"V": "V", "N": "N", "A": "A", "AJ": "AJ", "P": "P", "S": "S", "#": "#", "PL": "PL", "NDO": "NDO", "'E": "E",
+        kind = {"V": "V", "N": "N", "A": "A", "AJ": "AJ", "P": "P", "S": "S", "W": "W", "#": "#", "PL": "PL", "NDO": "NDO", "'E": "E",
                 "T'": "T", "-dó": "DO", "-mente": "MENTE", "=": "=", "*": "*", "~": "~", "^": "^", "$": "$"}.get(t)
         if kind:
             out.append(Tok(kind, key=key))
@@ -87,10 +90,11 @@ class PatternBank:
     def __init__(self, d: Dictionary, specs: dict[str, dict]):
         self.d = d
         self.specs = {k: [parse(s) for s in v.get("find", [])] for k, v in specs.items()}
+        self.own = {k: [parse(s) for s in v["own"]] for k, v in specs.items() if v.get("own")}
         self.meta = specs
         self._cache: dict[str, list[tuple[Sentence, Match]]] = {}
         self._orig: dict[str, tuple] = {}
-        self._verbs = {w for w, e in d.entries.items() if "verb" in _pos_set(e.pos)}
+        self._verbs = {w for w, e in d.entries.items() if "verb" in _pos_set(e.pos)} - MARKERS
 
     # ------------------------------------------------------------------ word classes
     def _pos(self, w: str, want: str) -> bool:
@@ -108,7 +112,7 @@ class PatternBank:
         if k == "*":
             return True
         if k == "V":
-            return w in self._verbs or self._pos(w, "verb")
+            return w in self._verbs or w not in MARKERS and self._pos(w, "verb")
         if k == "N":
             return self._pos(w, "noun")
         if k == "A":
@@ -123,6 +127,8 @@ class PatternBank:
             return any(b in self._verbs for b in ([w[:-1] + _bare(w[-1])] + ([w[:-1] + e for e in "éèe"] if w[-1] == "í" else [])))
         if k == "S":
             return w in SUBJECTS or (orig[:1].isupper() and w not in self.d.entries)
+        if k == "W":
+            return w in SUBJECTS or w in POINTING or orig[:1].isupper() or self._pos(w, "noun") or self._is(Tok("PL"), w, prev, orig)
         if k == "#":
             return w in NUMBERS or w.isdigit()
         if k == "PL":
@@ -176,7 +182,7 @@ class PatternBank:
         if i >= len(words):
             return None
         prev = words[i - 1] if i > 0 else None
-        if i > 0 and origs[i][:1].isupper() and (t.kind in ("V", "N", "A", "AJ", "P") or t.kind == "alt" and "S" not in t.classes):
+        if i > 0 and origs[i][:1].isupper() and (t.kind in ("V", "N", "A", "AJ", "P") or t.kind == "alt" and not t.classes & {"S", "W"}):
             return None  # a name in the middle of a sentence (Mira, Rudy) is not a verb
         if not self._is(t, words[i], prev, origs[i]):
             return None
@@ -199,6 +205,33 @@ class PatternBank:
             for w in rarest:
                 idx.update(self.d.sentence_index.get(w, []))
         return [self.d.sentences[i] for i in sorted(idx)]
+
+    def find_own(self, item_id: str, s: Sentence) -> Match | None:
+        """The pattern in a sentence the learner wrote. People don't write like exercises: "Mi mama a bebe kòfi"
+        shows a + verb just as well as "Mi a bebe kòfi", so the wider specs count here too."""
+        m = self.find(item_id, s)
+        if m or item_id not in self.own:
+            return m
+        origs, breaks, commas = self._words(s)
+        if len(origs) != len(s.words):
+            return None
+        meta = self.meta.get(item_id) or {}
+        if meta.get("unless") and self.find_own(meta["unless"], s):
+            return None
+        leave, not_after = set(meta.get("own_not", [])), set(meta.get("not_after", []))
+        bounds = [0] + sorted(b for b in breaks if 0 < b < len(origs)) + [len(origs)]
+        for toks in self.own[item_id]:
+            for a, b in zip(bounds, bounds[1:]):
+                m = self.match(s.words[a:b], origs[a:b], toks)
+                if not m or not m.keys:
+                    continue
+                m = Match(m.start + a, m.end + a, [k + a for k in m.keys])
+                if leave & set(s.words[m.start:m.end]) or m.start > 0 and s.words[m.start - 1] in not_after:
+                    continue
+                if meta.get("commas") is False and any(m.start <= i < m.end - 1 for i in commas):
+                    continue
+                return m
+        return None
 
     def find(self, item_id: str, s: Sentence) -> Match | None:
         origs, breaks, commas = self._words(s)

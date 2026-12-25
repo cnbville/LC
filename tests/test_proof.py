@@ -69,7 +69,7 @@ def test_the_course_itself_is_clean(proof):
 
 def test_unknown_words_get_a_suggestion(proof):
     r = proof.read("Mi ta tin un house")
-    assert r.unknown == [{"word": "house", "suggest": ["kas"], "lang": "English"}] and "kas" in r.unknown_text()
+    assert r.unknown == [{"word": "house", "suggest": ["kas"], "lang": "English", "name": False}] and "kas" in r.unknown_text()
     assert proof.read("Mi casa ta grandi").unknown[0]["lang"] == "Spanish"
     assert "kumpra" in proof.read("Mi ta kumpa pan").unknown[0]["suggest"]
     assert proof.read("Mi ta bai xqzwv").unknown[0]["suggest"] == []
@@ -80,6 +80,17 @@ def test_accents_and_names_are_no_trouble(proof):
     assert r.clean and r.fixed == "mi ke un kòfi ku Djuna" and r.accents == [("kofi", "kòfi")]
     assert proof.read("Mi n' ta bai, t'ami ta kansá.").clean
     assert proof.read("").text == "" and proof.read("?!").clean
+
+
+def test_a_sentence_may_start_with_somebodys_name(proof):
+    """At the start every word has a capital, so there a name looks just like a mistake."""
+    for name in ("Anna", "John", "Sophie", "Tom", "Iris", "Kevin", "Jurickson", "Nel"):
+        r = proof.read(f"{name} ta bini awe.")
+        assert r.clean and r.fixed.startswith(name), (name, r.unknown, r.accents)
+    r = proof.read("Xanneke ta bini awe.")  # on no list, so the learner can say that it's a name
+    assert [u["name"] for u in r.unknown] == [True] and proof.read("Xanneke ta bini awe.", {"xanneke"}).clean
+    assert not proof.read("tom ta bini awe.").accents == []  # without its capital it's the word tòm
+    assert proof.read("House ta grandi.").unknown[0]["suggest"] == ["kas"]
 
 
 def test_marks_point_at_the_words(proof):

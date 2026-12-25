@@ -126,8 +126,8 @@ class ScenePlay:
 
     # ------------------------------------------------------------------ does it fit?
     def check(self, scene: Scene, at: int, tries: int, met: set[str], *, option: str | None = None,
-              order: list[str] | None = None, answer: str | None = None, give_up: bool = False) -> dict:
-        """One go at step `at`. done: the step is over; ok: it went right first time."""
+              order: list[str] | None = None, answer: str | None = None, give_up: bool = False, names: frozenset[str] = frozenset()) -> dict:
+        """One go at step `at`. done: the step is over; ok: it went right first time. `names`: the learner's own people and places."""
         s = scene.steps[at]
         if s.kind in ("ask", "guess", "reply"):
             right = next(o for o in s.options if o.right)
@@ -153,9 +153,9 @@ class ScenePlay:
             pap = s.pap if fits is None or fits is words else fit_case(fits) + s.pap[-1:]
             return {"done": True, "ok": fits is not None and not tries, "missed": fits is None,
                     "said": {"tokens": self.tokens(pap, scene, met), "en": s.en}}
-        return self._own(s, scene, tries, met, answer or "", give_up)
+        return self._own(s, scene, tries, met, answer or "", give_up, names)
 
-    def _own(self, s: Step, scene: Scene, tries: int, met: set[str], text: str, give_up: bool) -> dict:
+    def _own(self, s: Step, scene: Scene, tries: int, met: set[str], text: str, give_up: bool, mine: frozenset[str]) -> dict:
         example = {"tokens": self.tokens(s.pap, scene, met), "en": s.en}
         text = " ".join(text.split())
         if give_up:
@@ -164,10 +164,11 @@ class ScenePlay:
         need = [words_of(w) for w in s.words]
         if len(words) < 2:
             return {"done": False, "text": "Make it a whole sentence: two words or more."}
-        rep = self.ex.proof.read(text, self.names)
+        rep = self.ex.proof.read(text, mine | self.names)
         if rep.unknown:
             names = " A name starts with a capital letter." if any(not u["suggest"] and u["word"] == u["word"].lower() for u in rep.unknown) else ""
-            return {"done": False, "text": rep.unknown_text() + names}
+            maybe = [u["word"] for u in rep.unknown if u["name"]]  # somebody's name costs no try
+            return {"done": False, "text": rep.unknown_text() + names, "names": maybe, "free": len(maybe) == len(rep.unknown)}
         have = words_of(rep.fixed)
         if need and not any(have[i:i + len(n)] == n for n in need for i in range(len(have))):
             return {"done": False, "text": "The spelling is fine. Now use " + _either(s.words) + " in it."}

@@ -235,6 +235,7 @@ function missed(r, btn) {
   const why = $("#sc-act .sc-why"); why.hidden = false; why.textContent = "";
   if (r.wrong && r.en) why.append(el("b", "", `“${r.wrong}” is “${r.en}”. `));
   why.append(r.text);
+  if (r.names?.length) why.append(nameButtons(r.names, () => act({ answer: $("#sc-act input").value.trim() })));
   if (scene.act.s.tiles) {
     if (r.keep != null) { scene.order = scene.order.slice(0, r.keep); drawTiles(); }
     const line = $("#sc-act .answer-line"); line.classList.add("shake"); setTimeout(() => line.classList.remove("shake"), 450);

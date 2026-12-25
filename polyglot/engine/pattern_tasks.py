@@ -6,7 +6,7 @@
   transform  "Say that you want to": the learner rebuilds a sentence the pattern's way
   pfill      the key word is taken out: choose it from words that would say something else
   build      the English is given: put the words in order
-  write      a question about the learner's own life, answered with the pattern
+  write      a question about the learner's own life, answered with the pattern; the example answers the same question
 
 The questions, the wrong sentences and the changes are written by hand, one set per pattern (grammar.yaml).
 Tenses, no, -nan and the place of describing words can also be changed by rule (grammar.py), so there
@@ -57,13 +57,13 @@ class PatternTasks:
 
     def _make_pattern(self, learner, it: Item, k: str, known: set[str], avoid: set[str], extra: dict) -> Episode | None:
         g = self.grammar.get(it.id) or {}
-        recent = extra.get("recent") or {}
+        shown = extra["shown"]
         level = learner.level or 0
-        hits = [((self._cost(s, known, level, k) + self._seen_cost(recent, s.id) + (1 if s.id in avoid else 0)), n, s, m)
+        hits = [((self._cost(s, known, level, k) + shown.cost(s.id) + (1 if s.id in avoid else 0)), n, s, m)
                 for n, (s, m) in enumerate(self.patterns.sentences_for(it.id))
                 if s.en and (s.id not in avoid or k in ("rule", "write"))]  # an example may come back, a task may not
         hits.sort(key=lambda h: h[:2])
-        sc = getattr(self, f"_p_{k}")(it, g, hits, known, avoid, recent)
+        sc = getattr(self, f"_p_{k}")(it, g, hits, known, avoid, shown)
         if sc is None:
             return None
         s, m, scene = sc
@@ -72,7 +72,7 @@ class PatternTasks:
         return self._new_episode(learner, it, s, k, {**base, **scene}, extra)
 
     # ------------------------------------------------------------------ one kind each
-    def _p_notice(self, it, g, hits, known, avoid, recent):
+    def _p_notice(self, it, g, hits, known, avoid, shown):
         if not g.get("look"):
             return None
         options = [g["right"], *g["wrong"]]
@@ -84,7 +84,7 @@ class PatternTasks:
             s, m = self._made(f"g:{it.id}:look", pap.replace("*", ""), en), None
         return s, m, {"look": g["look"], "ask": g["ask"], "options": options, "answer": g["right"]}
 
-    def _p_rule(self, it, g, hits, known, avoid, recent):
+    def _p_rule(self, it, g, hits, known, avoid, shown):
         if not g or not hits:
             return None
         # Three examples, with different key words where the pattern has them (mir'é, dun'é, bis'é).
@@ -100,12 +100,12 @@ class PatternTasks:
         return hits[0][2], hits[0][3], {"title": g.get("title", it.form), "rule": g.get("rule", ""), "table": table,
                                         "mistake": g.get("mistake", ""), "examples": examples}
 
-    def _p_judge(self, it, g, hits, known, avoid, recent):
+    def _p_judge(self, it, g, hits, known, avoid, shown):
         tasks = []
         for n, j in enumerate(g.get("judge") or []):
             sid = f"g:{it.id}:judge:{n}"
             if sid not in avoid:
-                tasks.append((0.1 * n + self._seen_cost(recent, sid), sid, j))
+                tasks.append((0.1 * n + shown.cost(sid), sid, j))
         for cost, _, s, m in hits[:25]:
             if len(s.words) <= BUILD_MAX + 2 and (wrong := variants_for(it.id, s.pap, self.d)):
                 tasks.append((0.15 + cost, s.id, (s, m, wrong)))
@@ -121,12 +121,12 @@ class PatternTasks:
         self.rng.shuffle(options)
         return s, m, {"options": options, "answer": s.pap, "why": why}
 
-    def _p_transform(self, it, g, hits, known, avoid, recent):
+    def _p_transform(self, it, g, hits, known, avoid, shown):
         tasks = []
         for n, (todo, source, target) in enumerate(g.get("change") or []):
             sid = f"g:{it.id}:change:{n}"
             if sid not in avoid:
-                tasks.append((0.1 * n + self._seen_cost(recent, sid), sid, {"instruction": todo, "source": source, "target": target}))
+                tasks.append((0.1 * n + shown.cost(sid), sid, {"instruction": todo, "source": source, "target": target}))
         for cost, _, s, m in hits[:25]:
             if len(s.words) <= BUILD_MAX and (t := transform_for(it.id, s.pap, self.d, self.rng)):
                 tasks.append((0.15 + cost, s.id, t))
@@ -141,7 +141,7 @@ class PatternTasks:
         pool += [w for w in (fill if isinstance(fill, list) else [x for v in (fill or {}).values() for x in v]) if w not in have] + MARKERS
         return s, self.patterns.find(it.id, s), {**t, **self._tiles_for(t["target"], pool)}
 
-    def _p_pfill(self, it, g, hits, known, avoid, recent):
+    def _p_pfill(self, it, g, hits, known, avoid, shown):
         if it.id in NO_GAP:
             return None
         for _, _, s, m in hits[:12]:
@@ -155,17 +155,21 @@ class PatternTasks:
                     return s, m, {"blank": i, "form": s.words[i], "answer": s.words[i], "options": options}
         return None
 
-    def _p_build(self, it, g, hits, known, avoid, recent):
+    def _p_build(self, it, g, hits, known, avoid, shown):
         for _, _, s, m in hits:
             if 2 <= len(s.words) <= BUILD_MAX:
                 return s, m, self._tiles(s, known, it)
         return None
 
-    def _p_write(self, it, g, hits, known, avoid, recent):
-        for _, _, s, m in hits:
-            if self.check_own(it.id, s.pap)["ok"]:
-                return s, m, {"title": g.get("title", it.form), "own": g.get("own", ""), "example": s.pap, "example_en": s.en, "max_tries": 3}
-        return None
+    def _p_write(self, it, g, hits, known, avoid, shown):
+        asks = []
+        for n, (ask, pap, en) in enumerate(g.get("own") or []):
+            s = self._made(f"g:{it.id}:own:{n}", pap, en)
+            asks.append((0.1 * n + shown.cost(s.id), n, ask, s))
+        if not asks:
+            return None
+        _, _, ask, s = min(asks, key=lambda a: a[:2])
+        return s, self.patterns.find_own(it.id, s), {"title": g.get("title", it.form), "own": ask, "example": s.pap, "example_en": s.en, "max_tries": 3}
 
     # ------------------------------------------------------------------ parts
     @staticmethod

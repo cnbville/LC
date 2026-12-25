@@ -47,6 +47,7 @@ class LanguagePack:
     words: frozenset[str] = frozenset()  # every accepted word, lower case; empty = no word check
     accent_fixes: dict[str, str] = field(default_factory=dict)  # "prome" -> "promé"
     learner_slips: dict[str, str] = field(default_factory=dict)  # "familia" -> "famia": exists, but not what a learner means
+    first_names: frozenset[str] = frozenset()  # "anna", "john": with a capital letter no mistake, wherever they stand
 
     def item(self, item_id: str) -> Item:
         return self.items[item_id]
@@ -146,6 +147,11 @@ def _read_words(path: Path) -> set[str]:
     return {ln.strip().lower() for ln in lines if ln.strip() and not ln.startswith("#")}
 
 
+def _names(path: Path) -> list[str]:
+    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+    return [w for line in lines if not line.startswith("#") for w in line.split()]
+
+
 def _accent_fixes(official: set[str]) -> dict[str, str]:
     """Spelling without accents -> the one official word it can stand for. Ambiguous ones are left out."""
     by_bare: dict[str, set[str]] = {}
@@ -205,4 +211,5 @@ def load_pack(name: str) -> LanguagePack:
         words=frozenset(words),
         accent_fixes=_accent_fixes(official),
         learner_slips=meta.get("learner_slips", {}),
+        first_names=frozenset(w.lower() for w in _names(base / "first_names.txt")),
     )

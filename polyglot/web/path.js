@@ -540,12 +540,28 @@ async function answerLesson(body, btn) {
       if (btn) { btn.classList.add("miss"); setTimeout(() => btn.classList.remove("miss"), 900); }
       const h = el("div", "hint miss"); h.append(el("p", "", r.text));
       if (r.tokens) { const p = el("p", "sentence small-s"); r.tokens.forEach((t) => p.append(lessonToken(t))); h.append(p); }
+      if (r.names?.length) h.append(nameButtons(r.names, () => answerLesson(body)));
       if (lesson.ex.type === "write") $$("#ls-hints .hint.miss").forEach((old) => { old.hidden = true; });  // only the newest remark still counts
       $("#ls-hints").append(h);
       if (lesson.ex.tiles) { $("#ls-line").classList.add("shake"); setTimeout(() => $("#ls-line").classList.remove("shake"), 500); }
     } else showLessonResult(r, body);
   } catch (e) { toast(["Could not check: " + e.message]); }
   finally { state.busy = false; }
+}
+
+// A word with a capital letter that's on no list can be somebody's name. Once told, the app leaves it alone everywhere.
+function nameButtons(words, again) {
+  const row = el("div", "name-row");
+  words.forEach((w) => {
+    const b = el("button", "st-btn glass small", `${w} is a name`); b.type = "button";
+    b.onclick = async () => {
+      b.disabled = true;
+      try { await api(`/api/learners/${state.learner.id}/own-words`, { method: "POST", body: { word: w } }); await again(); }
+      catch (e) { b.disabled = false; toast(["Could not keep that name: " + e.message]); }
+    };
+    row.append(b);
+  });
+  return row;
 }
 
 async function hintLesson() {

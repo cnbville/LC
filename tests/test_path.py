@@ -261,3 +261,57 @@ def test_own_sentences_are_checked_for_spelling_and_the_pattern(tmp_path):
     assert ex.check_own("a_past", "Mi a bai plaia.")["why"] == "spelling"
     assert ex.check_own("a_past", "Mi ta bai playa.")["why"] == "pattern"
     assert ex.check_own("a_past", "Ok")["why"] == "short"
+    assert ex.check_own("tin_have", "Tin pan?")["ok"]  # two words are a whole sentence here
+
+
+def test_own_sentences_may_be_about_anybody(tmp_path):
+    """Not only "mi" and "Djuna": the family, the children and a friend's name too."""
+    db, learner, p = path(tmp_path)
+    for item, text in [("a_past", "Mi mama a bebe kòfi."), ("a_past", "Tom a kome piská."), ("ke_verb", "E muchanan ke bai laman."),
+                       ("no_negation", "Mi mama no ta traha awe."), ("tabata", "Mi ruman tabata hunga den kaya."),
+                       ("object_after_verb", "Anna ta yuda mi."), ("tin_have", "Mi amigu tin un outo."), ("bare_verbs", "Sophie sa kushina.")]:
+        got = p.ex.check_own(item, text)
+        assert got["ok"], (item, text, got["text"])
+    assert p.ex.check_own("ora_when", "Awe Tom ta wak ki ora e mester bai.")["why"] == "pattern"  # what time, not when
+
+
+def test_every_card_asks_for_a_sentence_it_would_accept_itself(tmp_path):
+    """Each grammar step ends with a question about the learner's own life. The example answers that question."""
+    db, learner, p = path(tmp_path)
+    for item, g in p.ex.grammar.items():
+        assert len(g["own"]) >= 2, item
+        assert len({ask for ask, _, _ in g["own"]}) == len(g["own"]), item
+        for ask, pap, en in g["own"]:
+            got = p.ex.check_own(item, pap)
+            assert got["ok"] and not got["accents"], (item, pap, got.get("text"))
+            assert ask[-1] in ".?!" and en[-1] in ".?!", (item, ask, en)
+
+
+def test_the_question_changes_and_a_name_costs_no_try(tmp_path):
+    db, learner, p = path(tmp_path)
+    ex = p.ex
+    asked = []
+    for _ in range(3):
+        ep = ex.make(learner, "a_past", "use", set(), set(), {"kind": "write"})
+        asked.append(ex.public(ep)["prompt"])
+        for _ in range(4):  # Xanneke is on no list: the learner is told, and may say it's a name
+            got = ex.answer(learner, ep, answer="Xanneke a kome piská.")
+            assert not got["done"] and got["names"] == ["Xanneke"] and got["tries"] == 0
+        learner.preferences = {**(learner.preferences or {}), "own_words": ["Xanneke"]}
+        assert ex.answer(learner, ep, answer="Xanneke a kome piská.")["success"]
+        learner.preferences = {}
+    assert asked[0] != asked[1] and asked[2] == asked[0]  # both questions, in turn
+
+
+def test_a_word_comes_back_in_another_sentence(tmp_path):
+    """Knowing a word means understanding it in a sentence that's new. Also when the last one was long ago."""
+    db, learner, p = path(tmp_path)
+    for item in ("kas", "kome", "a_past", "si_if"):
+        first = []
+        for _ in range(4):
+            ep = p.ex.make(learner, item, "review", set(), set())
+            first.append(ep.scene["sentence"])
+            for _ in range(90):  # as if a week of other exercises had gone by
+                db.add(Episode(session_id=ep.session_id, learner_id=learner.id, item_id="ta", kind="lesson", scene={"sentence": "x"}))
+            db.flush()
+        assert len(set(first)) == 4, (item, first)

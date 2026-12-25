@@ -29,9 +29,11 @@ from .orders import orders, other_order_note
 from .pattern_tasks import BUILD_MAX, PatternTasks
 from .patterns import load_patterns, _orig_words
 from .proof import Proof
+from .story import load_story
 
 CHOICE = {"pick", "translate", "fill", "notice", "pfill", "judge"}
 TILES = {"build", "transform"}
+TWO_WORDS = {"ban_lets", "t_contraction", "verb_e_contraction", "imperative", "tin_have"}  # Ban landa! Tin pan?
 WITH_HELP = {"pick", "meaning", "translate", "gap", "fill", "pfill", "notice"}  # untaught words can be tapped for their meaning
 CREDIT = {"spot": 0.6, "gap": 0.9, "pick": 0.35, "translate": 0.35, "fill": 0.5, "build": 0.8, "notice": 0.5, "pfill": 0.6,
           "judge": 0.5, "transform": 0.8, "write": 0.9}
@@ -44,6 +46,7 @@ class Exercises(PatternTasks, OfflinePractice):
         self.patterns = load_patterns(dictionary, pack_name)
         self.grammar = load_grammar(pack_name)
         self.proof = Proof(pack, dictionary)
+        self.story_names = frozenset(load_story(pack_name).names)
         self.session_id: int | None = None  # set by the lesson runner: episodes go into the lesson's session
 
     def _session(self, learner: Learner) -> StudySession:
@@ -75,8 +78,9 @@ class Exercises(PatternTasks, OfflinePractice):
             else:
                 kinds = ["gap", "build", "meaning", "translate", "fill"]
                 self.rng.shuffle(kinds)
+        extra = {**(extra or {}), "shown": self._shown(learner, item_id)}
         for k in kinds:
-            ep = self._make_kind(learner, it, k, known, avoid, extra or {})
+            ep = self._make_kind(learner, it, k, known, avoid, extra)
             if ep is not None:
                 return ep
         return None
@@ -94,8 +98,8 @@ class Exercises(PatternTasks, OfflinePractice):
             uses = [u for u in uses if len(u.s.words) > len(u.at)] or uses
         if not uses:
             return None
-        recent = extra.get("recent") or {}
-        cost = lambda u: (self._cost(u.s, known, lvl, k) + self._seen_cost(recent, u.s.id) - (0.15 if u.own else 0)
+        shown = extra["shown"]
+        cost = lambda u: (self._cost(u.s, known, lvl, k) + shown.cost(u.s.id) - (0.15 if u.own else 0)
                           + (0.4 if len(u.at) > len(words_of(u.form)) else 0))
         uses.sort(key=cost)
         u = uses[0]
@@ -449,19 +453,25 @@ class Exercises(PatternTasks, OfflinePractice):
         self.db.flush()
         return {"done": True, "verdict": "read", "success": True, "rule": True}
 
-    def check_own(self, item_id: str, text: str, key: str = "own") -> dict:
+    def names_for(self, learner: Learner) -> frozenset[str]:
+        """People and places this learner writes about: from the course, the story, and the words they told us to leave alone."""
+        mine = {w.lower() for w in (learner.preferences or {}).get("own_words", [])}
+        return frozenset(mine | self.story_names | self.pool.names | set(words_of(learner.name)))
+
+    def check_own(self, item_id: str, text: str, key: str = "own", names: frozenset[str] = frozenset()) -> dict:
         """A learner's own sentence: known words, the pattern in it, and none of the common slips. Offline, no model."""
         words = words_of(text)
-        least = 2 if item_id in ("ban_lets", "t_contraction", "verb_e_contraction", "imperative") else 3
+        least = 2 if item_id in TWO_WORDS else 3
         if len(words) < least:
             return {"ok": False, "why": "short", "text": f"Write a whole sentence: at least {'two' if least == 2 else 'three'} words."}
-        rep = self.proof.read(text)
+        rep = self.proof.read(text, names or self.pool.names | self.story_names)
         s = Sentence(id=f"own:{key}", pap=rep.fixed, en="", source="learner", words=words_of(rep.fixed))
         self.patterns._orig.pop(s.id, None)
-        m = self.patterns.find(item_id, s)
+        m = self.patterns.find_own(item_id, s)
         self.patterns._orig.pop(s.id, None)
         if rep.unknown:
-            return {"ok": False, "why": "spelling", "unknown": [u["word"] for u in rep.unknown], "tokens": rep.marked(), "text": rep.unknown_text()}
+            return {"ok": False, "why": "spelling", "unknown": [u["word"] for u in rep.unknown], "tokens": rep.marked(), "text": rep.unknown_text(),
+                    "names": [u["word"] for u in rep.unknown if u["name"]]}
         if rep.slips:
             things = "Two things: " if len(rep.slips) > 1 else "One thing: "
             return {"ok": False, "why": "slip", "tokens": rep.marked(), "slips": [x.json() for x in rep.slips], "better": rep.better,
@@ -473,8 +483,10 @@ class Exercises(PatternTasks, OfflinePractice):
 
     def _answer_write(self, learner: Learner, ep: Episode, sc: dict, text: str) -> dict:
         text = text.strip()
-        sc["tries"] = sc.get("tries", 0) + 1
-        got = self.check_own(ep.item_id, text, key=str(ep.id))
+        got = self.check_own(ep.item_id, text, key=str(ep.id), names=self.names_for(learner))
+        # A word that may be somebody's name costs no try: the list of names is ours, not the learner's.
+        if not got.get("names") or len(got["names"]) < len(got["unknown"]):
+            sc["tries"] = sc.get("tries", 0) + 1
         sc["yours"], sc["yours_tokens"] = text, got.get("tokens")
         ep.scene = sc
         if got["ok"]:
@@ -484,9 +496,10 @@ class Exercises(PatternTasks, OfflinePractice):
             out["text"] = ("It uses the pattern, every word is spelled right and none of the common slips is in it. I can't tell whether it means what you wanted."
                            if not fixed else "Right, except for the accents: " + ", ".join(b for _, b in fixed) + ".")
             return out
-        if sc["tries"] < sc.get("max_tries", 3):
+        if sc.get("tries", 0) < sc.get("max_tries", 3):
             self.db.flush()
-            return {"done": False, "verdict": "not_yet", "tries": sc["tries"], "text": got["text"] + " Try again.", "tokens": got.get("tokens")}
+            return {"done": False, "verdict": "not_yet", "tries": sc.get("tries", 0), "text": got["text"] + " Try again.", "tokens": got.get("tokens"),
+                    "names": got.get("names", [])}
         out = self._reveal(learner, ep, sc, credit=0.0, success=False, verdict="wrong")
         out["text"] = got["text"] + (f" Put right, it's: {got['better']}" if got.get("better") else "")
         return out

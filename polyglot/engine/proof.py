@@ -24,7 +24,7 @@ class Report:
     text: str  # as typed, spaces tidied
     fixed: str  # with the missing accents put in
     accents: list[tuple[str, str]] = field(default_factory=list)  # (as typed, with accents)
-    unknown: list[dict] = field(default_factory=list)  # {"word", "suggest": [...], "lang": "English", "the Aruban spelling" or ""}
+    unknown: list[dict] = field(default_factory=list)  # {"word", "suggest": [...], "lang": "English", "the Aruban spelling" or "", "name": may be one}
     slips: list[Slip] = field(default_factory=list)  # places in `fixed`
     better: str = ""  # `fixed` with the slips put right too
 
@@ -75,12 +75,12 @@ class Proof:
             lw = w.lower()
             rather = self.pack.learner_slips.get(lw)
             if rather:
-                unknown.append({"word": w, "suggest": [rather], "lang": "not the everyday word"})
+                unknown.append({"word": w, "suggest": [rather], "lang": "not the everyday word", "name": False})
                 continue
             if (self.pack._accepted(lw) or lw.endswith("nan") and self.pack._accepted(lw[:-3]) or "'" in lw or lw in names or lw.isdigit()
                     or lw == "n" and re.search(r"(?i)\bn['’]", text)):
                 continue
-            if w[:1].isupper() and i > 0 and i not in breaks:
+            if w[:1].isupper() and (i > 0 and i not in breaks or lw in self.pack.first_names):
                 continue  # a name
             right = self.pack.accent_fixes.get(_bare(lw))
             if right:
@@ -89,7 +89,7 @@ class Proof:
                 fixed = re.sub(rf"(?<![^\W\d_]){re.escape(w)}(?![^\W\d_])", put, fixed, count=1)
             elif not any(u["word"] == w for u in unknown):
                 near, lang = self.suggest(lw)
-                unknown.append({"word": w, "suggest": near, "lang": lang})
+                unknown.append({"word": w, "suggest": near, "lang": lang, "name": w[:1].isupper()})  # it could be somebody's name
         slips = self.lint.check(fixed)
         return Report(text, fixed, accents, unknown, slips, self.lint.fix(fixed, slips) if slips else fixed)
 

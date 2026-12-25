@@ -74,6 +74,7 @@ NUDGE: dict[str, tuple[str, str]] = {
     "to_place": ("One little word here belongs to being somewhere, not to going there.", ""),
     "have": ("In Papiamentu this isn't something you are.", "tin_have"),
     "than": ("Compared with what? The word that joins them is another one.", "mas_ku"),
+    "better": ("Two words here, and Papiamentu has one of its own for it.", "mas_ku"),
 }
 
 
@@ -365,14 +366,10 @@ class Desk:
                 "changed": bool(t.updated_at and t.created_at and (t.updated_at - t.created_at).total_seconds() > 60)}
 
     # ------------------------------------------------------------------ reading over
-    def names(self, learner: Learner) -> frozenset[str]:
-        mine = {w.lower() for w in (learner.preferences or {}).get("own_words", [])}
-        return frozenset(mine | self.path.play.story.names | self.ex.pool.names | set(words_of(learner.name)))
-
     def read(self, learner: Learner, text: str, *, done: bool = False, prompt: str = "") -> dict:
         """What to look at again in a text, and what is in it. Unless the learner says they are done, the word
         being typed and the grammar of an unfinished last sentence are left alone."""
-        names = self.names(learner)
+        names = self.ex.names_for(learner)
         ps = pieces(text)
         notes: dict[tuple, dict] = {}
         clean: list[str] = []
@@ -419,7 +416,7 @@ class Desk:
             for cache in (bank._orig, pool._orig, pool._phrases):
                 cache.pop(s.id, None)
             for i in bank.specs:
-                if i in self.pack.items and bank.find(i, s):
+                if i in self.pack.items and bank.find_own(i, s):
                     found[i] = found.get(i, 0) + 1
             has = set(s.words) | {w[:-3] for w in s.words if w.endswith("nan")}
             for it in self.pack.items.values():
@@ -454,7 +451,7 @@ class Desk:
 
     # ------------------------------------------------------------------ keeping it
     def keep(self, learner: Learner, text: str, prompt: str = "", t: LearnerText | None = None) -> dict:
-        names = self.names(learner)
+        names = self.ex.names_for(learner)
         ps = pieces(text)
         reports = [self.ex.proof.read(p.text, names) for p in ps]
         clean = [r.fixed for r in reports if r.clean]
@@ -492,7 +489,7 @@ class Desk:
     def _turn_list(self, learner: Learner, t: LearnerText) -> list[dict]:
         """The changes to ask for: always the same ones for the same text, each of another kind if it can be."""
         met = {li.item_id for li in self.profile.all(learner)}
-        names = self.names(learner)
+        names = self.ex.names_for(learner)
         rng = random.Random(f"{t.id}:{t.text}")
         found: list[dict] = []
         for n, p in enumerate(pieces(t.text)):
