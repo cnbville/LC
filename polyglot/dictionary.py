@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import math
 import re
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -62,6 +63,18 @@ class Entry:
             "frequency": frequency_band(self.count) if self.count or " " not in self.word else "",  # phrases aren't counted
             "form_of": self.form_of, "form": self.form,
         }
+
+
+_SHORT = [(r"\bcan't\b|\bcannot\b", "can not"), (r"\bwon't\b", "will not"), (r"n't\b", " not"), (r"\blet's\b", "let us"), (r"'m\b", " am"), (r"'re\b", " are"),
+          (r"'ll\b", " will"), (r"'ve\b", " have"), (r"\b(it|he|she|that|there|here|what|who|where|how|when)'s\b", r"\1 is")]
+
+
+def _said(en: str) -> tuple[str, ...]:
+    """The words of an English phrase, spelled out: "I'm fine!" and "I am fine" are the same thing."""
+    s = re.sub(r"\(.*?\)", " ", en.lower().replace("’", "'"))
+    for a, b in _SHORT:
+        s = re.sub(a, b, s)
+    return tuple(re.findall(r"[a-z0-9]+(?:'[a-z]+)?", s))
 
 
 _COMMA = re.compile(r",\s*(?![^()]*\))")  # "know (a fact, how to)" is one meaning
@@ -210,6 +223,19 @@ class Dictionary:
                 for w in re.findall(r"[a-zà-ÿ]+", g.lower()):
                     if len(w) > 1 and w not in _EN_STOP:
                         self.en_index.setdefault(w, set()).add(k)
+        # What people say in more than one word: "how are you" is kon ta bai?, "let's go" is ban.
+        self.sayings: dict[tuple[str, ...], list[str]] = {}
+        for k, e in self.entries.items():
+            for g in e.en if "form" not in e.en_source else ():
+                for p in re.split(r"[;/,]", g):
+                    if len(said := _said(p)) > 1:
+                        self.sayings.setdefault(said, []).append(k)
+        self.said = [_said(s.en) for s in self.sentences]
+        self.spoken = [tuple(s.words) for s in self.sentences]
+        self.said_index: dict[str, set[int]] = {}
+        for i, ws in enumerate(self.said):
+            for w in ws:
+                self.said_index.setdefault(w, set()).add(i)
 
     # ------------------------------------------------------------------ forms of a verb
     def _verb_behind(self, w: str) -> tuple[str, str] | None:
@@ -380,6 +406,27 @@ class Dictionary:
         sents = mixed
         return [{"id": s.id, "pap": s.pap, "en": s.en, "source": s.origin, "authored": s.authored} for s in sents[:n]]
 
+    def say(self, q: str, n: int = 4) -> list[dict]:
+        """Whole sentences for a question of two words or more: "I'm hungry" gives Mi tin hamber, and "bai kas" gives
+        sentences with that in them, the shortest first. When none has it, the ones most like it, marked near."""
+        def show(found: list[int], near: bool = False) -> list[dict]:
+            return [{"pap": (s := self.sentences[i]).pap, "en": s.en, "source": s.origin, "authored": s.authored, "near": near} for i in found[:n]]
+
+        fits = lambda i: self.sentences[i].en and len(self.said[i]) < 18
+        for ws, said, index in ((_said(q), self.said, self.said_index), (tuple(words_of(q)), self.spoken, self.sentence_index)):
+            if len(ws) > 1 and (found := set.intersection(*(set(index.get(w, ())) for w in ws))):
+                found = [i for i in found if fits(i) and any(said[i][k:k + len(ws)] == ws for k in range(len(said[i]) - len(ws) + 1))]
+                if found:
+                    return show(sorted(found, key=lambda i: (len(said[i]), not self.sentences[i].authored, self.sentences[i].level or 10, i)))
+        ws = set(_said(q))
+        weight = {w: math.log(len(self.said) / len(self.said_index[w])) for w in ws if w in self.said_index}
+        if len(ws) < 3 or len(weight) < len(ws):  # a word no sentence has: the rest would say something else
+            return []
+        score = {i: sum(weight[w] for w in ws & set(self.said[i])) / sum(weight.values()) - 0.03 * abs(len(self.said[i]) - len(ws))
+                 for i in set().union(*(self.said_index[w] for w in ws)) if fits(i)}
+        best = sorted((i for i, x in score.items() if x >= 0.6), key=lambda i: (-score[i], not self.sentences[i].authored, self.sentences[i].level or 10, i))
+        return show(best, near=True)
+
     def rule_of(self, e: Entry) -> str | None:
         """The course pattern an entry stands for: "lo + verb" is grammar, not a word."""
         return next((i for i in e.items if self.pack.items[i].kind == "pattern"), None)
@@ -416,6 +463,8 @@ class Dictionary:
             return True
 
         key, how = self.resolve(q)
+        if not key and " " in q:  # "kon ta bai" is in here as kon ta bai?
+            key, how = next(((k, "exact") for k in (q.rstrip("?!. ") + end for end in ("", "?", "!")) if k in self.entries), (None, ""))
         if not key:
             q = re.sub(r"^(to|the|an?|my|your) (?=[a-z])", "", q)  # "to be", "the house"
         in_course = False
@@ -428,8 +477,8 @@ class Dictionary:
                         continue
                     hit(k, 1e6 + e.count + (5e5 if b == bq else 0))
         words = [w for w in re.findall(r"[a-zà-ÿ]+", q) if w not in _EN_STOP]
+        base = english.bases(frozenset(self.english_verbs))  # "went" finds bai, "bought" kumpra
         if words:
-            base = english.bases(frozenset(self.english_verbs))  # "went" finds bai, "bought" kumpra
             plain = " ".join(base.get(w, w) for w in q.split())
             sets = [self.en_index.get(w, set()) | self.en_index.get(base.get(w, w), set()) for w in words]
             for k in set.intersection(*sets) if sets else set():
@@ -443,11 +492,18 @@ class Dictionary:
                 in_course |= bool(exact) and taught(k, q)
         elif q in _EN_STOP:  # "I", "the", "not": too common to index, but the course has them
             in_course = any([taught(k, q) for k in self.entries])
+        for k in self.sayings.get(_said(q), []) if not key else []:
+            hit(k, 8e8 + (1e7 if self.entries[k].items else 0) + self.entries[k].count)
         if " " in q and not key and max(hits.values(), default=0) < 2e6:  # nothing means just this: is it a sentence?
             parts = re.findall(r"[^\W\d_]+(?:['’][^\W\d_]+)?", q)[:8]
             known = [self.resolve(w)[1] == "exact" for w in parts]
             if not hits or all(known):  # what each of its words gives
-                each = [self.search(w, limit=1 if k else 3) for w, k in zip(parts, known)]
+                said = _said(q)
+                if sum(w in _EN_STOP or w in self.en_index for w in said) > sum(known):  # English: "I" is mi here, not i (and)
+                    each = [[r for r in self.search(w, limit=4) if r["word"].lower() != w and {w, base.get(w, w)} & set(_glosses(self.entries[r["word"].lower()]))][:2]
+                            for w in said if w not in ("do", "does", "did")]
+                else:
+                    each = [self.search(w, limit=1 if k else 3) for w, k in zip(parts, known)]
                 return list({r["word"]: r for rows in zip_longest(*each) for r in rows if r}.values())[:limit]
         if key:
             key = self.entries[key].plural_of or key

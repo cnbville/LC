@@ -756,6 +756,16 @@ function resultRow(r, onclick) {
   li.append(b); return li;
 }
 
+// A whole sentence for what was typed. Each of its words opens on a tap.
+function sayRow(x) {
+  const li = el("li", "d-say"), p = el("p", "sentence small-s"); p.lang = "pap";
+  x.pap.split(/([\p{L}'’]+)/u).forEach((w, i) => {
+    if (i % 2 === 0) return p.append(w);
+    const b = el("button", "", w); b.type = "button"; b.onclick = async () => renderEntry($("#d-entry"), await lookup(w)); p.append(b);
+  });
+  li.append(p, el("p", "st-muted", x.en)); return li;
+}
+
 async function browse(reset) {
   if (reset) { dict.offset = 0; $("#d-results").innerHTML = ""; }
   const mode = dict.mode, own = mode === "saved" || mode === "met";
@@ -780,9 +790,10 @@ $("#d-q").addEventListener("input", (e) => {
   const q = e.target.value.trim();
   searchTimer = setTimeout(async () => {
     if (!q) return browse(true);
-    const rows = await api(`/api/dictionary/search?q=${encodeURIComponent(q)}`);
+    const [rows, said] = await Promise.all(["search", "say"].map((x) => (x === "search" || /\S[\s'’]\S/.test(q) ? api(`/api/dictionary/${x}?q=${encodeURIComponent(q)}`) : [])));
     if (q !== $("#d-q").value.trim()) return;  // a later keystroke got there first
     $("#d-results").innerHTML = ""; $("#d-more").hidden = true; $("#d-letters").hidden = true;
+    if (said.length) $("#d-results").append(el("li", "st-label", said[0].near ? "Something like it" : "In whole sentences"), ...said.map(sayRow), el("li", "st-label", "Words"));
     if (!rows.length) $("#d-results").append(el("li", "st-muted", "Nothing found. Try another word for it, or only how it begins."));
     rows.forEach((x) => $("#d-results").append(resultRow(x)));
     const best = rows.findIndex((x) => x.brief);

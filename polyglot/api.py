@@ -417,6 +417,11 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     def dict_search(q: str = Query(min_length=1, max_length=80)):
         return dictionary().search(q)
 
+    @app.get("/api/dictionary/say")
+    def dict_say(q: str = Query(min_length=1, max_length=80)):
+        """Sentences that say this English: "I'm hungry" gives Mi tin hamber."""
+        return dictionary().say(q)
+
     @app.get("/api/dictionary/browse")
     def dict_browse(letter: str = "", sort: str = "az", offset: int = 0, all: bool = False):
         return dictionary().browse(letter=letter[:2], only_translated=not all, offset=max(0, offset), limit=100, sort=sort)

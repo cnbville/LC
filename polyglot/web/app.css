@@ -192,6 +192,11 @@ kbd { font: inherit; font-size: 12px; opacity: .55; margin-left: 2px; }
 .d-results { list-style: none; margin: 14px 0 0; padding: 0; display: grid; }
 .d-row { width: 100%; display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 1.6fr) 74px; gap: 14px; align-items: baseline; text-align: left; background: none; border: 0; color: inherit; font: inherit; padding: 11px 10px; border-radius: 12px; cursor: pointer; box-shadow: 0 1px 0 var(--hair); }
 .d-row:hover, .d-row.on { background: var(--fill-1); }
+.d-say { padding: 10px; box-shadow: 0 1px 0 var(--hair); }
+.d-say p { margin: 0; }
+.d-say button { font: inherit; color: inherit; background: none; border: 0; padding: 0; border-radius: 6px; cursor: pointer; }
+.d-say button:hover { color: var(--accent-2); }
+.d-results > .st-label { margin: 14px 10px 4px; }
 .d-word b { font-size: 17px; } .d-word small { color: var(--fg3); margin-left: 8px; font-size: 12px; }
 .d-brief { font-size: 14px; color: var(--fg2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .d-tags { display: flex; gap: 4px; justify-content: flex-end; } .d-tags .mbar { width: 64px; align-self: center; }

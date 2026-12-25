@@ -44,6 +44,7 @@ def test_dictionary_api_and_saved_words(tmp_path):
     c = client(tmp_path)
     assert c.get("/api/health").json()["offline"]["headwords"] > 15000
     assert c.get("/api/dictionary/search", params={"q": "kas"}).json()[0]["word"] == "kas"
+    assert c.get("/api/dictionary/say", params={"q": "I'm hungry"}).json()[0]["pap"] == "Mi tin hamber."
     assert c.get("/api/dictionary/word/cas").json()["word"] == "kas"
     assert c.get("/api/dictionary/word/zzzqqq").status_code == 404
     # grammar is in the dictionary too, and every entry for a pattern opens its rule, slashes in the name or not
@@ -179,3 +180,19 @@ def test_forms_of_english_verbs():
     assert [en.doing(v) for v in ("stop", "lie", "see", "dye", "begin", "open")] == ["stopping", "lying", "seeing", "dyeing", "beginning", "opening"]
     assert en.done("carry") == "carried" and en.done("play") == "played" and en.does("watch") == "watches" and en.does("cry") == "cries"
     assert en.with_object("look for", "it") == "look for it" and en.with_object("take off", "it") == "take it off"
+
+
+@pytest.mark.parametrize("q,first", [("how are you", "kon ta bai?"), ("I'm fine!", "mi ta bon"), ("let's go", "ban"), ("don't worry", "no wòri"),
+                                     ("What is your name?", "ki bo nòmber ta?"), ("kon ta bai", "kon ta bai?"), ("I want coffee", "mi")])
+def test_what_people_say_in_more_than_one_word_is_found_whole(q, first):
+    assert load_dictionary("papiamentu_cw").search(q)[0]["word"] == first
+
+
+def test_a_whole_sentence_is_answered_with_sentences():
+    d = load_dictionary("papiamentu_cw")
+    assert d.say("I'm hungry")[0] == d.say("i am hungry?")[0]
+    assert d.say("I'm hungry")[0]["pap"] == "Mi tin hamber." and not d.say("I'm hungry")[0]["near"]
+    assert all("bai kas" in s["pap"].lower() and s["en"] for s in d.say("bai kas"))  # Papiamentu works too
+    near = d.say("I have two children")  # nobody says just this in the course: what comes closest
+    assert near and all(s["near"] for s in near) and "yu" in near[0]["pap"]
+    assert d.say("house") == [] and d.say("quantum physics lecture") == [] and d.say("?!") == []
