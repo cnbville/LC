@@ -14,7 +14,7 @@ async function loadWeek(back) {
   $("#wk-name").textContent = back === 0 ? "The last seven days" : back === 1 ? "The seven days before" : `${back} weeks ago`;
   $("#wk-range").textContent = `${dayName(w.from, { day: "numeric", month: "short" })} – ${dayName(w.to, { day: "numeric", month: "short" })}`;
   $("#wk-back").disabled = !w.earlier; $("#wk-next").disabled = back === 0;
-  $$(".wk-cols").forEach((x) => (x.hidden = !w.total.days));
+  $(".wk-cols").hidden = !w.total.days;
   weekLine(w); weekTiles(w); weekChart(w); weekDid(w); weekStuck(w); weekSlipped(w); weekSaid(w); weekNew(w);
   if (w.so_far) sinceStart(w.so_far);
 }

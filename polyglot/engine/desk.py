@@ -68,6 +68,7 @@ NUDGE: dict[str, tuple[str, str]] = {
     "muchu": ("“Too”, or “a lot”? And can it be the last word?", ""),
     "si": ("“If”, or “yes”?", "si_if"),
     "no_marker": ("When does this happen? Nothing in the sentence says so.", "ta_present"),
+    "lo_first": ("Who goes before lo, and who after it?", "lo_future"),
     "time": ("The time word and the little word before the verb don't agree.", "lo_future"),
     "nunka": ("nunka at the end needs some company further up.", "nunka_no"),
     "mester_di": ("A thing you need, or something you must do? One little word makes the difference.", "ke_verb"),

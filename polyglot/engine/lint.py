@@ -140,7 +140,7 @@ class Lint:
             prev = ws[i - 1] if i and ws[i - 1].part == w.part else None
             for rule in (self._ta_bare, self._no_place, self._el, self._plural_twice, self._adjective, self._question, self._doubled,
                          self._between, self._object_first, self._accent, self._link, self._last_word, self._opener,
-                         self._mester_di, self._to_place, self._have, self._than, self._better, self._fish):
+                         self._mester_di, self._to_place, self._have, self._than, self._better, self._fish, self._lo_first):
                 rule(ws, i, w, nxt, two, prev, add)
         self._no_marker(ws, add)
         self._time(ws, add)
@@ -214,12 +214,27 @@ class Lint:
             verb = ws[i + 3]
             if verb.part == w.part and verb.t not in MARKERS and self._verb(verb.t) and not self._noun(verb.t):
                 add(i + 1, i + 3, f"{two.t} {nxt.t}", f"After {w.t} the order stays the same as in a normal sentence: {w.t} {two.t} {nxt.t} {verb.t}.", "question")
+        if w.t == "unda" and nxt and nxt.t in ("ta", "tabata") and two and two.t in PERSON | {"su", "un"}:
+            rest = [x for x in ws[i + 2:] if x.part == w.part]  # what is being looked for, up to the end
+            if 1 < len(rest) < 7 and not any(x.t in MARKERS | set(NO_TA) | {"ku"} for x in rest):
+                add(i + 1, i + 2 + len(rest), f"{' '.join(x.o for x in rest)} {nxt.t}", f"First what you're looking for, {nxt.t} last: Unda {' '.join(x.o for x in rest)} {nxt.t}?", "question")
+
+    def _lo_first(self, ws, i, w, nxt, two, prev, add):
+        """"Lo nos bai": lo goes before mi and bo only."""
+        if w.t == "lo" and nxt and nxt.t in ("nos", "nan", "boso") and two and (two.t == "no" or two.t in MARKERS | set(NO_TA) or self._verb(two.t)):
+            add(i, i + 2, f"{nxt.t} lo", f"lo comes first only with mi and bo: lo mi, lo bo, but {nxt.t} lo.", "lo_first")
 
     def _doubled(self, ws, i, w, nxt, two, prev, add):
         pair = (w.t, nxt.t if nxt else "")
         if pair in {("ta", "a"), ("ta", "tabata"), ("a", "tabata"), ("tabata", "a"), ("a", "ta")} and two and self._verb(two.t) and prev and prev.t in PERSON | {"el"}:
             keep = "tabata" if "tabata" in pair else "a"
             add(i, i + 2, keep, f"One of the two is enough: {pair[0]} and {pair[1]} both set the time. Use {keep} for the past.", "doubled")
+
+        elif pair in {("a", "ta"), ("a", "tabata")} and two and prev:
+            if prev.t == "el":
+                add(i - 1, i + 2, "e tabata", "Was is one word: tabata, without a. And el goes back to e.", "doubled")
+            elif prev.t in PERSON | {"no"}:
+                add(i, i + 2, "tabata", "Was is one word: tabata, without a.", "doubled")
 
     def _between(self, ws, i, w, nxt, two, prev, add):
         """Words that slip in where two verbs should stand together."""
@@ -300,6 +315,8 @@ class Lint:
         thing = nxt.t in ("un", "su", "hopi") or nxt.t in NUMBERS or nxt.t.isdigit() or known
         if thing and not (two and (two.t in MARKERS | set(NO_TA) | {"ku"} or self._plain_verb(two.t) and nxt.t not in ("un", "su"))):
             add(i, i + 1, "mester di", f"To need something is mester di: mester di {nxt.o}. Without di it means \"must\", and a verb follows.", "mester_di")
+        elif nxt.t == "di" and two and self._plain_verb(two.t) and not self._noun(two.t) and two.t not in PERSON:
+            add(i, i + 2, "mester", f"Must do is mester with the verb right after it: mester {two.t}. mester di goes with things.", "mester_di")
 
     def _to_place(self, ws, i, w, nxt, two, prev, add):
         """"Mi ta bai na skol": going to school, home or into town takes no na."""
@@ -330,7 +347,7 @@ class Lint:
 
     def _better(self, ws, i, w, nxt, two, prev, add):
         """"Esaki ta mas bon": better is mihó. "Mas bon dosente", more good teachers, is fine."""
-        if w.t == "mas" and nxt and nxt.t == "bon" and not (two and (self._noun(two.t) or self._plural(two.t))):
+        if w.t == "mas" and nxt and nxt.t == "bon" and (prev and prev.t in PERSON | {"su", "un"} or not (two and (self._noun(two.t) or self._plural(two.t)))):
             add(i, i + 2, "mihó", "Better is a word of its own: mihó.", "better")
 
     def _fish(self, ws, i, w, nxt, two, prev, add):
@@ -357,12 +374,17 @@ class Lint:
             idx = [i for i, w in enumerate(ws) if w.part == part]
             marks = [i for i in idx if ws[i].t in MARKERS]
             words = {ws[i].t for i in idx}
-            if len(marks) != 1 or words & {"ku", "si", "ora", "loke", "di", "for", "te", "pa"}:
+            if len(marks) != 1 or words & {"ku", "si", "ora", "loke", "di", "for", "te", "pa", "desde"}:
                 continue
             m = marks[0]
-            if m == 0 or m + 1 >= len(ws) or not self._verb(ws[m + 1].t) or ws[m + 1].t in ("ta", "tin"):
+            if m == 0 or m + 1 >= len(ws):
                 continue
-            who = ws[m - 1]
+            who, what = ws[m - 1], ws[m + 1]
+            if ws[m].t == "ta" and words & {"ayera", "antayera"} and who.t in PERSON and not self._verb(what.t) and (what.t in ("na", "un") or "adjective" in self._pos(what.t)):
+                add(m, m + 1, "tabata", f"Yesterday is over: was is tabata, not ta: {who.t} tabata {what.t}.", "time")
+                continue
+            if not self._verb(what.t) or what.t in ("ta", "tin"):
+                continue
             if ws[m].t == "ta" and words & {"ayera", "antayera"}:
                 if who.t == "e":
                     add(m - 1, m + 1, "el a", "Yesterday is over: use a, not ta. And e becomes el before a.", "time")

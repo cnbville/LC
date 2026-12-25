@@ -128,6 +128,15 @@ def test_every_grammar_check_has_a_hint_that_opens_a_real_pattern(d):
     ("E ta mas haltu ke mi.", "E ta mas haltu ku mi."),
     ("Nos a kome piska.", "Nos a kome piská."),
     ("Mi ta kushiná aros.", "Mi ta kushina aros."),
+    ("Unda ta bo kas?", "Unda bo kas ta?"),
+    ("Unda tabata e yabinan?", "Unda e yabinan tabata?"),
+    ("Lo nos bai laman.", "Nos lo bai laman."),
+    ("Mi mester di bai.", "Mi mester bai."),
+    ("Mi a ta malu.", "Mi tabata malu."),
+    ("El a tabata na kas.", "E tabata na kas."),
+    ("Mi mas bon amigu ta Djuna.", "Mi mihó amigu ta Djuna."),
+    ("Ayera mi ta malu.", "Ayera mi tabata malu."),
+    ("Ayera e ta na skol.", "Ayera e tabata na skol."),
 ])
 def test_new_checks_put_it_right(d, said, right):
     lint = Lint(d)
@@ -138,6 +147,8 @@ def test_new_checks_put_it_right(d, said, right):
 @pytest.mark.parametrize("fine", [
     "Mi mester bai.", "Mi mester di bo.", "Mi ta bai na e skol di mi yu.", "Mi ta na skol.", "E ta friu.", "E kuminda ta kushiná.",
     "Mi ke bai kas.", "E tabata 25 aña pasá.", "E ta mas haltu ku mi.", "Mi ta bai piska ku mi tata.", "Nos ta kansá.", "Mi ta bai na kas di Djuna.",
+    "Unda bo ta biba?", "Unda nan ta traha e outonan?", "Lo mi bai.", "Lo bo por bini?", "Mi tin mester di bai.", "Mi mester di yudansa.", "Desde ayera e ta malu.",
+    "Mi ta bon.", "Mi mihó amigu ta malu.", "Nos tin mas bon dosente.", "Mi no sa unda e ta.",
 ])
 def test_new_checks_leave_right_sentences_alone(d, fine):
     assert not Lint(d).check(fine), [(s.said, s.better, s.rule) for s in Lint(d).check(fine)]

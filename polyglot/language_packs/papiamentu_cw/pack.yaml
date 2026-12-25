@@ -54,6 +54,7 @@ aruban_to_curacao:
 # Words that do turn up in real Curaçao text, in names, quotes and set phrases, but where a learner means the
 # everyday word. Used only for what the learner writes.
 learner_slips:
+  papiamento: Papiamentu
   familia: famia
   familianan: famianan
   todo: tur

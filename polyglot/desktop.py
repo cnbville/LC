@@ -135,7 +135,8 @@ def main(argv: list[str] | None = None) -> int:
 
     webview.create_window(
         # window=1: the page goes on with the last learner. A web view keeps nothing of a page that it could remember them by.
-        APP_NAME, f"{url}/?token={token}&window=1", width=1360, height=880, min_size=(980, 640), background_color="#07080b"
+        APP_NAME, f"{url}/?token={token}&window=1", width=1360, height=880, min_size=(980, 640), background_color="#07080b",
+        text_select=True,  # otherwise no sentence can be copied
     )
     webview.start()
     return 0

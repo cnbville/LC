@@ -98,3 +98,11 @@ def test_marks_point_at_the_words(proof):
     for s in proof.read(t).slips:
         assert t[s.start:s.end] == s.said
         assert re.search(re.escape(s.better), proof.read(t).better)
+
+
+def test_the_name_of_the_language(proof):
+    """Papiamento is how Aruba writes it; it turns up in Curaçao texts too, but only when they speak about Aruba."""
+    r = proof.read("Mi ta siña Papiamento.")
+    assert r.unknown_text() == "“Papiamento” is the Aruban spelling. On Curaçao: Papiamentu."
+    assert proof.read("Mi ta siña Papiamentu.").clean
+    assert "Aruban" not in proof.read("Mi tin mucho trabou.").unknown_text()

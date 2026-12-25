@@ -75,7 +75,8 @@ class Proof:
             lw = w.lower()
             rather = self.pack.learner_slips.get(lw)
             if rather:
-                unknown.append({"word": w, "suggest": [rather], "lang": "not the everyday word", "name": False})
+                unknown.append({"word": w, "suggest": [rather], "name": False,
+                                "lang": "the Aruban spelling" if self.pack.aruban_to_curacao.get(lw) == rather.lower() else "not the everyday word"})
                 continue
             if (self.pack._accepted(lw) or lw.endswith("nan") and self.pack._accepted(lw[:-3]) or "'" in lw or lw in names or lw.isdigit()
                     or lw == "n" and re.search(r"(?i)\bn['’]", text)):
