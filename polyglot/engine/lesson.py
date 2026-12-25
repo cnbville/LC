@@ -449,8 +449,10 @@ class Path:
         run.queue = q
         self.db.flush()
         said = self.lab.result(step)
-        return {"done": False, "hint": True, "parts": [{"role": p["role"], "t": "" if p.get("new") else p["t"]} for p in said["parts"]],
-                "text": said["note"], "run": self._run_json(run)}
+        gaps = any(p.get("new") for p in said["parts"])
+        text = said["note"] if gaps or step["to"]["ask"] == "yesno" else "Nothing new goes in this time. Something comes out: what?"
+        return {"done": False, "hint": True, "parts": [{"role": p["role"], "t": "" if p.get("new") else p["t"]} for p in said["parts"]] if gaps else None,
+                "text": text, "run": self._run_json(run)}
 
     # ------------------------------------------------------------------ a scene of the story
     def _scene(self, run: LessonRun):

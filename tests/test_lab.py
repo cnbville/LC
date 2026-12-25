@@ -166,7 +166,7 @@ def test_a_chain_from_start_to_finish(app, lab):
             assert [t["done"] for t in tries] == [False, False, True] and not tries[-1]["ok"] and tries[-1]["said"]["pap"] == right
         elif n == 1:  # one hint: the sentence with a gap, then right
             h = client.post(f"/api/lessons/{run}/hint").json()
-            assert h["hint"] and any(p["t"] == "" for p in h["parts"]) and h["text"]
+            assert h["hint"] and h["text"] and (h["parts"] is None or any(p["t"] == "" for p in h["parts"]))  # never the whole answer
             got = play(client, run, right)
             assert got["ok"] and not got["first"]
         else:

@@ -252,7 +252,8 @@ async function hintLink() {
 
 function linkNote(r) {
   const why = $("#ls-chain .ch-why"); why.hidden = false; why.innerHTML = ""; why.className = "ch-why" + (r.hint ? " tip" : "");
-  if (r.parts) { why.append(partsLine(r.parts)); $("#ch-hint").firstChild.textContent = "Show me "; }
+  if (r.hint) $("#ch-hint").firstChild.textContent = "Show me ";
+  if (r.parts) why.append(partsLine(r.parts));
   if (r.tokens) { const p = el("p", "sentence small-s"); r.tokens.forEach((t) => p.append(el("span", t.slip ? "w slip" : "", t.t))); why.append(p); }
   if (r.text) why.append(el("p", "", r.text));
   if (!r.hint) { const f = $("#ls-chain .sc-type"); f.classList.add("shake"); setTimeout(() => f.classList.remove("shake"), 450); }
