@@ -442,7 +442,7 @@ class Dictionary:
         w = word.lower()
         out = []
         for k, e in self.entries.items():
-            if " " in k and re.search(rf"(^|\s){re.escape(w)}(\s|$|\?)", k) and e.en:
+            if " " in k and k != w and re.search(rf"(^|\s){re.escape(w)}(\s|$|\?)", k) and e.en:
                 out.append({"word": e.word, "en": e.brief(), "rule": self.rule_of(e)})
             if len(out) >= 8:
                 break

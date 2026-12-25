@@ -167,6 +167,8 @@ class Lint:
                 add(i, i + 2, nxt.t, f"{nxt.t} ({NO_TA[nxt.t]}) never takes ta: just {nxt.t}.", "ta_bare")
             elif prev.t != "lo" and nxt.t in past:
                 add(i, i + 2, past[nxt.t], f"a doesn't go before {nxt.t}. For the past, say {past[nxt.t]}.", "a_bare")
+        elif w.t == "ta" and nxt and nxt.t == "sabi" and two and two.t in QUESTION | {"ken", "kende", "ku", "si", "loke", "algu", "nada", "esei", "esaki", "e"}:
+            add(i, i + 2, "sa", "To know is sa here, without ta: just sa.", "ta_bare")  # "e ta sabi", he is wise, is fine
         elif w.t in ("ke", "por", "mester") and nxt and nxt.t == "ta" and two and self._plain_verb(two.t):
             if prev and prev.t in PERSON | {"no"} or prev and prev.o[:1].isupper():
                 add(i, i + 2, w.t, f"After {w.t} comes the verb itself: {w.t} {two.t}. No ta in between.", "ta_after")

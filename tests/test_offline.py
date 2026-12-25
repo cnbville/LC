@@ -202,4 +202,5 @@ def test_a_whole_sentence_is_answered_with_sentences():
     assert all("bai kas" in s["pap"].lower() and s["en"] for s in d.say("bai kas"))  # Papiamentu works too
     near = d.say("I have two children")  # nobody says just this in the course: what comes closest
     assert near and all(s["near"] for s in near) and "yu" in near[0]["pap"]
+    assert "mi tin hamber" not in [r["word"] for r in d.related("mi tin hamber")] and d.related("hamber")
     assert d.say("house") == [] and d.say("quantum physics lecture") == [] and d.say("?!") == []

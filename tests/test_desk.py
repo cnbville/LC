@@ -131,6 +131,7 @@ def test_every_grammar_check_has_a_hint_that_opens_a_real_pattern(d):
     ("Unda ta bo kas?", "Unda bo kas ta?"),
     ("Unda tabata e yabinan?", "Unda e yabinan tabata?"),
     ("Lo nos bai laman.", "Nos lo bai laman."),
+    ("Mi no ta sabi unda e buki ta.", "Mi no sa unda e buki ta."),
     ("Mi mester di bai.", "Mi mester bai."),
     ("Mi a ta malu.", "Mi tabata malu."),
     ("El a tabata na kas.", "E tabata na kas."),
