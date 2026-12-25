@@ -499,7 +499,8 @@ function renderEntry(box, e, opts = {}) {
   const pills = el("div", "entry-pills");
   if (e.pos) pills.append(el("span", "st-pill", e.pos));
   if (e.level) pills.append(el("span", "st-pill gold", `Course level ${e.level}`));
-  if (e.frequency) pills.append(el("span", "st-pill", e.frequency));
+  // Counted in written text, mostly news, where an everyday word like dushi is rare: no word on that for the course's own.
+  if (e.frequency && !(e.level && /less|rare/.test(e.frequency))) pills.append(el("span", "st-pill", e.frequency));
   head.append(pills);
   box.append(head);
   if (e.note) {
@@ -720,12 +721,22 @@ async function loadDictionary() {
     const box = $("#d-letters");
     "abcdefghijklmnopqrstuvwyz".split("").forEach((l) => {
       const b = el("button", "", l.toUpperCase()); b.setAttribute("aria-pressed", String(l === dict.letter));
-      b.onclick = () => { dict.letter = l; dict.q = ""; $("#d-q").value = ""; if (dict.mode === "saved") setMode("az"); $$("#d-letters button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); browse(true); };
+      b.onclick = () => { dict.letter = l; dict.q = ""; $("#d-q").value = ""; if (dict.mode === "saved" || dict.mode === "met") setMode("az"); $$("#d-letters button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); browse(true); };
       box.append(b);
     });
     browse(true);
   }
+  if (state.learner && dict.who !== state.learner.id) openShaky();
   $("#d-q").focus();
+}
+const metWords = () => (state.learner ? api(`/api/learners/${state.learner.id}/met`) : Promise.resolve([]));
+// The page opens with a word of the learner's own that is still shaky, another one each day.
+async function openShaky() {
+  dict.who = state.learner.id;
+  const met = (await metWords()).filter((w) => w.word.length > 2).slice(0, 20);
+  if ($("#d-q").value || $("#d-results .d-row.on")) return;
+  const word = met.length ? met[Math.floor(Date.now() / 864e5) % met.length].word : "dushi", box = $("#d-entry");
+  renderEntry(box, await lookup(word)); box.prepend(el("div", "st-label", met.length ? "One of yours that is still shaky" : "A word you'll hear all day long"));
 }
 function setMode(m) { dict.mode = m; $$("#d-modes button").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.m === m))); }
 $$("#d-modes button").forEach((b) => (b.onclick = () => { setMode(b.dataset.m); dict.q = ""; $("#d-q").value = ""; browse(true); }));
@@ -738,6 +749,7 @@ function resultRow(r, onclick) {
   const tags = el("span", "d-tags");
   if (r.level) tags.append(el("span", "st-pill gold", "L" + r.level));
   if (r.unchecked) tags.append(el("span", "st-pill", "unchecked"));
+  if (r.mastery != null) { const m = el("span", "mbar"), i = el("i"); i.style.width = pct(r.mastery); m.title = `${pct(r.mastery)} sure`; m.append(i); tags.append(m); }
   b.append(tags);
   b.onclick = onclick || (async () => { $$("#d-results .d-row").forEach((x) => x.classList.toggle("on", x === b)); renderEntry($("#d-entry"), await lookup(r.word)); });
   li.append(b); return li;
@@ -745,12 +757,14 @@ function resultRow(r, onclick) {
 
 async function browse(reset) {
   if (reset) { dict.offset = 0; $("#d-results").innerHTML = ""; }
-  $("#d-letters").hidden = dict.mode === "saved";
-  if (dict.mode === "saved") {
-    const words = state.learner ? await api(`/api/learners/${state.learner.id}/words`) : [];
+  const mode = dict.mode, own = mode === "saved" || mode === "met";
+  $("#d-letters").hidden = own;
+  if (own) {
+    const words = mode === "met" ? await metWords() : state.learner ? await api(`/api/learners/${state.learner.id}/words`) : [];
+    if (mode !== dict.mode) return;
     $("#d-results").innerHTML = "";
-    if (!words.length) $("#d-results").append(el("li", "st-muted", "Nothing saved yet. Save words from the dictionary, the reader or practice."));
-    words.forEach((w) => $("#d-results").append(resultRow({ word: w.word, brief: w.brief })));
+    if (!words.length) $("#d-results").append(el("li", "st-muted", mode === "met" ? "Nothing yet. The words of your lessons show up here." : "Nothing saved yet. Save words from the dictionary, the reader or practice."));
+    words.forEach((w) => $("#d-results").append(resultRow({ word: w.word, brief: w.brief, mastery: w.mastery })));
     $("#d-more").hidden = true; return;
   }
   const r = await api(`/api/dictionary/browse?letter=${dict.mode === "common" ? "" : dict.letter}&sort=${dict.mode}&offset=${dict.offset}`);

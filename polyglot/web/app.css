@@ -193,7 +193,7 @@ kbd { font: inherit; font-size: 12px; opacity: .55; margin-left: 2px; }
 .d-row:hover, .d-row.on { background: var(--fill-1); }
 .d-word b { font-size: 17px; } .d-word small { color: var(--fg3); margin-left: 8px; font-size: 12px; }
 .d-brief { font-size: 14px; color: var(--fg2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.d-tags { display: flex; gap: 4px; justify-content: flex-end; }
+.d-tags { display: flex; gap: 4px; justify-content: flex-end; } .d-tags .mbar { width: 64px; align-self: center; }
 .family { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 18px; }
 .family li { display: grid; gap: 1px; } .family span { font-size: 14px; color: var(--fg2); }
 .family button { justify-self: start; border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--fg); cursor: pointer; border-bottom: 1px solid color-mix(in oklab, var(--fg3) 60%, transparent); }

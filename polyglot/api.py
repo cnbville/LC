@@ -433,6 +433,17 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
             out.append({**w, "brief": "; ".join((e or {}).get("en", [])[:3])})
         return out
 
+    @app.get("/api/learners/{learner_id}/met")
+    def met_words(learner_id: int, s=Depends(db)):
+        """The words and phrases the learner has met in the course, the shakiest first."""
+        lr = learner_or_404(s, learner_id)
+        out = []
+        for li in sorted(Profile(s, cfg).all(lr), key=lambda x: (x.mastery, x.item_id)):
+            it = pack.items.get(li.item_id)
+            if it and it.kind != "pattern":
+                out += [{"word": w, "brief": g, "mastery": round(li.mastery, 2)} for w, g in (it.senses or {it.form: it.gloss}).items()]
+        return out
+
     @app.post("/api/learners/{learner_id}/words")
     def save_word(learner_id: int, body: SavedWord, s=Depends(db)):
         lr = learner_or_404(s, learner_id)
@@ -443,7 +454,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         s.commit()
         return {"ok": True, "count": len(prefs["saved_words"])}
 
-    @app.delete("/api/learners/{learner_id}/words/{word}")
+    @app.delete("/api/learners/{learner_id}/words/{word:path}")
     def unsave_word(learner_id: int, word: str, s=Depends(db)):
         lr = learner_or_404(s, learner_id)
         prefs = dict(lr.preferences or {})

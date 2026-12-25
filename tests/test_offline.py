@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 from polyglot.api import create_app
 from polyglot.config import Settings
+from polyglot.db import LearnerItem, make_session_factory
 from polyglot.dictionary import load_dictionary
 from polyglot.langpack import load_pack
 
@@ -50,6 +51,14 @@ def test_dictionary_api_and_saved_words(tmp_path):
     assert c.get("/api/dictionary/word/" + quote(por["word"], safe="")).json()["rule"] == "ke_verb" and "/" in por["word"]
     assert any(r["rule"] == "a_past" for r in c.get("/api/dictionary/search", params={"q": "past"}).json())
     assert c.get("/api/dictionary/word/kas").json()["rule"] is None
+    # what the learner has met, the shakiest first; words that are taught together stand on their own
+    lid = c.post("/api/learners", json={"name": "Kim"}).json()["id"]
+    assert c.get(f"/api/learners/{lid}/met").json() == []
+    with make_session_factory(f"sqlite:///{tmp_path / 't.db'}")() as s:
+        s.add_all([LearnerItem(learner_id=lid, item_id=i, mastery=m) for i, m in (("kas", .9), ("un_dos_tres", .2), ("lo_future", .1))])
+        s.commit()
+    met = c.get(f"/api/learners/{lid}/met").json()
+    assert [(x["word"], x["brief"]) for x in met] == [("un", "one"), ("dos", "two"), ("tres", "three"), ("kas", "house, home")]
     b = c.get("/api/dictionary/browse", params={"letter": "k"}).json()
     assert b["total"] > 200 and all(r["word"].lower().startswith("k") for r in b["rows"])
     lid = c.post("/api/learners", json={"name": "Cain"}).json()["id"]

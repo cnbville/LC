@@ -360,8 +360,12 @@ class Dictionary:
             idx = sorted({i for f in forms for i in self.sentence_index.get(f, [])})
         sents = [self.sentences[i] for i in idx]
         sents.sort(key=lambda s: (not (with_en_first and s.en), abs(len(s.words) - 11)))
-        # Half short course sentences, half real text, so the word is seen both simply and in the wild.
-        course = sorted((s for s in sents if s.authored), key=lambda s: abs(len(s.words) - 6))
+        # Half course sentences, half real text, so the word is seen both simply and in the wild. Of the course's own,
+        # the ones written to show this word come first, then the easiest. "Por fabor" says little about por, "can".
+        shows = set(self.entries[w].items) if w in self.entries else set()
+        phrases = re.compile("|".join(rf"\b{re.escape(k)}\b" for k in self.entries if " " in k and "+" not in k and w in k.split()) or r"(?!)")
+        course = sorted((s for s in sents if s.authored), key=lambda s: (
+            shows.isdisjoint(s.items), bool(phrases.search(s.pap.lower())), s.level or 10, abs(len(s.words) - 6)))
         real = [s for s in sents if not s.authored]
         mixed = [s for pair in zip(course, real) for s in pair] + course[len(real):] + real[len(course):]
         sents = mixed
