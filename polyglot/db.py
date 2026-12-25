@@ -168,6 +168,25 @@ class LessonRun(Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
 
+class Spend(Base):
+    """One call to the model and what it cost, also when it failed. The monthly limit adds these up."""
+
+    __tablename__ = "spend"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
+    what: Mapped[str] = mapped_column(String(16), default="tutor")  # tutor | notes
+    model: Mapped[str] = mapped_column(String(64), default="")
+    cost_usd: Mapped[float] = mapped_column(Float, default=0.0)
+
+
+class AppSetting(Base):
+    """Settings changed inside the app, for everyone who learns on this computer."""
+
+    __tablename__ = "app_settings"
+    key: Mapped[str] = mapped_column(String(40), primary_key=True)
+    value: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
 def _add_missing_columns(engine) -> None:
     """Tiny forward-only migration: a database made by an older version gets new columns added
     (as NULL for existing rows), so learner data carries over between versions."""

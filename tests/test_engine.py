@@ -152,7 +152,7 @@ def finish_new_item(db, t, r, sess, lr):
     for step in ("gist", "puzzle", "transfer", "use"):
         assert r.step == step
         r = t.respond(lr, sess, "x")
-    return r
+    return t.next_scene(lr, sess) if r.more else r
 
 
 def test_words_from_the_first_day_can_be_used_at_once(db):
@@ -257,7 +257,9 @@ def test_full_six_step_loop_with_hints(db):
     assert li.mastery > 0 and li.next_due is not None and li.hint_history[0] == 2
     assert li.error_counts == {"ta_for_past": 1}
     assert lr.skills["reading"] > 0 and lr.skills["writing"] > 0
-    assert out.episode_id != ep.id and len(out.messages) == 2  # closing line + next scene
+    assert out.more and len(out.messages) == 1  # the closing line; the next scene is asked for apart
+    scene2 = t.next_scene(lr, sess)
+    assert scene2.episode_id != ep.id and scene2.messages and not scene2.more
     # the engine told the model which rung to use
     prompts_sent = [c["messages"][-1]["content"] for c in llm.calls]
     assert any("Point at where the problem is" in p for p in prompts_sent)

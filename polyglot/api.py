@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from contextlib import contextmanager
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
@@ -25,6 +26,9 @@ from .engine.profile import Profile
 from .engine.proof import Proof
 from .engine.strategy import StrategyLearner
 from .langpack import load_pack
+from .review import REVIEW_EFFORT, write_notes
+from .spend import Metered, Purse
+from .trouble import TROUBLE, explain
 
 log = logging.getLogger(__name__)
 WEB = Path(__file__).resolve().parent / "web"
@@ -71,6 +75,10 @@ class EndSession(BaseModel):
     fun: bool | None = None
 
 
+class TutorSettings(BaseModel):
+    monthly_limit_usd: float = Field(ge=0, le=1000)  # 0 = no limit
+
+
 class OfflineAnswer(BaseModel):
     answer: str | None = Field(default=None, max_length=500)
     token: str | None = Field(default=None, max_length=80)
@@ -103,6 +111,7 @@ def reply_json(r: TutorReply) -> dict:
         "step": r.step,
         "session_over": r.session_over,
         "break_offered": r.break_offered,
+        "more": r.more,
         "spelling_flags": r.spelling_flags,
         "kind": r.kind,
         "hint_rung": r.hint_rung,
@@ -135,9 +144,6 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
 
     app = FastAPI(title="Interactive Polyglot", dependencies=[Depends(auth)])
 
-    def tutor(s) -> Tutor:
-        return Tutor(s, get_llm(), pack, cfg)
-
     def learner_or_404(s, learner_id: int) -> Learner:
         lr = s.get(Learner, learner_id)
         if not lr:
@@ -150,12 +156,25 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
             raise HTTPException(404, "no such session")
         return ss
 
-    def model_call(fn):
+    @contextmanager
+    def live(s, what: str = "tutor", llm: LLM | None = None):
+        """Use the live model: not past the month's limit, with every call's cost written down (a failed one too),
+        and with a failure undone and explained in words the learner can act on."""
+        purse, meter = Purse(s, cfg), Metered(llm or get_llm())
         try:
-            return fn()
+            purse.check()
+            yield meter
         except LLMError as e:
-            log.exception("model call failed")
-            raise HTTPException(502, f"The tutor model could not answer: {e}") from e
+            s.rollback()
+            log.warning("model call failed: %s", e)
+            said = explain(e.kind, e.detail, model=e.model or cfg.live_model, **purse.month())
+            raise HTTPException(TROUBLE.get(e.kind, TROUBLE["request"]).status, said) from e
+        except BaseException:
+            s.rollback()
+            raise
+        finally:
+            purse.add(meter.calls, what)
+            s.commit()
 
     def dictionary():
         return load_dictionary(cfg.language_pack)
@@ -164,6 +183,20 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     def health():
         return {"ok": True, "provider": cfg.llm_provider, "live_model": cfg.live_model, "language": pack.name,
                 "offline": dictionary().stats()}
+
+    @app.get("/api/tutor")
+    def tutor_status(s=Depends(db)):
+        """Is the live tutor ready, and what has it cost this month?"""
+        connected = get_llm().ready()
+        return {"provider": cfg.llm_provider, "model": cfg.live_model, "connected": connected,
+                "trouble": None if connected else explain("sign_in"), "month": Purse(s, cfg).month()}
+
+    @app.patch("/api/tutor")
+    def tutor_settings(body: TutorSettings, s=Depends(db)):
+        purse = Purse(s, cfg)
+        purse.limit = body.monthly_limit_usd
+        s.commit()
+        return purse.month()
 
     @app.get("/api/learners")
     def list_learners(s=Depends(db)):
@@ -247,10 +280,21 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         s.commit()
         return out
 
+    @app.post("/api/learners/{learner_id}/notes")
+    def new_notes(learner_id: int, s=Depends(db)):
+        """Let Claude read this week's tutor sessions and rewrite the teaching notes."""
+        lr = learner_or_404(s, learner_id)
+        with live(s, "notes", llm or make_llm(cfg.llm_provider, cfg.review_model, REVIEW_EFFORT)) as reviewer:
+            notes = write_notes(s, reviewer, lr)
+        if notes is None:
+            raise HTTPException(409, "No tutor sessions in the last seven days, so there is nothing to learn from yet.")
+        return {"teaching_notes": notes}
+
     @app.post("/api/learners/{learner_id}/sessions")
     def start(learner_id: int, s=Depends(db)):
         lr = learner_or_404(s, learner_id)
-        return reply_json(model_call(lambda: tutor(s).start_session(lr)))
+        with live(s) as llm:
+            return reply_json(Tutor(s, llm, pack, cfg).start_session(lr))
 
     @app.get("/api/learners/{learner_id}/open-session")
     def open_session(learner_id: int, s=Depends(db)):
@@ -274,6 +318,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
                 "step": ep.step if ep else "done",
                 "kind": ep.kind if ep else "",
                 "hint_rung": ep.hint_rung if ep else 0,
+                "more": bool(ep and not ep.scene),  # stopped before this scene was written
                 "turns": [{"role": t.role, "text": t.text} for t in turns],
             }
         }
@@ -284,24 +329,28 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         if ss.ended_at:
             raise HTTPException(409, "session ended")
         lr = s.get(Learner, ss.learner_id)
-        return reply_json(model_call(lambda: tutor(s).respond(lr, ss, body.text)))
+        with live(s) as llm:
+            return reply_json(Tutor(s, llm, pack, cfg).respond(lr, ss, body.text))
 
     @app.post("/api/sessions/{session_id}/hint")
     def hint(session_id: int, s=Depends(db)):
         ss = session_or_404(s, session_id)
         lr = s.get(Learner, ss.learner_id)
-        return reply_json(model_call(lambda: tutor(s).respond(lr, ss, HINT_TOKEN)))
+        with live(s) as llm:
+            return reply_json(Tutor(s, llm, pack, cfg).respond(lr, ss, HINT_TOKEN))
 
     @app.post("/api/sessions/{session_id}/continue")
-    def cont(session_id: int, s=Depends(db)):
+    def next_scene(session_id: int, s=Depends(db)):
+        """The scene that comes next: right after an answer that finished one, or after a break."""
         ss = session_or_404(s, session_id)
         lr = s.get(Learner, ss.learner_id)
-        return reply_json(model_call(lambda: tutor(s).continue_after_break(lr, ss)))
+        with live(s) as llm:
+            return reply_json(Tutor(s, llm, pack, cfg).next_scene(lr, ss))
 
     @app.post("/api/sessions/{session_id}/end")
     def end(session_id: int, body: EndSession, s=Depends(db)):
         ss = session_or_404(s, session_id)
-        tutor(s).end_session(ss, body.difficulty, body.fun)
+        Tutor(s, get_llm(), pack, cfg).end_session(ss, body.difficulty, body.fun)
         return {"ok": True, "cost_usd": round(ss.cost_usd or 0, 4)}
 
     @app.get("/api/content")

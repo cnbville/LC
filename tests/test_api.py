@@ -35,7 +35,11 @@ def test_placement_then_lesson(tmp_path):
     first_episode = r["episode_id"]
     for text in ["she greets me", "it means bye, because she is leaving", "ok", "hm", "again", "last try"]:
         r = c.post(f"/api/sessions/{sid}/messages", json={"text": text}).json()
-    assert r["episode_id"] != first_episode and len(r["messages"]) == 2
+        if r["more"]:
+            break
+    assert r["more"] and len(r["messages"]) == 1
+    r = c.post(f"/api/sessions/{sid}/continue").json()
+    assert r["episode_id"] != first_episode and r["step"] == "gist" and r["messages"]
     p = c.get(f"/api/learners/{lid}/profile").json()
     assert any(i["mastery"] > 0 for i in p["items"])
     assert "presentation" in p["strategy"]

@@ -18,7 +18,12 @@ async function api(path, opts = {}) {
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.detail || res.statusText);
+  if (!res.ok) {
+    const d = data.detail;
+    const err = new Error(d?.title || (Array.isArray(d) ? d[0]?.msg : d) || res.statusText);
+    if (d?.title) err.trouble = d;  // the live tutor says what went wrong and what helps (trouble.py)
+    throw err;
+  }
   return data;
 }
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -134,16 +139,30 @@ async function loadHome() {
   $("#home-strategy-note").textContent = p.sessions < 10
     ? "These start at research defaults. After two weeks the tutor starts testing small variations and keeps what works for you."
     : "Each bar is how well that way of teaching has worked when words came back days later.";
+  loadTutor();
 }
+
+// The teaching choices in plain words: what is chosen, and between what (strategy.py has the settings).
+const DIALS = {
+  presentation: ["New words arrive in", { song: "a song", clip: "a clip", character_chat: "a chat", story: "a short story", picture_scene: "a scene you picture" }],
+  support: ["Help around them", { rich: "a lot", medium: "some", none: "none" }],
+  first_nudge: ["The first hint", { question_back: "a question back", point_to_clue: "shows the clue", compare_known: "a word you know", quick_gloss: "a quick translation" }],
+  error_handling: ["When you slip", { character_misunderstands: "they misunderstand you", prompt_self_correct: "you fix it yourself", recast: "you hear it said right", short_explanation: "a short explanation" }],
+  items_per_session: ["New things a session", {}],
+  spacing: ["They come back", { short: "sooner", long: "later" }],
+  support_language: ["English along the way", { a_lot: "a lot", a_little: "a little", none: "none" }],
+};
+const dialName = (d) => DIALS[d]?.[0] || nice(d);
+const armName = (d, a) => DIALS[d]?.[1][a] || nice(a);
 
 function renderStrategy(box, strategy, limit) {
   box.innerHTML = "";
   Object.entries(strategy).slice(0, limit ?? 99).forEach(([dial, arms]) => {
     const best = Object.entries(arms).sort((a, b) => b[1].mean - a[1].mean)[0];
     const m = el("div", "st-meter thin");
-    m.append(el("span", "", nice(dial)));
+    m.append(el("span", "", dialName(dial)));
     const t = el("span", "t"); const i = el("i"); i.style.width = Math.round(best[1].mean * 100) + "%"; t.append(i);
-    m.append(t, el("b", "", nice(best[0])));
+    m.append(t, el("b", "", armName(dial, best[0])));
     box.appendChild(m);
   });
 }
@@ -230,25 +249,51 @@ function applyReply(r) {
   else if (!r.break_offered) $("#say textarea").focus();
 }
 
-async function call(fn) {
+// One request to the tutor. `mine` is the learner's own line in the conversation, if there is one. When it fails, a card
+// says why and offers to send the same request again, so nothing has to be typed twice.
+async function call(path, body, mine) {
   if (state.busy) return;
   state.busy = true;
+  clearTrouble();
   const typing = addMsg("", "tutor typing");
   $$("#view-session button").forEach((b) => (b.disabled = true));
-  try { applyReply(await fn()); }
-  catch (e) {
-    addMsg("Something went wrong: " + e.message, "note");
-    if (/model|tutor|connect|network|fetch|key|auth/i.test(e.message)) {
-      const n = addMsg("The tutor needs the internet and an API key. Practice, the dictionary and the reader work without them.", "note");
-      const b = el("button", "st-btn glass small", "Practise offline instead"); b.onclick = () => { state.session = null; state.startedAt = null; show("practice"); };
-      n.append(" ", b);
-    }
-  }
-  finally {
-    typing.remove(); state.busy = false;
-    $$("#view-session button").forEach((b) => (b.disabled = false));
-  }
+  let r = null, failed = null;
+  try { r = await api(path, { method: "POST", body }); } catch (e) { failed = e; }
+  typing.remove(); state.busy = false;
+  $$("#view-session button").forEach((b) => (b.disabled = false));
+  if (failed) return showTrouble(failed, { path, body, mine });
+  applyReply(r);
+  if (r.more) return call(`/api/sessions/${r.session_id}/continue`);  // the next scene is written while you read the answer
 }
+
+function clearTrouble() { $("#log .trouble")?.remove(); state.failed = null; }
+
+function showTrouble(e, req) {
+  const t = e.trouble || { kind: "app", title: "The app didn't answer", text: "Your answer is still here. Try again, and restart the app if it keeps happening.", steps: [], retry: true, said: e.message };
+  state.failed = req;
+  const card = el("div", "trouble st-glass");
+  card.append(el("b", "", t.title), el("p", "", t.text));
+  if (t.steps.length) { const ol = el("ol"); t.steps.forEach((s) => ol.append(withCode(el("li"), s))); card.append(ol); }
+  if (t.said) card.append(el("small", "st-muted", `The message was: “${t.said}”`));
+  const actions = el("div", "st-actions");
+  const button = (label, cls, fn) => { const b = el("button", `st-btn small ${cls}`, label); b.type = "button"; b.onclick = fn; actions.append(b); return b; };
+  if (t.kind === "limit") actions.append(limitForm(() => call(req.path, req.body, req.mine), t.limit));
+  else if (t.retry) button("Try again", "primary", () => call(req.path, req.body, req.mine));
+  else if (req.mine) { $("#say textarea").value = req.body.text; req.mine.remove(); }  // say it another way
+  button("Learn without the tutor", "glass", () => { if (state.session === -1) leaveSession(); show("path"); });
+  card.append(actions);
+  $("#log").append(card);
+  $("#say").hidden = state.session === -1;  // nothing to answer yet
+  card.scrollIntoView({ behavior: "smooth", block: "end" });
+}
+
+// The commands in a step can be selected and copied on their own.
+function withCode(box, text) {
+  text.split(/(curl .* \| sh|ant auth login)/).forEach((part, i) => box.append(i % 2 ? el("code", "", part) : part));
+  return box;
+}
+
+function leaveSession() { state.session = null; state.startedAt = null; }
 
 function enterSession(mode) {
   state.mode = mode; state.stats = { done: 0, right: 0, hints: 0 };
@@ -258,11 +303,11 @@ function enterSession(mode) {
   show("learn");
 }
 
-async function startSession() {
+function startSession() {
   state.session = -1; state.startedAt = Date.now();
   enterSession(state.learner.placed ? "lesson" : "placement");
-  await call(() => api(`/api/learners/${state.learner.id}/sessions`, { method: "POST" }));
-  if (state.session === -1) { state.session = null; state.startedAt = null; show("learn"); }
+  $("#say").hidden = true;  // until there is something to answer
+  return call(`/api/learners/${state.learner.id}/sessions`);
 }
 $("#start").onclick = startSession;
 
@@ -275,23 +320,26 @@ async function resumeOrHome() {
   addMsg("Picked up where you left off.", "note");
   state.kind = session.kind; state.step = session.step; state.rung = session.hint_rung;
   renderLoop(); tick();
+  if (session.more) call(`/api/sessions/${session.id}/continue`);  // it stopped before this scene was there
 }
 
 $("#say").onsubmit = (e) => {
   e.preventDefault();
   const t = e.target.text.value.trim();
   if (!t) return;
-  addMsg(t, "me"); e.target.text.value = "";
-  call(() => api(`/api/sessions/${state.session}/messages`, { method: "POST", body: { text: t } }));
+  if (state.busy) return;
+  state.failed?.mine?.remove();  // said it another way instead of trying again
+  const mine = addMsg(t, "me"); e.target.text.value = "";
+  call(`/api/sessions/${state.session}/messages`, { text: t }, mine);
 };
 $("#say textarea").addEventListener("keydown", (e) => {
   if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#say").requestSubmit(); }
 });
-$("#hint").onclick = () => { addMsg("(hint)", "me"); call(() => api(`/api/sessions/${state.session}/hint`, { method: "POST" })); };
+$("#hint").onclick = () => { if (!state.busy) call(`/api/sessions/${state.session}/hint`, undefined, addMsg("(hint)", "me")); };
 document.addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "h" && state.session > 0) { e.preventDefault(); $("#hint").click(); }
 });
-$("#continue").onclick = () => { $("#break").hidden = true; $("#say").hidden = false; call(() => api(`/api/sessions/${state.session}/continue`, { method: "POST" })); };
+$("#continue").onclick = () => { $("#break").hidden = true; $("#say").hidden = false; call(`/api/sessions/${state.session}/continue`); };
 $("#stop").onclick = openRating;
 $("#end").onclick = openRating;
 
@@ -302,7 +350,10 @@ function chips(box, attr) {
 }
 const getDiff = chips($("#diff-chips"), "d");
 const getFun = chips($("#fun-chips"), "fun");
-function openRating() { if (!state.session || state.session < 0) return; $("#scrim").hidden = false; $("#rate").hidden = false; }
+function openRating() {
+  if (state.session === -1 && !state.busy) { leaveSession(); return show("learn"); }  // it never started
+  if (!state.session || state.session < 0) return;
+  $("#scrim").hidden = false; $("#rate").hidden = false; }
 $("#scrim").onclick = () => { $("#scrim").hidden = true; $("#rate").hidden = true; };
 $("#rate").onsubmit = async (e) => {
   e.preventDefault();
@@ -311,9 +362,46 @@ $("#rate").onsubmit = async (e) => {
     const r = await api(`/api/sessions/${state.session}/end`, { method: "POST", body: { difficulty: getDiff() || null, fun: getFun() === "1" } });
     toast(["Session saved · model cost ", el("b", "", `$${r.cost_usd.toFixed(2)}`)]);
   } catch (err) { alert("Could not save the session: " + err.message); }
-  state.session = null; state.startedAt = null;
+  leaveSession();
   show("learn");
 };
+
+// ------------------------------------------------------------------ is the tutor connected, and what does it cost
+const MODELS = { "claude-opus-5-6": "Claude Opus 5.6", "claude-sonnet-5-6": "Claude Sonnet 5.6" };
+async function loadTutor() {
+  const t = await api("/api/tutor"), box = $("#tutor-status");
+  box.innerHTML = "";
+  const head = el("h2", "", "The live tutor ");
+  head.append(el("small", "", t.connected ? (t.provider === "scripted" ? "demo, no Claude" : MODELS[t.model] || t.model) : "not connected"));
+  box.append(head);
+  if (!t.connected) {
+    box.append(el("p", "", t.trouble.text));
+    const ol = el("ol", "howto"); t.trouble.steps.slice(0, -1).forEach((s) => ol.append(withCode(el("li"), s))); box.append(ol);
+    const again = el("button", "st-btn glass small", "Check again"); again.onclick = loadTutor; box.append(again);
+  }
+  if (!t.connected) $("#home-line").textContent = "The tutor has to be connected to Claude first. The steps are below.";
+  $("#start").classList.toggle("primary", t.connected);
+  $("#start").classList.toggle("glass", !t.connected);
+  const { spent, limit } = t.month, share = limit ? Math.min(1, spent / limit) : 0;
+  if (t.connected || spent) {
+    const m = el("div", "st-meter thin month"), bar = el("span", "t"), i = el("i");
+    i.style.width = Math.round(share * 100) + "%"; bar.append(i); bar.classList.toggle("near", share >= 0.8);
+    m.append(el("span", "", "This month"), bar, el("b", "", limit ? `$${spent.toFixed(2)} of $${limit}` : `$${spent.toFixed(2)}`));
+    box.append(m, el("p", "st-muted small", limit ? "At the limit the tutor stops until the 1st. The rest of the app costs nothing." : "No limit is set. The rest of the app costs nothing."));
+    const change = el("button", "st-btn glass small", "Change the limit");
+    change.onclick = () => { change.replaceWith(limitForm(loadTutor, limit)); $("#tutor-status input").focus(); };
+    box.append(change);
+  }
+}
+
+function limitForm(done, limit) {
+  const f = el("form", "limit-form"), inp = el("input"), b = el("button", "st-btn primary small", "Save");
+  Object.assign(inp, { type: "number", min: 0, max: 1000, step: 1, required: true, value: limit ?? "" });
+  inp.setAttribute("aria-label", "US dollars a month; 0 means no limit");
+  f.append(el("span", "", "$"), inp, el("span", "st-muted", "a month"), b);
+  f.onsubmit = async (e) => { e.preventDefault(); await api("/api/tutor", { method: "PATCH", body: { monthly_limit_usd: Number(inp.value) } }); done(); };
+  return f;
+}
 
 // ------------------------------------------------------------------ progress
 async function loadProgress() {
@@ -336,9 +424,9 @@ async function loadProgress() {
     const sorted = Object.entries(arms).sort((a, b) => b[1].mean - a[1].mean || b[1].pulls - a[1].pulls);
     const [bestArm, best] = sorted[0];
     const d = el("div", "dial");
-    const head = el("div", "dial-head"); head.append(el("span", "st-label", nice(dial)), el("b", "", nice(bestArm)));
+    const head = el("div", "dial-head"); head.append(el("span", "st-label", dialName(dial)), el("b", "", armName(dial, bestArm)));
     const bar = el("span", "mbar wide"); const i = el("i"); i.style.width = Math.round(best.mean * 100) + "%"; bar.append(i);
-    const rest = sorted.slice(1).map(([a, v]) => (v.pulls ? `${nice(a)} ${Math.round(v.mean * 100)}%` : nice(a))).join(" · ");
+    const rest = sorted.slice(1).map(([a, v]) => (v.pulls ? `${armName(dial, a)} ${Math.round(v.mean * 100)}%` : armName(dial, a))).join(" · ");
     d.append(head, bar, el("small", "st-muted", `${best.pulls}× so far · also: ${rest}`));
     box.appendChild(d);
   });
@@ -370,6 +458,15 @@ $$("#p-filter button").forEach((b) => (b.onclick = () => {
   $$("#p-filter button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   state.itemFilter = b.dataset.f; renderItems();
 }));
+$("#new-notes").onclick = async () => {
+  const b = $("#new-notes"), said = $("#notes-said");
+  b.disabled = true; said.textContent = "Reading this week's sessions. This can take a minute.";
+  try {
+    $("#notes").value = (await api(`/api/learners/${state.learner.id}/notes`, { method: "POST" })).teaching_notes;
+    said.textContent = "Done. The tutor follows these from the next session on.";
+  } catch (e) { said.textContent = e.trouble ? `${e.trouble.title}. ${e.trouble.text}` : e.message; }
+  b.disabled = false;
+};
 $("#save-notes").onclick = async () => {
   await api(`/api/learners/${state.learner.id}`, { method: "PATCH", body: { teaching_notes: $("#notes").value, pinned_notes: $("#pinned").value } });
   const b = $("#save-notes"); b.textContent = "Saved"; setTimeout(() => (b.textContent = "Save notes"), 1500);

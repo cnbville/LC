@@ -62,6 +62,18 @@ kbd { font: inherit; font-size: 12px; opacity: .55; margin-left: 2px; }
 .msg.typing { color: var(--fg2); }
 .msg.typing::after { content: "…"; display: inline-block; animation: st-fade 1s ease-in-out infinite alternate; }
 .msg q { quotes: none; font-weight: 700; color: #fff; }
+.trouble { align-self: stretch; padding: var(--space-4) var(--space-5); border-radius: var(--radius-lg); border-left: 3px solid var(--accent-2); display: grid; gap: 10px; animation: st-rise .5s var(--ease) both; }
+.trouble b { font-size: 18px; }
+.trouble p { color: var(--fg2); max-width: 62ch; }
+.trouble .st-actions { margin-top: 4px; align-items: center; }
+.trouble ol, .howto { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: var(--fg2); font-size: 15px; line-height: 1.5; }
+.trouble code, .howto code { font: 600 13px/1.5 ui-monospace, Menlo, monospace; color: var(--fg); background: var(--fill-2); border-radius: 6px; padding: 2px 6px; user-select: all; overflow-wrap: anywhere; }
+.limit-form { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.limit-form input { width: 84px; }
+#tutor-status > button { justify-self: start; }
+.home-cols > :first-child { grid-row: span 2; align-content: start; }
+.st-meter.month { grid-template-columns: 96px 1fr auto; }
+.st-meter .t.near i { background: var(--accent-2); }
 .composer { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; padding: 14px clamp(14px, 3vw, 40px) 18px; box-shadow: 0 -1px 0 var(--hair); }
 .composer textarea { font-size: 17px; min-height: 54px; max-height: 30vh; background: rgba(0,0,0,.25); }
 .composer-actions { display: flex; gap: 8px; }
@@ -98,11 +110,12 @@ kbd { font: inherit; font-size: 12px; opacity: .55; margin-left: 2px; }
 .dials { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px 28px; }
 .dial { display: grid; gap: 8px; align-content: start; }
 .dial-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.dial-head b { font-size: 15px; text-transform: capitalize; }
+.dial-head b { font-size: 15px; }
+.dial-head b::first-letter, #home-strategy .st-meter b::first-letter { text-transform: uppercase; }
 .dial small { font-size: 12px; line-height: 1.4; }
 .mbar.wide { width: 100%; }
 #home-strategy .st-meter { grid-template-columns: 120px minmax(60px, 1fr) minmax(130px, auto); }
-#home-strategy .st-meter b { text-align: right; white-space: nowrap; text-transform: capitalize; }
+#home-strategy .st-meter b { text-align: right; white-space: nowrap; }
 .material-grid { display: grid; grid-template-columns: minmax(320px, 520px) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
 
 .flag-go { border: 0; background: none; padding: 0; margin-left: 4px; font: inherit; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
@@ -120,6 +133,9 @@ kbd { font: inherit; font-size: 12px; opacity: .55; margin-left: 2px; }
 }
 @media (max-width: 760px) {
   .side { display: none; }
+  .session-grid { grid-template-rows: minmax(0, 1fr); }
+  #home-strategy .st-meter { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); }
+  #home-strategy .st-meter b { white-space: normal; }
   .msg { max-width: 92%; font-size: 16px; }
 }
 

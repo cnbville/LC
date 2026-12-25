@@ -1,6 +1,6 @@
 // Minimal service worker so the app can be installed on a phone home screen.
 // It caches the shell only; lessons always need the server.
-const SHELL = "polyglot-shell-v10";
+const SHELL = "polyglot-shell-v11";
 const FILES = ["/", "/static/app.css", "/static/vendor/showtime.css", "/static/fonts/archivo.css", "/static/app.js", "/static/story.js", "/static/grammar.js", "/static/path.js", "/static/manifest.webmanifest", "/static/icon.svg"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES))));
 self.addEventListener("activate", (e) =>

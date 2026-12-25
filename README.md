@@ -18,6 +18,7 @@ The design doc is the source of truth for the method; this repo is phase 1 of it
 | Strategy learner: 7 dials, Thompson sampling, 1 in 5 explore, 1-2 dials at a time, starts after 14 days of data, rewarded by the delayed check | `polyglot/engine/strategy.py` |
 | Prompts and structured-output schemas for the live tutor | `polyglot/engine/prompts.py` |
 | Swappable model adapter (Claude, plus an offline scripted one) | `polyglot/adapters/llm.py` |
+| What the tutor costs, the monthly limit, and what the app says when a call fails | `polyglot/spend.py`, `polyglot/trouble.py` |
 | Language pack: 891 items over 10 levels with real example sentences, characters, hint ladder, and a spelling gate built on the official Curaçao word list ([sources](polyglot/language_packs/papiamentu_cw/SOURCES.md)) | `polyglot/language_packs/papiamentu_cw/` |
 | Weekly review that writes each learner's teaching notes (Batch API, half price) | `polyglot/review.py` |
 | Papiamentu quality audit + sample sheet for a native speaker | `polyglot/audit.py` |
@@ -100,14 +101,16 @@ Every setting in `polyglot/config.py` can be set with an environment variable
 |---|---|---|
 | `LIVE_MODEL` | `claude-opus-5-6` | Week-one comparison model. `claude-sonnet-5-6` costs about half. |
 | `LIVE_EFFORT` | `medium` | `low` is cheaper and faster; test before switching. |
-| `REVIEW_MODEL` | `claude-opus-5-6` | Weekly notes, through the Batch API. |
+| `REVIEW_MODEL` | `claude-opus-5-6` | Teaching notes: Progress → "Write new notes from this week", or weekly from Terminal through the Batch API. |
+| `MONTHLY_LIMIT_USD` | 30 | The live tutor stops at this total until the 1st. Change it on the Tutor page; 0 = no limit. |
 | `SUCCESS_BAND_LOW/HIGH` | 0.70 / 0.85 | The sweet spot the planner aims for. |
 | `REWARD_RETENTION/ENGAGEMENT/RATING` | 0.60 / 0.25 / 0.15 | What "working" means to the strategy learner. |
 | `EXPLORE_RATE` | 0.20 | Share of teaching decisions that try an alternative. |
 | `STRATEGY_START_AFTER_DAYS` | 14 | Experiments start once there is data. Logging starts on day one. |
 | `DATABASE_URL` | SQLite file | Any SQLAlchemy URL, e.g. Postgres, when it outgrows SQLite. |
 
-Set a monthly spending cap in the Claude Console before daily use.
+The app counts what every call to Claude costs (also a failed one) and stops the tutor at the monthly limit. For a hard
+stop on Anthropic's side as well, set a cap in the Claude Console.
 
 ## Adding real material
 

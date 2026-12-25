@@ -200,6 +200,7 @@
             <ol class="st-feed" id="home-recent"></ol>
             <p class="st-muted" id="home-recent-empty">Words you work out will show up here, with how well they stuck.</p>
           </div>
+          <div class="st-panel card" id="tutor-status"></div>
           <div class="st-panel card">
             <h2>How you learn best <small>so far</small></h2>
             <div class="st-meters" id="home-strategy"></div>
@@ -357,7 +358,8 @@
             <h2>Teaching notes <small>you can edit these</small></h2>
             <label class="field"><span class="st-label">Pinned, never overwritten</span><textarea id="pinned" rows="3"></textarea></label>
             <label class="field"><span class="st-label">From the weekly review</span><textarea id="notes" rows="7"></textarea></label>
-            <button class="st-btn glass small" id="save-notes">Save notes</button>
+            <div class="st-actions"><button class="st-btn glass small" id="save-notes">Save notes</button><button class="st-btn glass small" id="new-notes" title="Claude reads this week's tutor sessions. Costs about as much as a session.">Write new notes from this week</button></div>
+            <p class="st-muted small" id="notes-said" role="status"></p>
           </div>
         </div>
       </div>

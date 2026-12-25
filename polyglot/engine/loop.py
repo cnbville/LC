@@ -22,8 +22,10 @@ from sqlalchemy.orm import Session
 from ..adapters.llm import LLM, LLMResult
 from ..config import Settings
 from ..db import ContentItem, Episode, Learner, StudySession, Turn, utcnow
+from ..dictionary import load_dictionary
 from ..langpack import LanguagePack
 from . import prompts
+from .lint import Lint
 from .placement import Placement
 from .profile import CREDIT, Profile, puzzle_credit
 from .strategy import StrategyLearner
@@ -33,7 +35,8 @@ log = logging.getLogger(__name__)
 HINT_TOKEN = "[hint]"
 SUCCESS = {"correct", "partial"}
 CHECKS_PER_NEW = 3  # how many due checks replace one new item when checks pile up
-HISTORY_MESSAGES = 40  # recent API messages kept in context
+HISTORY_MESSAGES = 40  # recent API messages kept in context, at least
+HISTORY_STEP = 20  # older ones go this many at a time: the calls in between start the same, so the cache holds
 
 
 def _papiamentu(scene: dict) -> list[str]:
@@ -50,6 +53,7 @@ class TutorReply:
     step: str
     session_over: bool = False
     break_offered: bool = False
+    more: bool = False  # the next scene is still to be written: ask for it with next_scene()
     spelling_flags: list[dict] = field(default_factory=list)
     kind: str = ""  # new | check | probe, for the current episode
     hint_rung: int = 0
@@ -73,6 +77,7 @@ class Tutor:
         self.profile = Profile(db, settings)
         self.strategy = StrategyLearner(db, settings, self.rng)
         self.placement = Placement(pack, settings)
+        self.lint = Lint(load_dictionary(settings.language_pack))
 
     # ------------------------------------------------------------------ sessions
     def start_session(self, learner: Learner, overrides: dict | None = None) -> TutorReply:
@@ -237,7 +242,8 @@ class Tutor:
 
     # ------------------------------------------------------------------ model calls
     def _history(self, sess: StudySession) -> list[dict]:
-        msgs = list(sess.transcript)[-HISTORY_MESSAGES:]
+        extra = max(0, len(sess.transcript) - HISTORY_MESSAGES)
+        msgs = list(sess.transcript)[extra - extra % HISTORY_STEP :]
         while msgs and msgs[0]["role"] != "user":
             msgs = msgs[1:]
         return msgs
@@ -303,6 +309,12 @@ class Tutor:
                 + ", ".join(invented)
                 + ". Rewrite with words you are sure of."
             )
+        slips = [s for line in _papiamentu(scene) for s in self.lint.check(line)]
+        if slips:
+            problems.append(
+                "These parts of the Papiamentu are wrong: "
+                + " ".join(f'"{s.said}" should be "{s.better}": {s.why}' if s.better else f'"{s.said}": {s.why}' for s in slips)
+            )
         if problems:
             # Ask once for a fix, whatever the number of problems.
             res = self._call(sess, "<engine>" + " ".join(problems) + " Same schema.</engine>", prompts.SCENE_SCHEMA)
@@ -320,11 +332,13 @@ class Tutor:
 
     # ------------------------------------------------------------------ the learner speaks
     def respond(self, learner: Learner, sess: StudySession, text: str) -> TutorReply:
-        ep = self.db.scalars(
-            select(Episode).where(Episode.session_id == sess.id, Episode.finished.is_(False)).order_by(Episode.id.desc())
-        ).first()
+        """Judge what the learner said and answer it. The next scene is a separate step (`more`), so the answer
+        is there at once, and a scene that fails can be asked for again without judging the answer twice."""
+        ep = self._open_episode(sess)
         if ep is None:
             return TutorReply([self._nothing_to_do_message(learner)], sess.id, None, "done", True)
+        if not ep.scene:  # nothing to answer yet
+            return self.next_scene(learner, sess)
         forced_stuck = text.strip().lower() == HINT_TOKEN
         self.db.add(Turn(episode_id=ep.id, session_id=sess.id, role="learner", text=text, step=ep.step))
 
@@ -358,8 +372,7 @@ class Tutor:
         if not forced_stuck and a.get("verdict") != "off_task" and step_before != "probe":
             self.profile.update_skill(learner, self._skill(step_before), a)
         messages = [msg]
-        session_over = False
-        break_offered = False
+        session_over = break_offered = more = False
         finished_item = None
         if finished and ep.kind != "probe":
             li = self.profile.get(learner, ep.item_id, create=False)
@@ -381,23 +394,22 @@ class Tutor:
                 session_over = True
                 if sess.mode == "placement":
                     messages.append(self._after_placement(learner))
-            elif not break_offered:
-                more, more_flags = self._compose(learner, sess, nxt)
-                messages += more
-                flags += more_flags
-                ep = nxt
             else:
-                ep = nxt  # composed when the learner says they want to continue
+                ep, more = nxt, not break_offered  # after a break, only when the learner wants to go on
         self.db.commit()
         return TutorReply(
-            messages, sess.id, ep.id, ep.step, session_over, break_offered, flags,
+            messages, sess.id, ep.id, ep.step, session_over, break_offered, more, flags,
             kind=ep.kind, hint_rung=ep.hint_rung, finished_item=finished_item,
         )
 
-    def continue_after_break(self, learner: Learner, sess: StudySession) -> TutorReply:
-        ep = self.db.scalars(
+    def _open_episode(self, sess: StudySession) -> Episode | None:
+        return self.db.scalars(
             select(Episode).where(Episode.session_id == sess.id, Episode.finished.is_(False)).order_by(Episode.id.desc())
         ).first()
+
+    def next_scene(self, learner: Learner, sess: StudySession) -> TutorReply:
+        """Write the scene the session has got to, or show it again if it is there."""
+        ep = self._open_episode(sess)
         if ep is None:
             ep = self._next_episode(learner, sess)
         if ep is None:
