@@ -406,20 +406,13 @@ function limitForm(done, limit) {
 
 // ------------------------------------------------------------------ progress
 async function loadProgress() {
+  loadWeek(0);
   const p = await api(`/api/learners/${state.learner.id}/profile`);
   state.profile = p;
   $("#p-title").textContent = p.name;
-  const tiles = $("#p-tiles"); tiles.innerHTML = "";
-  [[p.placed ? p.level : "–", "Level of 10"], [p.mastered_count, "Mastered"], [p.in_progress_count, "In progress"], [p.due_count, "Checks due"],
-   [pct(p.success_rate), "Got right, last 20"], [p.hint_dependence, "Hints per word"], [p.sessions, "Sessions"], ["$" + p.model_cost_usd.toFixed(2), "Model cost"]]
-    .forEach(([v, k]) => { const d = el("div"); d.append(el("b", "", String(v)), el("small", "", k)); tiles.appendChild(d); });
   renderItems();
-  const sk = $("#p-skills"); sk.innerHTML = "";
-  Object.entries(p.skills || {}).forEach(([k, v]) => {
-    const m = el("div", "st-meter"); m.append(el("span", "", nice(k)));
-    const t = el("span", "t"); const i = el("i"); i.style.width = Math.round(v * 100) + "%"; t.append(i);
-    m.append(t, el("b", "", pct(v))); sk.appendChild(m);
-  });
+  // The tutor's side of it: closed until the tutor has something to say.
+  $("#wk-tutor").open = p.tutor_sessions > 0 || !!(p.teaching_notes || p.pinned_notes);
   const box = $("#p-strategy"); box.innerHTML = "";
   Object.entries(p.strategy).forEach(([dial, arms]) => {
     const sorted = Object.entries(arms).sort((a, b) => b[1].mean - a[1].mean || b[1].pulls - a[1].pulls);
@@ -431,7 +424,7 @@ async function loadProgress() {
     d.append(head, bar, el("small", "st-muted", `${best.pulls}× so far · also: ${rest}`));
     box.appendChild(d);
   });
-  $("#p-strat-note").textContent = p.sessions < 10 ? "tests start after two weeks" : "";
+  $("#p-strat-note").textContent = p.tutor_sessions < 10 ? "tests start after two weeks" : "";
   $("#notes").value = p.teaching_notes || "";
   $("#pinned").value = p.pinned_notes || "";
 }
@@ -447,13 +440,14 @@ function renderItems() {
   const tb = $("#p-items"); tb.innerHTML = "";
   rows.forEach((it) => {
     const tr = el("tr", it.mastered ? "hi" : "");
-    tr.append(el("td", "", it.form), el("td", "st-muted", it.gloss));
-    const m = el("td"); const bar = el("span", "mbar"); const i = el("i"); i.style.width = Math.round(it.mastery * 100) + "%"; bar.append(i); m.append(bar); tr.append(m);
-    tr.append(el("td", "r", it.hints_recent.length ? String(it.hints_recent[0]) : "–"));
-    tr.append(el("td", "r st-muted", it.next_due ? new Date(it.next_due + "Z").toLocaleDateString(undefined, { month: "short", day: "numeric" }) : ""));
+    const w = el("td"), b = el("button", "met-w", it.form); b.type = "button"; if (!it.pattern) b.lang = "pap";
+    b.onclick = () => openItem({ id: it.item, form: it.form, gloss: it.gloss, pattern: it.pattern });
+    w.append(b); tr.append(w, el("td", "st-muted", it.gloss));
+    const m = el("td"); const bar = el("span", "mbar"); const i = el("i"); i.style.width = Math.round(it.mastery * 100) + "%"; bar.append(i); bar.title = pct(it.mastery); m.append(bar); tr.append(m);
+    tr.append(el("td", "r st-muted", !it.next_due ? "" : Date.parse(it.next_due + "Z") <= now ? "due" : new Date(it.next_due + "Z").toLocaleDateString(undefined, { month: "short", day: "numeric" })));
     tb.appendChild(tr);
   });
-  if (!rows.length) { const tr = el("tr"); const td = el("td", "st-muted", "Nothing here yet."); td.colSpan = 5; tr.append(td); tb.append(tr); }
+  if (!rows.length) { const tr = el("tr"); const td = el("td", "st-muted", "Nothing here yet."); td.colSpan = 4; tr.append(td); tb.append(tr); }
 }
 $$("#p-filter button").forEach((b) => (b.onclick = () => {
   $$("#p-filter button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
@@ -518,7 +512,7 @@ function renderEntry(box, e, opts = {}) {
   const pills = el("div", "entry-pills");
   if (e.pos) pills.append(el("span", "st-pill", e.pos));
   if (e.level) pills.append(el("span", "st-pill gold", `Course level ${e.level}`));
-  pills.append(el("span", "st-pill", e.frequency));
+  if (e.frequency) pills.append(el("span", "st-pill", e.frequency));
   head.append(pills);
   box.append(head);
   if (e.note) {

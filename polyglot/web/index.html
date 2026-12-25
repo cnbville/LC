@@ -401,30 +401,59 @@
     </section>
 
     <!-- Progress -->
-    <section id="view-progress" class="view st-wrap page" hidden>
-      <div class="page-head"><span class="st-label">Progress</span><h1 class="st-wide" id="p-title">Progress</h1></div>
-      <div class="st-tiles" id="p-tiles"></div>
-      <div class="progress-grid">
-        <div class="stack">
-        <div class="st-panel card wide">
-          <h2>Everything you've met <small id="p-count"></small></h2>
-          <div class="st-chips" id="p-filter">
-            <button aria-pressed="true" data-f="all">All</button><button data-f="learning">Learning</button><button data-f="due">Check due</button><button data-f="mastered">Mastered</button>
-          </div>
-          <div class="st-table dense"><table>
-            <thead><tr><th>Word or pattern</th><th>Means</th><th>Mastery</th><th class="r">Hints</th><th class="r">Next check</th></tr></thead>
-            <tbody id="p-items"></tbody>
-          </table></div>
+    <section id="view-progress" class="view st-wrap page wk-page" hidden>
+      <header class="wk-head">
+        <div class="page-head"><span class="st-label">Progress</span><h1 class="st-wide" id="p-title">Progress</h1></div>
+        <div class="wk-when">
+          <button class="st-icon-btn" id="wk-back" type="button" aria-label="The seven days before"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span><b id="wk-name"></b><small id="wk-range"></small></span>
+          <button class="st-icon-btn" id="wk-next" type="button" aria-label="The seven days after"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
+      </header>
+
+      <div class="wk-all">
+        <div class="wk-top">
+          <div class="wk-sum">
+            <p class="wk-line" id="wk-line"></p>
+            <div class="st-tiles" id="wk-tiles"></div>
+          </div>
           <div class="st-panel card">
-            <h2>What the tutor is learning about you <small id="p-strat-note"></small></h2>
+            <h2>Day by day <small>XP</small></h2>
+            <div class="wk-chart" id="wk-chart"></div>
+            <p class="wk-day" id="wk-day" role="status"></p>
+          </div>
+        </div>
+        <div class="wk-cols">
+          <div class="st-panel card"><h2>What you worked on</h2><div id="wk-did" class="wk-did"></div></div>
+          <div class="st-panel card"><h2>Still there <small>right after two days or more away</small></h2><div id="wk-stuck"></div></div>
+          <div class="st-panel card"><h2>What slipped <small id="wk-slip-n"></small></h2><div id="wk-slip"></div></div>
+        </div>
+        <div class="wk-cols two" id="wk-more">
+          <div class="st-panel card" id="wk-said-card"><h2>Sentences you made</h2><div id="wk-said" class="wk-said"></div></div>
+          <div class="st-panel card" id="wk-new-card"><h2>Words you met <small id="wk-new-n"></small></h2><div id="wk-new" class="wk-new"></div></div>
+        </div>
+      </div>
+
+      <h2 class="wk-h">Since the start</h2>
+      <div class="wk-far" id="wk-far"></div>
+
+      <div class="st-panel card">
+        <h2>Everything you've met <small id="p-count"></small></h2>
+        <div class="st-chips" id="p-filter">
+          <button aria-pressed="true" data-f="all">All</button><button data-f="learning">Learning</button><button data-f="due">Check due</button><button data-f="mastered">Mastered</button>
+        </div>
+        <div class="st-table dense met-table"><table>
+          <thead><tr><th>Word or pattern</th><th>Means</th><th>How sure</th><th class="r">Next check</th></tr></thead>
+          <tbody id="p-items"></tbody>
+        </table></div>
+      </div>
+
+      <details class="wk-tutor" id="wk-tutor">
+        <summary>The AI tutor's notes about you</summary>
+        <div class="progress-grid">
+          <div class="st-panel card">
+            <h2>What works for you <small id="p-strat-note"></small></h2>
             <div id="p-strategy" class="dials"></div>
-          </div>
-        </div>
-        <div class="stack">
-          <div class="st-panel card">
-            <h2>Skills</h2>
-            <div class="st-meters" id="p-skills"></div>
           </div>
           <div class="st-panel card">
             <h2>Teaching notes <small>you can edit these</small></h2>
@@ -434,7 +463,7 @@
             <p class="st-muted small" id="notes-said" role="status"></p>
           </div>
         </div>
-      </div>
+      </details>
     </section>
 
     <!-- Material -->
@@ -486,6 +515,7 @@
   <script src="/static/story.js"></script>
   <script src="/static/grammar.js"></script>
   <script src="/static/path.js"></script>
+  <script src="/static/week.js"></script>
   <script src="/static/write.js"></script>
 </body>
 </html>

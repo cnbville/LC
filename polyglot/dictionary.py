@@ -57,7 +57,8 @@ class Entry:
             "sources": [SOURCE_LABELS.get(s, s) for s in self.en_source],
             "unchecked": self.en_source == ["claude"],
             "plural_of": self.plural_of, "aruba": self.aruba, "items": self.items, "level": self.level,
-            "count": self.count, "frequency": frequency_band(self.count), "official": self.official,
+            "count": self.count, "official": self.official,
+            "frequency": frequency_band(self.count) if self.count or " " not in self.word else "",  # phrases aren't counted
             "form_of": self.form_of, "form": self.form,
         }
 
@@ -317,12 +318,12 @@ class Dictionary:
         return e.brief(lang) if e else ""
 
     def examples(self, word: str, n: int = 4, with_en_first: bool = True) -> list[dict]:
-        w = word.lower()
+        w = word.lower().strip("?!. ")
         forms = {w, w + "nan"}
         if w[-1:] in "aei":
             forms.add(w[:-1] + {"a": "á", "e": "é", "i": "í"}[w[-1]])
         if " " in w:
-            idx = [i for i, s in enumerate(self.sentences) if re.search(rf"\b{re.escape(w)}\b", s.pap.lower())]
+            idx = [i for i, s in enumerate(self.sentences) if re.search(rf"(?<!\w){re.escape(w)}(?!\w)", s.pap.lower())]
         else:
             idx = sorted({i for f in forms for i in self.sentence_index.get(f, [])})
         sents = [self.sentences[i] for i in idx]

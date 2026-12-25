@@ -252,6 +252,7 @@ async function openGuide(unitId) {
 }
 function openSheet() { $("#g-scrim").hidden = false; $("#g-sheet").hidden = false; }
 function closeSheet() { $("#g-scrim").hidden = true; $("#g-sheet").hidden = true; }
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && state.view !== "lesson" && !$("#g-sheet").hidden) closeSheet(); });
 $("#g-scrim").onclick = closeSheet;
 
 // ------------------------------------------------------------------ a lesson

@@ -26,6 +26,7 @@ from .engine.offline import OfflinePractice
 from .engine.profile import Profile
 from .engine.proof import Proof
 from .engine.strategy import StrategyLearner
+from .engine.week import Week
 from .langpack import load_pack
 from .review import REVIEW_EFFORT, write_notes
 from .spend import Metered, Purse
@@ -263,6 +264,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
                     "item": li.item_id,
                     "form": it.form if it else li.item_id,
                     "gloss": it.gloss if it else "",
+                    "pattern": bool(it and it.kind == "pattern"),
                     "mastery": round(li.mastery, 2),
                     "mastered": li.mastered,
                     "contexts": li.contexts,
@@ -287,6 +289,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
             "items": items,
             "strategy": StrategyLearner(s, cfg).summary(lr),
             "sessions": len(sessions),
+            "tutor_sessions": sum(1 for x in sessions if x.mode not in ("path", "offline", "placement")),
             "due_count": len(p.due(lr)),
             "mastered_count": sum(1 for i in items if i["mastered"]),
             "in_progress_count": sum(1 for i in items if not i["mastered"] and i["mastery"] > 0),
@@ -507,18 +510,24 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         s.commit()
         return out
 
+    @app.get("/api/learners/{learner_id}/week")
+    def week(learner_id: int, back: int = 0, s=Depends(db)):
+        """Seven days looked back on; `back` counts how many weeks ago they ended."""
+        lr = learner_or_404(s, learner_id)
+        return Week(course_path(s)).report(lr, min(max(back, 0), 520))
+
     @app.post("/api/learners/{learner_id}/lessons")
     def lesson_start(learner_id: int, body: StartLesson, s=Depends(db)):
         lr = learner_or_404(s, learner_id)
         p = course_path(s)
-        beside = body.node in ("refresh", "chain", "patterns") or body.node.startswith("jump:")
+        beside = body.node in ("refresh", "again", "chain", "patterns") or body.node.startswith("jump:")
         if body.node.startswith("drill:"):
             beside = body.node[6:] in p.ex.grammar
         if not beside and body.node not in p.course.nodes:
             raise HTTPException(404, "no such lesson")
         if body.node.startswith("jump:") and body.node[5:] not in p.course.units:
             raise HTTPException(404, "no such unit")
-        run = p.start(lr, body.node)
+        run = p.start(lr, body.node, Week(p).again(lr) if body.node == "again" else None)
         out = p.exercise(lr, run)
         s.commit()
         return out

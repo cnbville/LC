@@ -172,9 +172,11 @@ class Path:
                 "streak_alive": bool(by_day.get(d.isoformat())), "best_streak": _best_streak(by_day)}
 
     # ------------------------------------------------------------------ starting
-    def start(self, learner: Learner, node_id: str) -> LessonRun:
+    def start(self, learner: Learner, node_id: str, queue: list[dict] | None = None) -> LessonRun:
         if node_id == "refresh":
             return self._new_run(learner, "refresh", "review", self._refresh_queue(learner))
+        if node_id == "again":  # what slipped this week (week.py); nothing slipped: whatever is due or weakest
+            return self._new_run(learner, "again", "review", queue or self._refresh_queue(learner))
         if node_id.startswith("jump:"):
             return self._start_jump(learner, node_id.split(":", 1)[1])
         if node_id == "chain":
@@ -682,6 +684,8 @@ class Path:
         title = ""
         if run.node_id == "refresh":
             title = "Refresh: words due for a check"
+        elif run.node_id == "again":
+            title = "Once more: what slipped this week"
         elif run.node_id.startswith("jump:"):
             u = self.course.units.get(run.node_id.split(":", 1)[1])
             title = f"Jump ahead to {u.title}" if u else "Jump ahead"
