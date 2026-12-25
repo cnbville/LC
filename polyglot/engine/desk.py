@@ -54,6 +54,7 @@ NUDGE: dict[str, tuple[str, str]] = {
     "no_place": ("Look at where no is standing.", "no_negation"),
     "el_a": ("e or el? It depends on the next word.", "el_a"),
     "number_nan": ("Count the signs that there are several.", "number_no_nan"),
+    "loose_nan": ("Look at how you wrote that there are several.", "plural_nan"),
     "adjective": ("Which comes first, the thing or what it's like?", "adj_after_noun"),
     "question": ("After a question word, who or what comes next?", "questions"),
     "doubled": ("Two words here both say when.", "a_past"),

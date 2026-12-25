@@ -22,6 +22,8 @@ SLIPS = [  # as a learner writes it, as it should be
     ("Mi ta tin un kachó.", "Mi tin un kachó."),
     ("Bo ta por yuda mi?", "Bo por yuda mi?"),
     ("Mi ke ta bai playa.", "Mi ke bai playa."),
+    ("E mucha nan ta hunga.", "E muchanan ta hunga."),
+    ("Mi ta mira e buki-nan.", "Mi ta mira e bukinan."),
     ("Mi ta no bai.", "Mi no ta bai."),
     ("E a bai kas.", "El a bai kas."),
     ("El ta bai kas.", "E ta bai kas."),
@@ -65,6 +67,11 @@ def test_the_course_itself_is_clean(proof):
     assert len(texts) > 3500
     alarms = [(t, [s.why for s in proof.lint.check(t)]) for t in texts if proof.lint.check(t)]
     assert not alarms, alarms[:5]
+
+
+@pytest.mark.parametrize("said", ["E dia nan a bini tabata kayente.", "Den e kas nan ta kome.", "Mi a mira nan.", "E ta kumpra CD-nan."])
+def test_nan_is_they_as_well(proof, said):
+    assert not proof.read(said).slips
 
 
 def test_unknown_words_get_a_suggestion(proof):

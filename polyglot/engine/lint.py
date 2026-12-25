@@ -29,6 +29,7 @@ BARE = {"ta", "tabata", "tabatin", "tin", "ke", "ker", "por", "mester", "sa", "a
 AFTER = {"grandi", "chikí", "kòrá", "blou", "bèrdè", "blanku", "pretu", "hel", "maron", "kayente", "friu", "karu", "barata", "kansá", "haltu", "largu",
          "kòrtiku", "fuerte", "limpi", "shushi", "kontentu", "riku", "pober", "gordo", "flaku", "malu", "nèchi", "pisá", "fásil", "difísil",
          "interesante", "importante", "nesesario", "trankil", "sigur", "peligroso", "modèrno", "lihé"}
+MOMENT = {"dia", "ora", "siman", "luna", "aña", "biaha", "bes", "momento", "momentu", "tempu", "mainta", "atardi", "anochi", "nochi"}  # "e dia nan a bini"
 LITTLE = {"riba", "den", "di", "bou", "kontra", "banda"}  # little words after which e becomes dje
 KEEP_NAN = {"e", "mi", "bo", "su", "nos", "nan", "boso", "esaki", "akí", "tur"}  # "e dos muchanan" is fine
 PAST_TIME = {"ayera", "antayera", "anochi"}
@@ -67,6 +68,7 @@ class _W:
     part: int  # which piece between commas and full stops
     first: bool  # opens the sentence
     abbr: bool = False  # e.o., a.i.
+    stuck: bool = False  # joined to the word before it with a hyphen
 
 
 class Lint:
@@ -117,7 +119,7 @@ class Lint:
                 fresh = fresh or bool(re.search(r"[.?!;:\n]", gap))
             o = m.group(0).replace("’", "'")
             abbr = bool(re.match(r"\.\w", text[m.end():m.end() + 2]))
-            out.append(_W(o.lower().rstrip("'") if o.lower() != "n'" else "n'", o, m.start(), m.end(), part, fresh, abbr))
+            out.append(_W(o.lower().rstrip("'") if o.lower() != "n'" else "n'", o, m.start(), m.end(), part, fresh, abbr, gap == "-"))
             last, fresh = m.end(), False
         return out
 
@@ -138,7 +140,7 @@ class Lint:
             nxt = ws[i + 1] if i + 1 < len(ws) and ws[i + 1].part == w.part else None
             two = ws[i + 2] if nxt and i + 2 < len(ws) and ws[i + 2].part == w.part else None
             prev = ws[i - 1] if i and ws[i - 1].part == w.part else None
-            for rule in (self._ta_bare, self._no_place, self._el, self._plural_twice, self._adjective, self._question, self._doubled,
+            for rule in (self._ta_bare, self._no_place, self._el, self._loose_nan, self._plural_twice, self._adjective, self._question, self._doubled,
                          self._between, self._object_first, self._accent, self._link, self._last_word, self._opener,
                          self._mester_di, self._to_place, self._have, self._than, self._better, self._fish, self._lo_first):
                 rule(ws, i, w, nxt, two, prev, add)
@@ -186,6 +188,20 @@ class Lint:
             add(i, i + 1, "el", "Right before a, e becomes el: el a.", "el_a")
         elif w.t == "el" and nxt and nxt.t != "a" and nxt.t in MARKERS | set(NO_TA) | {"no"}:
             add(i, i + 1, "e", f"el is only for right before a. Here it's e: e {nxt.t}.", "el_a")
+
+    def _loose_nan(self, ws, i, w, nxt, two, prev, add):
+        """The plural written apart: "mucha-nan", "e mucha nan". But "e dia nan a bini" is the day they came, "den e kas
+        nan ta kome" says what they do in there, and CD-nan is how it's written."""
+        if not nxt or nxt.t != "nan" or not self._noun(w.t) or self._verb(w.t) or not w.o[1:].islower():
+            return
+        if not nxt.stuck:
+            if prev is None or prev.t not in ("e", "mi", "bo", "su", "nos", "boso"):
+                return
+            follows = two is None or two.t in ("di", "i", "den", "na", "riba") or two.t in AFTER
+            opens = prev.first and two is not None and two.t in MARKERS | set(NO_TA) | {"no"} and w.t not in MOMENT
+            if not follows and not opens:
+                return
+        add(i, i + 2, w.o + "nan", f"For more than one, nan is written onto the word: {w.t}nan.", "loose_nan")
 
     def _plural_twice(self, ws, i, w, nxt, two, prev, add):
         if nxt is None:
