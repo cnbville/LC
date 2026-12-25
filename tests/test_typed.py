@@ -7,6 +7,7 @@ from polyglot.db import Learner, make_session_factory
 from polyglot.dictionary import load_dictionary, words_of
 from polyglot.engine.course import load_course
 from polyglot.engine.lesson import Path
+from polyglot.engine.orders import orders
 from polyglot.engine.typed import closest, hold
 from polyglot.langpack import load_pack
 
@@ -64,6 +65,13 @@ def test_what_counts_as_right(tmp_path):
     ep = say(p, lr, known, "lo_future", 3)
     other = next(o for o in ep.scene["orders"])
     assert p.ex.answer(lr, ep, answer=" ".join(other))["success"]
+
+
+def test_mi_gusta_and_mi_ta_gusta_are_both_right():
+    also = lambda s: [" ".join(o) for o in orders(s, s.rstrip(".?!").split())]
+    assert "Mi ta gusta músika" in also("Mi gusta músika.")
+    assert "Kuantu e kosta" in also("Kuantu e ta kosta?") and "Mi no ta gusta esaki" in also("Mi no gusta esaki.")
+    assert also("Mi ta kere ku e ta bini.") == [] and also("Mi no a gusta e buki.") == [] and also("Bo ke sinti kon ta?") == []
 
 
 def test_a_miss_says_what_is_off_and_then_shows_the_sentence(tmp_path):

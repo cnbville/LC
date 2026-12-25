@@ -2,8 +2,8 @@
 
 "Awe mi ta traha" and "Mi ta traha awe" are the same sentence said two ways. When a learner puts the
 tiles in the other order, that is right, not wrong. Only changes that are always possible are made
-here: moving a time word between the start and the end, a "please" or a name at either end, and lo on
-either side of a person word.
+here: moving a time word between the start and the end, a "please" or a name at either end, lo on
+either side of a person word, and ta before a verb that goes with and without it (mi ta gusta, mi gusta).
 Anything rarer is written next to the sentence in the course file.
 """
 
@@ -46,6 +46,23 @@ def _lo_swapped(words: list[str]) -> list[str] | None:
     return None
 
 
+# Real texts have these with ta and without it, for the same thing (gusta 7 to 11, kosta 6 to 40, stima 8 to 5).
+_EITHER = {"gusta", "stima", "sinti", "meresé", "kòrda", "kosta"}
+_MOSTLY_TA = {"kere", "spera", "pensa", "parse"}  # here ta may be added, not left out
+_NO_ROOM = {"a", "lo", "tabata", "ta", "ke", "ker", "por", "mester", "sa", "laga", "pa", "di", "sin", "na", "bolbe", "kuminsá", "sigui", "bai", "bini"}
+
+
+def _ta_or_not(words: list[str]) -> list[str] | None:
+    """The same sentence with ta put before such a verb, or left out."""
+    low = [w.lower() for w in words]
+    for i, w in enumerate(low[1:], 1):
+        if w in _EITHER and low[i - 1] == "ta" and i > 1:
+            return words[:i - 1] + words[i:]
+        if w in _EITHER | _MOSTLY_TA and low[i - 1] not in _NO_ROOM:
+            return words[:i] + ["ta"] + words[i:]
+    return None
+
+
 def orders(text: str, words: list[str]) -> list[list[str]]:
     """Other orders of the same words (as written on the tiles) that say the same thing."""
     low = [w.lower() for w in words]
@@ -76,6 +93,7 @@ def orders(text: str, words: list[str]) -> list[list[str]]:
                     break
     # "Nos lo bai" and "lo nos bai" are both said; so are "e lo" and "lo e".
     out += [x for o in [words, *out] if (x := _lo_swapped(o))]
+    out += [x for o in [words, *out] if (x := _ta_or_not(o))]
     keep: list[list[str]] = []
     for o in out:
         if [w.lower() for w in o] != low and o not in keep:
