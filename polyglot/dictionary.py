@@ -64,11 +64,14 @@ class Entry:
         }
 
 
+_COMMA = re.compile(r",\s*(?![^()]*\))")  # "know (a fact, how to)" is one meaning
+
+
 def _once(glosses: list[str]) -> list[str]:
     """The lists repeat each other ("eat", "to eat"). Each sense once, the way it's put first."""
     seen, out = set(), []
     for g in glosses:
-        senses = {re.sub(r"^to |\s*\(.*?\)", "", p.strip().lower()) for p in g.split(",")}
+        senses = {re.sub(r"^to |\s*\(.*?\)", "", p.strip().lower()) for p in _COMMA.split(g)}
         if not senses <= seen:
             out.append(g)
         seen |= senses
@@ -77,7 +80,7 @@ def _once(glosses: list[str]) -> list[str]:
 
 def _glosses(e: Entry) -> list[str]:
     """The English of an entry in separate words, bare: "to close, shut (a door)" is close and shut."""
-    return [re.sub(r"^to |\s*\(.*?\)", "", p.strip()) for g in e.en for p in g.lower().split(",")]
+    return [re.sub(r"^to |\s*\(.*?\)", "", p.strip()) for g in e.en for p in _COMMA.split(g.lower())]
 
 
 def _dutch_spanish(e: Entry) -> set[str]:
@@ -408,7 +411,7 @@ class Dictionary:
             e = self.entries[k]
             if not e.items or " " in k or q not in (glosses := _glosses(e)):
                 return False
-            plainly = q in re.split(r"[,;] ?", "; ".join(e.en).lower().replace("to ", ""))  # not "keep (a promise)"
+            plainly = q in (re.sub(r"^to ", "", p.strip()) for g in e.en for p in _COMMA.split(g.lower()))  # not "keep (a promise)"
             hit(k, 5e8 + 1e7 * ((glosses[0] == q) + 2 * plainly) - 1e5 * (e.level or 10) + min(e.count, 9e4))
             return True
 

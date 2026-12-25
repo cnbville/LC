@@ -2070,7 +2070,7 @@ basketnan						basket				0	yes
 basnan						bas				0	yes
 basora	noun	broom	gatitos	bezem	escoba					0	yes
 basoranan						basora				0	yes
-basta	adjective, adverb, interjection	quite, enough; plenty; fairly; as long as (basta cu)	aruba,course,gatitos	genoeg; tamelijk; mits (basta cu)	suficiente; bastante; con tal que (basta cu)			basta	4	184	yes
+basta	adjective, adverb, interjection	quite, enough; plenty; fairly; as long as (basta ku)	aruba,course,gatitos	genoeg; tamelijk; mits (basta ku)	suficiente; bastante; con tal que (basta cu)			basta	4	184	yes
 bastante	adjective	quite a lot; enough; rather	aruba	behoorlijk veel; genoeg; tamelijk	bastante					75	yes
 bastèl	noun									0	yes
 bastèlnan						bastèl				0	yes
@@ -4387,7 +4387,7 @@ difamashon	noun									0	yes
 diferensha		difference	claude							9	yes
 diferenshá		distinguish	gatitos							0	yes
 diferenshanan						diferensha				0	yes
-diferensia	noun	difference; to differ	aruba,course	verschil; verschillen	diferencia; diferenciarse		diferencia	diferensia	8	52	yes
+diferensia	noun	difference	aruba,course	verschil	diferencia		diferencia	diferensia	8	52	yes
 diferensiá	verb	to differ; to tell apart	claude	verschillen; onderscheiden	diferenciar		diferencia			6	yes
 diferensianan						diferensia				19	yes
 diferensiashon	noun									0	yes
@@ -6961,7 +6961,7 @@ fregadónan						fregadó				0	yes
 fregamentu	noun									0	yes
 fregando										0	yes
 fregantina	noun									0	yes
-frei	noun	boyfriend or girlfriend; to date; girlfriend	course,gatitos					frei	7	0	yes
+frei	noun	boyfriend or girlfriend; to date	course,gatitos					frei	7	0	yes
 freiashi	noun									0	yes
 freiashinan						freiashi				0	yes
 freimentu	noun									0	yes
@@ -12448,7 +12448,7 @@ kupo	noun	seat; place; quota	aruba	plaats; zetel; quotum	cupo; plaza; puesto		cu
 kuponan						kupo				68	yes
 kùr	verb									231	yes
 kur'é										13	
-kura	verb	cure; heal; yard; garden	aruba,gatitos	erf; tuin	patio; jardín		cura	kura	4	130	yes
+kura	verb	yard, garden; to cure; to heal	aruba,gatitos	erf; tuin; genezen	patio; jardín; curar		cura	kura	4	130	yes
 kurá	adjective, noun	yard; garden	gatitos	erf; tuin	patio; jardín		cura			89	yes
 kurabel	adjective									0	yes
 kuramentu	noun									9	yes
@@ -15072,7 +15072,7 @@ nòk	noun									0	yes
 nòkel	verb									0	yes
 nòknan						nòk				0	yes
 nòkout	noun, verb	knockout	claude							0	yes
-nòmber	noun	name; noun	aruba,course	naam; zelfstandig naamwoord	nombre; sustantivo		nomber	nomber	1	1414	yes
+nòmber	noun	name	aruba,course	naam	nombre		nomber	nomber	1	1414	yes
 nòmbernan						nòmber				70	yes
 nombr'é										9	
 nombra	verb	to appoint; to name; to mention	aruba	benoemen; noemen	nombrar; mencionar					120	yes
@@ -16154,7 +16154,7 @@ pasashi	noun	ticket; fare	claude							23	yes
 pasashinan						pasashi				9	yes
 pasat		trade wind	claude							0	
 pasekiko										0	yes
-pasenshi	noun	patience; patient	course,gatitos	geduld	paciencia			pasenshi	8	108	yes
+pasenshi	noun	patience	course,gatitos	geduld	paciencia			pasenshi	8	108	yes
 pasenshi ta gana gloria	phrase	patience pays off	course					pasenshi_ta_gana_gloria	10	0	
 paseo	noun	tour	gatitos							12	yes
 paseonan						paseo				0	yes
@@ -17245,7 +17245,7 @@ porsentahenan						porsentahe				0	yes
 porshento	noun	percent	claude							174	yes
 porshon	noun	portion	claude							83	yes
 porshonnan						porshon				21	yes
-porta	noun	door; perhaps	course,gatitos	deur	puerta			porta	4	528	yes
+porta	noun	door	course,gatitos	deur	puerta			porta	4	528	yes
 portada	noun	cover; front page	claude							0	yes
 portadanan						portada				0	yes
 portafolio	noun	portfolio	claude							0	yes
@@ -17289,7 +17289,7 @@ poseshon	noun	possession	gatitos	bezit	posesión		posesion			25	yes
 poseshonnan						poseshon				0	yes
 posesivo	adjective	possessive	gatitos	bezittelijk	posesivo					0	yes
 posibel	adjective	possible	course	mogelijk	posible			posibel	8	1040	yes
-posibilidat	noun	possibility; possible	course,gatitos	mogelijkheid	posibilidad		posibilidad	posibilidat	8	379	yes
+posibilidat	noun	possibility	course,gatitos	mogelijkheid	posibilidad		posibilidad	posibilidat	8	379	yes
 posibilidatnan						posibilidat				197	yes
 posibilitá	adjective, verb	make possible	claude							0	yes
 posiblemente	adverb	possibly	aruba	mogelijk; misschien	posiblemente					25	yes
@@ -19336,7 +19336,7 @@ rutanan						ruta				47	yes
 rutina	noun	routine	gatitos							0	yes
 rutiná	adjective									0	yes
 rutinario										11	
-sa	verb	know (a fact, how to); to know; (habitual) usually; habitual usually; to know how to	aruba,course	weten; plegen (gewoonte)	saber; soler			sa	3	1205	yes
+sa	verb	know (a fact, how to); usually (before another verb)	aruba,course	weten; plegen (gewoonte)	saber; soler			sa	3	1205	yes
 Saba	noun									45	yes
 sabadia	noun									0	yes
 sábalo	noun									0	yes
@@ -19466,7 +19466,7 @@ salga	verb									0	yes
 salgá	adjective									0	yes
 salgamentu	noun									0	yes
 salgando										0	yes
-sali	verb	go out, leave; sage; to come out	aruba,course,gatitos	uitgaan; vertrekken; naar buiten gaan	salir			sali	4	1563	yes
+sali	verb	go out, leave; to come out	aruba,course,gatitos	uitgaan; vertrekken; naar buiten gaan	salir			sali	4	1563	yes
 salí	adjective	to go out; to leave; to come out	aruba	uitgaan; vertrekken; naar buiten gaan	salir		sali			12	yes
 sali fo'i panchi, kai den kandela	phrase	out of the frying pan into the fire	course					sali_foi_panchi	10	0	
 salida	noun	departure; exit; way out; starting point	aruba,gatitos	uitgang; uitweg; vertrekpunt	salida					116	yes
@@ -20645,8 +20645,8 @@ skimentu	noun									8	yes
 skina	adjective, noun, verb	corner	aruba	hoek	esquina					51	yes
 skinan						ski				0	yes
 skinanan						skina				26	yes
-skirbi	verb	write; written	aruba,course	schrijven; geschreven	escribir; escrito			skirbi	4	223	yes
-skirbí	adjective	to write; written	aruba	schrijven; geschreven	escribir; escrito		skirbi			254	yes
+skirbi	verb	write	aruba,course	schrijven	escribir			skirbi	4	223	yes
+skirbí	adjective	written	aruba	geschreven	escrito		skirbi			254	yes
 skirbidó	noun									0	yes
 skirbidónan						skirbidó				0	yes
 skirbiendo		writing	aruba	schrijvend	escribiendo					0	yes
@@ -21935,7 +21935,7 @@ t'é		it's him / her / it (ta e)	claude							23
 t'ei		is there (contraction of ta ey)	aruba	is daar (samentrekking van ta ey)	está ahí (contracción de ta ey)		t'ey			62	
 t'esaki		it's this (ta esaki)	claude							0	
 t'esei		it's that (ta esei)	claude							0	
-ta	verb	is, am, are (never changes with the person); are; be; being; present tense marker; focus marker	aruba,course,gatitos	(partikel voor de tegenwoordige tijd); zijn; (focuspartikel)	(marcador de presente); ser; estar			ta_be	1	67812	yes
+ta	verb	is, am, are (never changes with the person); be; marks the present; puts stress on what follows (Ta mi: it's me)	aruba,course,gatitos	(partikel voor de tegenwoordige tijd); zijn; (focuspartikel)	(marcador de presente); ser; estar			ta_be	1	67812	yes
 ta + describing word	phrase	is, am, are (e kas ta grandi)	course					ta_be_adj	1	0	
 ta + focus + clause	phrase	it's ... that (Ta awe mi ta bai)	course					ta_focus	6	0	
 ta + verb	phrase	present / ongoing action (mi ta traha)	course					ta_present	1	0	
@@ -21947,9 +21947,9 @@ tabakonan						tabako				0	yes
 tabaku	noun	tobacco	claude							0	yes
 tabakunan						tabaku				0	yes
 tabat'ei										11	
-tabata	verb	was, were; been; past progressive marker; past tense marker, imperfective or habitual	aruba,course,gatitos	(partikel voor de onvoltooid verleden tijd); was; waren	(marcador de pasado progresivo); era; estaba			tabata_was	5	9169	yes
+tabata	verb	was, were; marks what was going on or used to happen	aruba,course,gatitos	(partikel voor de onvoltooid verleden tijd); was; waren	(marcador de pasado progresivo); era; estaba			tabata_was	5	9169	yes
 tabata + verb	phrase	was doing / used to (mi tabata traha)	course					tabata	5	0	
-tabatin	verb	had; there was; got; there were	aruba,course,gatitos	had; er was; er waren	tenía; había			tabatin	5	2024	yes
+tabatin	verb	had; there was, there were	aruba,course,gatitos	had; er was; er waren	tenía; había			tabatin	5	2024	yes
 tabèl	noun									18	yes
 tabèlnan						tabèl				0	yes
 tabernakel	noun	tabernacle	claude							135	yes
@@ -22469,7 +22469,7 @@ tímido	adjective	shy; timid	gatitos							0	yes
 timnan						tim				31	yes
 timon	noun	rudder; helm	claude							10	yes
 timonnan						timon				0	yes
-tin	verb	with no person: there is (tin awa); have; there is; has; there are	course,gatitos	hebben; er is, er zijn	tener; haber (hay)			tin,tin_have	2	9171	yes
+tin	verb	have, has; there is, there are (with no person: tin awa)	course,gatitos	hebben; er is, er zijn	tener; haber (hay)			tin,tin_have	2	9171	yes
 tin biaha	phrase	sometimes	course					tin_biaha	7	0	
 tin ku + verb	phrase	have to	course					tin_ku	3	0	
 tinashi	noun									8	yes

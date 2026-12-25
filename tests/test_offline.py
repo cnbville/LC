@@ -149,7 +149,7 @@ def test_search_from_english_finds_the_right_word_first(q, first):
 
 @pytest.mark.parametrize("q,first", [
     ("come", "bini"), ("red", "kòrá"), ("may", "mei"), ("bus", "bùs"), ("talk", "papia"), ("walk", "kana"), ("moment", "momentu"), ("need", "mester"),
-    ("what", "kiko"), ("leg", "pia"), ("or", "òf"), ("but", "pero"), ("go", "bai"), ("under", "bou"), ("these", "esakinan"), ("shark", "tribon"),
+    ("what", "kiko"), ("leg", "pia"), ("or", "òf"), ("but", "pero"), ("go", "bai"), ("under", "bou"), ("these", "esakinan"), ("shark", "tribon"), ("know", "sa"),
     ("people", "hende"), ("huis", "kas"), ("perro", "kachó"), ("kind", "sorto"), ("kome", "kome"), ("for", "for"), ("sea", "laman"), ("cas", "kas"), ("kumpra", "kumpra")])
 def test_the_everyday_word_comes_before_one_that_only_looks_like_the_question(q, first):
     """"come" is how Aruba writes kome (to eat), "red" how it writes ret (a net); who types them in English wants bini and kòrá."""
