@@ -85,9 +85,11 @@ class Profile:
         success: bool,
         error_tag: str | None = None,
         advance: bool = True,
+        band: bool = True,
     ) -> LearnerItem:
         """advance=False: a second success on the same day (inside one lesson) counts for mastery but
-        does not push the next check further out; only a success on a later day should."""
+        does not push the next check further out; only a success on a later day should.
+        band=False: it says nothing about how hard tasks should be, like the twenty words of a text."""
         li = self.get(learner, item_id)
         li.mastery = round(li.mastery + 0.45 * (credit - li.mastery), 4)
         li.hint_history = ([rungs] + list(li.hint_history))[:10]
@@ -112,7 +114,8 @@ class Profile:
             and len(li.days_correct) >= self.s.mastery_days
             and li.mastery >= 0.7
         )
-        self.push_result(learner, success)
+        if band:
+            self.push_result(learner, success)
         return li
 
     def update_skill(self, learner: Learner, skill: str, assessment: dict) -> None:

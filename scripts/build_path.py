@@ -6,7 +6,6 @@ below; rerun after reordering items.yaml so new items land in a unit:
     python scripts/build_path.py
 """
 
-from pathlib import Path
 
 import yaml
 

@@ -34,6 +34,14 @@ KEEP_NAN = {"e", "mi", "bo", "su", "nos", "nan", "boso", "esaki", "akí", "tur"}
 PAST_TIME = {"ayera", "antayera", "anochi"}
 FUTURE_TIME = {"mañan"}
 MARKERS = {"ta", "a", "lo", "tabata", "tabatin"}
+# Places you go to without na (real text: bai skol, bai kas, bai Punda; "bai na skol" never).
+PLACES = {"kas", "skol", "stat", "laman", "playa", "kama", "trabou", "misa", "punda", "otrobanda", "hulanda", "kòrsou"}
+# What you have, not what you are: tin hamber. With e and nan, friu can be about a thing, so there it is left alone.
+HAVE = {"hamber": "hungry", "set": "thirsty", "soño": "sleepy", "miedu": "afraid", "rason": "right", "bèrgwensa": "ashamed", "friu": "cold", "kalor": "hot"}
+VERY = {"hopi", "masha", "muchu", "asina", "basta"}
+# Things a person does; the form with the accent is about the thing they did it to (arros kushiná).
+DOES = {"kushina", "kumpra", "bende", "skirbi", "lesa", "kanta", "baila", "landa", "traha", "papia", "studia", "kana", "huma", "laba", "limpia", "skucha"}
+FAMILY = {"mama", "tata", "ruman", "amigu", "amiga", "bisiña", "wela", "welo", "tanta", "tio", "yu", "kasá", "omo"}
 _PLAIN = str.maketrans("áéíóú", "aeiou")
 
 
@@ -131,7 +139,8 @@ class Lint:
             two = ws[i + 2] if nxt and i + 2 < len(ws) and ws[i + 2].part == w.part else None
             prev = ws[i - 1] if i and ws[i - 1].part == w.part else None
             for rule in (self._ta_bare, self._no_place, self._el, self._plural_twice, self._adjective, self._question, self._doubled,
-                         self._between, self._object_first, self._accent, self._link, self._last_word, self._opener):
+                         self._between, self._object_first, self._accent, self._link, self._last_word, self._opener,
+                         self._mester_di, self._to_place, self._have, self._than, self._fish):
                 rule(ws, i, w, nxt, two, prev, add)
         self._no_marker(ws, add)
         self._time(ws, add)
@@ -247,6 +256,8 @@ class Lint:
             add(i + 1, i + 2, plain, f"After a the verb has no accent at the end: {plain}. {nxt.t} describes a thing that is done.", "accent")
         elif w.t == "ta" and nxt.t == "kansa" and two is None:
             add(i + 1, i + 2, "kansá", "Tired is kansá, with an accent. kansa is the verb.", "accent")
+        elif w.t in ("ta", "tabata") and plain != nxt.t and plain in DOES and prev.t in ("mi", "bo", "nos", "boso"):
+            add(i + 1, i + 2, plain, f"What you do has no accent at the end: {plain}. {nxt.t} is about the thing it was done to.", "accent")
 
     def _link(self, ws, i, w, nxt, two, prev, add):
         """The little words that join: e hende ku ..., hopi mas ..., and -ndo with its ta."""
@@ -279,6 +290,47 @@ class Lint:
             return  # only "Si, ..." and "No, ...": a word on its own before a comma
         if w.t == "si" and ws[i + 1].t in PERSON | {"danki", "tin", "klaro", "dushi", "mama", "tata", "ta"}:
             add(i, i + 1, "sí", "Yes is sí, with an accent. si is \"if\".", "si")
+
+    def _mester_di(self, ws, i, w, nxt, two, prev, add):
+        """"Mi mester un outo": to need a thing is mester di; mester alone is for things to do."""
+        if w.t != "mester" or not nxt or not prev or not (prev.t in PERSON | {"no"} or prev.o[:1].isupper() or self._noun(prev.t)):
+            return
+        e = self.d.entries.get(nxt.t)
+        known = e is not None and e.level is not None and self._noun(nxt.t) and not self._verb(nxt.t) and nxt.t not in ("pa", "manera", "ser", "regla")
+        thing = nxt.t in ("un", "su", "hopi") or nxt.t in NUMBERS or nxt.t.isdigit() or known
+        if thing and not (two and (two.t in MARKERS | set(NO_TA) | {"ku"} or self._plain_verb(two.t) and nxt.t not in ("un", "su"))):
+            add(i, i + 1, "mester di", f"To need something is mester di: mester di {nxt.o}. Without di it means \"must\", and a verb follows.", "mester_di")
+
+    def _to_place(self, ws, i, w, nxt, two, prev, add):
+        """"Mi ta bai na skol": going to school, home or into town takes no na."""
+        if w.t in ("bai", "ban", "bolbe") and nxt and nxt.t == "na" and two and two.t in PLACES:
+            after = ws[i + 3] if i + 3 < len(ws) and ws[i + 3].part == w.part else None
+            if not (after and after.t in ("di", "ku", "pa")):
+                add(i, i + 3, f"{w.t} {two.o}", f"You go there without na: {w.t} {two.o}. na is for being there: na {two.o}.", "to_place")
+
+    def _have(self, ws, i, w, nxt, two, prev, add):
+        """"Mi ta hamber", "Mi ta 30 aña": hunger, sleep, fear and years are things you have."""
+        if w.t not in ("ta", "tabata") or not nxt or not prev or prev.t not in PERSON | {"no"}:
+            return
+        who = prev.t if prev.t != "no" else ws[i - 2].t if i > 1 else ""
+        have = "tin" if w.t == "ta" else "tabatin"
+        what = two if nxt.t in VERY and two else nxt
+        if who in PERSON and what.t in HAVE and not (who in ("e", "nan") and what.t in ("friu", "kalor")):
+            last = ws.index(what) + 1
+            if last == len(ws) or ws[last].part != w.part or not self._noun(ws[last].t):
+                add(i, i + 1, have, f"{HAVE[what.t][0].upper() + HAVE[what.t][1:]} is something you have, not something you are: {who} {have} {what.t}.", "have")
+        elif who in PERSON and (nxt.t.isdigit() or nxt.t in NUMBERS) and two and two.t == "aña":
+            if i + 3 >= len(ws) or ws[i + 3].part != w.part or ws[i + 3].t == "awor":
+                add(i, i + 1, have, f"Your years are something you have: {who} {have} {nxt.o} aña.", "have")
+
+    def _than(self, ws, i, w, nxt, two, prev, add):
+        """"Mas grandi ke mi": than is ku."""
+        if w.t in ("mas", "ménos") and nxt and two and two.t == "ke" and "adjective" in self._pos(nxt.t) and i + 3 < len(ws) and ws[i + 3].part == w.part:
+            add(i + 2, i + 3, "ku", f"Than is ku: {w.t} {nxt.t} ku {ws[i + 3].o}.", "than")
+
+    def _fish(self, ws, i, w, nxt, two, prev, add):
+        if w.t == "piska" and prev and prev.t in ("kome", "kumpra", "bende", "kushina", "hasa", "un", "hopi", "ku"):
+            add(i, i + 1, "piská", "The fish is piská, with an accent. piska is what the fisherman does.", "accent")
 
     # ------------------------------------------------------------------ the sentence as a whole
     def _no_marker(self, ws, add):

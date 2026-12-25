@@ -6,47 +6,54 @@ then use it with a character. The system measures how much help you needed and l
 learner, which ways of teaching actually make things stick.
 
 The first language is **Papiamentu as written on Curaçao** (not Aruban Papiamento).
-The design doc is the source of truth for the method; this repo is phase 1 of its build order.
+The course works on its own, offline. The live tutor is an extra on top of it.
 
-## What is in phase 1
+## What is in it
 
 | Part | Where |
 |---|---|
-| The six-step teaching loop (scene, gist, puzzle with hint ladder, transfer, use with a character, delayed check) | `polyglot/engine/loop.py` |
-| Learner profile: mastery per item, skills, hint dependence, spacing, 70-85% success band | `polyglot/engine/profile.py` |
-| Placement from zero or from fluent (staircase, settles in 10-15 exchanges) | `polyglot/engine/placement.py` |
-| Strategy learner: 7 dials, Thompson sampling, 1 in 5 explore, 1-2 dials at a time, starts after 14 days of data, rewarded by the delayed check | `polyglot/engine/strategy.py` |
-| Prompts and structured-output schemas for the live tutor | `polyglot/engine/prompts.py` |
-| Swappable model adapter (Claude, plus an offline scripted one) | `polyglot/adapters/llm.py` |
+| **Learn**: the course path, 10 sections, 63 units, 283 lessons (65 of them on how a sentence is built), unit reviews, checks and jump-ahead tests | `polyglot/engine/course.py`, `lesson.py`, `exercises.py`, `pattern_tasks.py` |
+| **Story**: one story in 63 scenes, a scene at the end of each unit | `polyglot/engine/story.py`, `scene_play.py` |
+| **Grammar**: a sentence lab, a map of all 65 patterns, and "Change one thing" | `polyglot/engine/lab.py`, `grammar_map.py` |
+| **Write**: short texts about your own days, read over offline and turned around as practice | `polyglot/engine/desk.py`, `proof.py`, `lint.py` |
+| **Dictionary**, **Read** and **Practice**, all offline | `polyglot/dictionary.py`, `polyglot/engine/offline.py` |
+| **Tutor**: the live six-step loop (scene, gist, puzzle with hint ladder, transfer, use with a character, delayed check) | `polyglot/engine/loop.py`, `prompts.py`, `placement.py`, `strategy.py` |
 | What the tutor costs, the monthly limit, and what the app says when a call fails | `polyglot/spend.py`, `polyglot/trouble.py` |
-| Language pack: 891 items over 10 levels with real example sentences, characters, hint ladder, and a spelling gate built on the official Curaçao word list ([sources](polyglot/language_packs/papiamentu_cw/SOURCES.md)) | `polyglot/language_packs/papiamentu_cw/` |
-| Weekly review that writes each learner's teaching notes (Batch API, half price) | `polyglot/review.py` |
-| Papiamentu quality audit + sample sheet for a native speaker | `polyglot/audit.py` |
-| Offline mode: dictionary, reader and practice with no model and no internet (below) | `polyglot/dictionary.py`, `polyglot/engine/offline.py` |
+| Learner profile: mastery per item, skills, hint dependence, spacing | `polyglot/engine/profile.py` |
+| Swappable model adapter (Claude, plus an offline scripted one) | `polyglot/adapters/llm.py` |
+| Weekly review that writes the learner's teaching notes | `polyglot/review.py` |
+| Language pack: words, patterns, sentences, story and questions ([where it all comes from](polyglot/language_packs/papiamentu_cw/SOURCES.md)) | `polyglot/language_packs/papiamentu_cw/` |
 | The interface, in the Showtime design system | `polyglot/web/` |
 | Mac app: native window around the same app, built by GitHub Actions | `polyglot/desktop.py`, `packaging/`, `.github/workflows/mac-app.yml` |
 
-Left out on purpose: voice (Cain decided the tutor stays text only), accounts, a second language pack.
+Left out on purpose: voice, accounts, a second language pack.
 
-## Offline mode
+## What works offline
 
 Everything except the live tutor works with no internet and no API key.
 
-- **Dictionary**: 17,600 words from the official Curaçao list plus words in common use, about 4,900 with
-  English (most also Dutch and Spanish), word class, how common it is, the Aruban spelling, and real example
-  sentences. Search in Papiamentu or English; Aruban spellings (cas, amigo) and missing accents (manan) find the
-  Curaçao word. Save words to My words.
-- **Read**: open a song, clip transcript or story from your library, or paste any text, and tap a word to look
-  it up. Words you haven't learned yet are underlined, and the side panel lists them.
-- **Practice**: real sentences with no model behind them, and still no drilling. "Find the word" shows a
-  sentence with its English translation and asks which word means X; "What does it mean" marks one word and
-  asks you to work it out from the rest; "Fill the gap" takes a word you've met out of a new sentence. Each has
-  a short hint ladder that ends in the answer. Results go into the same profile and review schedule as the
-  tutor's. 658 of the 891 course items have a sentence to practise with; patterns and the rest are tutor-only.
+- **Learn**: 898 words, phrases and sentence patterns. A new word is met in a sentence first and worked out from
+  there. Each pattern has a "How it works" lesson: a few sentences side by side and the question what changes
+  between them, then the rule, then the learner changes and builds sentences with it. Later lessons bring the
+  pattern back with other words. Skipping ahead is a test, not a button.
+- **The story**: "Un aña na Otrobanda". The learner is in every scene and has things to say in it. A scene uses
+  only what the course has taught by then, plus a few words that are explained on the spot.
+- **Grammar**: in the lab a sentence stands in its parts, and changing one part (who, when, not, asking) shows what
+  else moves. The map has every pattern in ten groups with how well it sits. "Change one thing" is a chain of eight
+  sentences, each the one before with one thing different.
+- **Write**: 49 questions about the learner's own life, from "Who are you?" to "What did somebody teach you?", each
+  also answered by somebody from the story. The text is read over while it is being typed: spelling, accents and
+  about 25 common grammar slips. A slip gets a hint first and the answer only on request. A saved text comes back
+  as practice: the learner's own sentences, now in the past, about somebody else, or as a question.
+- **Dictionary**: 24,200 words and word forms, 7,200 of them with English (many also Dutch and Spanish), word
+  class, how common a word is, the Aruban spelling, and example sentences. Forms are explained: kumprá is "bought",
+  from kumpra. Aruban spellings (cas, amigo) and missing accents (manan) find the Curaçao word.
+- **Read**: open a text from your library, or paste any text, and tap a word to look it up.
+- **Practice**: single words in real sentences, for a spare minute.
 
-The data is two files in the language pack, `dictionary.tsv` and `sentences.tsv`, rebuilt with
-`scripts/build_dictionary.py` (sources and licences in [SOURCES.md](polyglot/language_packs/papiamentu_cw/SOURCES.md)).
-Translations marked "unchecked" are Claude's own; the rest come from published lists.
+The grammar check was held against four million words of real Curaçao text. It knows spelling and common slips; it
+can't tell whether a sentence says what the learner meant, and the app says so. Translations marked "unchecked" are
+Claude's own; the rest come from published lists.
 
 ## The Mac app
 
@@ -134,8 +141,8 @@ characters, support languages, hint ladder) and `items.yaml`, and set
 
 ## Known limits
 
-- The course was checked against the official word list, about 55,000 real sentences and two
-  translation lists, but not yet by a native speaker. `evidence: spelling_only` in `items.yaml`
+- The course was checked against the official word list, about four million words of real text and two
+  translation lists, but not by a native speaker. `evidence: spelling_only` in `items.yaml`
   marks the items to look at first.
 - The spelling gate catches Aruban spellings, wrong accents and words nobody on Curaçao seems to
   use. It cannot judge whether a sentence sounds natural.

@@ -167,6 +167,7 @@ function renderSide(d) {
     $("#pa-go").onclick = () => show("practice");
   }
   renderStoryCard(d);
+  renderWriteCard(d.writing);
   $("#pa-refresh").hidden = d.due < 5;
   $("#pa-refresh-label").textContent = `Refresh ${Math.min(d.due, 12)} of ${d.due} words due`;
   $("#pa-refresh").onclick = () => startNode("refresh");
@@ -207,6 +208,13 @@ function renderStoryCard(d) {
   go.hidden = !s.next?.open || d.current === s.next.node;
   if (s.next) { go.textContent = s.next.title_en; go.onclick = () => startNode(s.next.node); }
 }
+
+// Today's question about the learner's own life. Writing counts for the day like a lesson does.
+function renderWriteCard(w) {
+  $("#pa-write-n").textContent = w.texts ? `${w.texts} ${w.texts === 1 ? "text" : "texts"} so far` : "";
+  $("#pa-write-ask").textContent = w.ask || OWN_CHOICE.ask; $("#pa-write-en").textContent = w.en || OWN_CHOICE.en;
+}
+$("#pa-write-go").onclick = () => show("writing");
 
 async function loadGuidePreview(unitId) {
   const g = await api(`/api/learners/${state.learner.id}/units/${unitId}`);
@@ -342,11 +350,18 @@ function renderSecond(tokens, en) {
   $("#ls-en2").textContent = en; $("#ls-en2").hidden = !en;
 }
 
+// Type for the learner, in a way that ⌘Z can take back.
+function typeOver(input, a, z, text) {
+  input.focus({ preventScroll: true }); input.setSelectionRange(a, z);
+  let done = false;
+  try { done = document.execCommand(text ? "insertText" : "delete", false, text); } catch { /* not every browser has it */ }
+  if (!done) { input.setRangeText(text, a, z, "end"); input.dispatchEvent(new Event("input", { bubbles: true })); }
+}
+
 // Put a word where the cursor is, with a space before it if it needs one.
 function insertWord(input, w) {
   const a = input.selectionStart ?? input.value.length, before = input.value.slice(0, a);
-  input.setRangeText((before && !/\s$/.test(before) ? " " : "") + w + " ", a, input.selectionEnd ?? a, "end");
-  input.dispatchEvent(new Event("input", { bubbles: true })); input.focus();
+  typeOver(input, a, input.selectionEnd ?? a, (before && !/\s$/.test(before) ? " " : "") + w + " ");
 }
 
 // While writing: find the word you need, in English or Papiamentu. A tap puts it in the sentence.
@@ -354,27 +369,31 @@ function finder(input) {
   const form = $("#ls-find"), list = $("#ls-found");
   form.hidden = !input; list.hidden = true; list.innerHTML = ""; form.q.value = ""; finder.input = input;
 }
-$("#ls-find").addEventListener("submit", (e) => e.preventDefault());
-$("#ls-find").addEventListener("input", () => {
-  clearTimeout(finder.timer);
-  finder.timer = setTimeout(async () => {
-    const q = $("#ls-find").q.value.trim(), list = $("#ls-found");
-    if (!q) { list.hidden = true; return; }
-    const rows = await api(`/api/dictionary/search?q=${encodeURIComponent(q)}`).catch(() => []);
-    if (q !== $("#ls-find").q.value.trim()) return; // a later keystroke got there first
-    list.innerHTML = ""; list.hidden = false;
-    rows.filter((r) => r.brief).slice(0, 7).forEach((r) => {
-      const li = el("li"), b = el("button"); b.type = "button";
-      b.append(el("b", "", r.word), el("small", "", r.brief)); b.lang = "pap";
-      b.onclick = async () => {
-        if (finder.input?.offsetParent) insertWord(finder.input, r.word);
-        renderEntry($("#ls-entry"), await lookup(r.word), { missing: r.word });
-      };
-      li.append(b); list.append(li);
-    });
-    if (!list.children.length) list.append(el("li", "st-muted small", "Nothing found. Try another word for it."));
-  }, 160);
-});
+function bindFinder(form, list, target, entry, opts = {}) {
+  let timer = 0;
+  form.addEventListener("submit", (e) => e.preventDefault());
+  form.addEventListener("input", () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const q = form.q.value.trim();
+      if (!q) { list.hidden = true; return; }
+      const rows = await api(`/api/dictionary/search?q=${encodeURIComponent(q)}`).catch(() => []);
+      if (q !== form.q.value.trim()) return; // a later keystroke got there first
+      list.innerHTML = ""; list.hidden = false;
+      rows.filter((r) => r.brief).slice(0, 7).forEach((r) => {
+        const li = el("li"), b = el("button"); b.type = "button";
+        b.append(el("b", "", r.word), el("small", "", r.brief)); b.lang = "pap";
+        b.onclick = async () => {
+          if (target()?.offsetParent) insertWord(target(), r.word);
+          renderEntry(entry, await lookup(r.word), { missing: r.word, ...opts });
+        };
+        li.append(b); list.append(li);
+      });
+      if (!list.children.length) list.append(el("li", "st-muted small", "Nothing found. Try another word for it."));
+    }, 160);
+  });
+}
+bindFinder($("#ls-find"), $("#ls-found"), () => finder.input, $("#ls-entry"));
 
 // Two to four short sentences side by side: what changes between them is what the question is about.
 function renderLook(rows) {
@@ -393,8 +412,8 @@ function accentKeys(box, input) {
     const b = el("button", "", c); b.type = "button"; b.tabIndex = -1;
     b.onmousedown = (e) => e.preventDefault(); // keep the cursor in the field
     b.onclick = () => {
-      const a = input.selectionStart ?? input.value.length, z = input.selectionEnd ?? a;
-      input.setRangeText(c, a, z, "end"); input.dispatchEvent(new Event("input", { bubbles: true })); input.focus();
+      const a = input.selectionStart ?? input.value.length;
+      typeOver(input, a, input.selectionEnd ?? a, c);
     };
     box.append(b);
   });
@@ -668,7 +687,3 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("keydown", (e) => {
   if (state.view === "path" && e.key === "Enter" && document.activeElement === document.body) { e.preventDefault(); $("#pa-go").click(); }
 });
-
-// ------------------------------------------------------------------ boot
-if (state.learner) setLearner(state.learner);
-show("path");

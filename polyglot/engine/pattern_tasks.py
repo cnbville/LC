@@ -46,6 +46,15 @@ class PatternTasks:
             kinds = [forced] + ([] if forced in ("notice", "rule", "write") else [k for k in kinds if k != forced])
         return kinds
 
+    def shows(self, pattern: str) -> tuple[str, str]:
+        """One sentence that has the pattern in it, from its question; the other rows are there for the contrast."""
+        look = (self.grammar.get(pattern) or {}).get("look") or [("", "")]
+        for n, (pap, en) in enumerate(look):
+            text = pap.replace("*", "")
+            if self.patterns.find(pattern, Sentence(id=f"look:{pattern}:{n}", pap=text, en=en, source="grammar", words=words_of(text), authored=True)):
+                return pap, en
+        return tuple(look[-1])
+
     def _make_pattern(self, learner, it: Item, k: str, known: set[str], avoid: set[str], extra: dict) -> Episode | None:
         g = self.grammar.get(it.id) or {}
         recent = extra.get("recent") or {}

@@ -168,6 +168,25 @@ class LessonRun(Base):
     finished_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
 
+class LearnerText(Base):
+    """Something the learner wrote on the writing page and kept."""
+
+    __tablename__ = "texts"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    learner_id: Mapped[int] = mapped_column(ForeignKey("learners.id"))
+    prompt: Mapped[str] = mapped_column(String(40), default="")  # the question it answers; "" for a text of their own
+    text: Mapped[str] = mapped_column(Text)
+    sentences: Mapped[int] = mapped_column(Integer, default=0)
+    words: Mapped[int] = mapped_column(Integer, default=0)
+    patterns: Mapped[list] = mapped_column(JSON, default=list)  # the course's patterns in its clean sentences
+    credited: Mapped[list] = mapped_column(JSON, default=list)  # items this text has already counted for
+    turned: Mapped[dict] = mapped_column(JSON, default=dict)  # "Turn it around": how each change went
+    xp: Mapped[int] = mapped_column(Integer, default=0)
+    day: Mapped[str] = mapped_column(String(10), default="")  # local date it was written on, for the streak
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+
+
 class Spend(Base):
     """One call to the model and what it cost, also when it failed. The monthly limit adds these up."""
 

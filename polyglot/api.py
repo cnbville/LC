@@ -14,9 +14,10 @@ from sqlalchemy import select
 
 from .adapters.llm import LLM, LLMError, make_llm
 from .config import Settings, settings as default_settings
-from .db import ContentItem, Episode, Learner, LessonRun, StudySession, Turn, make_session_factory
+from .db import ContentItem, Episode, Learner, LearnerText, LessonRun, StudySession, Turn, make_session_factory
 from .dictionary import load_dictionary
 from .engine.course import load_course
+from .engine.desk import Desk
 from .engine.grammar_map import GrammarMap
 from .engine.lab import Lab
 from .engine.lesson import Path as CoursePath
@@ -47,6 +48,7 @@ class LearnerPatch(BaseModel):
     pinned_notes: str | None = None
     overrides: dict | None = None
     daily_xp: int | None = Field(default=None, ge=10, le=200)
+    tutor_reads_texts: bool | None = None  # the tutor may set its scenes in what the learner wrote
 
 
 class StartLesson(BaseModel):
@@ -88,6 +90,18 @@ class OfflineAnswer(BaseModel):
 class ReadText(BaseModel):
     text: str = Field(min_length=1, max_length=50_000)
     learner_id: int | None = None
+
+
+class DeskText(BaseModel):
+    text: str = Field(max_length=8000)
+    prompt: str = Field(default="", max_length=40)
+    done: bool = False  # nothing is being typed any more: look at the last sentence too
+    id: int | None = None  # a text kept before, to change
+
+
+class TurnAnswer(BaseModel):
+    n: int = Field(ge=0, le=20)
+    answer: str = Field(default="", max_length=500)
 
 
 class SavedWord(BaseModel):
@@ -207,7 +221,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         if body.support_language not in pack.support_languages:
             raise HTTPException(400, f"support_language must be one of {list(pack.support_languages)}")
         if s.scalars(select(Learner).where(Learner.name == body.name)).first():
-            raise HTTPException(409, "name taken")
+            raise HTTPException(409, "There is already a learner with that name. Pick them from the list, or use another name.")
         lr = Learner(name=body.name, support_language=body.support_language, interests=body.interests)
         s.add(lr)
         s.commit()
@@ -231,6 +245,8 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
             prefs["overrides"] = body.overrides
         if body.daily_xp is not None:
             prefs["daily_xp"] = body.daily_xp
+        if body.tutor_reads_texts is not None:
+            prefs["tutor_reads_texts"] = body.tutor_reads_texts
         lr.preferences = prefs
         s.commit()
         return {"ok": True}
@@ -484,6 +500,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     def path_status(learner_id: int, s=Depends(db)):
         lr = learner_or_404(s, learner_id)
         out = course_path(s).status(lr)
+        out["writing"] = desk(s).brief(lr)
         open_run = s.scalars(select(LessonRun).where(LessonRun.learner_id == lr.id, LessonRun.finished_at.is_(None))
                              .order_by(LessonRun.id.desc())).first()
         out["open_run"] = open_run.id if open_run and open_run.pos > 0 else None
@@ -562,6 +579,68 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         if pattern not in gm.ex.grammar:
             raise HTTPException(404, "no such pattern")
         return gm.card(lr, pattern)
+
+    # ------------------------------------------------------------------ the writing page
+    def desk(s) -> Desk:
+        return Desk(course_path(s), cfg.language_pack)
+
+    def text_or_404(s, text_id: int) -> tuple[Learner, LearnerText]:
+        t = s.get(LearnerText, text_id)
+        if not t:
+            raise HTTPException(404, "no such text")
+        return s.get(Learner, t.learner_id), t
+
+    @app.get("/api/learners/{learner_id}/texts")
+    def writing_home(learner_id: int, s=Depends(db)):
+        return desk(s).home(learner_or_404(s, learner_id))
+
+    @app.post("/api/learners/{learner_id}/texts/read")
+    def read_over(learner_id: int, body: DeskText, s=Depends(db)):
+        """What to look at again in a text. Offline; nothing is kept."""
+        return desk(s).read(learner_or_404(s, learner_id), body.text, done=body.done, prompt=body.prompt)
+
+    @app.post("/api/learners/{learner_id}/texts")
+    def keep_text(learner_id: int, body: DeskText, s=Depends(db)):
+        lr = learner_or_404(s, learner_id)
+        if not body.text.strip():
+            raise HTTPException(422, "there is nothing to keep yet")
+        t = None
+        if body.id is not None:
+            owner, t = text_or_404(s, body.id)
+            if owner.id != lr.id:
+                raise HTTPException(404, "no such text")
+        out = desk(s).keep(lr, body.text, body.prompt, t)
+        s.commit()
+        return out
+
+    @app.post("/api/learners/{learner_id}/own-words")
+    def own_word(learner_id: int, body: SavedWord, s=Depends(db)):
+        """A name, or a word the learner knows is right: the check leaves it alone from now on."""
+        desk(s).own_word(learner_or_404(s, learner_id), body.word)
+        s.commit()
+        return {"ok": True}
+
+    @app.get("/api/texts/{text_id}")
+    def get_text(text_id: int, s=Depends(db)):
+        lr, t = text_or_404(s, text_id)
+        dk = desk(s)
+        return {**dk.text_json(t), "turns": dk.turns(lr, t)}
+
+    @app.delete("/api/texts/{text_id}")
+    def delete_text(text_id: int, s=Depends(db)):
+        _, t = text_or_404(s, text_id)
+        s.delete(t)
+        s.commit()
+        return {"ok": True}
+
+    @app.post("/api/texts/{text_id}/turns")
+    def turn_around(text_id: int, body: TurnAnswer, s=Depends(db)):
+        lr, t = text_or_404(s, text_id)
+        out = desk(s).turn(lr, t, body.n, body.answer)
+        if out is None:
+            raise HTTPException(404, "no such change")
+        s.commit()
+        return out
 
     def lab() -> Lab:
         return Lab(Proof(pack, dictionary()), cfg.language_pack)

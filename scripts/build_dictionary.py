@@ -55,6 +55,16 @@ def aruba_key(w: str) -> str:
     return w
 
 
+def word_classes() -> dict[str, str]:
+    """word_classes.txt: the class of the little words and others the lists leave open."""
+    out: dict[str, str] = {}
+    for ln in (PACK / "word_classes.txt").read_text(encoding="utf-8").splitlines():
+        if ":" in ln and not ln.startswith("#"):
+            cls, words = ln.split(":", 1)
+            out |= dict.fromkeys(words.split(), cls.strip())
+    return out
+
+
 def split_gloss(s: str) -> list[str]:
     out = []
     for p in re.split(r"\s*[;|]\s*", s or ""):
@@ -221,6 +231,9 @@ def main() -> None:
     fixed = {r["word"]: r for r in csv.DictReader((ln for ln in fixes if not ln.startswith("#")), delimiter="\t")}
     for r in rows:
         r.update(fixed.get(r["word"], {}))
+    classes = word_classes()
+    for r in rows:
+        r["pos"] = r["pos"] or classes.get(r["word"], "")
 
     with open(PACK / "dictionary.tsv", "w", encoding="utf-8", newline="") as fh:
         fh.write("# Offline dictionary, Curaçao spelling. Built by scripts/build_dictionary.py; see SOURCES.md.\n")

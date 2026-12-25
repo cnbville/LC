@@ -283,7 +283,7 @@ Mener Eduard tin un outo bieu. | Mener Eduard has an old car.
 Kiko bo a hasi ayera? | What did you do yesterday?
 Mi a papia ku Tante Mira. | I talked with Tante Mira.
 Nos a wak e solo. | We watched the sun.
-Nos lo bai na playa mañan. | We'll go to the beach tomorrow.
+Nos lo bai playa mañan. | We'll go to the beach tomorrow.
 Mi no ta drumi ainda. | I'm not asleep yet.
 ## level 3
 Ki bo nòmber ta? | What's your name?
@@ -884,7 +884,7 @@ E kos ta asina karu! | The thing is so expensive!
 E ta asina bunita. | She's so beautiful.
 Kohe e bal! | Catch the ball!
 Mi a kohe e bùs di ocho or. | I caught the eight o'clock bus.
-Mi mester un kuchara. | I need a spoon.
+Mi mester di un kuchara. | I need a spoon.
 Esaki ta muchu mas bon. | This is much better.
 Bo ta hopi mas grandi awor. | You're much bigger now.
 Esaki ta hopi importante. | This is very important.

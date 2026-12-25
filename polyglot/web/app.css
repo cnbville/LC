@@ -463,6 +463,7 @@ kbd { font: inherit; font-size: 12px; opacity: .55; margin-left: 2px; }
 .sc-type input { font-size: 24px; padding: 18px 22px; }
 .scene-act .answer-line, .scene-act .bank { max-width: none; }
 .story-card .st-btn { margin-top: 12px; }
+.write-card p { margin: 0; } .write-q { font-size: 21px; font-weight: 750; line-height: 1.15; letter-spacing: -.015em; } .write-q + p { margin-top: 5px; }
 .sc-people { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .sc-people li { display: flex; gap: 12px; align-items: center; }
 .sc-people li > span:last-child { display: grid; gap: 1px; }
@@ -571,3 +572,79 @@ button.part-w.hidden-w { cursor: pointer; }
   .lab-line { font-size: 30px; } .lab-en { font-size: 18px; } .lab-note { font-size: 15px; min-height: 2.9em; }
 }
 @media (prefers-reduced-motion: reduce) { .part.new .part-w, .ch-why { animation: none; } }
+
+/* ---------- Write: a question, the paper, and what there is to see in the text */
+.write-view { padding-block: 28px 72px; background:
+  radial-gradient(1000px 560px at 88% -6%, color-mix(in oklab, var(--accent) 58%, transparent), transparent 70%),
+  radial-gradient(760px 460px at 4% 34%, color-mix(in oklab, var(--accent-2) 7%, transparent), transparent 70%); }
+.write-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 27vw, 430px); gap: clamp(24px, 3vw, 56px); align-items: start; }
+.write-main { display: grid; gap: clamp(18px, 1.8vw, 28px); min-width: 0; }
+.write-ask { display: grid; gap: 10px; } .write-ask p { margin: 0; max-width: 64ch; }
+.write-ask h1 { margin: 0; font-size: clamp(38px, 5vw, 84px); line-height: .96; letter-spacing: -.035em; text-wrap: balance; }
+.write-en { font-size: clamp(18px, 1.5vw, 23px); font-weight: 650; }
+.starts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.start { display: grid; gap: 1px; text-align: left; font: inherit; color: inherit; cursor: pointer; border: 0; border-radius: var(--radius-lg); padding: 11px 18px 12px; background: var(--fill-1); box-shadow: inset 0 0 0 1px var(--hair); transition: background .2s; }
+.start:hover { background: var(--fill-2); } .start b { font-size: 18px; } .start small { font-size: 13.5px; color: var(--fg2); }
+
+.paper { border-radius: var(--radius-xl); background: var(--fill-1); box-shadow: inset 0 0 0 1px var(--hair); transition: box-shadow .2s var(--ease); }
+.paper:focus-within { box-shadow: inset 0 0 0 1.5px var(--fg3); }
+.paper-in { display: grid; }
+.paper-in > * { grid-area: 1 / 1; } /* the marks lie right under the letters, so both need the very same type */
+.paper-in textarea, .paper-under { font: inherit; font-size: clamp(22px, 1.9vw, 30px); font-weight: 550; line-height: 1.5; letter-spacing: -.008em; padding: 26px 30px 10px; white-space: pre-wrap; overflow-wrap: break-word; }
+.paper-in textarea { min-height: 5.6em; resize: none; overflow: hidden; position: relative; }
+.paper-in textarea, .paper-in textarea:focus { background: transparent; box-shadow: none; }
+.paper-under { color: transparent; pointer-events: none; }
+.paper-under i, .note-said { font-style: normal; text-decoration: underline wavy 2px; text-underline-offset: .24em; text-decoration-skip-ink: none; }
+.paper-under i { border-radius: 4px; background: color-mix(in oklab, var(--mark) 15%, transparent); } .paper-under i, .note-said { text-decoration-color: var(--mark); }
+.write-view .accent { --mark: #ffd34d; } .write-view .word { --mark: #ff8a70; } .write-view .slip { --mark: #7cc4ff; }
+.paper-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding: 0 30px 22px; } .paper-foot .accents { margin: 0; }
+.write-acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.write-side { display: grid; gap: 16px; min-width: 0; } .write-side p { margin: 0; }
+#wr-state { font-size: 15px; color: var(--fg2); } #wr-state.fine { color: #a9e6b0; }
+#wr-allaccents { justify-self: start; }
+.notes, .try-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.note { display: grid; gap: 9px; padding: 14px 0 16px; border-top: 1px solid var(--hair); font-size: 15px; } .note:first-child { border: 0; padding-top: 0; }
+.note-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; } .note-head small { color: var(--fg3); font-weight: 600; }
+.notes .note-said { font: inherit; font-size: 20px; font-weight: 750; background: none; border: 0; padding: 0 0 4px; text-align: left; }
+.write-side :is(.notes, .used-list, .try-list, .entry):empty { display: none; }
+.note.on .note-said { background: color-mix(in oklab, var(--mark) 18%, transparent); border-radius: 6px; box-shadow: 0 0 0 5px color-mix(in oklab, var(--mark) 18%, transparent); }
+.note-why { color: var(--fg2); }
+.note-acts { display: flex; flex-wrap: wrap; gap: 7px; } .st-btn.quiet { background: transparent; box-shadow: inset 0 0 0 1px var(--hair); color: var(--fg2); }
+.used-list { display: flex; flex-wrap: wrap; gap: 7px; }
+.used { font: inherit; font-size: 14px; font-weight: 650; color: inherit; cursor: pointer; border: 0; border-radius: var(--radius-full); padding: 7px 14px; background: color-mix(in oklab, var(--accent-2) 17%, transparent); } .used:hover { background: color-mix(in oklab, var(--accent-2) 28%, transparent); } .used small { color: var(--fg2); }
+.try-list button { width: 100%; display: grid; gap: 2px; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-radius: var(--radius-sm); padding: 9px 10px; margin-inline: -10px; cursor: pointer; } .try-list button:hover { background: var(--fill-1); }
+.try-list b { font-size: 15px; } .try-list span { font-size: 15px; color: var(--fg2); }
+
+.write-example { padding: clamp(20px, 2vw, 30px); display: grid; gap: 18px; animation: st-rise .4s var(--ease) both; }
+.write-example header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; } .write-example h2 { margin: 0; font-size: 21px; line-height: 1.1; } .write-example small { color: var(--fg2); font-size: 14px; }
+.ex-lines { display: grid; gap: 10px; } .ex-lines .sentence.small-s { font-size: clamp(19px, 1.5vw, 23px); font-weight: 600; } .ex-lines .st-muted { display: none; margin: 0; font-size: 16px; } .ex-lines.with-en .st-muted { display: block; }
+
+.write-turns { display: grid; gap: 14px; } .write-turns > h2 { margin: 0; font-size: clamp(26px, 2.4vw, 38px); letter-spacing: -.025em; line-height: 1; } .write-turns > p { margin: 0; }
+#wr-turnlist { list-style: none; margin: 0; padding: 0; display: grid; }
+#wr-turnlist li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 28px; padding: 18px 0; border-top: 1px solid var(--hair); align-items: center; }
+#wr-turnlist .sentence { font-size: clamp(19px, 1.5vw, 23px); font-weight: 650; } .turn-todo { margin: 0; grid-row: 2; color: var(--accent-2); font-weight: 650; }
+#wr-turnlist form { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; } #wr-turnlist input { font-size: 18px; } #wr-turnlist input:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+.turn-says { margin: 0; grid-column: 2; grid-row: 2; color: var(--fg2); } #wr-turnlist .right input { box-shadow: inset 0 0 0 1.5px #86dd8f; } #wr-turnlist .right .turn-says { color: #a9e6b0; } #wr-turnlist .shown input { box-shadow: inset 0 0 0 1.5px var(--accent-2); }
+
+.write-below { margin-top: clamp(44px, 5vw, 76px); display: grid; gap: clamp(40px, 4.4vw, 68px); } .write-below > section { display: grid; gap: 20px; }
+.kept-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+.kept { display: grid; grid-template-rows: auto auto 1fr auto; gap: 8px; padding: 20px 22px; border-radius: var(--radius-lg); background: var(--fill-1); box-shadow: inset 0 0 0 1px var(--hair); }
+.kept-ask { font-size: 18px; } .kept p { margin: 0; grid-row: 3; font-size: 16.5px; line-height: 1.5; color: var(--fg2); white-space: pre-wrap; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; align-self: start; }
+.kept footer { grid-row: 4; display: flex; align-items: center; gap: 8px; } .kept footer small { flex: 1; color: var(--fg3); font-weight: 600; }
+.share { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; max-width: 76ch; } .st .share input { width: 20px; height: 20px; margin: 2px 0 0; padding: 0; flex: none; accent-color: var(--accent-2); box-shadow: none; } .share span { display: grid; gap: 2px; } .share small { color: var(--fg2); font-size: 14px; }
+.q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 12px; }
+.q-card { display: grid; align-content: start; gap: 4px; text-align: left; font: inherit; color: inherit; cursor: pointer; border: 0; border-radius: var(--radius-lg); padding: 18px 20px; background: var(--fill-1); box-shadow: inset 0 0 0 1px var(--hair); transition: background .2s; }
+.q-card:hover { background: var(--fill-2); } .q-card b { font-size: 18.5px; line-height: 1.2; letter-spacing: -.01em; } .q-card > span { color: var(--fg2); font-size: 15px; } .q-card.done b { color: var(--fg2); } .q-foot { display: flex; gap: 6px; margin-top: 8px; }
+.q-later summary { cursor: pointer; color: var(--fg2); font-weight: 650; padding-block: 6px; } .q-later[open] summary { margin-bottom: 14px; }
+
+@media (max-width: 1180px) { .write-grid { grid-template-columns: minmax(0, 1fr); } .write-side { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; } }
+@media (max-width: 760px) {
+  /* One column, with the remarks right under the paper. */
+  .write-grid { gap: 18px; } .write-main, .write-side { display: contents; } .write-ask, .paper { order: -2; } .read-panel { order: -1; } .find-panel { order: 1; } .write-turns { order: 2; } .used-panel { order: 3; }
+  .paper-in textarea, .paper-under { padding: 20px 18px 8px; font-size: 21px; } .paper-foot { padding: 0 18px 16px; }
+  .starts { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; } .start { flex: none; max-width: 80vw; }
+  .write-acts .st-btn { flex: 1 1 auto; } .write-acts kbd { display: none; }
+  #wr-turnlist li { grid-template-columns: minmax(0, 1fr); } #wr-turnlist form, .turn-says, .turn-todo { grid-column: 1; grid-row: auto; }
+  .write-example header { grid-template-columns: auto minmax(0, 1fr); } .write-example header .st-btn { grid-column: 1 / -1; justify-self: start; }
+}

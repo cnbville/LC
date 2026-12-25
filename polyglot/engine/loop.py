@@ -21,7 +21,7 @@ from sqlalchemy.orm import Session
 
 from ..adapters.llm import LLM, LLMResult
 from ..config import Settings
-from ..db import ContentItem, Episode, Learner, StudySession, Turn, utcnow
+from ..db import ContentItem, Episode, Learner, LearnerText, StudySession, Turn, utcnow
 from ..dictionary import load_dictionary
 from ..langpack import LanguagePack
 from . import prompts
@@ -240,6 +240,16 @@ class Tutor:
         r = self.rng.choice(matches)
         return {"title": r.title, "kind": r.kind, "url": r.url, "text": r.text}
 
+    def _own_text(self, learner: Learner, sess: StudySession) -> LearnerText | None:
+        """Something from the Write page to set a scene in, if the learner lets the tutor read it. About every other
+        scene, and no text twice in one session."""
+        if not (learner.preferences or {}).get("tutor_reads_texts") or self.rng.random() < 0.4:
+            return None
+        seen = {(e.scene or {}).get("own_text") for e in self.db.scalars(select(Episode).where(Episode.session_id == sess.id))}
+        rows = self.db.scalars(select(LearnerText).where(LearnerText.learner_id == learner.id).order_by(LearnerText.id.desc()).limit(12)).all()
+        fresh = [t for t in rows if t.id not in seen and (t.sentences or 0) >= 2]
+        return self.rng.choice(fresh) if fresh else None
+
     # ------------------------------------------------------------------ model calls
     def _history(self, sess: StudySession) -> list[dict]:
         extra = max(0, len(sess.transcript) - HISTORY_MESSAGES)
@@ -276,6 +286,7 @@ class Tutor:
             # No real material for this item yet: never fake a song or clip. Log what was used.
             pres = "character_chat"
             ep.dial_settings = {**ep.dial_settings, "presentation": pres, "presentation_wanted": ep.dial_settings.get("presentation")}
+        own = self._own_text(learner, sess) if content is None and ep.kind != "probe" else None
         li = self.profile.get(learner, item.id, create=False)
         instruction = prompts.compose_instruction(
             kind=ep.kind,
@@ -287,6 +298,7 @@ class Tutor:
             grammar_tag=self.profile.grammar_due(li) if li else None,
             placement_level=self.placement.current_level(learner) if ep.kind == "probe" else None,
             real_example=item.example,
+            own_text=own.text if own else "",
         )
         res = self._call(sess, instruction, prompts.SCENE_SCHEMA)
         scene = res.data
@@ -320,7 +332,7 @@ class Tutor:
             res = self._call(sess, "<engine>" + " ".join(problems) + " Same schema.</engine>", prompts.SCENE_SCHEMA)
             scene = res.data
         msg, flags = self._gate(scene)
-        ep.scene = {**scene, "content_title": content["title"] if content else None}
+        ep.scene = {**scene, "content_title": content["title"] if content else None, **({"own_text": own.id} if own else {})}
         self.db.add(
             Turn(
                 episode_id=ep.id, session_id=sess.id, role="tutor", text=msg, step=ep.step,

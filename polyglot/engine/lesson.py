@@ -23,7 +23,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..config import Settings
-from ..db import Episode, Learner, LessonRun, StudySession, utcnow
+from ..db import Episode, Learner, LearnerText, LessonRun, StudySession, utcnow
 from ..dictionary import Dictionary, words_of
 from ..langpack import LanguagePack
 from .course import Course, Node
@@ -155,8 +155,8 @@ class Path:
     def stats(self, learner: Learner) -> dict:
         runs = [r for r in self._runs(learner) if r.finished_at]
         by_day: dict[str, int] = {}
-        for r in runs:
-            by_day[r.day] = by_day.get(r.day, 0) + r.xp
+        for r in [*runs, *self.db.scalars(select(LearnerText).where(LearnerText.learner_id == learner.id))]:
+            by_day[r.day] = by_day.get(r.day, 0) + (r.xp or 0)
         goal = int((learner.preferences or {}).get("daily_xp", DAILY_XP))
         d = date.fromisoformat(today())
         streak = 0

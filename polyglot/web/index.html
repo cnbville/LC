@@ -17,6 +17,7 @@
     <div class="st-tabs" role="tablist" id="tabs">
       <button role="tab" data-view="path" aria-selected="true">Learn</button>
       <button role="tab" data-view="grammar">Grammar</button>
+      <button role="tab" data-view="writing">Write</button>
       <button role="tab" data-view="practice">Practice</button>
       <button role="tab" data-view="dictionary">Dictionary</button>
       <button role="tab" data-view="material">Read</button>
@@ -56,6 +57,11 @@
             <h2><span id="pa-story-title" lang="pap"></span> <small id="pa-story-count"></small></h2>
             <p class="st-muted small" id="pa-story-next"></p>
             <button class="st-btn glass block" id="pa-story-go"></button>
+          </div>
+          <div class="st-glass st-panel write-card">
+            <h2>Write a little <small id="pa-write-n"></small></h2>
+            <div><p class="write-q" id="pa-write-ask" lang="pap"></p><p class="st-muted small" id="pa-write-en"></p></div>
+            <button class="st-btn glass block" id="pa-write-go" type="button">Write about it</button>
           </div>
           <div class="st-glass st-panel guide-card" id="pa-guide">
             <h2>Guidebook <small id="pa-guide-unit"></small></h2>
@@ -150,6 +156,72 @@
       </div>
     </section>
     <div class="st-sheet st-glass guide-sheet gc-sheet" id="gc-sheet" role="dialog" aria-label="Pattern" hidden></div>
+
+    <!-- Write: a short text about your own days, read over while you type -->
+    <section id="view-writing" class="view write-view" hidden>
+      <div class="st-wrap write-grid">
+        <div class="write-main">
+          <header class="write-ask">
+            <span class="st-label" id="wr-label"></span>
+            <h1 id="wr-ask" lang="pap"></h1>
+            <p class="write-en" id="wr-en"></p>
+            <p class="st-muted" id="wr-help"></p>
+            <div class="starts" id="wr-starts" role="group" aria-label="Ways to start"></div>
+          </header>
+          <div class="paper">
+            <div class="paper-in">
+              <div class="paper-under" id="wr-under" aria-hidden="true"></div>
+              <textarea id="wr-text" lang="pap" rows="4" maxlength="4000" spellcheck="false" autocorrect="off" autocapitalize="sentences" autocomplete="off" placeholder="Skirbi aki…" aria-label="Your text"></textarea>
+            </div>
+            <footer class="paper-foot"><div class="accents" id="wr-accents"></div><span class="st-muted small" id="wr-count"></span></footer>
+          </div>
+          <div class="write-acts">
+            <button class="st-btn primary" id="wr-keep" type="button"><span>Save</span> <kbd>⌘↵</kbd></button>
+            <button class="st-btn glass" id="wr-show" type="button" aria-expanded="false"></button>
+            <button class="st-btn glass" id="wr-new" type="button" hidden>Write a new one</button>
+          </div>
+          <article class="write-example st-glass" id="wr-example" hidden></article>
+          <section class="write-turns" id="wr-turns" hidden>
+            <h2>Turn it around</h2>
+            <p class="st-muted">Your own sentences, each with one thing changed. Write how they go now.</p>
+            <ol id="wr-turnlist"></ol>
+          </section>
+        </div>
+        <aside class="write-side">
+          <div class="st-glass st-panel read-panel">
+            <h2>Read over <small id="wr-n"></small></h2>
+            <p id="wr-state" aria-live="polite"></p>
+            <button class="st-btn glass small" id="wr-allaccents" type="button" hidden></button>
+            <ul class="notes" id="wr-notes"></ul>
+          </div>
+          <div class="st-glass st-panel find-panel">
+            <h2>Find a word</h2>
+            <form class="find" id="wr-find"><input name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="English or Papiamentu…" aria-label="Find a word"></form>
+            <ul class="found" id="wr-found" hidden></ul>
+            <div class="entry compact" id="wr-entry"></div>
+          </div>
+          <div class="st-glass st-panel used-panel">
+            <h2>In your text <small id="wr-usedn"></small></h2>
+            <p class="st-muted small" id="wr-used-none">The patterns you use show up here.</p>
+            <div class="used-list" id="wr-used"></div>
+            <div class="st-label" id="wr-try-label">Worth a try here</div>
+            <ul class="try-list" id="wr-try"></ul>
+          </div>
+        </aside>
+      </div>
+      <div class="st-wrap write-below">
+        <section id="wr-keptbox" hidden>
+          <div class="gram-title"><h2>Your texts</h2><p class="st-muted" id="wr-stats"></p></div>
+          <div class="kept-list" id="wr-kept"></div>
+          <label class="share"><input type="checkbox" id="wr-share"><span><b>The tutor may read these texts</b><small>Its scenes are then about your own days. The texts go to Claude with the tutor's messages.</small></span></label>
+        </section>
+        <section>
+          <div class="gram-title"><h2>Pick a question</h2><p class="st-muted">All of them are about your own life, and somebody from the story has answered each one too.</p></div>
+          <div class="q-grid" id="wr-questions"></div>
+          <details class="q-later" id="wr-laterbox"><summary id="wr-latern"></summary><div class="q-grid" id="wr-later"></div></details>
+        </section>
+      </div>
+    </section>
 
     <!-- Guidebook -->
     <div class="st-scrim" id="g-scrim" hidden></div>
@@ -414,5 +486,6 @@
   <script src="/static/story.js"></script>
   <script src="/static/grammar.js"></script>
   <script src="/static/path.js"></script>
+  <script src="/static/write.js"></script>
 </body>
 </html>

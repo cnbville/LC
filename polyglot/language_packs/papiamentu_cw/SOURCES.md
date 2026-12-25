@@ -95,3 +95,45 @@ had a go at working the pattern out from examples, and in each unit's guidebook 
 The tense changes and the wrong versions used in "Change it" and "Which is right" are made by
 `engine/grammar.py` from real and course sentences; it only works on short, simple sentences and leaves out
 ones where a change would break the meaning (time words like ayera, or no ... mas). Not checked by a native speaker.
+
+## Third check, and what was added with it (25 December 2026)
+
+For this one the comparison text grew to about 4.1 million words: the whole news archive of gobiernu.cw, Èxtra
+articles, and the pages of pap.wikipedia.org that are written in Curaçao spelling. The text itself is not stored
+here. It is mostly news, so it is good evidence for grammar and thin evidence for kitchen-table phrases: a phrase
+that isn't in it can still be right.
+
+Every rule in `grammar.yaml` and every sentence in the pack was held against it. How often each form is found:
+
+| The course teaches | Found | Not | Found |
+|---|---|---|---|
+| `nos lo`, `nan lo`, a noun + `lo` | 278, 187, 396 | `lo nos`, `lo nan` | hardly ever |
+| `lo mi`, `lo bo` | 48, 46 | | |
+| `lo no` | 358 | `no lo` | 34 |
+| `el a` + verb | 1,178 | `e a` + verb | 105 |
+| `mester di` + a thing | 259 | `mester un` | 1 |
+| `bai skol`, `bai kas`, `bai laman` | 66 | `bai na skol`, `bai na kas` | 2 (both `na kas di ...`) |
+| `mas ... ku` (than) | 90 | `mas ... ke` | 0 |
+| person + `tin` + age, `rason`, ... | 13 | person + `ta` + age, `hamber`, ... | 0 |
+| `no ta` | 2,002 | `ta no` | 7 |
+| `tin`, `ke`, `por` without `ta` | always | `ta ke` | 0 |
+| `tabatin` | 703 | `tabata tin` | 134 |
+| `por a`, `mester a` (past) | 909, 268 | `a por`, `a mester` | hardly ever |
+| `miéntras ku`, `komo ku`, `asina ku`, `sin ku` | 110, 173, 98, 69 | | |
+| `mihó`, `famia`, `spesial`, `ainda` | 948, 5,080, 348, 570 | `mihor`, `familia`, `espesial`, `ahinda` | 18, 138, 32, 35 |
+
+- **`item_sentences.txt`** (about 2,400 lines) and **`story.txt`** (63 scenes) were written by Claude so that every
+  word and pattern shows up in several situations. **`writing.txt`** has the 49 questions of the Write page with the
+  characters' answers. Each line passed the spelling gate and the grammar check, and every pair of neighbouring words
+  that the real text doesn't have was read again by hand. They are marked "written for the course" in the app.
+- **`grammar.yaml`** now also holds, for each pattern, the question that lets the learner find the rule, sentences
+  built wrong on purpose, and changes to make. The wrong ones are only ever shown as choices with an explanation.
+- **`lab.yaml`** holds the sentences of the grammar lab.
+- **The grammar check** (`engine/lint.py`) has about 25 rules. A rule is only in it if real text (almost) never does
+  what it flags; on 36,000 lines of real text it flags about 1 in 350, most of them `-nan` after a number.
+- **The dictionary** got 1,095 more translations by Claude for common words (marked "unchecked"), the word forms
+  (done-forms such as `kumprá`, `-ndo`, glued forms such as `kumpr'é`), `dictionary_corrections.tsv` (rows where the
+  source lists gave the wrong word class or sense) and `word_classes.txt` (the class of little words such as `di` and
+  `esaki`, which the lists leave open).
+
+As before, no native speaker has read any of this.

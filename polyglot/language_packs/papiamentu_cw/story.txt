@@ -123,7 +123,7 @@ Tante Mira: Mener Eduard! E ta papia, papia, papia! | Mener Eduard! He talks and
 ~ papia = to talk / to drive / to sleep
 Tante Mira: Shon Rudy ke papia ku bo. Lo bo bai awe? | Shon Rudy wants to talk to you. Will you go today?
 ! When will you go? Use lo, and awe or mañan. | lo | Lo mi bai mañan. | I'll go tomorrow.
-Tante Mira: Bon. I awor... e kachó mester un nòmber. | Good. And now... the dog needs a name.
+Tante Mira: Bon. I awor... e kachó mester di un nòmber. | Good. And now... the dog needs a name.
 
 # s2u2 | Esaki i esei | This and that
 @ Shon Rudy has a plan. You help him in the mornings, and you eat for nothing. He shows you round the snack bar in one minute.
@@ -149,7 +149,7 @@ Shon Rudy: El a bai ku e laman. Bon! Traha, traha! | He went with the sea. Right
 @ Sunday. Tante Mira is cooking, and the kitchen is as hot as an oven.
 Tante Mira: Famia ta bini kome awe. Ocho hende! | Family is coming to eat today. Eight people!
 ? Why is she cooking so much? = Eight people are coming / It's for the snack bar / She is eating alone
-Tante Mira: Mi tin aros, mi tin karni. Mi mester galiña. | I have rice, I have meat. I need chicken.
+Tante Mira: Mi tin aros, mi tin karni. Mi mester di galiña. | I have rice, I have meat. I need chicken.
 > Mi ta bai. Kuater galiña? | I'm going. Four chickens?
 x Mi ta ocho hende. | I am eight people. | You're only one.
 x Mi no ke kome awe. | I don't want to eat today. | Say that and you'll never hear the end of it.

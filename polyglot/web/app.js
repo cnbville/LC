@@ -49,6 +49,7 @@ function show(view) {
     else { $("#view-home").hidden = false; loadHome(); }
   }
   if (view === "grammar") { $("#view-grammar").hidden = false; loadGrammar(); }
+  if (view === "writing") { $("#view-writing").hidden = false; loadWriting(); }
   if (view === "progress") { $("#view-progress").hidden = false; loadProgress(); }
   if (view === "material") { $("#view-material").hidden = false; loadContent(); }
   if (view === "practice") { $("#view-practice").hidden = false; if (!practice.task || practice.task.learner !== state.learner.id) nextTask(); }
@@ -534,7 +535,7 @@ function renderEntry(box, e, opts = {}) {
   if (lang !== "en" && e.en.length && main !== e.en) other.push(["English", e.en]);
   if (lang !== "nl" && e.nl.length) other.push(["Dutch", e.nl]);
   if (lang !== "es" && e.es.length) other.push(["Spanish", e.es]);
-  if (other.length) {
+  if (other.length && !opts.short) {
     const d = el("div", "entry-other");
     other.forEach(([k, v]) => { const p = el("p", "small"); p.append(el("span", "st-label", k + " "), v.slice(0, 3).join("; ")); d.append(p); });
     box.append(d);
@@ -543,8 +544,8 @@ function renderEntry(box, e, opts = {}) {
   if (e.aruba) { const f = el("span", "st-fact", "Aruban spelling: "); f.append(el("b", "", e.aruba)); facts.append(f); }
   if (e.official) facts.append(el("span", "st-fact", "Official spelling"));
   if (e.sources?.length) facts.append(el("span", "st-fact" + (e.unchecked ? " warn" : ""), "From: " + e.sources.join(", ")));
-  box.append(facts);
-  if (e.family?.length) {
+  if (!opts.short) box.append(facts);
+  if (e.family?.length && !opts.short) {
     box.append(el("div", "st-label", e.form_of ? `Also from ${e.form_of}` : "Made from it"));
     const ul = el("ul", "family");
     e.family.forEach((r) => {
@@ -557,7 +558,7 @@ function renderEntry(box, e, opts = {}) {
   if (e.examples?.length && !opts.noExamples) {
     box.append(el("div", "st-label", "In sentences"));
     const ul = el("ul", "examples");
-    e.examples.forEach((x) => {
+    e.examples.slice(0, opts.short ? 2 : 99).forEach((x) => {
       const li = el("li");
       li.append(highlight(x.pap, e.word, e.form_of));
       if (x.en) li.append(el("small", "", x.en));
@@ -567,7 +568,7 @@ function renderEntry(box, e, opts = {}) {
     });
     box.append(ul);
   }
-  if (e.related?.length) {
+  if (e.related?.length && !opts.short) {
     box.append(el("div", "st-label", "Phrases with it"));
     const t = el("div", "st-tags");
     e.related.forEach((r) => { const b = el("button", "", r.word); b.title = r.en; b.onclick = () => lookup(r.word).then((x) => renderEntry(box, x, opts)); t.append(b); });
@@ -576,6 +577,7 @@ function renderEntry(box, e, opts = {}) {
   if (state.learner && !opts.noSave) {
     const b = el("button", "st-btn glass small", "Save to My words"); b.onclick = () => saveWord(e.word);
     box.append(el("div", "st-actions")); box.lastChild.append(b);
+    if (opts.short) { const all = el("button", "st-btn glass small quiet", "Everything about it"); all.onclick = () => renderEntry(box, e, { ...opts, short: false }); box.lastChild.append(all); }
   }
 }
 
@@ -821,4 +823,4 @@ $("#read-now").onclick = () => {
 // ------------------------------------------------------------------ boot
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js");
 api("/api/health").then((h) => ($("#lang").textContent = h.provider === "scripted" ? "Papiamentu · demo" : "Papiamentu")).catch(() => {});
-// The app starts in path.js, which loads after this file.
+// The app starts in write.js, the last file to load.

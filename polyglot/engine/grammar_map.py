@@ -40,21 +40,13 @@ class GrammarMap:
             for p, g in self.ex.grammar.items():
                 if g["group"] != gid:
                     continue
-                pap, en = self._shows(p, g["look"])
+                pap, en = self.ex.shows(p)
                 rows.append({"id": p, "title": g["title"], "example": pap, "en": en, "state": self._state(lis.get(p)), "due": p in due,
                              "mastery": round(lis[p].mastery, 2) if p in lis else 0, "level": self.pack.items[p].difficulty})
             groups.append({"id": gid, "title": title, "patterns": rows, "solid": sum(r["state"] == "solid" for r in rows)})
         met = [p for p in self.ex.grammar if p in lis]
         return {"groups": groups, "total": len(self.ex.grammar), "met": len(met), "solid": sum(g["solid"] for g in groups), "due": len(due),
                 "next": self._next(learner, lis)}
-
-    def _shows(self, pattern: str, look: list) -> tuple[str, str]:
-        """The row of the question that has the pattern in it; the others are there for the contrast."""
-        for n, (pap, en) in enumerate(look):
-            text = pap.replace("*", "")
-            if self.ex.patterns.find(pattern, Sentence(id=f"look:{pattern}:{n}", pap=text, en=en, source="grammar", words=words_of(text), authored=True)):
-                return pap, en
-        return look[-1]
 
     def _next(self, learner: Learner, lis: dict) -> str | None:
         """The first pattern of the course that hasn't been met."""

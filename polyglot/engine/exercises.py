@@ -16,14 +16,13 @@ Choosing from options counts for less than writing or typing, as everywhere in t
 from __future__ import annotations
 
 import random
-import re
 
 from sqlalchemy.orm import Session
 
 from ..config import Settings
 from ..db import Episode, Learner, StudySession, utcnow
 from ..dictionary import Dictionary, Sentence, words_of
-from ..langpack import Item, LanguagePack, _bare
+from ..langpack import Item, LanguagePack
 from .offline import OfflinePractice
 from .grammar import load_grammar
 from .orders import orders, other_order_note
