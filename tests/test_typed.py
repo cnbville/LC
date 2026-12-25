@@ -4,7 +4,7 @@ import random
 
 from polyglot.config import Settings
 from polyglot.db import Learner, make_session_factory
-from polyglot.dictionary import load_dictionary, words_of
+from polyglot.dictionary import apostrophes, load_dictionary, words_of
 from polyglot.engine.course import load_course
 from polyglot.engine.lesson import Path
 from polyglot.engine.orders import orders
@@ -65,6 +65,14 @@ def test_what_counts_as_right(tmp_path):
     ep = say(p, lr, known, "lo_future", 3)
     other = next(o for o in ep.scene["orders"])
     assert p.ex.answer(lr, ep, answer=" ".join(other))["success"]
+
+
+def test_an_apostrophe_may_look_different_or_be_missing(tmp_path):
+    p, _, _ = lesson(tmp_path, upto=5)
+    assert apostrophes("Mi a mir´é i mir`é, ´un´") == "Mi a mir'é i mir'é, ´un'"
+    held = closest(words_of("mi a mire"), [words_of("Mi a mir'é")], p.ex._same_word)
+    assert held.right and "apostrophe" in held.notes[0]
+    assert not closest(words_of("mi a mira"), [words_of("Mi a mir'é")], p.ex._same_word).right
 
 
 def test_mi_gusta_and_mi_ta_gusta_are_both_right():

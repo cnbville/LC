@@ -184,6 +184,11 @@ def _rows(path: Path):
     return list(csv.DictReader(lines, delimiter="\t"))
 
 
+def apostrophes(text: str) -> str:
+    """mir´é and mir`é as mir'é: on many keyboards those two are easier to reach. Every letter keeps its place."""
+    return re.sub(r"(?<=[^\W\d_])[´`ʼ′‘‛]", "'", text)
+
+
 def words_of(text: str) -> list[str]:
     return [t.lower().replace("’", "'") for t in TOKEN.findall(text) if WORDLIKE.match(t)]
 
@@ -457,7 +462,7 @@ class Dictionary:
     def search(self, q: str, limit: int = 40) -> list[dict]:
         """Words for q, which may be Papiamentu or English. The word itself comes first, unless it only looks like one the
         course teaches for that English word: "come" is how Aruba writes kome, but who types it wants bini."""
-        q = q.strip().lower()
+        q = apostrophes(q).replace("’", "'").strip().lower()
         if not q:
             return []
         hits: dict[str, float] = {}

@@ -557,6 +557,8 @@ class Exercises(PatternTasks, OfflinePractice):
             return "“Bo” is you for one person, “boso” for more. Both are right here."
         if _bare(a) == _bare(b):
             return f"With its accent it's “{b}”."
+        if "'" in b and "'" not in a and _bare(a) == _bare(b).replace("'", ""):
+            return f"With its apostrophe it's “{b}”."
         if i and j and typed[i - 1] == goal[j - 1] and goal[j - 1] in ("ta", "tabata") and (self._ndo(b) == a or self._ndo(a) == b):
             return f"“{goal[j - 1]} {a}” and “{goal[j - 1]} {b}” both say it."
         return f"“{a}” works here too." if self.pool.alike(a, b) else None

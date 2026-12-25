@@ -10,13 +10,13 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, RootModel
+from pydantic import AfterValidator, BaseModel, Field, RootModel
 from sqlalchemy import func, select
 
 from .adapters.llm import LLM, LLMError, make_llm
 from .config import Settings, settings as default_settings
 from .db import ContentItem, Episode, Learner, LearnerText, LessonRun, StudySession, Turn, make_session_factory, utcnow
-from .dictionary import load_dictionary
+from .dictionary import apostrophes, load_dictionary
 from .engine.course import load_course
 from .engine.desk import Desk
 from .engine.grammar_map import GrammarMap
@@ -37,6 +37,9 @@ from .trouble import TROUBLE, explain
 
 log = logging.getLogger(__name__)
 WEB = Path(__file__).resolve().parent / "web"
+
+
+Typed = Annotated[str, AfterValidator(apostrophes)]  # Papiamentu as it comes from the keyboard
 
 
 class NewLearner(BaseModel):
@@ -64,7 +67,7 @@ class StartLesson(BaseModel):
 
 
 class LessonAnswer(BaseModel):
-    answer: str | None = Field(default=None, max_length=500)
+    answer: Typed | None = Field(default=None, max_length=500)
     token: str | None = Field(default=None, max_length=80)
     option: str | None = Field(default=None, max_length=300)
     order: list[str] | None = Field(default=None, max_length=40)
@@ -90,7 +93,7 @@ class TutorSettings(BaseModel):
 
 
 class OfflineAnswer(BaseModel):
-    answer: str | None = Field(default=None, max_length=500)
+    answer: Typed | None = Field(default=None, max_length=500)
     token: str | None = Field(default=None, max_length=80)
     option: str | None = Field(default=None, max_length=300)
 
@@ -101,7 +104,7 @@ class ReadText(BaseModel):
 
 
 class DeskText(BaseModel):
-    text: str = Field(max_length=8000)
+    text: Typed = Field(max_length=8000)
     prompt: str = Field(default="", max_length=40)
     done: bool = False  # nothing is being typed any more: look at the last sentence too
     id: int | None = None  # a text kept before, to change
@@ -109,7 +112,7 @@ class DeskText(BaseModel):
 
 class TurnAnswer(BaseModel):
     n: int = Field(ge=0, le=20)
-    answer: str = Field(default="", max_length=500)
+    answer: Typed = Field(default="", max_length=500)
 
 
 class Pick(BaseModel):
