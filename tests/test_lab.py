@@ -221,6 +221,26 @@ def test_practising_one_pattern_and_the_mix(app):
         assert {q["item"] for q in db.get(LessonRun, r["run"]["id"]).queue} <= {"a_past", "lo_future", "no_negation"}
 
 
+def test_whole_sentences_from_the_practice_page(app):
+    client, factory, lid = app
+    start = lambda: client.post(f"/api/learners/{lid}/lessons", json={"node": "sentences"})
+    assert start().status_code == 409  # nothing to make a sentence of yet
+    known = ["kas", "kome", "kofi", "pan", "awa", "mi_ta_bon", "danki", "un_dos_tres", "a_past", "ta_present", "kacho", "bebe", "grandi", "dushi"]
+    with factory() as db:
+        db.add_all([LearnerItem(learner_id=lid, item_id=i, mastery=.7) for i in known if i in load_pack("papiamentu_cw").items])
+        db.commit()
+    r = start().json()
+    assert r["run"]["title"] == "Whole sentences" and r["run"]["total"] >= 6
+    asked = []
+    while "exercise" in r:
+        x = r["exercise"]
+        asked.append(x["type"])
+        if x["type"] == "say":
+            assert x["english"] and "pap" not in x
+        r = client.post(f"/api/lessons/{r['run']['id']}/next").json()
+    assert asked[:6].count("say") >= 5 and r["summary"]["kind"] == "sentences"
+
+
 def test_the_lab_route(app):
     client, _, _ = app
     o = client.get("/api/lab").json()

@@ -60,7 +60,7 @@ class GrammarMap:
         g = self.ex.grammar[pattern]
         it = self.pack.items[pattern]
         li = next((x for x in self.path.profile.all(learner) if x.item_id == pattern), None)
-        met = self.path._met(learner, _NoRun())
+        met = self.path._met(learner)
         options = [g["right"], *g["wrong"]]
         self.path.rng.shuffle(options)
         return {
@@ -101,8 +101,3 @@ class GrammarMap:
                     out.append({"who": st.who, "tokens": self.ex._marked({"pap": st.pap, "keys": m.keys, "span": [m.start, m.end]}), "en": st.en,
                                 "scene": sc.title, "chapter": play.story.number(sc.unit)})
         return out
-
-
-class _NoRun:
-    """What the learner has met, without a lesson to count up to."""
-    node_id = ""

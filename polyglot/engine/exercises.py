@@ -92,6 +92,8 @@ class Exercises(PatternTasks, OfflinePractice):
             else:
                 kinds = ["gap", "build", "meaning", "translate", "fill"]
                 self.rng.shuffle(kinds)
+            if forced:
+                kinds = [forced, *kinds]
         extra = {**(extra or {}), "shown": self._shown(learner, item_id)}
         li = self.profile.get(learner, item_id, create=False)
         if not forced and mode in ("review", "use") and li and li.mastery >= SAY_FROM and self.rng.random() < SAY_SHARE:

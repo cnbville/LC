@@ -11,7 +11,8 @@ path up: whoever skips it, or tested out of the unit, can read it later.
 
 Three runs stand beside the path, on the Grammar page: a drill on one sentence pattern ("drill:a_past"),
 a mix of the patterns that are due or shaky ("patterns"), and "change one thing" (lab.py): a chain of
-sentences, each the one before with one part changed.
+sentences, each the one before with one part changed. A fourth starts from the Practice page: whole sentences to
+type from the English ("sentences"), made of words that already sit well enough.
 """
 
 from __future__ import annotations
@@ -42,6 +43,10 @@ LATE_PER_LESSON = 2  # words that joined an earlier lesson after it was finished
 REFRESH_SIZE = 12
 DAILY_XP = 30
 PATTERN_MIX = 10
+SENTENCES = 8  # whole sentences to type in one run, up to SENTENCE_RULES of them about a pattern
+SENTENCE_RULES = 3
+SENTENCE_FROM = 0.4  # how well a word sits before a sentence with it is asked for
+SENTENCES_MIN = 4  # with fewer words that have a sentence to ask for, it is too early for this
 CHAIN_STEPS = 8
 CHAIN_TRIES = 3  # goes at one step of a chain; after that the sentence is shown
 CHAIN_CREDIT = (0.85, 0.6, 0.4)  # by how many goes it took
@@ -228,11 +233,13 @@ class Path:
             return self._new_run(learner, node_id, "chain", [{**s, "mode": "chain", "tries": 0} for s in self.lab.chain(self.rng, met, CHAIN_STEPS)])
         if node_id == "patterns":
             return self._new_run(learner, node_id, "patterns", [{"item": p, "mode": "review"} for p in self.shaky_patterns(learner, PATTERN_MIX)])
+        if node_id == "sentences":
+            return self._new_run(learner, node_id, "sentences", [{"item": i, "mode": "review", "kind": "say"} for i in self.sentence_items(learner)])
         if node_id.startswith("drill:"):
             return self._new_run(learner, node_id, "drill", self._drill_queue(learner, node_id.split(":", 1)[1]))
         if node_id.startswith("say:"):  # a scene that has been read, once more: now the learner says the lines
             run = self._new_run(learner, node_id[4:], "story", [])
-            run.queue = [{"step": i, "mode": "memory", "tries": 0} for i in self.play.from_memory(self._scene(run), self._met(learner, run))]
+            run.queue = [{"step": i, "mode": "memory", "tries": 0} for i in self.play.from_memory(self._scene(run), self._met(learner, run.node_id))]
             return run
         nd = self.course.nodes[node_id]
         if nd.kind == "story":
@@ -330,6 +337,23 @@ class Path:
         ids = [li.item_id for li in met][:n]
         return (ids * 3)[:n]
 
+    def sentence_items(self, learner: Learner) -> list[str]:
+        """What to ask a whole sentence about: words and patterns that sit well enough, the ones due first, each with a
+        sentence made only of words the learner has met. Nothing as long as there are too few of them."""
+        known, now = self._met(learner), utcnow()
+        sure = [li for li in self.profile.known(learner, SENTENCE_FROM) if li.item_id in self.pack.items]
+        self.rng.shuffle(sure)
+        sure.sort(key=lambda li: not (li.next_due and li.next_due <= now))
+        rules = [li.item_id for li in sure if li.item_id in self.ex.grammar][:SENTENCE_RULES]
+        words: list[str] = []
+        for li in sure:
+            if len(words) < SENTENCES - len(rules) and self.pack.items[li.item_id].kind != "pattern" \
+                    and any(u.s.en and self.ex._sayable(u.s, known) for u in self.ex.pool.uses(li.item_id)):
+                words.append(li.item_id)
+        out = [*rules, *words] if len(words) >= SENTENCES_MIN else []
+        self.rng.shuffle(out)
+        return out
+
     def _structure_items(self, learner: Learner, nd: Node, n: int) -> list[str]:
         """Grammar patterns taught before this node: due first, then the weakest."""
         before: list[str] = []
@@ -393,12 +417,12 @@ class Path:
     def _known(self, learner: Learner) -> set[str]:
         return self.ex._known(learner)
 
-    def _met(self, learner: Learner, run: LessonRun) -> set[str]:
-        """Every word the learner has come across so far: taught in the path before this lesson, or met anywhere."""
+    def _met(self, learner: Learner, node_id: str = "") -> set[str]:
+        """Every word the learner has come across so far: taught in the path before this step, or met anywhere."""
         out = set(self.ex.pool.names)
-        if run.node_id in self.course.nodes:
+        if node_id in self.course.nodes:
             for nid in self.course.order:
-                if nid == run.node_id:
+                if nid == node_id:
                     break
                 for i in self.course.nodes[nid].items:
                     out.update(self._item_words(i))
@@ -421,7 +445,7 @@ class Path:
         """The exercise at the run's position, built when first asked for."""
         if run.kind == "story" and not run.finished_at:
             memory = frozenset(q["step"] for q in run.queue) if _from_memory(run) else None
-            return {"run": self._run_json(run), "scene": {**self.play.screen(self._scene(run), self._met(learner, run), run.id, memory), "results": run.results}}
+            return {"run": self._run_json(run), "scene": {**self.play.screen(self._scene(run), self._met(learner, run.node_id), run.id, memory), "results": run.results}}
         if run.kind == "chain" and not run.finished_at and run.pos < len(run.queue):
             return {"run": self._run_json(run), "chain": self._link(run)}
         if run.finished_at or run.pos >= len(run.queue):
@@ -432,7 +456,7 @@ class Path:
             entry = run.queue[len(ids)]
             used = self._used_sentences(ids)
             mates = [q["item"] for q in run.queue if q["item"] != entry["item"]]
-            met = self._met(learner, run)
+            met = self._met(learner, run.node_id)
             ep = self.ex.make(learner, entry["item"], entry["mode"], met, used,
                               {"mode": entry["mode"], "mates": mates, "kind": entry.get("kind"), "met": met})
             if ep is None:  # nothing to build it from: drop it from this run
@@ -520,7 +544,7 @@ class Path:
             return {"done": True, "already": True, "run": self._run_json(run)}
         act = run.queue[run.pos]
         scene = self._scene(run)
-        out = self.play.check(scene, act["step"], act.get("tries", 0), self._met(learner, run), names=self.ex.names_for(learner),
+        out = self.play.check(scene, act["step"], act.get("tries", 0), self._met(learner, run.node_id), names=self.ex.names_for(learner),
                               memory=_from_memory(run), **kw)
         q = list(run.queue)
         q[run.pos] = {**act, "text": kw.get("answer"), "tries": act.get("tries", 0) + (0 if out["done"] or out.get("free") else 1)}
@@ -586,7 +610,7 @@ class Path:
                     "rungs": ep.max_rung})
         run.results = res
         retried = {q["item"] for q in run.queue if q["mode"] == "retry"}
-        if not out.get("success") and run.kind in ("lesson", "review", "grammar", "drill", "patterns") and entry["mode"] != "retry" and ep.item_id not in retried:
+        if not out.get("success") and run.kind in ("lesson", "review", "grammar", "drill", "patterns", "sentences") and entry["mode"] != "retry" and ep.item_id not in retried:
             run.queue = list(run.queue) + [{"item": ep.item_id, "mode": "retry"}]
         self.db.flush()
 
@@ -669,7 +693,7 @@ class Path:
             share = right / len(firsts) if firsts else 0.0
             if run.kind in ("check", "jump"):
                 run.passed = share >= PASS
-            xp = {"lesson": 10, "grammar": 12, "story": 12, "review": 10, "check": 15, "jump": 10, "chain": 8, "drill": 8, "patterns": 10}[run.kind]
+            xp = {"lesson": 10, "grammar": 12, "story": 12, "review": 10, "check": 15, "jump": 10, "chain": 8, "drill": 8, "patterns": 10, "sentences": 10}[run.kind]
             xp += min(5, right // 2)
             if firsts and right == len(firsts):
                 xp += 5
@@ -716,7 +740,7 @@ class Path:
         lis = {li.item_id: li for li in self.profile.all(learner)}
         more = {}
         if run.kind == "story":
-            scene, met = self._scene(run), self._met(learner, run)
+            scene, met = self._scene(run), self._met(learner, run.node_id)
             story = self.play.story
             more = {"title": scene.title, "title_en": scene.title_en, "story": story.title, "chapter": story.number(scene.unit),
                     "chapters": len(story.scenes), "memory": _from_memory(run), "transcript": self.play.transcript(scene, met, run.results),
@@ -749,6 +773,8 @@ class Path:
             title = "Change one thing"
         elif run.node_id == "patterns":
             title = "Grammar: what's due or shaky"
+        elif run.node_id == "sentences":
+            title = "Whole sentences"
         elif run.node_id.startswith("drill:"):
             title = "Grammar: " + self.ex.grammar.get(run.node_id[6:], {}).get("title", "")
         elif run.node_id in self.course.nodes:

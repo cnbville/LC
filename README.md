@@ -57,7 +57,7 @@ Everything except the live tutor works with no internet and no API key.
   how much of each one the learner has met the words of. A tap looks a word up and the English of each sentence is one
   tap away. A few questions follow; a wrong answer marks the sentence to read again. The scenes of the story that
   have been played can be read back here, and so can any text that is pasted in.
-- **Practice**: single words in real sentences, for a spare minute.
+- **Practice**: single words in real sentences, or eight whole sentences to write from the English, for a spare minute.
 
 The grammar check was held against four million words of real Curaçao text. It knows spelling and common slips; it
 can't tell whether a sentence says what the learner meant, and the app says so. Translations marked "unchecked" are

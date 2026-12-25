@@ -532,7 +532,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     def lesson_start(learner_id: int, body: StartLesson, s=Depends(db)):
         lr = learner_or_404(s, learner_id)
         p = course_path(s)
-        beside = body.node in ("refresh", "again", "chain", "patterns") or body.node.startswith("jump:")
+        beside = body.node in ("refresh", "again", "chain", "patterns", "sentences") or body.node.startswith("jump:")
         if body.node.startswith("drill:"):
             beside = body.node[6:] in p.ex.grammar
         if body.node.startswith("say:"):
@@ -541,6 +541,8 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
             raise HTTPException(404, "no such lesson")
         if body.node.startswith("jump:") and body.node[5:] not in p.course.units:
             raise HTTPException(404, "no such unit")
+        if body.node == "sentences" and not p.sentence_items(lr):
+            raise HTTPException(409, "you need a few more words for this. The lessons on the Learn page bring them.")
         run = p.start(lr, body.node, Week(p).again(lr) if body.node == "again" else None)
         out = p.exercise(lr, run)
         s.commit()

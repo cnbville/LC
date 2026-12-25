@@ -768,14 +768,16 @@ function showSummary(s) {
 }
 
 const BESIDE = new Set(["chain", "drill", "patterns"]);  // runs that start from the Grammar page
-const homeOf = (kind) => (BESIDE.has(kind) ? "grammar" : "path");
+const homeOf = (kind) => (kind === "sentences" ? "practice" : BESIDE.has(kind) ? "grammar" : "path");
+const BACK = { grammar: "Back to Grammar", practice: "Back to Practice", path: "Back to the path" };
+$("#t-sentences").onclick = () => startNode("sentences");
 
 function summaryButtons(box, s) {
   const row = el("div", "st-actions");
-  const again = BESIDE.has(s.kind);
+  const again = homeOf(s.kind) !== "path";
   const next = el("button", "st-btn primary", again ? "Another round" : !s.next ? "Back to the path" : s.next.endsWith(".story") ? "Next: the story" : "Next lesson"); next.append(el("kbd", "", " ↵"));
   next.onclick = () => (again ? startNode(s.node) : s.next ? startNode(s.next) : show("path"));
-  const back = el("button", "st-btn glass", again ? "Back to Grammar" : "Back to the path"); back.onclick = () => show(homeOf(s.kind));
+  const back = el("button", "st-btn glass", BACK[homeOf(s.kind)]); back.onclick = () => show(homeOf(s.kind));
   row.append(next, back);
   if (s.kind === "story" && !s.memory) { const say = el("button", "st-btn glass", "Now say the lines yourself"); say.onclick = () => startNode(`say:${s.node}`); row.insertBefore(say, back); }
   // A scene's read-through is long: its buttons sit under the title, not at the far end.
