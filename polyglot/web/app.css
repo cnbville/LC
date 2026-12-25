@@ -558,6 +558,7 @@ button.part-w.hidden-w { cursor: pointer; }
 .gram-below { margin-top: clamp(36px, 4vw, 60px); display: grid; gap: 22px; }
 .gram-title { display: grid; gap: 6px; }
 .gram-title h2 { margin: 0; font-size: clamp(30px, 3.1vw, 50px); line-height: .98; letter-spacing: -.03em; } .gram-title p { margin: 0; font-size: 16px; }
+.gm-find { margin-top: 14px; max-width: 560px; } .gm-find input { width: 100%; } .gm-find p { margin-top: 10px; }
 .gram-map { columns: 3 360px; column-gap: clamp(14px, 1.4vw, 22px); }
 .gm-group { break-inside: avoid; margin-bottom: clamp(14px, 1.4vw, 22px); padding: 20px 14px 12px; gap: 10px; }
 .gm-group header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: end; padding: 0 8px; }

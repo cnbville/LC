@@ -39,6 +39,11 @@ def load_grammar(pack_name: str) -> dict:
     return _grammar_file(pack_name).get("grammar", {})
 
 
+def load_find(pack_name: str) -> dict[str, str]:
+    """pattern id -> the words it can be found by, besides its title and example."""
+    return _grammar_file(pack_name).get("find", {})
+
+
 def load_groups(pack_name: str) -> dict[str, str]:
     """group id -> title, in the order of the grammar map."""
     return _grammar_file(pack_name).get("groups", {})

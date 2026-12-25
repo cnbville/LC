@@ -187,6 +187,7 @@ def test_the_map_has_every_pattern_and_every_pattern_a_card(app):
     m = client.get(f"/api/learners/{lid}/grammar").json()
     rows = [p for g in m["groups"] for p in g["patterns"]]
     assert m["total"] == len(rows) == len({p["id"] for p in rows}) == 75 and len(m["groups"]) == 10
+    assert all(p["find"] for p in rows)  # every rule can be found by what it is for
     assert m["met"] == m["solid"] == m["due"] == 0 and m["next"] in {p["id"] for p in rows}
     assert all(p["state"] == "new" and "*" in p["example"] for p in rows)
     for p in rows:

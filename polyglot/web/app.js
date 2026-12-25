@@ -512,6 +512,10 @@ function renderEntry(box, e, opts = {}) {
   if (main.length) {
     const ol = el("ol", "senses"); main.slice(0, 6).forEach((g) => ol.append(el("li", "", g))); box.append(ol);
   } else box.append(el("p", "st-muted", "No translation yet. The examples below show how it's used."));
+  if (e.rule && state.learner) {
+    const b = el("button", "st-btn primary small", "How it works"); b.type = "button"; b.onclick = () => openPattern(e.rule);
+    const row = el("div", "st-actions"); row.append(b); box.append(row);
+  }
   const other = [];
   if (lang !== "en" && e.en.length && main !== e.en) other.push(["English", e.en]);
   if (lang !== "nl" && e.nl.length) other.push(["Dutch", e.nl]);
@@ -552,7 +556,7 @@ function renderEntry(box, e, opts = {}) {
   if (e.related?.length && !opts.short) {
     box.append(el("div", "st-label", "Phrases with it"));
     const t = el("div", "st-tags");
-    e.related.forEach((r) => { const b = el("button", "", r.word); b.title = r.en; b.onclick = () => lookup(r.word).then((x) => renderEntry(box, x, opts)); t.append(b); });
+    e.related.forEach((r) => { const b = el("button", "", r.word); b.title = r.en; b.onclick = () => (r.rule && state.learner ? openPattern(r.rule) : lookup(r.word).then((x) => renderEntry(box, x, opts))); t.append(b); });
     box.append(t);
   }
   if (state.learner && !opts.noSave) {

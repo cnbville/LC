@@ -328,6 +328,7 @@ class Dictionary:
             out["note"] = self._form_note(e.word, e.form_of, e.form)
         out["examples"] = self.examples((main or e).word, 4) or (self.examples(e.form_of, 4) if e.form_of else [])
         out["related"] = self.related((main or e).word)
+        out["rule"] = self.rule_of(main or e)
         verb = (e.form_of or e.word).lower()
         out["family"] = [{"word": x.word, "en": x.brief(), "form": x.form} for x in sorted(self.family.get(verb, []), key=lambda x: _FORMS.index(x.form)) if x is not e and x.en]
         return out
@@ -366,13 +367,17 @@ class Dictionary:
         sents = mixed
         return [{"id": s.id, "pap": s.pap, "en": s.en, "source": s.origin, "authored": s.authored} for s in sents[:n]]
 
+    def rule_of(self, e: Entry) -> str | None:
+        """The course pattern an entry stands for: "lo + verb" is grammar, not a word."""
+        return next((i for i in e.items if self.pack.items[i].kind == "pattern"), None)
+
     def related(self, word: str) -> list[dict]:
         """Phrases and course patterns that contain the word."""
         w = word.lower()
         out = []
         for k, e in self.entries.items():
             if " " in k and re.search(rf"(^|\s){re.escape(w)}(\s|$|\?)", k) and e.en:
-                out.append({"word": e.word, "en": e.brief()})
+                out.append({"word": e.word, "en": e.brief(), "rule": self.rule_of(e)})
             if len(out) >= 8:
                 break
         return out
@@ -412,7 +417,7 @@ class Dictionary:
         return [
             {"word": self.entries[k].word, "pos": self.entries[k].pos, "brief": self.entries[k].brief(),
              "level": self.entries[k].level, "frequency": frequency_band(self.entries[k].count),
-             "has_en": bool(self.entries[k].en), "unchecked": self.entries[k].en_source == ["claude"]}
+             "has_en": bool(self.entries[k].en), "unchecked": self.entries[k].en_source == ["claude"], "rule": self.rule_of(self.entries[k])}
             for k in ranked
         ]
 

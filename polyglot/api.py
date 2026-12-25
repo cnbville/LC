@@ -409,7 +409,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     def dict_browse(letter: str = "", sort: str = "az", offset: int = 0, all: bool = False):
         return dictionary().browse(letter=letter[:2], only_translated=not all, offset=max(0, offset), limit=100, sort=sort)
 
-    @app.get("/api/dictionary/word/{word}")
+    @app.get("/api/dictionary/word/{word:path}")  # "ke / por / mester / sa + verb" has slashes in it
     def dict_word(word: str):
         out = dictionary().lookup(word)
         if not out and word.lower() in pack.first_names | load_story(cfg.language_pack).names:

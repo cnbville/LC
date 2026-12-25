@@ -1,5 +1,7 @@
 """Offline mode: dictionary, reader and practice, with no model at all."""
 
+from urllib.parse import quote
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -43,6 +45,11 @@ def test_dictionary_api_and_saved_words(tmp_path):
     assert c.get("/api/dictionary/search", params={"q": "kas"}).json()[0]["word"] == "kas"
     assert c.get("/api/dictionary/word/cas").json()["word"] == "kas"
     assert c.get("/api/dictionary/word/zzzqqq").status_code == 404
+    # grammar is in the dictionary too, and every entry for a pattern opens its rule, slashes in the name or not
+    por = next(r for r in c.get("/api/dictionary/word/por").json()["related"] if r["rule"] == "ke_verb")
+    assert c.get("/api/dictionary/word/" + quote(por["word"], safe="")).json()["rule"] == "ke_verb" and "/" in por["word"]
+    assert any(r["rule"] == "a_past" for r in c.get("/api/dictionary/search", params={"q": "past"}).json())
+    assert c.get("/api/dictionary/word/kas").json()["rule"] is None
     b = c.get("/api/dictionary/browse", params={"letter": "k"}).json()
     assert b["total"] > 200 and all(r["word"].lower().startswith("k") for r in b["rows"])
     lid = c.post("/api/learners", json={"name": "Cain"}).json()["id"]

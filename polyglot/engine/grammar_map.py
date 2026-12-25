@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from ..db import Learner, LearnerItem, utcnow
 from ..dictionary import Sentence, words_of
-from .grammar import load_groups
+from .grammar import load_find, load_groups
 from .lesson import Path
 
 SOLID = 0.7  # mastery from which a pattern counts as solid
@@ -22,6 +22,7 @@ class GrammarMap:
         self.ex = path.ex
         self.pack = path.pack
         self.groups = load_groups(pack_name)
+        self.find = load_find(pack_name)
         self.node_of = path.course.grammar_node  # where the course teaches each pattern: its "How it works" lesson
         self.in_order = sorted(self.ex.grammar, key=lambda p: path.course.order.index(self.node_of[p]) if p in self.node_of else 10**6)
 
@@ -42,7 +43,7 @@ class GrammarMap:
                 if g["group"] != gid:
                     continue
                 pap, en = self.ex.shows(p)
-                rows.append({"id": p, "title": g["title"], "example": pap, "en": en, "state": self._state(lis.get(p)), "due": p in due,
+                rows.append({"id": p, "title": g["title"], "example": pap, "en": en, "find": self.find.get(p, ""), "state": self._state(lis.get(p)), "due": p in due,
                              "mastery": round(lis[p].mastery, 2) if p in lis else 0, "level": self.pack.items[p].difficulty})
             groups.append({"id": gid, "title": title, "patterns": rows, "solid": sum(r["state"] == "solid" for r in rows)})
         met = [p for p in self.ex.grammar if p in lis]

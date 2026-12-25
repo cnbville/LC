@@ -126,19 +126,35 @@ function gramMap() {
       dot.title = { new: "Not met yet", learning: "Learning", solid: "Solid" }[p.state];
       const t = el("span", "gm-t"); t.append(el("b", "", p.title));
       const ex = el("small"); ex.lang = "pap"; p.example.split("*").forEach((x, k) => ex.append(k % 2 ? el("i", "", x) : x)); t.append(ex);
-      b.append(dot, t);
+      b.append(dot, t); li.dataset.find = " " + bare([p.title, p.example.replace(/\*/g, ""), p.en, p.find, g.title].join(" "));
       if (p.due) b.append(el("span", "st-pill gold", "due"));
       b.onclick = () => openPattern(p.id);
       li.append(b); ul.append(li);
     });
     card.append(h, ul); box.append(card);
   });
+  findRule();
 }
+
+// Every word typed has to start a word of the rule: "was do" finds tabata, "plural" the two about -nan.
+const bare = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/[^\p{L}\d'-]+/gu, " ").trim();
+function findRule() {
+  const q = bare($("#gm-find").value).split(" ").filter(Boolean); let n = 0;
+  $$("#gram-map .gm-group").forEach((card) => {
+    let here = 0;
+    $$("li", card).forEach((li) => { li.hidden = !q.every((w) => li.dataset.find.includes(" " + w) || li.dataset.find.includes("-" + w)); here += !li.hidden; });
+    card.hidden = !here; n += here;
+  });
+  $("#gm-none").hidden = n > 0;
+  if (!n) $("#gm-none").textContent = "No rule has that in it. Try one word, or look the word up in the Dictionary.";
+}
+$("#gm-find").addEventListener("input", findRule);
 
 async function openPattern(id) {
   let c;
   try { c = await api(`/api/learners/${state.learner.id}/grammar/${id}`); }
   catch (e) { toast(["Could not open it: " + e.message]); return; }
+  closeSheet();
   const sheet = $("#gc-sheet"); sheet.innerHTML = "";
   const head = el("header", "gc-head");
   const t = el("div"); t.append(el("div", "st-label", c.group), el("h2", "", c.title));
