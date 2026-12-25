@@ -51,7 +51,7 @@ function show(view) {
   if (view === "grammar") { $("#view-grammar").hidden = false; loadGrammar(); }
   if (view === "writing") { $("#view-writing").hidden = false; loadWriting(); }
   if (view === "progress") { $("#view-progress").hidden = false; loadProgress(); }
-  if (view === "material") { $("#view-material").hidden = false; loadContent(); }
+  if (view === "material") { $("#view-material").hidden = false; loadLibrary(); }
   if (view === "practice") { $("#view-practice").hidden = false; if (!practice.task || practice.task.learner !== state.learner.id) nextTask(); }
   if (view === "dictionary") { $("#view-dictionary").hidden = false; loadDictionary(); }
   if (view === "reader") $("#view-reader").hidden = false;
@@ -467,29 +467,6 @@ $("#save-notes").onclick = async () => {
   const b = $("#save-notes"); b.textContent = "Saved"; setTimeout(() => (b.textContent = "Save notes"), 1500);
 };
 
-// ------------------------------------------------------------------ material
-async function loadContent() {
-  const list = await api("/api/content");
-  const box = $("#content-list"); box.innerHTML = "";
-  $("#m-count").textContent = list.length ? String(list.length) : "";
-  $("#m-empty").hidden = list.length > 0;
-  list.forEach((c, i) => {
-    const r = el("button", "st-row");
-    r.append(el("span", "st-row-num", String(i + 1)), el("span", "st-row-thumb"));
-    const t = el("span"); t.append(el("b", "", c.title), el("small", "", c.kind)); r.append(t);
-    const col = el("span", "st-row-col"); col.append("Read ", el("b", "", "→")); r.append(col);
-    r.onclick = async () => { const full = await api(`/api/content/${c.id}`); openReader(full.title, full.text, full.url); };
-    box.appendChild(r);
-  });
-}
-const getKind = chips($("#kind-chips"), "k");
-$("#new-content").onsubmit = async (e) => {
-  e.preventDefault();
-  const f = e.target;
-  await api("/api/content", { method: "POST", body: { title: f.title.value, kind: getKind() || "song", url: f.url.value, text: f.text.value } });
-  f.reset(); loadContent(); toast(["Added to the library"]);
-};
-
 // ------------------------------------------------------------------ dictionary entries (shared)
 const lookupCache = new Map();
 async function lookup(word) {
@@ -788,32 +765,6 @@ $("#d-form").onsubmit = async (e) => {
   const first = $("#d-results .d-row"); if (first) first.click();
 };
 
-// ------------------------------------------------------------------ reader
-async function openReader(title, text) {
-  show("reader");
-  $("#r-title").textContent = title || "Reader";
-  const box = $("#r-text"); box.innerHTML = ""; box.append(el("p", "st-muted", "Reading…"));
-  const { tokens } = await api("/api/read", { method: "POST", body: { text, learner_id: state.learner?.id } });
-  box.innerHTML = "";
-  const fresh = new Map();
-  tokens.forEach((t) => {
-    if (!t.key && !/\p{L}/u.test(t.t)) { box.append(document.createTextNode(t.t)); return; }
-    const b = el("button", "w " + (!t.key ? "none" : t.known ? "known" : "new") + (t.aruban ? " aruban" : ""), t.t);
-    b.type = "button"; b.title = t.aruban ? `Aruban spelling of ${t.key}: ${t.brief}` : t.brief || "";
-    b.onclick = async () => { $$("#r-text .w.on").forEach((x) => x.classList.remove("on")); b.classList.add("on"); renderEntry($("#r-entry"), await lookup(t.t), { missing: t.t }); };
-    box.append(b);
-    if (t.key && !t.known && !fresh.has(t.key)) fresh.set(t.key, t.brief);
-  });
-  const nb = $("#r-new"); nb.innerHTML = "";
-  $("#r-count").textContent = fresh.size ? String(fresh.size) : "";
-  [...fresh].slice(0, 80).forEach(([k, brief]) => { const b = el("button", "", k); b.title = brief; b.onclick = async () => renderEntry($("#r-entry"), await lookup(k)); nb.append(b); });
-}
-$("#r-back").onclick = () => show("material");
-$("#read-now").onclick = () => {
-  const f = $("#new-content");
-  if (!f.text.value.trim()) { f.text.focus(); return; }
-  openReader(f.title.value || "Pasted text", f.text.value);
-};
 // ------------------------------------------------------------------ boot
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js");
 api("/api/health").then((h) => ($("#lang").textContent = h.provider === "scripted" ? "Papiamentu · demo" : "Papiamentu")).catch(() => {});

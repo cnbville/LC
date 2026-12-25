@@ -16,7 +16,9 @@ The course works on its own, offline. The live tutor is an extra on top of it.
 | **Story**: one story in 63 scenes, a scene at the end of each unit | `polyglot/engine/story.py`, `scene_play.py` |
 | **Grammar**: a sentence lab, a map of all 74 patterns, and "Change one thing" | `polyglot/engine/lab.py`, `grammar_map.py` |
 | **Write**: short texts about your own days, read over offline and turned around as practice | `polyglot/engine/desk.py`, `proof.py`, `lint.py` |
-| **Dictionary**, **Read** and **Practice**, all offline | `polyglot/dictionary.py`, `polyglot/engine/offline.py` |
+| **Read**: a library of real texts, the story so far, and texts of your own | `polyglot/engine/readings.py` |
+| **Dictionary** and **Practice** | `polyglot/dictionary.py`, `polyglot/engine/offline.py` |
+| **Progress**: the last seven days, what stuck and what slipped | `polyglot/engine/week.py` |
 | **Tutor**: the live six-step loop (scene, gist, puzzle with hint ladder, transfer, use with a character, delayed check) | `polyglot/engine/loop.py`, `prompts.py`, `placement.py`, `strategy.py` |
 | What the tutor costs, the monthly limit, and what the app says when a call fails | `polyglot/spend.py`, `polyglot/trouble.py` |
 | Learner profile: mastery per item, skills, hint dependence, spacing | `polyglot/engine/profile.py` |
@@ -48,7 +50,10 @@ Everything except the live tutor works with no internet and no API key.
 - **Dictionary**: 24,200 words and word forms, 7,200 of them with English (many also Dutch and Spanish), word
   class, how common a word is, the Aruban spelling, and example sentences. Forms are explained: kumprá is "bought",
   from kumpra. Aruban spellings (cas, amigo) and missing accents (manan) find the Curaçao word.
-- **Read**: open a text from your library, or paste any text, and tap a word to look it up.
+- **Read**: 21 short texts from the Papiamentu Wikipedia, about places, animals, music and people of the island, with
+  how much of each one the learner has met the words of. A tap looks a word up and the English of each sentence is one
+  tap away. A few questions follow; a wrong answer marks the sentence to read again. The scenes of the story that
+  have been played can be read back here, and so can any text that is pasted in.
 - **Practice**: single words in real sentences, for a spare minute.
 
 The grammar check was held against four million words of real Curaçao text. It knows spelling and common slips; it
@@ -121,15 +126,15 @@ stop on Anthropic's side as well, set a cap in the Claude Console.
 
 ## Adding real material
 
-The Material tab takes song lyrics, clip transcripts or stories with a link. When the
+"Add a text" on the Read page takes song lyrics, clip transcripts or stories with a link. When the
 strategy learner picks "song" or "clip" for an item, the tutor builds the scene from a piece
 of material that contains the item. If none does, it falls back to a character chat and logs
 that, so it never invents a fake song.
 
 ## Fine-tuning a learner
 
-The Profile tab shows the level, success rate, hints needed, every item's mastery, what the
-strategy learner currently thinks works, and the model cost so far. Pinned notes there go into
+The Progress page shows the week, every word and pattern with how well it sits, and, under "The AI
+tutor's notes about you", what the strategy learner currently thinks works. Pinned notes there go into
 every session and are never overwritten; the weekly notes are rewritten by the review.
 
 ## Adding a language

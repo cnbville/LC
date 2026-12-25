@@ -30,12 +30,9 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from pathlib import Path
-
-import yaml
 
 from ..dictionary import Dictionary, Sentence
-from ..langpack import PACKS_DIR, _bare
+from ..langpack import PACKS_DIR, _bare, read_yaml
 
 SUBJECTS = {"mi", "bo", "e", "el", "nos", "boso", "nan", "ami", "abo", "m"}
 MARKERS = {"ta", "a", "lo", "tabata"}  # they say when; a verb comes after them
@@ -308,8 +305,6 @@ def _orig_words(text: str) -> tuple[list[str], set[int]]:
 def load_patterns(d: Dictionary, pack_name: str) -> PatternBank:
     bank = d.__dict__.get("_patterns")
     if bank is None:
-        path: Path = PACKS_DIR / pack_name / "patterns.yaml"
-        specs = yaml.safe_load(path.read_text(encoding="utf-8"))["patterns"] if path.exists() else {}
-        bank = PatternBank(d, specs)
+        bank = PatternBank(d, read_yaml(PACKS_DIR / pack_name / "patterns.yaml").get("patterns", {}))
         d.__dict__["_patterns"] = bank
     return bank

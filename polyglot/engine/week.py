@@ -19,6 +19,7 @@ from sqlalchemy import select
 
 from ..db import Episode, Learner, LearnerText, LessonRun, StudySession
 from .lesson import Path, today
+from .readings import Reading
 
 DAYS = 7
 AWAY = 2  # days since the last practice before a right answer counts as remembered
@@ -27,6 +28,7 @@ TWICE = 7  # up to this many are each met in two sentences
 ANSWER_TIME = timedelta(minutes=2)  # a lesson left open over lunch doesn't count as an hour of study
 SCENE_TIME = timedelta(minutes=12)
 MADE = ("build", "transform")  # exercises where the learner puts a whole sentence together
+NO_LESSON = ("story", "read")  # a scene, or a text from the library
 
 
 @dataclass(slots=True)
@@ -57,10 +59,11 @@ def local_day(t: datetime) -> date:
 
 
 class Week:
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, readings: list[Reading] | None = None):
         self.path = path
         self.db = path.db
         self.pack = path.pack
+        self.readings = readings or []
 
     # ------------------------------------------------------------------ reading the answers
     def _goes(self, learner: Learner, until: date) -> list[Go]:
@@ -104,8 +107,9 @@ class Week:
         kept = sum(1 for g, _ in s["back"] if g.right and not g.hints)
         return {
             "days": len(days),
-            "lessons": sum(1 for r in s["runs"] if r.kind != "story"),
+            "lessons": sum(1 for r in s["runs"] if r.kind not in NO_LESSON),
             "scenes": sum(1 for r in s["runs"] if r.kind == "story"),
+            "reads": sum(1 for r in s["runs"] if r.kind == "read"),
             "words": sum(1 for i in s["new"] if self.pack.items[i].kind != "pattern"),
             "patterns": sum(1 for i in s["new"] if self.pack.items[i].kind == "pattern"),
             "right": sum(1 for g in s["tries"] if g.right), "tries": len(s["tries"]),
@@ -118,7 +122,7 @@ class Week:
     def _minutes(self, learner: Learner, s: dict) -> int:
         """About how long it took: a session's own length, but no more than two minutes for each answer in it."""
         answers = Counter(g.session for g in s["goes"])
-        scenes = {r.session_id for r in s["runs"] if r.kind == "story"}
+        scenes = {r.session_id for r in s["runs"] if r.kind in NO_LESSON}
         ids = set(answers) | scenes | {r.session_id for r in s["runs"] if r.session_id}
         if not ids:
             return 0
@@ -151,7 +155,7 @@ class Week:
             "goal": self.path.stats(learner)["goal"],
             "days": self._days(now, start),
             "units": self._units(learner, runs, now, end, back == 0),
-            "scenes": self._scenes(now),
+            "scenes": self._scenes(now), "reads": self._reads(now),
             "patterns": [self._pattern(i) for i in now["new"] if self.pack.items[i].kind == "pattern"],
             "words": [self._brief(i) for i in now["new"] if self.pack.items[i].kind != "pattern"],
             "stuck": [{**self._brief(g.item), "away": away} for away, g in kept if g.item not in lost],
@@ -189,7 +193,8 @@ class Week:
             runs, tries = [r for r in s["runs"] if r.day == iso], [g for g in s["tries"] if g.day == d]
             texts = [t for t in s["texts"] if t.day == iso]
             out.append({"day": iso, "xp": sum(r.xp or 0 for r in runs) + sum(t.xp or 0 for t in texts),
-                        "lessons": sum(1 for r in runs if r.kind != "story"), "scenes": sum(1 for r in runs if r.kind == "story"),
+                        "lessons": sum(1 for r in runs if r.kind not in NO_LESSON), "scenes": sum(1 for r in runs if r.kind == "story"),
+                        "reads": sum(1 for r in runs if r.kind == "read"),
                         "right": sum(1 for g in tries if g.right), "tries": len(tries),
                         "new": sum(1 for i in s["new"] if s["firsts"][i] == d), "written": sum(t.sentences for t in texts)})
         return out
@@ -221,6 +226,10 @@ class Week:
                 sc = story.scene(self.path.course.nodes[r.node_id].unit)
                 out[r.node_id] = {"node": r.node_id, "chapter": story.number(sc.unit), "title": sc.title, "title_en": sc.title_en}
         return list(out.values())
+
+    def _reads(self, s: dict) -> list[dict]:
+        read = {r.node_id.split(":", 1)[1] for r in s["runs"] if r.kind == "read"}
+        return [{"id": r.id, "title": r.title, "title_en": r.title_en} for r in self.readings if r.id in read]
 
     def _brief(self, item_id: str) -> dict:
         it = self.pack.items[item_id]

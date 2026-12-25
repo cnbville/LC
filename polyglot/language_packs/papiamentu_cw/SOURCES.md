@@ -28,6 +28,7 @@ misses a shade of meaning. News and government text is also more formal than eve
 | [Landsbesluit schrijfwijze Papiamentu en Nederlands](https://gobiernu.cw/wp-content/uploads/2025/12/196-GT.-Lb-schrijfwijze-Papiamentu-en-Nederlands.pdf), annexes: spelling rules and "Lista di palabra" (FPI, 2007) | `official_words.txt`, spelling rules | A government decree. Article 11 of Curaçao's [copyright ordinance](https://gobiernu.cw/wp-content/uploads/2025/12/194-GT-Auteursverordening-1913.pdf) puts no copyright on decrees, but the annex itself prints "© FPI". |
 | [Government of Curaçao news](https://gobiernu.cw/) (about 4,400 posts) | frequency, `examples.yaml` | © Gobièrnu di Kòrsou. Short quotations, each with its link. |
 | [Èxtra](https://extra.cw/) (about 540 articles) | word counts only | No text is stored here. |
+| [Papiamentu Wikipedia](https://pap.wikipedia.org/) | `readings.txt`, word counts | CC BY-SA 4.0, and so is `readings.txt`. The texts are shortened and lightly edited. Each one links to its article in the app. |
 | Bible, 1997 translation | word counts only | No text is stored here. |
 | [SIB-200](https://huggingface.co/datasets/Davlan/sib200) | word counts only | CC BY-SA 4.0. No text is stored here. |
 | [GATITOS](https://huggingface.co/datasets/google/smol), Google | checking glosses | CC BY 4.0 |
@@ -141,5 +142,19 @@ Every rule in `grammar.yaml` and every sentence in the pack was held against it.
   (done-forms such as `kumprá`, `-ndo`, glued forms such as `kumpr'é`), `dictionary_corrections.tsv` (rows where the
   source lists gave the wrong word class or sense) and `word_classes.txt` (the class of little words such as `di` and
   `esaki`, which the lists leave open).
+
+- **`readings.txt`** has 21 short texts from the Papiamentu Wikipedia, only from articles its editors marked as written
+  in the Curaçao spelling (`{{Variante|c}}`). Sentences were cut and a few reworded, and slips against the official word
+  list put right (`Bandabou` → `Bándabou`, `komersio` → `komèrsio`, `ambos` → `ámbos`, `kada uno` → `kada unu`). The
+  English and the questions are Claude's. A test checks that every word that isn't a name is in the dictionary.
+- **Done-forms.** Verbs in -e end in -í, whatever the accent on the e: the official list has `bendí` (sold), `skondí`,
+  `konosí`, `pèrdí`, `skirbí` and `habrí`, and no such form in -é. In the news both `bendí` and `bendé` turn up
+  six times; the app teaches the official one.
+- **"Better" is `mihó`**: `mas mihó` 127 times against `mas bon` 2. The grammar check now says so when a learner
+  writes `mas bon`.
+- **Own sentences.** For each pattern `patterns.yaml` can say in `own:` what a sentence of the learner's own has to
+  have, which is wider than what the pattern finder looks for in the course (any subject, any name). `grammar.yaml` has
+  two questions to write about for each pattern, each with an answer that shows one way. `first_names.txt` is a list
+  of first names, so that a name isn't taken for a spelling mistake.
 
 As before, no native speaker has read any of this.

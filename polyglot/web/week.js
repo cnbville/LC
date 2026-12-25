@@ -69,7 +69,7 @@ function weekChart(w) {
   pick(w.days[k], $$(".wk-col", box)[k]);
 }
 function dayWords(d) {
-  const got = [d.lessons && things(d.lessons, "lesson"), d.scenes && things(d.scenes, "scene"), d.tries && `${d.right} of ${d.tries} right`,
+  const got = [d.lessons && things(d.lessons, "lesson"), d.scenes && things(d.scenes, "scene"), d.reads && things(d.reads, "text") + " read", d.tries && `${d.right} of ${d.tries} right`,
     d.new && `${d.new} new`, d.written && things(d.written, "sentence") + " written"].filter(Boolean);
   return `${dayName(d.day, { weekday: "long", day: "numeric", month: "long" })}: ${got.length ? `${got.join(", ")}. ${d.xp} XP.` : d.day === week.now.to && !week.back ? "nothing yet." : "a day off."}`;
 }
@@ -91,6 +91,10 @@ function weekDid(w) {
   part("The story", w.scenes.map((s) => {
     const li = el("li"), b = el("button", "wk-item"); b.type = "button"; const t = el("span", "", s.title); t.lang = "pap";
     b.append(t, el("small", "", `Scene ${s.chapter}: ${s.title_en}`)); b.onclick = () => startNode(s.node); li.append(b); return li;
+  }));
+  part("Read", w.reads.map((s) => {
+    const li = el("li"), b = el("button", "wk-item"); b.type = "button"; const t = el("span", "", s.title); t.lang = "pap";
+    b.append(t, el("small", "", s.title_en)); b.onclick = () => openReading(s.id); li.append(b); return li;
   }));
   if (!box.children.length) box.append(el("p", "st-muted", w.total.tries ? "Practice outside the course." : "Nothing in these seven days."));
 }

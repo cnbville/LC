@@ -478,7 +478,7 @@ class Exercises(PatternTasks, OfflinePractice):
                     "text": "Every word is spelled right. " + things + " ".join(x.why for x in rep.slips[:2])}
         if not m:
             return {"ok": False, "why": "pattern", "tokens": self._plain(rep.fixed),
-                    "text": f"Nothing wrong with it, but I can't find “{self.pack.items[item_id].form}” in it."}
+                    "text": f"Nothing wrong with it, but it isn't an example of “{self.pack.items[item_id].form}”."}
         return {"ok": True, "tokens": self._marked({"pap": rep.fixed, "keys": m.keys, "span": [m.start, m.end]}), "accents": rep.accents}
 
     def _answer_write(self, learner: Learner, ep: Episode, sc: dict, text: str) -> dict:
@@ -493,7 +493,7 @@ class Exercises(PatternTasks, OfflinePractice):
             credit = max(0.1, CREDIT["write"] - 0.15 * ep.max_rung)
             out = self._reveal(learner, ep, sc, credit=credit, success=True, verdict="right")
             fixed = got.get("accents")
-            out["text"] = ("It uses the pattern, every word is spelled right and none of the common slips is in it. I can't tell whether it means what you wanted."
+            out["text"] = ("It uses the pattern, the spelling is right and there's no common slip in it. Whether it says what you meant, I can't tell."
                            if not fixed else "Right, except for the accents: " + ", ".join(b for _, b in fixed) + ".")
             return out
         if sc.get("tries", 0) < sc.get("max_tries", 3):

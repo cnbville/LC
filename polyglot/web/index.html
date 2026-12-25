@@ -58,6 +58,12 @@
             <h2><span id="pa-story-title" lang="pap"></span> <small id="pa-story-count"></small></h2>
             <p class="st-muted small" id="pa-story-next"></p>
             <button class="st-btn glass block" id="pa-story-go"></button>
+            <button class="flag-go" id="pa-story-back" type="button">Read it back from the start</button>
+          </div>
+          <div class="st-glass st-panel read-card" id="pa-read" hidden>
+            <h2>Ready for something real <small id="pa-read-n"></small></h2>
+            <div><p class="write-q" id="pa-read-title" lang="pap"></p><p class="st-muted small" id="pa-read-en"></p></div>
+            <button class="st-btn glass block" id="pa-read-go" type="button">Read it</button>
           </div>
           <div class="st-glass st-panel write-card">
             <h2>Write a little <small id="pa-write-n"></small></h2>
@@ -389,14 +395,21 @@
     </section>
 
     <!-- Reader -->
-    <section id="view-reader" class="view st-wrap page" hidden>
-      <div class="page-head"><span class="st-label"><button class="linkish" id="r-back">← Read</button></span><h1 class="st-wide" id="r-title">Reader</h1>
-        <p class="lede">Tap a word to look it up. <span class="key known">known</span> <span class="key new">not learned yet</span> <span class="key none">not in the dictionary</span></p></div>
-      <div class="dict-grid">
-        <div class="st-panel card"><div class="reader-text" id="r-text" lang="pap"></div></div>
+    <section id="view-reader" class="view st-wrap page rd-page" hidden>
+      <header class="rd-head">
+        <div class="page-head"><span class="st-label"><button class="linkish" id="r-back">← Read</button> <span id="r-label"></span></span><h1 class="st-wide" id="r-title" lang="pap">Reader</h1><p class="lede" id="r-sub"></p></div>
+        <button class="st-btn glass" id="r-all" type="button" aria-pressed="false" hidden>Show all the English</button>
+      </header>
+      <div class="rd-grid">
+        <div class="rd-main">
+          <div class="reader-text" id="r-text" lang="pap"></div>
+          <section id="r-ask" hidden></section>
+          <section class="rd-end" id="r-end" hidden></section>
+          <p class="rd-source" id="r-source" hidden></p>
+        </div>
         <div class="stack sticky">
-          <div class="st-panel card entry" id="r-entry"><p class="st-muted">Tap any word.</p></div>
-          <div class="st-panel card"><h2>New to you here <small id="r-count"></small></h2><div class="st-tags" id="r-new"></div></div>
+          <div class="st-panel card entry" id="r-entry"></div>
+          <div class="st-panel card"><h2>Looked up <small id="r-count"></small></h2><div id="r-looked"></div></div>
         </div>
       </div>
     </section>
@@ -468,23 +481,33 @@
     </section>
 
     <!-- Material -->
-    <section id="view-material" class="view st-wrap page" hidden>
-      <div class="page-head"><span class="st-label">Read</span><h1 class="st-wide">Real Papiamentu</h1>
-        <p class="lede">Songs, clips and stories. Open one in the reader to look up any word, offline. The tutor also builds scenes from them, and never invents a song or clip.</p></div>
-      <div class="material-grid">
+    <section id="view-material" class="view st-wrap page lib-page" hidden>
+      <header class="lib-head">
+        <div class="page-head"><span class="st-label">Read</span><h1 class="st-wide">Real Papiamentu</h1></div>
+        <p class="lede">Short texts by Papiamentu writers, about the island and the world. Tap a word to look it up, and uncover the English of a sentence when you want to check it.</p>
+      </header>
+      <div class="lib-top">
+        <section class="lib-next" id="lib-next"></section>
+        <section class="st-panel card lib-story"><h2>The story so far <small id="lib-story-n"></small></h2><div id="lib-chapters"></div></section>
+      </div>
+      <div class="lib-bar"><div class="st-chips" id="lib-topics" role="group" aria-label="Topic"></div><span class="st-muted" id="lib-count"></span></div>
+      <div class="lib-shelf" id="lib-shelf"></div>
+      <div class="lib-own">
+        <section class="st-panel card">
+          <h2>Your own texts <small id="m-count"></small></h2>
+          <div class="st-rows" id="content-list"></div>
+          <p class="st-muted" id="m-empty">Nothing yet. Lyrics of a song you like are the best place to start. The tutor builds scenes from what you add here too, and never invents a song or clip.</p>
+        </section>
         <form class="st-panel card" id="new-content">
-          <h2>Add material</h2>
-          <label class="field"><span class="st-label">Title</span><input name="title" placeholder="Artist – song" required></label>
+          <h2>Add a text</h2>
+          <div class="lib-form">
+            <label class="field"><span class="st-label">Title</span><input name="title" placeholder="Artist – song" required></label>
+            <label class="field"><span class="st-label">Link</span><input name="url" placeholder="YouTube, Spotify…"></label>
+          </div>
           <div class="st-chips" id="kind-chips"><button type="button" aria-pressed="true" data-k="song">Song</button><button type="button" data-k="clip">Clip</button><button type="button" data-k="story">Story</button><button type="button" data-k="news">News</button></div>
-          <label class="field"><span class="st-label">Link</span><input name="url" placeholder="YouTube, Spotify…"></label>
-          <label class="field"><span class="st-label">Lyrics or transcript</span><textarea name="text" rows="9" required></textarea></label>
+          <label class="field"><span class="st-label">Lyrics or transcript</span><textarea name="text" rows="7" required></textarea></label>
           <div class="st-actions"><button class="st-btn primary">Add</button><button type="button" class="st-btn glass" id="read-now">Just read it</button></div>
         </form>
-        <div class="st-panel card">
-          <h2>Library <small id="m-count"></small></h2>
-          <div class="st-rows" id="content-list"></div>
-          <p class="st-muted small" id="m-empty">Nothing yet. A song you like is the best place to start.</p>
-        </div>
       </div>
     </section>
   </main>
@@ -517,6 +540,7 @@
   <script src="/static/grammar.js"></script>
   <script src="/static/path.js"></script>
   <script src="/static/week.js"></script>
+  <script src="/static/read.js"></script>
   <script src="/static/write.js"></script>
 </body>
 </html>

@@ -1,0 +1,290 @@
+# Real texts to read. The Papiamentu is from the Papiamentu Wikipedia (https://pap.wikipedia.org), written by its editors,
+# from articles they marked as being in the Curaçao spelling. It is shortened and lightly edited here: sentences were cut,
+# a few reworded, and slips in the spelling put right with the official word list. Licence of this whole file: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+# The English and the questions were written by Claude on 25 December 2026.
+#
+#   # id | title | title in English | article | what it's about
+#   Papiamentu sentence | English            an empty line starts a new paragraph
+#   ? n | question = right / wrong / wrong   n: the sentence that has the answer
+
+# marshe-nobo | Marshe Nobo | The round market | Marshe Nobo | Places
+Marshe Nobo ta un merkado habrí situá na Punda, den sentro históriko di Willemstad, Kòrsou. | Marshe Nobo is an open market in Punda, in the historic centre of Willemstad, Curaçao.
+E marshe ta funshoná komo sentro importante pa empresario chikitu i komèrsio lokal. | The market is an important centre for small businesses and local trade.
+
+Den e piso abou, bendedónan ta sirbi kuminda lokal, inkluyendo platonan krioyo ku por wòrdu konsumí na e mesanan riba e sitio mes. | On the ground floor, sellers serve local food, including creole dishes that you can eat at the tables right there.
+Den e piso ariba, tin stèntnan ku paña, kosmétika, artesania i souvenir. | On the upper floor there are stands with clothes, cosmetics, crafts and souvenirs.
+
+Marshe Nobo a wòrdu inougurá dia 3 di febrüari 1975 komo parti di un inisiativa pa stimulá ekonomia lokal. | Marshe Nobo was opened on 3 February 1975 as part of an effort to help the local economy.
+Originalmente, e marshe a wòrdu diseñá pa benta di bèrdura, fruta, piská i karni, ku sekshonnan separá pa kada tipo di produkto. | Originally the market was designed for selling vegetables, fruit, fish and meat, with separate sections for each kind of product.
+Entre 2024 i ougùstùs 2026 e edifisio a pasa den un renobashon ekstenso pa mehorá seguridat, higiena i infrastruktura. | Between 2024 and August 2026 the building was thoroughly renovated to improve safety, hygiene and infrastructure.
+Durante e periodo aki, bendedónan a wòrdu mudá temporalmente pa otro sitionan den Willemstad. | During this time the sellers were moved to other places in Willemstad for a while.
+? 3 | Where in the building can you eat? = On the ground floor / On the upper floor / Only outside
+? 6 | What was the market first meant for? = Selling vegetables, fruit, fish and meat / Selling clothes and souvenirs / Parking cars
+? 8 | Where did the sellers go during the renovation? = To other places in Willemstad / To Otrobanda by boat / They stayed at home
+
+# daaibooi | Daaibooi | Salt, turtles and an old cannon | Daaibooi | Places
+Daaibooi ta un playa na Kòrsou, situá serka di San Willibròrdu na Bándabou, aproksimadamente 30 minüt parti panòrt-pabou di Willemstad. | Daaibooi is a beach on Curaçao, near San Willibrordus in Bandabou, about 30 minutes north-west of Willemstad.
+E bahia di Daaibooi ta rondoná dor di baranka i ta sirbi komo lugá pa turtuga traha nèshi. | The bay of Daaibooi is surrounded by rocks, and turtles make their nests there.
+
+Den siglo diesnuebe i binti, e bahia tabata wòrdu usá komo un haf pa transportá salu for di e panchinan di salu di e bahia di Jan Kok. | In the nineteenth and twentieth centuries the bay was used as a harbour for shipping salt from the salt pans at the bay of Jan Kok.
+For di Daaibooi, e tabata wòrdu transportá ku boto chikitu pa haf di Willemstad, kaminda e ta wòrdu kargá riba barkunan mas grandi pa manda Oropa. | From Daaibooi it was taken in small boats to the harbour of Willemstad, where it was loaded onto bigger ships to be sent to Europe.
+Un kañon bieu ta ankrá riba un baranka chikitu ku ta sali for di awa. | An old cannon stands on a small rock that sticks out of the water.
+
+Aktualmente, Daaibooi ta un playa popular pa lokalnan i turista. | Today Daaibooi is a popular beach with locals and tourists.
+E ta konosí pa su awa trankil i kla, ku ta ofresé bon kondishon pa landamentu i snòrkel. | It's known for its calm, clear water, which is good for swimming and snorkelling.
+Riba e playa mes ta haña fasilidat básiko, inkluso un bar di snèk ku ta bende kuminda i bibida, sombra natural for di palapa i matanan di koko, i espasio pa parkeo. | On the beach itself you find the basics, including a snack bar that sells food and drinks, natural shade from palapas and coconut trees, and room to park.
+? 3 | What was shipped from this bay in the past? = Salt / Fish / Coconuts
+? 4 | How did it get to Willemstad? = In small boats / On big ships / Over land
+? 5 | What stands on a rock near the water? = An old cannon / A snack bar / A turtle
+
+# kapel-maria | Kapèl Maria | The chapel of the twins | Kapèl Maria | Places
+Kapèl Maria ta un kapèl privá chikí na Kòrsou, situá serka di Daniel, na e krusada di e kaminda pa Westpunt i e kaminda pa San Willibròrdu den Bándabou. | Kapèl Maria is a small private chapel on Curaçao, near Daniel, where the road to Westpunt and the road to San Willibrordus meet in Bandabou.
+E kapèl ta konosí tambe bou di e beinam Kapia di Ohochi. | The chapel is also known by the nickname Chapel of the Twins.
+
+E doñonan, e pareha artista Chris i Lucila Engels, a pasa 12 aña kasá sin tin yu. | The owners, the artist couple Chris and Lucila Engels, were married for 12 years without having children.
+Segun relato lokal, despues ku Lucila a bebe awa di un fuente den serkania, el a sali na estado di ohochi. | According to a local story, Lucila drank water from a spring nearby, and after that she was expecting twins.
+E leyenda aki a konektá e kapèl ku fertilidat, i durante hopi aña hende a bishitá e lugá pa resa pa haña yu. | This legend tied the chapel to fertility, and for many years people came here to pray for a child.
+
+Promé ku tabatin un misa na Tera Kòrá, tabata selebrá misa den e kapèl, ku bon asistensia di habitantenan di e bario. | Before there was a church in Tera Kòrá, mass was held in the chapel, and many people from the neighbourhood came.
+Pa falta di espasio, hopi biaha personanan tabata keda para pafó. | There wasn't enough room, so people often had to stand outside.
+? 4 | What did Lucila do, the story says, before she had twins? = She drank water from a spring / She slept in the chapel / She walked to Westpunt
+? 5 | What did people come here to pray for? = A child / Rain / Good health
+? 7 | Why did some people stand outside during mass? = There wasn't enough room / It was too hot inside / The door was closed
+
+# fuikdag | Fuikdag | A party on the water | Fuikdag | Celebrations
+Fuikdag ta un festival di músika den bahia di Fuikbaai na Kòrsou, ku ta tuma lugá riba e promé djadumingu di aña. | Fuikdag is a music festival in the bay of Fuikbaai on Curaçao, held on the first Sunday of the year.
+Riba e dia aki Fuikbaai ta aksesibel eksklusivamente ku boto; bishitantenan ta yega sea ku nan propio boto, boto di hür òf un tour di boto organisá. | On that day you can only get to Fuikbaai by boat; visitors come in their own boat, a rented one or on an organised boat trip.
+
+Na kuminsamentu di añanan 60 di siglo 20 e klup privá pa doño di yate i boto di vela grandi, Curaçao Yacht Club, tabata sirbi tur aña un desayuno amplio riba Aña Nobo pa 6'or di mainta. | In the early 1960s the Curaçao Yacht Club, a private club for owners of yachts and big sailing boats, served a big breakfast every New Year's Day at 6 in the morning.
+Despues ku e klup a stòp di organisá esaki, e grupo di amigu a disidí di kontinuá nan enkuentro tradishonal dor di navegá kada unu den nan boto pa Fuikbaai. | When the club stopped organising this, the group of friends decided to go on with their yearly meeting by each sailing their own boat to Fuikbaai.
+Despues a kambia e fecha di 1 di yanüari pa e promé djadumingu di aña. | Later the date was changed from 1 January to the first Sunday of the year.
+
+Na añanan 2021 i 2022 e evento no a tuma lugá pa motibu di e medidanan di e krísis di corona na Kòrsou. | In 2021 and 2022 the event didn't take place because of the corona measures on Curaçao.
+Sinembargo algun parandero sí a bai Fuikbaai dia 9 di yanüari 2022, kaminda polis a trata en vano pa kaba ku e fiesta. | Still, some partygoers did go to Fuikbaai on 9 January 2022, where the police tried in vain to end the party.
+? 2 | How do you get to the festival? = Only by boat / By car or on foot / By bus from Willemstad
+? 3 | How did it all begin? = With a breakfast on New Year's Day / With a sailing race / With a concert on the beach
+? 7 | What happened in January 2022? = Some people went anyway / Nobody came / The date was changed
+
+# karnaval-seu | Karnaval i Seú | Carnival and the harvest festival | Festivalnan na Kòrsou | Celebrations
+Karnaval na Kòrsou ta un di e selebrashonnan kultural mas grandi i popular di e isla i ta dura vários siman. | Carnival on Curaçao is one of the biggest and most popular celebrations of the island, and it lasts several weeks.
+E programa ta inkluí fiesta riba kaya, kompetensia di músika i vários parada grandi. | The programme includes street parties, music contests and several big parades.
+
+Seú ta un festival folklóriko tradishonal na Kòrsou, tambe konosí komo fiesta di kosecha. | Seú is a traditional folk festival on Curaçao, also known as the harvest festival.
+E festival ta reflehá e tradishonnan agríkola i e herensia afrokaribense di e isla, ku músika, baile i trahenan tradishonal. | The festival reflects the island's farming traditions and its African-Caribbean heritage, with music, dance and traditional dress.
+E paradanan, yamá marchanan di seú, ta tuma lugá prinsipalmente na Willemstad i Bándabou, generalmente rònt di Pasku di Resurekshon. | The parades, called seú marches, are held mainly in Willemstad and Bandabou, usually around Easter.
+
+Festival di Kas di Pal'i Maishi ta un festival folklóriko ku ta tuma lugá na Bándabou, generalmente riba òf rònt di 2 di yüli. | The Kas di Pal'i Maishi festival is a folk festival held in Bandabou, usually on or around 2 July.
+E evento ta selebrá e herensia agríkola, e historia di e trabou riba plantashon i e tradishonnan rural di Kòrsou. | The event celebrates the farming heritage, the history of the work on the plantations and the country traditions of Curaçao.
+? 1 | How long does carnival last? = Several weeks / One weekend / Two days
+? 3 | What does Seú celebrate? = The harvest / The new year / The flag
+? 5 | When are the seú marches? = Around Easter / In December / At the end of summer
+
+# tumba | Festival di Tumba | Who becomes the king of tumba? | Festival di Tumba di Kòrsou | Music
+Festival di Tumba di Kòrsou ta un kompetensia musikal di komposishonnan di tumba, ku ta wòrdu organisá anualmente na Kòrsou. | The Tumba Festival is a contest for tumba songs that is held on Curaçao every year.
+Ta usa e komposishon ganadó komo roadmarch pa Karnaval di Kòrsou i su kantante ta wòrdu proklamá "Rei di Tumba". | The winning song is used as the road march of Curaçao's carnival, and its singer is named "King of Tumba".
+
+Na 1970 a skohe pa introdusí e ritmo di tumba ku letra na Papiamentu pa remplasá kalipso, un ritmo popular karibense usando letra na ingles. | In 1970 it was decided to bring in the rhythm of tumba with words in Papiamentu, to replace calypso, a popular Caribbean rhythm with words in English.
+Dia promé di febrüari 1971 e promé festival a tuma lugá den Teatro Roxy na Willemstad. | On 1 February 1971 the first festival was held in the Roxy Theatre in Willemstad.
+Den e edishon aki e kantante Boy Dap a sali Rei di Tumba entre e 16 komposishon presentá dilanti un públiko di 384 persona. | That year the singer Boy Dap became King of Tumba, out of 16 songs, before an audience of 384 people.
+Na 1981 20 komposishon a wòrdu presentá pa un públiko di 5000 hende. | In 1981, 20 songs were performed for an audience of 5,000 people.
+
+Pa motibu di e krísis di corona no a tene e festival na 2021 i 2022. | Because of the corona crisis the festival wasn't held in 2021 and 2022.
+? 2 | What is the winning song used for? = As the road march of carnival / As the national anthem / As a school song
+? 3 | Why did they choose tumba? = To have songs in Papiamentu / Because calypso was too slow / Because Boy Dap asked for it
+? 6 | How many people came in 1981? = 5,000 / 384 / 1,970
+
+# dia-di-bandera | Dia di Bandera | The day of the flag | Dia di Bandera (Kòrsou) | Celebrations
+Dia di Bandera, ántes konosí komo Dia di Himno i Bandera, ta e dia nashonal di Kòrsou. | Flag Day, once known as the Day of the Anthem and the Flag, is Curaçao's national day.
+E ta wòrdu selebrá anualmente riba 2 di yüli i ta konmemorá un evento históriko: e promé reunion di Konseho Insular di Kòrsou riba dia 2 di yüli 1951. | It's celebrated every year on 2 July and remembers a historic event: the first meeting of the Island Council of Curaçao on 2 July 1951.
+
+Den un reunion solemne di Konseho Insular dia 2 di yüli 1984 a akseptá ofisialmente e bandera di Kòrsou, sigui despues pa aktividatnan na Plasa Brion, kaminda a hisa e bandera pa promé biaha. | At a solemn meeting of the Island Council on 2 July 1984 the flag of Curaçao was officially accepted, followed by activities on Brion Square, where the flag was raised for the first time.
+Un aña despues, na 1985, e fecha a wòrdu rekonosí komo fiesta nashonal ofisial. | A year later, in 1985, the date was recognised as an official national holiday.
+
+Ounke Willemstad ta e sentro di e selebrashonnan, otro distritonan importante – Bándabou i Bándariba – tambe ta tuma parti ku aktividatnan lokal. | Although Willemstad is the centre of the celebrations, other important districts, Bandabou and Bandariba, also take part with local activities.
+? 2 | What happened on 2 July 1951? = The Island Council met for the first time / The flag was raised for the first time / Willemstad became the capital
+? 3 | Where was the flag first raised? = On Brion Square / In Bandabou / On a ship in the harbour
+? 5 | Is it only celebrated in Willemstad? = No, in other districts too / Yes, only there / No, only outside Willemstad
+
+# punda-otrobanda | Punda i Otrobanda | Where the names come from | Zona históriko di Willemstad | Places
+Punda ta e parti di mas bieu di Willemstad i ta situá riba un península. | Punda is the oldest part of Willemstad, and it lies on a peninsula.
+Su nòmber ta derivá di e palabra hulandes de Punt, ku ta nifiká "e punta". | Its name comes from the Dutch words de Punt, which mean "the point".
+
+Otrobanda a desaroyá pabou di Bahia di Santa Ana. | Otrobanda grew up to the west of Santa Ana Bay.
+Su nòmber ta nifiká literalmente "e otro banda", referiendo na su ubikashon na otro banda di e bahia, enfrente di Punda. | Its name literally means "the other side", because it lies on the other side of the bay, opposite Punda.
+E promé kasnan den Otrobanda a wòrdu konstruí na 1707, despues ku no tabatin espasio pa mas ekspanshon urbano den Punda. | The first houses in Otrobanda were built in 1707, when there was no room left for the town to grow in Punda.
+
+Pietermaai ta un bario residensial históriko situá pariba di Punda, ku a originá na kuminsamentu di siglo diesocho. | Pietermaai is a historic neighbourhood to the east of Punda that began in the early eighteenth century.
+Su nòmber ta derivá di Pieter de Meij, un karpinté i yu di un kapitan. | Its name comes from Pieter de Meij, a carpenter and the son of a captain.
+? 2 | Where does the name Punda come from? = From the Dutch for "the point" / From a bridge / From a captain
+? 5 | Why were houses built in Otrobanda? = Punda was full / Punda had burned down / The rent was lower
+? 7 | Who was Pieter de Meij? = A carpenter / A captain / A priest
+
+# caracasbaai | Caracasbaai | Fourteen days of waiting | Caracasbaai | Places
+Awendia, Caracasbaai ta un destinashon popular pa bishitantenan pa motibu di su playanan, herensia históriko i oportunidatnan pa snòrkel i buseo. | Today Caracasbaai is popular with visitors because of its beaches, its history and its places to snorkel and dive.
+
+Durante siglo diesnuebe, barkunan tabata ankra den Caracasbaai miéntras nan tabata warda pèrmiso pa drenta haf di Willemstad. | In the nineteenth century ships lay at anchor in Caracasbaai while they waited for permission to enter the harbour of Willemstad.
+Na 1874, Caracasbaai a wòrdu deklará un stashon di karantena pa nabegantenan, spesialmente pa isolá pashèntnan ku keintura hel, un malesa kontagioso e tempu ei. | In 1874 Caracasbaai was declared a quarantine station for sailors, mainly to keep apart patients with yellow fever, a contagious disease at that time.
+Ku esaki, Caracasbaai tabata sirbi komo haf di entrada unda barkunan mester a permanesé den karantena durante dieskuater dia. | So Caracasbaai became the port of entry, where ships had to stay in quarantine for fourteen days.
+Durante e periodo aki públiko no tabatin akseso na e área di e bahia. | During this time the public couldn't get into the area around the bay.
+Finalmente na 1883 a konstruí un edifisio di karantena i un kas di dòkter. | Finally, in 1883, a quarantine building and a doctor's house were built.
+
+E promé barkunan di turista grandi ku a bishitá Kòrsou tambe tabata mara den e bahia. | The first big cruise ships that visited Curaçao also moored in the bay.
+? 3 | Why were sailors kept here? = Because of yellow fever / Because of pirates / Because of the salt
+? 4 | How long did a ship have to stay? = Fourteen days / Four days / Forty days
+? 6 | What was built in 1883? = A quarantine building and a doctor's house / A new harbour / A hotel for tourists
+
+# sahara | Stòf di Sahara | Dust from Africa | Stòf di Sahara | Nature
+Stòf di Sahara ta partíkulanan mineral fini ku bientu ta lanta for di Sahara, e desierto kayente mas grandi di mundu. | Sahara dust is made of fine mineral particles that the wind lifts from the Sahara, the biggest hot desert in the world.
+E stòf di Sahara por krusa Laman Mediteráneo, biaha atraves di Oséano Atlántiko i yega na Karibe, Nort i Sur Amérika. | Sahara dust can cross the Mediterranean, travel over the Atlantic Ocean and reach the Caribbean and North and South America.
+
+Ora nubianan di stòf di Sahara yega islanan ABC, habitantenan por nota un shelu di mas neblina, un solo mas difuso, ménos visibilidat i un sensashon di aire "pisá". | When clouds of Sahara dust reach the ABC islands, people may notice a hazier sky, a paler sun, less visibility and a feeling that the air is "heavy".
+Pa mayoria di hende sano, stòf di Sahara no ta kousa problema serio. | For most healthy people Sahara dust doesn't cause serious problems.
+Pero pa personanan ku asma, mucha chikitu i personanan di edat altu, e por provoká tos, iritashon di garganta i difikultat pa hala rosea. | But in people with asthma, small children and older people it can cause coughing, a sore throat and trouble breathing.
+
+Un aspekto sorprendente ta ku stòf di Sahara ta yen di fòsfòr i otro mineralnan importante. | A surprising thing is that Sahara dust is full of phosphorus and other important minerals.
+Den region di Amazonas, e ta un fuente prinsipal di fòsfòr pa su tera. | In the Amazon region it's a main source of phosphorus for the soil.
+? 3 | What do people on the islands notice? = A hazy sky and heavy air / A strong smell / Red water in the sea
+? 5 | Who can get trouble from it? = People with asthma and small children / Only visitors / Nobody
+? 7 | What good does the dust do? = It feeds the soil of the Amazon / It keeps mosquitoes away / It cools the sea
+
+# yuana | Yuana bèrdè | The green iguana | Yuana bèrdè | Nature
+E yuana bèrdè ta un espesie di lagadishi grandi. | The green iguana is a kind of large lizard.
+E ta un di e lagadishinan mas konosí pa motibu di su grandura i e hecho ku e ta komedó di blachi. | It's one of the best-known lizards because of its size and because it eats leaves.
+E yuana bèrdè ta biba i ta pasa mayoria di su tempu den mata unda e ta kome blachi. | The green iguana lives and spends most of its time in trees, where it eats leaves.
+
+E rèptil por adaptá su koló un tiki na e koló den su serkania. | The reptile can change its colour a little to match the colours around it.
+E kurpa di e yuana bèrdè tin usualmente un largura di 45 cm; e rabu ta representá dos tersera parti di su largura total. | The body of a green iguana is usually 45 cm long; the tail makes up two thirds of its whole length.
+Den lugánan seku, manera e islanan ABC, e rèptil ta komunmente mas chikitu. | In dry places, such as the ABC islands, the reptile is usually smaller.
+E rabu por wòrdu usá pa dal i heridá manera un zuip. | The tail can be used to hit and wound, like a whip.
+? 2 | What does it eat? = Leaves / Fish / Eggs
+? 5 | What is the longest part of its body? = The tail / The head / The legs
+? 6 | Where are they usually smaller? = On dry islands / In big trees / Near the sea
+
+# warawara | Warawara | A bird that walks | Warawara | Nature
+Warawara ta un para predadó. | The warawara is a bird of prey.
+Ta asumí ku e palabra redupliká ta representá un imitashon di e zonido di e para. | It's thought that the doubled word imitates the sound the bird makes.
+
+Warawara tin un largura di 49-58 cm, un hanchura (di hala habrí) di 120 cm i ta pisa 1.050-1.300 gram. | A warawara is 49 to 58 cm long, 120 cm wide with its wings open, and weighs 1,050 to 1,300 grams.
+E para su pianan ta largu i ku frekuensia e ta kana i kore riba tera. | The bird has long legs, and it often walks and runs on the ground.
+Paranan adulto tin un kurpa pretu, halanan, kùif i korona. | Adult birds have a black body, wings, crest and crown.
+Riba su nèk, rabu i halanan tin manchanan blanku. | There are white patches on its neck, tail and wings.
+? 2 | Where does its name come from? = Probably from its call / From its colour / From the man who found it
+? 4 | What does it often do? = Walk and run on the ground / Swim / Sleep on the water
+? 6 | What colour are the patches on its neck? = White / Red / Yellow
+
+# dividivi | Dividivi | The tree that leans | Dividivi | Nature
+E dividivi no sa bira mas haltu ku 9 meter pa motibu ku su kresementu ta influensiá pa bientu di pasat ku ta dal den zona kostal habrí kaminda e palu aki ta krese. | The dividivi doesn't get taller than 9 metres, because its growth is shaped by the trade wind that blows in the open coastal areas where this tree grows.
+E fruta ta un bonchi diki lorá di 5 cm di largura. | The fruit is a thick curled pod, 5 cm long.
+
+Ta saka un supstansia ku yama tanin for di e bonchi hechu pa usa den produkshon di kueru. | A substance called tannin is taken from the ripe pods and used to make leather.
+Sa usa e bonchi tambe den remedi tradishonal. | The pods are also used in traditional remedies.
+Tambe por planta e palu pa haña sombra. | You can also plant the tree for its shade.
+Kada palu por produsí 45-135 kilo di bonchi pa aña. | Each tree can give 45 to 135 kilos of pods a year.
+
+E palu ta fotogéniko i un atrakshon pa e industria di turismo riba e tres isla. | The tree looks good in photos, and it draws tourists on all three islands.
+? 1 | Why doesn't the tree grow taller? = Because of the wind / Because it needs shade / Because people cut it
+? 3 | What are the ripe pods used for? = Making leather / Making bread / Feeding birds
+? 5 | Why else would you plant one? = For the shade / For the flowers / To keep people out
+
+# sambumbu | Sambumbu | One word, four meanings | Sambumbu | Language
+Sambumbu ta un seri di bukinan folklóriko kompilá pa pader Paul Brenneker, den kua el a dokumentá kuenta, kustumber, proverbio i otro elemento di tradishonnan oral di Islanan ABC. | Sambumbu is a series of folklore booklets put together by Father Paul Brenneker, in which he wrote down stories, customs, proverbs and other parts of the spoken traditions of the ABC islands.
+
+Sambumbu ta originalmente un meskla di klei blanku mesklá ku un tiki gordura di baka, usá pa kalki kasnan di lodo. | Originally sambumbu is a mix of white clay with a little cow fat, used to whitewash mud houses.
+E meskla ta greis i ta konosí tambe komo "kalki di pober". | The mix is grey and is also known as "poor people's whitewash".
+
+Ademas, un plato modesto di maishi herebé, sin ningun ingrediente adishonal, tambe tabata wòrdu yamá sambumbu ("kuminda bashí") pa su papa greis. | A simple dish of boiled maize with nothing added was also called sambumbu ("empty food"), because of its grey mush.
+E término tabata wòrdu usá figurativamente pa trabou mal ehekutá òf konstrukshon mankaron. | The word was used figuratively for a badly done job or a shaky building.
+Mas lat, sambumbu tambe a haña un otro nifikashon, esta un tutu nutritivo, konsistí di un meskla di bonchi, maishi, pampuna i pinda. | Later sambumbu got one more meaning: a nourishing mash of beans, maize, pumpkin and peanuts.
+? 2 | What was the first sambumbu used for? = Whitewashing houses / Cooking / Feeding cows
+? 5 | What did people call "sambumbu" as a joke or a complaint? = Work that was done badly / A long story / A rich man
+? 6 | What went into the later, better dish? = Beans, maize, pumpkin and peanuts / White clay and fat / Fish and rice
+
+# nilda-pinto | Nilda Pinto | Stories on the radio | Nilda Pinto | People
+Nilda Maria Geerdink-Jesurun Pinto tabata un maestro di skol, dirigente di kor di mucha i eskritor di buki pa mucha na papiamentu ku storia i kantikanan for di e tradishon oral antiano. | Nilda Maria Geerdink-Jesurun Pinto was a school teacher, the leader of a children's choir and a writer of children's books in Papiamentu, with stories and songs from the islands' spoken tradition.
+
+E tabata un mucha muhé komun i koriente ku tabata gusta fiesta i sali, pero e tabata distinguí su mes pa su interes den e kultura folklóriko tradishonal di su isla. | She was an ordinary girl who liked parties and going out, but she stood out through her interest in the traditional folk culture of her island.
+Den añanan 30 di siglo 20 Nilda a bai Hulanda pa studia pa yùfrou di skol. | In the 1930s Nilda went to the Netherlands to train as a teacher.
+Na 1939 e ta bolbe pa Kòrsou. | In 1939 she returned to Curaçao.
+
+For di aña 1943 e tabatin semanalmente un propio programa radial pa mucha na idioma Papiamentu ku kantika i storia. | From 1943 she had her own weekly radio programme for children, in Papiamentu, with songs and stories.
+E tabatin su propio kor di mucha, ku tambe por a wòrdu skuchá durante e transmishonnan. | She had her own children's choir, which could be heard in the programmes too.
+? 2 | What made her different as a girl? = She was interested in the island's folk culture / She didn't like parties / She never went out
+? 3 | Why did she go to the Netherlands? = To become a teacher / To sing in a choir / To work on the radio
+? 5 | What did she do from 1943? = She made a children's programme / She opened a school / She wrote for a newspaper
+
+# katibu-di-shon | Katibu di Shon | The first opera in Papiamentu | Katibu di Shon | Music
+Katibu di Shon ta e promé ópera di Kòrsou i e promé na idioma Papiamentu. | Katibu di Shon is the first opera from Curaçao and the first in Papiamentu.
+E ópera ta di Randal Corsen i ta basá riba e libreto i novela kòrtiku Katibu di Shon (1988) di Carel de Haseth. | The opera is by Randal Corsen and is based on the libretto and the short novel Katibu di Shon (1988) by Carel de Haseth.
+
+Katibu di Shon ta un storia di dos amigu ku a lanta huntu na Kòrsou, doño di katibu Wilmu i su katibu Luis, i nan amor komun pa e katibu Anita. | Katibu di Shon is the story of two friends who grew up together on Curaçao, the slave owner Wilmu and his slave Luis, and their love for the same woman, the slave Anita.
+Esaki ta kaba den un konfrontashon dramátiko, miéntras den fondo tabata brota e Rebelion Grandi ku a eksplotá dia 17 di ougùstùs 1795 i ku a wòrdu plamá ku hopi violensia. | It ends in a dramatic confrontation, while in the background the Great Revolt was coming, which broke out on 17 August 1795 and was put down with great violence.
+
+Na 2013 Tania Kross, Randal Corsen i Carel de Haseth a risibí e premio Boeli van Leeuwen komo rekonosementu pa nan obra di ópera Katibu di Shon. | In 2013 Tania Kross, Randal Corsen and Carel de Haseth received the Boeli van Leeuwen prize in recognition of their opera Katibu di Shon.
+? 1 | What is special about this opera? = It was the first one in Papiamentu / It was sung without music / It lasted three days
+? 3 | What do Wilmu and Luis have in common? = They love the same woman / They are brothers / They both sing
+? 4 | What was going on in the background? = The great revolt of 1795 / A carnival / A storm at sea
+
+# cijntje | Jurrangelo Cijntje | The pitcher with two arms | Jurrangelo Cijntje | People
+Jurrangelo Cijntje ta un pelotero profeshonal di Kòrsou. | Jurrangelo Cijntje is a professional baseball player from Curaçao.
+Komo picher, e ta konosí pa su abilidat pa tira ku tur dos man, ku un dominio ekselente. | As a pitcher he's known for being able to throw with both hands, with excellent control.
+
+Cijntje a nase na Hulanda, unda su tata, Mechangelo Cijntje, tabata un pelotero profeshonal. | Cijntje was born in the Netherlands, where his father, Mechangelo Cijntje, was a professional baseball player.
+Ounke e ta robes naturalmente, el a kuminsá tira ku su man drechi pa imitá su tata. | Although he's naturally left-handed, he started throwing with his right hand to copy his father.
+
+Cijntje ta usa un glòf spesial na kada man. | Cijntje uses a special glove for each hand.
+Segun reglanan, e mester indiká adelantá ku kua man e lo tira kontra e bateadó, i mester keda ku e mesun man aki te ora e bateadó wòrdu kambiá. | The rules say that he has to show in advance which hand he'll throw with against a batter, and he has to stay with that hand until the batter changes.
+? 2 | What can he do that others can't? = Throw with both hands / Hit with his eyes closed / Run backwards
+? 4 | Why did he start throwing with his right hand? = To copy his father / His left hand hurt / His coach told him to
+? 6 | When may he change hands? = When there is a new batter / After every throw / Never in a game
+
+# blue-wave | Blue Wave | The smallest country at the World Cup | Blue Wave | Sport
+Blue Wave ta un beinam di e selekshon nashonal di futbòl di Kòrsou. | Blue Wave is a nickname of Curaçao's national football team.
+"Blue Wave" ta referí na e laman ku ta rondoná Kòrsou, i tambe na e koló blou tradishonal di e tim. | "Blue Wave" refers to the sea around Curaçao, and also to the blue that the team has always worn.
+
+Dia 18 di novèmber 2025, ku e empate 0-0 kontra Jamaica Kòrsou a terminá den tòp di grupo B. | On 18 November 2025, with a 0-0 draw against Jamaica, Curaçao finished at the top of group B.
+Kòrsou a bira e pais mas chikí ku a logra kualifiká pa Kopa Mundial, un logro ku a wòrdu rekonosé pa Guinness World Records. | Curaçao became the smallest country ever to qualify for the World Cup, something that was recognised by Guinness World Records.
+Dia 14 di yüni 2026, Livano Comenencia a skor pa Kòrsou e promé gol di Kopa Mundial den e derota di 1-7 kontra Alemania. | On 14 June 2026 Livano Comenencia scored Curaçao's first World Cup goal, in the 1-7 defeat against Germany.
+
+Áreanan manera Punda i Otrobanda a wòrdu dekorá den tema di Kopa Mundial, kombinando deporte, músika i turismo. | Areas such as Punda and Otrobanda were decorated for the World Cup, bringing together sport, music and tourism.
+Mas ku 5 mil fanátiko a asistí weganan di Kòrsou durante Kopa Mundial. | More than 5,000 fans were at Curaçao's matches during the World Cup.
+? 2 | What does the name refer to? = The sea and the team's colour / A song / The name of a boat
+? 4 | Why is Curaçao in the Guinness World Records? = It's the smallest country that ever qualified / It scored seven goals / It has the most fans
+? 5 | What did Livano Comenencia do? = He scored the first World Cup goal / He trained the team / He played for Germany
+
+# wikipedia | Dos ortografia | One language, two spellings | Wikipedia na Papiamentu | Language
+Wikipedia na Papiamentu ta e edishon na idioma papiamentu di e ensiklopedia riba internet Wikipedia. | The Papiamentu Wikipedia is the edition in Papiamentu of the online encyclopedia Wikipedia.
+E ortografia di idioma papiamentu konosé dos variante ku ta rekonosí ofisialmente. | The spelling of Papiamentu has two forms that are officially recognised.
+
+E ortografia di papiamento na Aruba, basá riba prinsipionan etimológiko, ta usa mas tantu e lèternan c i o. | The spelling of Papiamento on Aruba, based on where words come from, mostly uses the letters c and o.
+E ortografia di papiamentu na Kòrsou i Boneiru, basá riba prinsipionan fonológiko, ta usa mas tantu e lèternan k i u. | The spelling of Papiamentu on Curaçao and Bonaire, based on how words sound, mostly uses the letters k and u.
+
+Wikipedia na papiamentu ta pèrmití artíkulonan den ámbos ortografia basta ku denter di e artíkulo ta mantené uniformidat den su ortografia. | The Papiamentu Wikipedia allows articles in both spellings, as long as each article keeps to one of them.
+? 2 | How many official spellings are there? = Two / One / Three
+? 4 | What is the Curaçao spelling based on? = How words sound / Where words come from / How Dutch is written
+? 5 | What does Wikipedia ask of its writers? = To keep to one spelling in an article / To use only the Aruban spelling / To write in two languages
+
+# teremoto | Teremoto | When the earth moves | Teremoto | Science
+Teremoto (òf temblor) ta kousá pa moveshon di plachinan tektóniko. | An earthquake is caused by the movement of tectonic plates.
+E plachinan aki ta forma e kapa duru na e superfisie di Tera. | These plates form the hard layer on the surface of the Earth.
+E moveshon di e plachinan ta krea tenshon den e litosfer. | The movement of the plates creates tension in that layer.
+Ora e tenshon aki wòrdu liberá, vibrashonnan ta okurí kant'i e fayonan. | When this tension is released, there are vibrations along the faults.
+
+Mas o ménos 90% di tur temblor ta sosodé kant'i e asina yamá Ring of Fire ("Renchi di Kandela"), un área den forma di pata di kabai rònt di Oséano Pasífiko. | About 90% of all earthquakes happen along the so-called Ring of Fire, an area in the shape of a horseshoe around the Pacific Ocean.
+Pa midi e forsa di temblor, e sismólogo merikano Charles F. Richter a desaroyá un eskala di magnitut na 1935. | To measure the strength of earthquakes, the American seismologist Charles F. Richter developed a scale of magnitude in 1935.
+Un temblor ku un magnitut di 2.0 ta dies biaha mas poderoso ku un temblor di 1.0. | An earthquake with a magnitude of 2.0 is ten times as powerful as one of 1.0.
+? 1 | What causes an earthquake? = Plates that move / Strong wind / Warm water
+? 5 | What shape is the Ring of Fire? = A horseshoe / A square / A straight line
+? 7 | How much stronger is a 2.0 than a 1.0? = Ten times / Twice / A hundred times
+
+# mars | Mars | The red planet | Mars (planeta) | Science
+Mars ta e di kuater planeta for di Solo den sistema solar, entre Tera i Yùpitèr. | Mars is the fourth planet from the Sun in the solar system, between the Earth and Jupiter.
+Mars hopi biaha ta wòrdu yamá planeta kòrá, pero e ta mas bien koló oker. | Mars is often called the red planet, but it is really more the colour of ochre.
+Mars tin nòmber di e dios romano di guera sangriento. | Mars is named after the Roman god of bloody war.
+Mars ta fásil pa mira ku wowo, spesialmente den lunanan ora e ta opuesto di Solo. | Mars is easy to see with the naked eye, especially in the months when it's opposite the Sun.
+
+Mars ta mas o ménos mitar di e diameter di Tera. | Mars has about half the diameter of the Earth.
+E koló oker pa ku superfisie di Mars ta kousá pa stòf di heru oksidá den forma di frustu. | The ochre colour of the surface of Mars is caused by dust of oxidised iron, in the form of rust.
+Mars tin dos luna chikitu, di forma iregular, deskubrí na 1877: Phobos i Deimos (griego pa miedu i teror). | Mars has two small moons of irregular shape, discovered in 1877: Phobos and Deimos (Greek for fear and terror).
+? 3 | Who is the planet named after? = The Roman god of war / A king / The man who discovered it
+? 6 | Why does Mars look red? = Because of rust / Because it's hot / Because of plants
+? 7 | How many moons does it have? = Two / One / None

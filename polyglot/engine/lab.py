@@ -23,9 +23,7 @@ from dataclasses import dataclass, replace
 from difflib import SequenceMatcher
 from functools import lru_cache
 
-import yaml
-
-from ..langpack import PACKS_DIR, _bare
+from ..langpack import PACKS_DIR, _bare, read_yaml
 from .proof import Proof, _distance
 
 PARTS = ("who", "when", "neg", "verb", "what", "time", "ask")
@@ -73,7 +71,7 @@ class Said:
 
 @lru_cache(maxsize=2)
 def _data(pack_name: str) -> dict:
-    raw = yaml.safe_load((PACKS_DIR / pack_name / "lab.yaml").read_text(encoding="utf-8"))
+    raw = read_yaml(PACKS_DIR / pack_name / "lab.yaml")
     return {k: {x["id"]: x for x in raw[k]} for k in ("who", "when", "verbs", "time", "ask")}
 
 

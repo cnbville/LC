@@ -25,6 +25,7 @@ from .engine.loop import HINT_TOKEN, Tutor, TutorReply
 from .engine.offline import OfflinePractice
 from .engine.profile import Profile
 from .engine.proof import Proof
+from .engine.readings import Library, load_readings
 from .engine.strategy import StrategyLearner
 from .engine.week import Week
 from .langpack import load_pack
@@ -103,6 +104,16 @@ class DeskText(BaseModel):
 class TurnAnswer(BaseModel):
     n: int = Field(ge=0, le=20)
     answer: str = Field(default="", max_length=500)
+
+
+class Pick(BaseModel):
+    n: int = Field(ge=0, le=50)
+    option: str = Field(max_length=300)
+
+
+class Picks(BaseModel):
+    picks: list[str] = Field(max_length=50)
+    seconds: int = Field(default=0, ge=0)
 
 
 class SavedWord(BaseModel):
@@ -504,6 +515,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         lr = learner_or_404(s, learner_id)
         out = course_path(s).status(lr)
         out["writing"] = desk(s).brief(lr)
+        out["read"] = library(s).suggestion(lr)
         open_run = s.scalars(select(LessonRun).where(LessonRun.learner_id == lr.id, LessonRun.finished_at.is_(None))
                              .order_by(LessonRun.id.desc())).first()
         out["open_run"] = open_run.id if open_run and open_run.pos > 0 else None
@@ -514,7 +526,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     def week(learner_id: int, back: int = 0, s=Depends(db)):
         """Seven days looked back on; `back` counts how many weeks ago they ended."""
         lr = learner_or_404(s, learner_id)
-        return Week(course_path(s)).report(lr, min(max(back, 0), 520))
+        return Week(course_path(s), load_readings(cfg.language_pack)).report(lr, min(max(back, 0), 520))
 
     @app.post("/api/learners/{learner_id}/lessons")
     def lesson_start(learner_id: int, body: StartLesson, s=Depends(db)):
@@ -662,6 +674,52 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     def lab_say(body: LabChoice):
         """The sentence for these choices, or why two of them don't go together."""
         return lab().show(body.now, body.before)
+
+    # ------------------------------------------------------------------ the library
+    def library(s) -> Library:
+        return Library(course_path(s), cfg.language_pack)
+
+    def reading_or_404(lib: Library, reading_id: str):
+        r = lib.reading(reading_id)
+        if not r:
+            raise HTTPException(404, "no such text")
+        return r
+
+    @app.get("/api/learners/{learner_id}/readings")
+    def readings(learner_id: int, s=Depends(db)):
+        """The texts of the library, the easiest for this learner first, and the chapters of the story so far."""
+        return library(s).shelf(learner_or_404(s, learner_id))
+
+    @app.get("/api/learners/{learner_id}/readings/{reading_id}")
+    def reading(learner_id: int, reading_id: str, s=Depends(db)):
+        lr, lib = learner_or_404(s, learner_id), library(s)
+        return lib.open(lr, reading_or_404(lib, reading_id))
+
+    @app.post("/api/learners/{learner_id}/readings/{reading_id}/check")
+    def reading_check(learner_id: int, reading_id: str, body: Pick, s=Depends(db)):
+        learner_or_404(s, learner_id)
+        lib = library(s)
+        r = reading_or_404(lib, reading_id)
+        if body.n >= len(r.questions):
+            raise HTTPException(404, "no such question")
+        return lib.check(r, body.n, body.option)
+
+    @app.post("/api/learners/{learner_id}/readings/{reading_id}/finish")
+    def reading_finish(learner_id: int, reading_id: str, body: Picks, s=Depends(db)):
+        lr, lib = learner_or_404(s, learner_id), library(s)
+        r = reading_or_404(lib, reading_id)
+        if len(body.picks) != len(r.questions):
+            raise HTTPException(422, "answer every question first")
+        out = lib.finish(lr, r, body.picks, body.seconds)
+        s.commit()
+        return out
+
+    @app.get("/api/learners/{learner_id}/chapters/{unit}")
+    def chapter(learner_id: int, unit: str, s=Depends(db)):
+        out = library(s).chapter(learner_or_404(s, learner_id), unit)
+        if not out:
+            raise HTTPException(404, "not played yet")
+        return out
 
     @app.get("/api/content/{content_id}")
     def get_content(content_id: int, s=Depends(db)):

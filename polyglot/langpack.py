@@ -20,6 +20,12 @@ import yaml
 PACKS_DIR = Path(__file__).resolve().parent / "language_packs"
 
 
+def read_yaml(path: Path) -> dict:
+    """A file of the pack, or nothing if the pack doesn't have it. The C reader takes a tenth of the time, and the
+    app reads some 600 KB of this before its first page."""
+    return yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {} if path.exists() else {}
+
+
 @dataclass
 class Item:
     id: str
@@ -173,12 +179,10 @@ def _word_at(text: str, pos: int) -> str:
 @lru_cache(maxsize=8)
 def load_pack(name: str) -> LanguagePack:
     base = PACKS_DIR / name
-    meta = yaml.safe_load((base / "pack.yaml").read_text(encoding="utf-8"))
-    raw_items = yaml.safe_load((base / "items.yaml").read_text(encoding="utf-8"))["items"]
-    ex_file = base / "examples.yaml"
-    examples = yaml.safe_load(ex_file.read_text(encoding="utf-8"))["examples"] if ex_file.exists() else {}
-    ar_file = base / "aruban_forms.yaml"
-    aruban = yaml.safe_load(ar_file.read_text(encoding="utf-8")) if ar_file.exists() else {}
+    meta = read_yaml(base / "pack.yaml")
+    raw_items = read_yaml(base / "items.yaml")["items"]
+    examples = read_yaml(base / "examples.yaml").get("examples", {})
+    aruban = read_yaml(base / "aruban_forms.yaml")
     official = _read_words(base / "official_words.txt")
     words = official | _read_words(base / "attested_words.txt") if official else set()
     items = {}

@@ -18,10 +18,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-import yaml
-
 from ..dictionary import Dictionary, Sentence, words_of
-from ..langpack import PACKS_DIR, Item, LanguagePack
+from ..langpack import PACKS_DIR, Item, LanguagePack, read_yaml
 from .patterns import _orig_words
 
 _IRREGULAR = {
@@ -69,8 +67,7 @@ class SentencePool:
     def __init__(self, pack: LanguagePack, d: Dictionary, pack_name: str):
         self.pack = pack
         self.d = d
-        path = PACKS_DIR / pack_name / "uses.yaml"
-        raw = (yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None) or {}
+        raw = read_yaml(PACKS_DIR / pack_name / "uses.yaml")
         self.rules: dict[str, dict] = raw.get("items") or {}
         # Sayings mean something else than their words do.
         phrases = [*(raw.get("opaque") or []), *(it.form for it in pack.items.values() if it.kind in ("idiom", "proverb"))]

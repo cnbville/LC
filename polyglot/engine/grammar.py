@@ -17,10 +17,8 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 
-import yaml
-
 from ..dictionary import Dictionary
-from ..langpack import PACKS_DIR
+from ..langpack import PACKS_DIR, read_yaml
 
 PRONOUNS = {"mi", "bo", "e", "el", "nos", "boso", "nan"}
 NAMES = ["Tante Mira", "Shon Rudy", "Mener Eduard", "Djuna", "Mama", "Tata", "Kompa Nanzi"]
@@ -33,8 +31,7 @@ TENSE_LABEL = {"present": "now (ta)", "past": "it happened (a)", "future": "it w
 
 @lru_cache(maxsize=4)
 def _grammar_file(pack_name: str) -> dict:
-    path = PACKS_DIR / pack_name / "grammar.yaml"
-    return yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else {}
+    return read_yaml(PACKS_DIR / pack_name / "grammar.yaml")
 
 
 def load_grammar(pack_name: str) -> dict:

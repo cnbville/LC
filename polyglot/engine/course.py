@@ -11,10 +11,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from functools import lru_cache
 
-import yaml
-
 from ..dictionary import load_dictionary
-from ..langpack import PACKS_DIR, LanguagePack, load_pack
+from ..langpack import PACKS_DIR, LanguagePack, load_pack, read_yaml
 from .patterns import load_patterns
 from .pool import load_pool
 from .story import load_story
@@ -81,7 +79,7 @@ def teachable(pack: LanguagePack, item_id: str, pack_name: str) -> bool:
 @lru_cache(maxsize=4)
 def load_course(pack_name: str) -> Course:
     pack = load_pack(pack_name)
-    raw = yaml.safe_load((PACKS_DIR / pack_name / "path.yaml").read_text(encoding="utf-8"))["sections"]
+    raw = read_yaml(PACKS_DIR / pack_name / "path.yaml")["sections"]
     placed: set[str] = set()
     sections: list[Section] = []
     units: dict[str, Unit] = {}

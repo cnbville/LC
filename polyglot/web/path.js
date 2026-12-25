@@ -172,6 +172,7 @@ function renderSide(d) {
   }
   renderStoryCard(d);
   renderWriteCard(d.writing);
+  renderReadCard(d.read);
   $("#pa-refresh").hidden = d.due < 5;
   $("#pa-refresh-label").textContent = `Refresh ${Math.min(d.due, 12)} of ${d.due} words due`;
   $("#pa-refresh").onclick = () => startNode("refresh");
@@ -211,6 +212,15 @@ function renderStoryCard(d) {
     : s.read ? "The next scene comes at the end of this unit." : "A story in 63 scenes. The first one comes at the end of unit 1.".replace("63", s.total);
   go.hidden = !s.next?.open || d.current === s.next.node;
   if (s.next) { go.textContent = s.next.title_en; go.onclick = () => startNode(s.next.node); }
+  $("#pa-story-back").hidden = !s.read; $("#pa-story-back").onclick = () => openChapter(d.sections[0].units[0].id);
+}
+
+// A real text from the library, once enough of its words have come by in the course.
+function renderReadCard(t) {
+  $("#pa-read").hidden = !t;
+  if (!t) return;
+  $("#pa-read-title").textContent = t.title; $("#pa-read-en").textContent = t.en; $("#pa-read-n").textContent = `${pct(t.share)} met`;
+  $("#pa-read-go").onclick = () => openReading(t.id);
 }
 
 // Today's question about the learner's own life. Writing counts for the day like a lesson does.
