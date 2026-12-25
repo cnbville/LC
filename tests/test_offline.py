@@ -183,9 +183,16 @@ def test_forms_of_english_verbs():
 
 
 @pytest.mark.parametrize("q,first", [("how are you", "kon ta bai?"), ("I'm fine!", "mi ta bon"), ("let's go", "ban"), ("don't worry", "no wòri"),
-                                     ("What is your name?", "ki bo nòmber ta?"), ("kon ta bai", "kon ta bai?"), ("I want coffee", "mi")])
+                                     ("What is your name?", "ki bo nòmber ta?"), ("kon ta bai", "kon ta bai?"), ("I want coffee", "mi"), ("tonight", "awe nochi"),
+                                     ("the day before yesterday", "ántayera"), ("to turn off", "paga")])
 def test_what_people_say_in_more_than_one_word_is_found_whole(q, first):
     assert load_dictionary("papiamentu_cw").search(q)[0]["word"] == first
+
+
+def test_an_english_sentence_without_a_match_gives_its_words_in_order():
+    """ "I" is mi here and not i (and), "looking for" is buska, "do" says nothing."""
+    words = [r["word"] for r in load_dictionary("papiamentu_cw").search("I'm looking for my keys")]
+    assert words[:3] == ["mi", "ta", "buska"] and "hasi" not in [r["word"] for r in load_dictionary("papiamentu_cw").search("do you work today")][:4]
 
 
 def test_a_whole_sentence_is_answered_with_sentences():

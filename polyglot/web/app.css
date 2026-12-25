@@ -12,11 +12,15 @@ kbd { font: inherit; font-size: 12px; opacity: .55; margin-left: 2px; }
 /* ---------- chrome */
 .app-top { position: sticky; top: 0; z-index: 30; height: var(--top-h); box-sizing: border-box; }
 .app-top .st-tabs { margin-left: 12px; background: rgba(24, 27, 34, .8); box-shadow: inset 0 0 0 1px var(--hair); } .app-top .st-tabs button { white-space: nowrap; }
-@media (max-width: 1240px) { .app-top { gap: 12px; } .app-top .st-brand span { display: none; } .app-top .st-tabs { margin-left: 0; } .app-top .st-tabs button { padding: 8px 13px; } }
-@media (max-width: 860px) { .app-top { overflow-x: auto; scrollbar-width: none; } .app-top::-webkit-scrollbar, .app-top .st-brand { display: none; } .app-top .st-tabs, .app-top #who { flex: none; } }
+.app-top .st-tabs, .app-top #who { flex: none; } .app-top .st-brand { min-width: 0; overflow: hidden; text-overflow: ellipsis; } /* the name of the app gives way first */
+@media (max-width: 1440px) { .app-top .st-tabs button { padding: 8px 14px; } }
+@media (max-width: 1330px) { .app-top { gap: 12px; } .app-top .st-brand span { display: none; } .app-top .st-tabs { margin-left: 0; } .app-top .st-tabs button { padding: 8px 13px; } }
+@media (max-width: 860px) { .app-top { overflow-x: auto; scrollbar-width: none; } .app-top::-webkit-scrollbar, .app-top .st-brand { display: none; } }
+@media (max-width: 1040px) { .app-top .st-tabs button { padding: 8px 10px; } }
 @media (max-width: 920px) { .app-top .st-tabs button { padding: 8px 10px; font-size: 13.5px; } .app-top .tab-note { display: none; } .app-top #who { white-space: nowrap; } }
 #who { margin-left: auto; gap: 10px; } #who-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 12ch; }
 #who .st-pill { font-size: 11px; }
+@media (max-width: 1040px) { #who-name { max-width: 8ch; } }
 .view { min-height: calc(100vh - var(--top-h)); box-sizing: border-box; }
 
 /* ---------- form fields in Showtime's language */

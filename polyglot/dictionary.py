@@ -65,6 +65,7 @@ class Entry:
         }
 
 
+_PARTICLES = {"for", "up", "down", "out", "off", "away", "back", "after"}
 _SHORT = [(r"\bcan't\b|\bcannot\b", "can not"), (r"\bwon't\b", "will not"), (r"n't\b", " not"), (r"\blet's\b", "let us"), (r"'m\b", " am"), (r"'re\b", " are"),
           (r"'ll\b", " will"), (r"'ve\b", " have"), (r"\b(it|he|she|that|there|here|what|who|where|how|when)'s\b", r"\1 is")]
 
@@ -75,6 +76,11 @@ def _said(en: str) -> tuple[str, ...]:
     for a, b in _SHORT:
         s = re.sub(a, b, s)
     return tuple(re.findall(r"[a-z0-9]+(?:'[a-z]+)?", s))
+
+
+def _plain(said: tuple[str, ...]) -> tuple[str, ...]:
+    """Without the little word in front: "to come back", "the day before yesterday"."""
+    return said[1:] if len(said) > 1 and said[0] in ("to", "the", "a", "an") else said
 
 
 _COMMA = re.compile(r",\s*(?![^()]*\))")  # "know (a fact, how to)" is one meaning
@@ -228,7 +234,7 @@ class Dictionary:
         for k, e in self.entries.items():
             for g in e.en if "form" not in e.en_source else ():
                 for p in re.split(r"[;/,]", g):
-                    if len(said := _said(p)) > 1:
+                    if len(said := _plain(_said(p))) > 1:
                         self.sayings.setdefault(said, []).append(k)
         self.said = [_said(s.en) for s in self.sentences]
         self.spoken = [tuple(s.words) for s in self.sentences]
@@ -492,16 +498,20 @@ class Dictionary:
                 in_course |= bool(exact) and taught(k, q)
         elif q in _EN_STOP:  # "I", "the", "not": too common to index, but the course has them
             in_course = any([taught(k, q) for k in self.entries])
-        for k in self.sayings.get(_said(q), []) if not key else []:
+        for k in self.sayings.get(_plain(_said(q)), []) if not key else []:
             hit(k, 8e8 + (1e7 if self.entries[k].items else 0) + self.entries[k].count)
         if " " in q and not key and max(hits.values(), default=0) < 2e6:  # nothing means just this: is it a sentence?
             parts = re.findall(r"[^\W\d_]+(?:['’][^\W\d_]+)?", q)[:8]
             known = [self.resolve(w)[1] == "exact" for w in parts]
-            if not hits or all(known):  # what each of its words gives
-                said = _said(q)
-                if sum(w in _EN_STOP or w in self.en_index for w in said) > sum(known):  # English: "I" is mi here, not i (and)
+            in_english = sum(w in _EN_STOP or w in self.en_index for w in _said(q)) > sum(known)
+            if not hits or all(known) or in_english and len(parts) > 2:  # what each of its words gives
+                if in_english:  # here "I" is mi, not i (and); "I'm cooking" is made with kushina
+                    said = [base.get(w, w) if w.endswith("ing") else w for w in _said(q)[:9] if w not in ("do", "does", "did")]
+                    for i in range(len(said) - 1, 0, -1):  # "look for" is one thing: buska
+                        if said[i] in _PARTICLES and (base.get(said[i - 1], said[i - 1]), said[i]) in self.sayings:
+                            said[i - 1:i + 1] = [base.get(said[i - 1], said[i - 1]) + " " + said[i]]
                     each = [[r for r in self.search(w, limit=4) if r["word"].lower() != w and {w, base.get(w, w)} & set(_glosses(self.entries[r["word"].lower()]))][:2]
-                            for w in said if w not in ("do", "does", "did")]
+                            for w in said]
                 else:
                     each = [self.search(w, limit=1 if k else 3) for w, k in zip(parts, known)]
                 return list({r["word"]: r for rows in zip_longest(*each) for r in rows if r}.values())[:limit]

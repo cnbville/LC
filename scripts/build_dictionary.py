@@ -132,7 +132,7 @@ def by_hand(rows: list[dict]) -> None:
     for r in rows:
         r["word"] = r["word"].lower() if r["word"] in SMALL else r["word"]
         r.update(fixed.get(r["word"], {}))
-        r["pos"] = r["pos"] or classes.get(r["word"], "")
+        r["pos"] = r["pos"] or classes.get(r["word"], "phrase" if " " in r["word"] else "")
 
 
 def write_dictionary(rows: list[dict]) -> None:

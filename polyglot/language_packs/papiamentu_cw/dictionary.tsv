@@ -300,6 +300,7 @@ aichi	noun									0	yes
 aichinan						aichi				0	yes
 aids	noun	AIDS	aruba	aids	sida					3	yes
 ainda	adverb	still, yet	course	nog; nog steeds	todavía; aún			ainda	5	847	yes
+ainda no	phrase	not yet	claude							0	
 aira	verb									0	yes
 airamentu	noun									0	yes
 airando										0	yes
@@ -532,7 +533,9 @@ alfarero	noun	potter	claude							21
 álgebra	noun									0	yes
 algebraiko	adjective									0	yes
 algu	pronoun	something; somewhat; anything	aruba,course	iets; enigszins	algo		algo	algu	4	369	yes
+algu mas	phrase	something else; anything else	claude							0	
 algun	adjective	some, a few	course	enkele; sommige	alguno; algún			algun	6	1157	yes
+algun kaminda	phrase	somewhere	claude							0	
 aliá	adjective	ally; allied	claude							0	yes
 aliado	noun	ally; allied	aruba	bondgenoot; geallieerd	aliado					8	yes
 aliadonan						aliado				6	yes
@@ -1668,6 +1671,9 @@ Awasa	noun									0	yes
 áwaserunan						áwaseru				0	yes
 awe	adverb	today	course	vandaag	hoy			awe	1	862	yes
 awé	adverb	today	aruba	vandaag	hoy		awe			0	yes
+awe atardi	phrase	this afternoon	claude							0	
+awe mainta	phrase	this morning	claude							0	
+awe nochi	phrase	tonight	claude							0	
 awe ta awe, mañan ta podisé	phrase	do it today, tomorrow is uncertain	course					awe_ta_awe	10	0	
 awèl	interjection	then; well (interjection); well then	aruba,gatitos	nou; welnu	pues; bueno		awel			0	yes
 awendia	adverb	nowadays; today	aruba,gatitos	tegenwoordig; vandaag de dag	hoy en día; actualmente					45	yes
@@ -1682,6 +1688,7 @@ ayá	adverb	there; over there	aruba	daar; ginds	allá; allí		aya			14	yes
 ayatola	noun									0	yes
 ayatolanan						ayatola				0	yes
 ayera	adverb	yesterday	course	gisteren	ayer			ayera	2	105	yes
+ayera nochi	phrase	last night	claude							0	
 ayó	interjection	bye; goodbye	course,gatitos	dag; tot ziens	adiós		ayo	ayo	1	6	yes
 ayudante	noun									0	yes
 ayudantenan						ayudante				0	yes
@@ -1737,6 +1744,7 @@ baho	adjective	bad smell	claude							0	yes
 Bahrein										0	yes
 bai	verb	go; leave; take off; go away	course,gatitos	gaan	ir		bay	bai	1	6634	yes
 bai + verb	phrase	go and do, going to	course					bai_verb	3	0	
+bai bèk	phrase	to go back	claude							0	
 bai gaña baka	phrase	I don't believe you (go lie to a cow)	course					bai_gana_baka	10	0	
 bai laga	phrase	go and leave behind	course					bai_laga	8	0	
 baiben	noun									0	yes
@@ -2452,6 +2460,7 @@ bindishonando										0	yes
 bindishonnan						bindishon				0	yes
 bingo	noun	bingo	aruba	bingo	bingo					0	yes
 bini	verb	come	course	komen	venir			bini	2	767	yes
+bini bèk	phrase	to come back	claude							0	
 binida	noun	arrival, coming	claude							32	
 binidero										19	
 biniendo		coming	gatitos							19	yes
@@ -3579,6 +3588,7 @@ datonan						dato				87	yes
 datos	noun	data	claude							30	
 datu	noun	data; fact	aruba	gegeven	dato		dato			0	yes
 datunan						datu				0	yes
+de bes en kuando	phrase	now and then; from time to time	claude							0	
 debate	noun	debate	gatitos	debat	debate					43	yes
 debatenan						debate				6	yes
 debatí	adjective, verb	to debate	claude							15	yes
@@ -4280,10 +4290,12 @@ dezu	noun									0	yes
 dezunan						dezu				0	yes
 di	preposition	of, from	course	van; uit	de			di	2	159065	yes
 di akuerdo ku	phrase	in agreement with, according to	course					di_akuerdo_ku	8	0	
+di bèrdat	phrase	really; for real	claude							0	
 di nada	phrase	you're welcome; not at all; you’re welcome	course,gatitos					di_nada	1	0	
 di otro banda	phrase	on the other hand	course					di_otro_banda	9	0	
 di unda bo ta?	phrase	where are you from?	course					di_unda_bo_ta	3	0	
 dia	noun	day	course	dag	día			dia	1	4803	yes
+dia pa dia	phrase	day by day	claude							0	
 diabas										10	
 diabel	noun	devil	gatitos							34	yes
 diabelnan						diabel				0	yes
@@ -6791,6 +6803,7 @@ foño										0	yes
 foñonan						foño				0	yes
 for	preposition	out, from	course					for	5	7386	yes
 for di	phrase	from, out of; since	course,gatitos					for_di	3	0	
+for di awor	phrase	from now on	claude							0	
 forbei										14	
 fòrki	noun	fork	course					forki	6	7	yes
 fòrkinan						fòrki				6	yes
@@ -8289,7 +8302,9 @@ honroso	adjective									0	yes
 hòp	verb									0	yes
 hopi	adjective, adverb	very, a lot of; many; much; a lot	course,gatitos					hopi	1	2353	yes
 hopi bia	phrase	often	course					hopi_bia	8	0	
+hopi biaha	phrase	often; many times	claude							0	
 hopi skuma, poko chukulati	phrase	all talk, nothing behind it (lots of foam, little chocolate)	course					hopi_skuma	10	0	
+hopi tempu pasá	phrase	a long time ago	claude							0	
 hòpkèp	noun									0	yes
 hòpkèpnan						hòpkèp				0	yes
 hor	adverb									14	yes
@@ -10538,6 +10553,8 @@ ki	adverb	what; which	aruba	wat; welk	qué; cuál					435	yes
 ki bo nòmber ta?	phrase	what's your name?	course					kon_ta_bo_nomber	3	0	
 ki dia	phrase	which day; when	course					ki_dia	5	0	
 ki ora	phrase	what time, when	course					ki_ora	3	0	
+ki sorto di	phrase	what kind of; what sort of	claude							0	
+ki tipo di	phrase	what kind of	claude							0	
 kiasmo	noun									0	yes
 kibe	noun									0	yes
 kibenan						kibe				0	yes
@@ -12272,7 +12289,9 @@ kuantitativamente	adverb	quantitatively	claude							0	yes
 kuantitativo	adjective									6	yes
 kuantu	question word	how much, how many	course	hoeveel	cuánto		cuanto	kuantu_word	4	203	yes
 kuantu aña bo tin?	phrase	how old are you?	course					kuantu_ana_bo_tin	3	0	
+kuantu biaha	phrase	how often; how many times	claude							0	
 kuantu e ta kosta?	phrase	how much does it cost?	course					kuantu	4	0	
+kuantu tempu	phrase	how long; how much time	claude							0	
 kuarent'i										21	
 kuarenta	number	forty	gatitos	veertig	cuarenta		cuarenta	binti_trinta_kuarenta	4	104	yes
 kuarentidos		forty-two	gatitos	tweeënveertig	cuarenta y dos		cuarentidos			0	yes
@@ -12345,7 +12364,7 @@ kuestionnan						kuestion				3	yes
 kuhí	noun									0	yes
 kuhínan						kuhí				0	yes
 kui	noun									0	yes
-kuida	verb	look after	course					kuida	7	155	yes
+kuida	verb	look after; to take care of	course					kuida	7	155	yes
 kuidá	adjective									5	yes
 kuidadó	noun									9	yes
 kuidadónan						kuidadó				7	yes
@@ -13250,6 +13269,7 @@ lùmpsùm	noun									0	yes
 lumpsumnan						lumpsum				0	yes
 lùmpsùmnan						lùmpsùm				0	yes
 luna	noun	month; moon	course	maand; maan	mes; luna			luna	3	1281	yes
+luna pasá	phrase	last month	claude							0	
 lunanan						luna				183	yes
 lùnch	noun	lunch	gatitos							10	yes
 lùnchnan						lùnch				0	yes
@@ -13560,6 +13580,7 @@ manehadónan						manehadó				0	yes
 manehando										0	yes
 maneho	noun	policy; management; handling	aruba	beleid; beheer	política; gestión; manejo			maneho	9	1633	yes
 manera	noun	like, as; as well as; such as; way; manner	aruba,course,gatitos	manier; wijze; zoals	manera; modo; como			manera	7	4975	yes
+manera semper	phrase	as always; as usual	claude							0	
 maneranan						manera				24	yes
 manesé	noun, verb									0	yes
 manga	noun	sleeve	gatitos							10	yes
@@ -13770,6 +13791,10 @@ martiu	noun	hammer	claude							22
 mas	adverb	more; most	aruba,course	meer; meest	más			mas	4	7813	yes
 mas + adjective + ku	phrase	more ... than	course					mas_ku	5	0	
 mas ..., mas ...	phrase	the more ..., the more ...	course					kuantu_mas	7	0	
+mas despues	phrase	later; later on	claude							0	
+mas i mas	phrase	more and more	claude							0	
+mas lat	phrase	later	claude							0	
+mas o ménos	phrase	more or less	claude							0	
 masa	noun	mass; dough	aruba	massa; deeg	masa					8	yes
 masahista	noun									0	yes
 masahistanan						masahista				0	yes
@@ -14775,10 +14800,15 @@ Myanmar										0	yes
 n'		not (no, said fast)	claude							0	
 n'e		to it, to him / her (na e)	claude							18	
 na	preposition	at, in, to (a place); to; on	aruba,course	in; op; naar	en; a			na	2	33659	
+na e momentu aki	phrase	at the moment; right now	claude							0	
 na final	phrase	in the end	course					na_final	8	0	
+na kuminsamentu	phrase	at the beginning; in the beginning	claude							0	
 na lugá di	phrase	instead of; instead	course,gatitos					na_luga_di	6	0	
+na mes momentu	phrase	at the same moment; at once	claude							0	
 na momentu ku	phrase	at the moment that	course					na_momentu_ku	9	0	
+na ora	phrase	on time	claude							0	
 na promé lugá	phrase	in the first place	course					na_prome_luga	8	0	
+na tempu	phrase	in time; on time	claude							0	
 nabaha	noun									8	yes
 nabahanan						nabaha				0	yes
 nabe	noun									0	yes
@@ -14793,6 +14823,7 @@ nabiunan						nabiu				0	yes
 nachi	noun									0	yes
 nachinan						nachi				0	yes
 nada	adverb, noun	nothing	course	niets	nada			nada	4	592	yes
+nada mas	phrase	nothing else; that's all	claude							0	
 nai	noun									0	yes
 nailen	noun	nylon	claude							0	yes
 nainan						nai				0	yes
@@ -15016,7 +15047,7 @@ nítriko	adjective									0	yes
 nitrógeno	noun	nitrogen	claude							0	yes
 niun	adjective	not one, no ...; none; not any	aruba,course,gatitos	geen	ninguno; ningún			niun	6	125	yes
 niun hende	phrase	nobody	course					niun_hende	7	0	
-niun kaminda		nowhere	claude							0	
+niun kaminda	phrase	nowhere	claude							0	
 niuskir	adjective, noun									0	yes
 nivel	noun	level	gatitos	niveau	nivel					522	yes
 nivelá	adjective, verb	level	claude							3	yes
@@ -15036,6 +15067,7 @@ no laga pa mañan loke bo por hasi awe	phrase	don't put off until tomorrow what 
 no por planta ku su awa	phrase	you can't count on them	course					no_por_planta	10	0	
 no por ta	phrase	it can't be, no way	course					no_por_ta	7	0	
 no solamente ... sino tambe	phrase	not only ... but also	course					no_solamente	8	0	
+no ta importá	phrase	it doesn't matter	claude							0	
 no tin problema	phrase	no problem	course					no_tin_problema	5	0	
 no wòri	phrase	don't worry	course					no_wori	7	0	
 nobato	noun									0	yes
@@ -15641,6 +15673,7 @@ otorgá	adjective, verb	grant; award	claude							216	yes
 otorgamentu										27	
 otorgashon		granting	claude							17	
 otro	adjective, adverb	other, another; different; else; each other; one another	aruba,course,gatitos	ander; elkaar	otro			otro	4	4496	yes
+otro aña	phrase	next year	claude							0	
 otro siman	phrase	next week	course					otro_siman	6	0	
 otrobanda		"Otrobanda, the ""other side"" of Willemstad across the bay"	claude							191	
 otronan		others	claude							0	
@@ -15757,6 +15790,7 @@ pa	preposition, conjunction	for, to, in order to; so that; toward	aruba,course	v
 pa + subject + verb	phrase	so that / for someone to do (pa mi bai)	course					pa_clause	6	0	
 pa bo mes	phrase	help yourself, enjoy	course					pa_bo_mes	7	0	
 pa motibu di	phrase	because of (formal); due; due to	course,gatitos					pa_motibu_di	9	0	
+pa semper	phrase	forever; for ever	claude							0	
 pa un bon hamber no tin pan duru	phrase	when you're hungry everything tastes good	course					pa_un_bon_hamber	10	0	
 pabien	interjection, noun	congratulations; happy birthday; congrats	course,gatitos					pabien	7	63	yes
 pabou	adverb	below; down; downstairs	aruba	beneden; onder; omlaag	abajo; debajo					123	yes
@@ -15780,7 +15814,7 @@ padrinonan						padrino				0	yes
 padui	noun									0	yes
 padushi	noun									0	yes
 pafó	adverb	outside; out	course,gatitos	buiten	afuera; fuera		pafo	pafo	5	409	yes
-paga	verb	pay	course	betalen	pagar			paga	5	637	yes
+paga	verb	pay; to turn off (a light)	course	betalen	pagar			paga	5	637	yes
 pagabel	adjective	affordable; payable	aruba,gatitos	betaalbaar	asequible; pagable					52	yes
 pagadó	noun									12	yes
 pagadónan						pagadó				0	yes
@@ -17211,7 +17245,9 @@ populistanan						populista				0	yes
 pòpurèshi	noun									0	yes
 pòpurèshinan						pòpurèshi				0	yes
 por	verb	can, be able to; may	course,gatitos	kunnen	poder			por	3	11259	yes
+por ehèmpel	phrase	for example	claude							0	
 por fabor	phrase	please	course					por_fabor	1	0	
+por lo ménos	phrase	at least	claude							0	
 porai	adverb									0	yes
 pòrch	noun	porch	claude							0	yes
 pòrchnan						pòrch				0	yes
@@ -19850,7 +19886,7 @@ senanan						sena				0	yes
 senando										0	yes
 senario	noun	scenario	claude							31	yes
 senarionan						senario				14	yes
-sende	verb	light (a fire); switch on	claude							82	yes
+sende	verb	to turn on (a light, the radio); to light (a fire)	claude							82	yes
 sendé										5	yes
 sendementu	noun									4	yes
 sendí	adjective	on; lit	aruba	aan; aangestoken	encendido; prendido		cendi			31	yes
@@ -20308,6 +20344,7 @@ siluetanan						silueta				0	yes
 simadan	noun	harvest festival	claude							0	yes
 simadannan						simadan				0	yes
 siman	noun	week	course	week	semana			siman	3	1098	yes
+siman pasá	phrase	last week	claude							0	
 simannan						siman				94	yes
 simbal		cymbal	claude							17	
 simbólikamente	adverb	symbolically	claude							6	yes
@@ -20354,6 +20391,7 @@ simultaneidat	noun									0	yes
 simultáneo	adjective	simultaneous	aruba	gelijktijdig	simultáneo		simultaneo			0	yes
 sin	preposition	without	course	zonder	sin			sin	6	1452	
 sin + verb	phrase	without doing	course					sin_verb	7	0	
+sin duda	phrase	without a doubt; no doubt	claude							0	
 sin ku + clause	phrase	without (something happening)	course					sin_ku	8	0	
 sinalefa	noun									0	yes
 sinalefanan						sinalefa				0	yes
@@ -22074,7 +22112,7 @@ tantannan						tantan				0	yes
 tanten	adverb	while; as long as	aruba,gatitos	zolang	mientras					48	yes
 tanten ku	phrase	while, as long as	course					tanten_ku	8	0	
 tantísimo	adjective	so much; so many	aruba	zoveel; ontzettend veel	tantísimo		tantisimo			9	yes
-tantu	adjective	so much, so many; as much; both	aruba,course	zoveel; zowel	tanto		tanto	tantu	6	1288	yes
+tantu	adjective	so much, so many; as much	aruba,course	zoveel; zowel	tanto		tanto	tantu	6	1288	yes
 Tanzania										0	yes
 tanzaniano										0	yes
 tap	noun, verb									0	yes
@@ -22159,6 +22197,7 @@ tayó	noun	plate; dish; bowl	aruba,course	bord; schaal; kom	plato; tazón		tayo	
 tayónan		dishes	gatitos			tayó				3	yes
 te	preposition, noun	until, as far as; tea	aruba,course,gatitos	tot; thee	hasta; té			te	5	2821	yes
 te aworó	phrase	see you later	course					te_aworo	2	0	
+te ku awor	phrase	until now; so far	claude							0	
 te mañan	phrase	see you tomorrow	course					te_manan	2	0	
 te ora ku	phrase	until (something happens)	course					te_ora_ku	6	0	
 te otro biaha	phrase	until next time	course					te_otro_biaha	2	0	
@@ -23199,10 +23238,15 @@ Tunesia										0	yes
 tunesino		Tunisian	claude							0	yes
 túnika	noun	tunic	claude							25	
 tur	adjective, adverb	all, every; everything; everyone	aruba,course	alle; elk; alles	todo; cada			tur	4	11932	yes
+tur aña	phrase	every year	claude							0	
+tur dia	phrase	every day	claude							0	
+tur dos	phrase	both; both of them	claude							0	
 tur hende	phrase	everyone; everybody	course,gatitos					tur_hende	7	0	
 tur kaminda	phrase	everywhere	course					tur_kaminda	7	0	
+tur kos	phrase	everything	claude							0	
 tur loke	phrase	everything that	course					tur_loke	7	0	
 tur ora	phrase	all the time	course					tur_ora	7	0	
+tur siman	phrase	every week	claude							0	
 tura	verb									0	yes
 turafó	adjective									0	yes
 turbina	noun	turbine	claude							0	yes
@@ -23283,6 +23327,7 @@ umlautnan						umlaut				0	yes
 umpire	noun									0	yes
 umpirenan						umpire				0	yes
 un	article	a, an; one	aruba,course	een; één	un; uno			un,un_dos_tres	1	33799	yes
+un biaha mas	phrase	once more; one more time; again	claude							0	
 un konsenshi limpi ta e mihó kusinchi	phrase	a clear conscience is the best pillow	course					konsenshi_limpi	10	0	
 un man ta laba otro, tur dos ta bira limpi	phrase	people who help each other both win	course					un_man_ta_laba_otro	10	0	
 un ratu	phrase	a moment, a while	course					un_ratu	7	0	
