@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import glob
 import os
+import re
 import secrets
 import shutil
 import socket
@@ -95,6 +96,37 @@ def wait_until_up(url: str, token: str, timeout: float = 20.0) -> bool:
     return False
 
 
+def what_is_missing(url: str, token: str) -> list[str]:
+    """Pages, course, dictionary, story and texts all have to come along when the app is packed. No learner data is touched."""
+    from polyglot.config import settings
+    from polyglot.engine.course import load_course
+    from polyglot.engine.readings import load_readings
+    from polyglot.engine.story import load_story
+
+    def get(path: str) -> bytes:
+        req = urllib.request.Request(url + path, headers={"X-Access-Token": token})
+        with urllib.request.urlopen(req) as r:
+            return r.read()
+
+    page = get("/").decode()
+    checks = {f: lambda f=f: get(f) for f in re.findall(r'(?:src|href)="(/static/[^"]+)"', page)} | {
+        "dictionary": lambda: b"house" in get("/api/dictionary/word/kas"),
+        "grammar": lambda: get("/api/lab"),
+        "course": lambda: load_course(settings.language_pack).units,
+        "story": lambda: load_story(settings.language_pack).scenes,
+        "texts": lambda: load_readings(settings.language_pack),
+    }
+    missing = []
+    for name, there in checks.items():
+        try:
+            ok = bool(there())
+        except Exception as e:  # noqa: BLE001 - whatever it is, the build has to stop
+            ok, name = False, f"{name} ({e})"
+        if not ok:
+            missing.append(name)
+    return missing
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog=APP_NAME)
     ap.add_argument("--selftest", action="store_true")
@@ -116,12 +148,9 @@ def main(argv: list[str] | None = None) -> int:
     if imported:
         print(f"Imported learner data from {imported}")
     if args.selftest:
-        with urllib.request.urlopen(f"{url}/?token={token}") as r:
-            ok = r.status == 200 and b"Polyglot" in r.read()
-        with urllib.request.urlopen(f"{url}/static/vendor/showtime.css?token={token}") as r:
-            ok = ok and r.status == 200
-        print("selftest ok" if ok else "selftest FAILED", "| data:", db_path)
-        return 0 if ok else 1
+        missing = what_is_missing(url, token)
+        print(f"selftest FAILED: {', '.join(missing)}" if missing else "selftest ok", "| data:", db_path)
+        return 1 if missing else 0
 
     try:
         import webview
