@@ -11,13 +11,13 @@ from __future__ import annotations
 import random
 
 from ..dictionary import TOKEN, WORDLIKE, Sentence, words_of
-from ..langpack import _bare
 from .exercises import Exercises
 from .orders import fit_case, orders
 from .patterns import _orig_words
 from .story import ACTS, YOU, Scene, Step, Story
 
 BUILD_TRIES = 3  # then the line is shown and the story goes on
+OWN_TRIES = 3  # goes at a line of the learner's own before a grammar slip is put right for them
 MISS = ["Not that one. Read the line again, or tap a word.", "That isn't it. What do the other words tell you?",
         "Not quite. Look at who says it, and what happens next."]
 
@@ -164,36 +164,23 @@ class ScenePlay:
         need = [words_of(w) for w in s.words]
         if len(words) < 2:
             return {"done": False, "text": "Make it a whole sentence: two words or more."}
-        fixed, notes, unknown = self._spelling(text)
-        if unknown:
-            names = " A name starts with a capital letter." if any(w == w.lower() for w in unknown) else ""
-            return {"done": False, "text": "I don't know " + ", ".join(f"“{w}”" for w in unknown) + ". Check the spelling, or use words from the lessons." + names}
-        have = words_of(fixed)
+        rep = self.ex.proof.read(text, self.names)
+        if rep.unknown:
+            names = " A name starts with a capital letter." if any(not u["suggest"] and u["word"] == u["word"].lower() for u in rep.unknown) else ""
+            return {"done": False, "text": rep.unknown_text() + names}
+        have = words_of(rep.fixed)
         if need and not any(have[i:i + len(n)] == n for n in need for i in range(len(have))):
             return {"done": False, "text": "The spelling is fine. Now use " + _either(s.words) + " in it."}
-        out: dict = {"done": True, "ok": not tries, "said": {"tokens": self.tokens(fixed, scene, met), "en": "", "mine": True}}
-        if fixed.lower().strip(" .!?") != s.pap.lower().strip(" .!?"):
+        if rep.slips and tries + 1 < OWN_TRIES:
+            return {"done": False, "text": "Every word is right. One thing: " + rep.slips[0].why}
+        out: dict = {"done": True, "ok": not tries and not rep.slips, "said": {"tokens": self.tokens(rep.better, scene, met), "en": "", "mine": True}}
+        if rep.better.lower().strip(" .!?") != s.pap.lower().strip(" .!?"):
             out["example"] = example
-        if notes:
-            out["text"] = "Watch the accents: " + ", ".join(notes) + "."
+        if rep.slips:
+            out["text"] = "I put it right for you. " + rep.slips[0].why
+        elif rep.accents:
+            out["text"] = "Watch the accents: " + ", ".join(b for _, b in rep.accents) + "."
         return out
-
-    def _spelling(self, text: str) -> tuple[str, list[str], list[str]]:
-        """The text with missing accents put in, which words that was, and the words that can't be placed."""
-        origs, breaks, _ = _orig_words(text)
-        notes, unknown = [], []
-        for i, w in enumerate(origs):
-            lw = w.lower()
-            if self.pack._accepted(lw) or "'" in lw or lw in self.names or (w[:1].isupper() and i > 0 and i not in breaks):
-                continue
-            fix = self.pack.accent_fixes.get(_bare(lw))
-            if fix:
-                notes.append(fix)
-                right = fix[0].upper() + fix[1:] if w[:1].isupper() else fix
-                text = text.replace(w, right, 1)
-            else:
-                unknown.append(w)
-        return text, notes, unknown
 
     # ------------------------------------------------------------------ afterwards
     def fresh_words(self, scene: Scene, met: set[str]) -> list[dict]:

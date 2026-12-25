@@ -4,7 +4,7 @@ A pattern item in the course ("tabata + verb") has no single word to look for, s
 lessons could not use it. Each pattern now has one or more small specs in the pack's
 patterns.yaml, written as a row of tokens:
 
-  word         that word (lower case); alternatives with |, e.g.  bai|bini
+  word         that word (lower case); alternatives with |, e.g.  bai|bini, also mixed with the classes below: ta|a|V
   V N A        a verb, noun or adjective, going by the dictionary's part of speech
   AJ           an adjective that is not also a verb (grandi, kansá; not ofresé)
   P            a participle: a verb with the stress moved to the end (skirbí, hasí, pèrdí)
@@ -44,6 +44,7 @@ class Tok:
     kind: str  # lit | V | N | A | P | S | # | PL | NDO | E | T | = | * | ~ | ^ | $
     words: frozenset[str] = frozenset()
     key: bool = False
+    classes: frozenset[str] = frozenset()  # for a mix of words and classes: ta|a|V
 
 
 @dataclass
@@ -69,8 +70,9 @@ def parse(spec: str) -> list[Tok]:
                 "T'": "T", "=": "=", "*": "*", "~": "~", "^": "^", "$": "$"}.get(t)
         if kind:
             out.append(Tok(kind, key=key))
-        elif "|" in t and all(p in _CLASSES for p in t.split("|")):
-            out.append(Tok("alt", frozenset(_CLASSES[p] for p in t.split("|")), key=key))
+        elif "|" in t and any(p in _CLASSES for p in t.split("|")):
+            parts = t.split("|")
+            out.append(Tok("alt", frozenset(p.lower() for p in parts if p not in _CLASSES), key, frozenset(_CLASSES[p] for p in parts if p in _CLASSES)))
         else:
             out.append(Tok("lit", frozenset(w.lower() for w in t.split("|")), key=key))
     return out
@@ -99,7 +101,7 @@ class PatternBank:
         if k == "lit":
             return w in tok.words
         if k == "alt":
-            return any(self._is(Tok(c), w, prev, orig) for c in tok.words)
+            return w in tok.words or any(self._is(Tok(c), w, prev, orig) for c in tok.classes)
         if k == "*":
             return True
         if k == "V":
@@ -159,7 +161,7 @@ class PatternBank:
         if i >= len(words):
             return None
         prev = words[i - 1] if i > 0 else None
-        if i > 0 and origs[i][:1].isupper() and t.kind in ("V", "N", "A", "AJ", "P"):
+        if i > 0 and origs[i][:1].isupper() and (t.kind in ("V", "N", "A", "AJ", "P") or t.kind == "alt" and "S" not in t.classes):
             return None  # a name in the middle of a sentence (Mira, Rudy) is not a verb
         if not self._is(t, words[i], prev, origs[i]):
             return None
@@ -190,6 +192,8 @@ class PatternBank:
         meta = self.meta.get(item_id) or {}
         not_after = set(meta.get("not_after", []))
         exclude = set(meta.get("exclude", []))
+        if meta.get("unless") and self.find(meta["unless"], s):  # another pattern explains the sentence better
+            return None
         # A pattern never runs across the end of a sentence (. ? ! ; :), so "^" is the start of each part.
         bounds = [0] + sorted(b for b in breaks if 0 < b < len(origs)) + [len(origs)]
         for toks in self.specs.get(item_id, []):

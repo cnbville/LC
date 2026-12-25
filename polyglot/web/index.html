@@ -79,6 +79,8 @@
           <div class="exer" id="ls-ex">
             <div class="exer-head"><span class="st-pill" id="ls-kind"></span><span class="st-pill gold" id="ls-new" hidden>New</span><span class="st-muted small" id="ls-title"></span></div>
             <p class="ex-prompt" id="ls-prompt"></p>
+            <p class="ex-use" id="ls-use" hidden></p>
+            <div class="look" id="ls-look" hidden></div>
             <p class="sentence ex-sentence" id="ls-sentence" lang="pap"></p>
             <p class="sentence-en ex-en" id="ls-en"></p>
             <p class="sentence ex-sentence second" id="ls-second" lang="pap" hidden></p>
@@ -103,6 +105,8 @@
         </div>
         <aside class="lesson-side">
           <div class="st-glass st-panel"><h2>Look it up <small>any word</small></h2>
+            <form class="find" id="ls-find" hidden><input name="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="English or Papiamentu…" aria-label="Find a word"></form>
+            <ul class="found" id="ls-found" hidden></ul>
             <div id="ls-entry" class="entry compact"><p class="st-muted small">Tap a word in the sentence to see it in the dictionary. The marked one is yours to work out.</p></div>
           </div>
           <div class="st-glass st-panel" id="sc-people-panel" hidden><h2>In this scene</h2><ul class="sc-people" id="sc-people"></ul></div>

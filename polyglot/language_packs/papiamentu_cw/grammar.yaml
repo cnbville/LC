@@ -1,237 +1,990 @@
-# How Papiamentu sentences work: one short explanation per grammar pattern in items.yaml.
-# Shown in the "How it works" lessons AFTER the learner has had a go at working the pattern out from
-# examples, and in each unit's guidebook. Examples are picked from real and course sentences at run time.
-#   title    the pattern in a few words
-#   rule     what to know, in plain English (2-4 sentences)
-#   table    optional rows of [Papiamentu, English] that show the pattern side by side
-#   mistake  optional: the slip English speakers make most
-# Written by Claude on 24 December 2026 from the published grammar descriptions listed in SOURCES.md
-# (APiCS survey 47, the official spelling rules) and checked against real Curaçao text.
+# The grammar lessons ("How it works"), one entry per sentence pattern of items.yaml, in course order.
+#   group    where it stands on the grammar map
+#   look     two to four short sentences side by side; the *marked* part is what changes between them
+#   ask      a question about them, asked BEFORE the rule is shown: right is the answer, wrong are two others
+#   rule     the explanation, shown afterwards, with a table, and the mistake most learners make
+#   fill     what the other choices are when the key word is taken out of a sentence (a list, or one list per key word)
+#   same     key words that would be just as right as each other, so they're never offered together
+#   judge    "Which one means this?": the right sentence, two wrong ones, and why they're wrong
+#   change   [what to do, the sentence as it is, the sentence it should become]
+#   own      what to write about in a sentence of your own
+# Written by Claude on 24 and 25 December 2026. The Papiamentu in it went through the same checks as the course
+# sentences (see SOURCES.md); the wrong sentences are wrong on purpose.
+groups:
+  basics: "Making a sentence"
+  time: "Now, before, later"
+  no: "Saying no"
+  things: "Describing things and people"
+  who: "Who does what to whom"
+  can: "Want, can, must, start, stop"
+  join: "Joining two sentences"
+  done: "What has been done"
+  whatif: "What if"
+  local: "Sounding natural"
+
 grammar:
-  pronouns:
-    title: "mi, bo, e: one word for I, me and my"
-    rule: "Papiamentu has one small set of person words, and each one never changes: mi is I, me and my; bo is you and your; e is he, she and it; nos is we, us and our; boso is you all; nan is they, them and their. Where it stands in the sentence tells you which meaning it has."
-    table: [["mi ta bon", "I'm fine"], ["yuda mi", "help me"], ["mi kas", "my house"], ["nan ta bini", "they're coming"]]
-    mistake: "There's no separate word for he and she: e is both."
   ta_be_adj:
+    group: basics
     title: "ta = is, am, are"
+    look: [["E kas *ta* grandi.", "The house is big."], ["Mi *ta* kansá.", "I'm tired."], ["Nan *ta* kontentu.", "They're happy."]]
+    ask: "English uses is, am and are here. What does Papiamentu use?"
+    right: "One word for all of them: ta"
+    wrong: ["A different word for each person", "Nothing: the word is left out"]
     rule: "ta joins a person or thing to a description: e kas ta grandi = the house is big. It is the same for everyone (mi ta, bo ta, nan ta) and it never changes."
     table: [["mi ta kansá", "I'm tired"], ["e kas ta grandi", "the house is big"], ["nan ta kontentu", "they're happy"]]
     mistake: "Don't leave ta out: e kas grandi means 'the big house', not 'the house is big'."
+    fill: ["a", "lo", "di"]
+    judge:
+      - {en: "The house is big.", right: "E kas ta grandi.", wrong: ["E kas grandi.", "Ta e kas grandi."], why: "\"E kas grandi\" is only \"the big house\". ta makes it a sentence: the house is big."}
+      - {en: "They're happy.", right: "Nan ta kontentu.", wrong: ["Nan kontentu ta.", "Nan kontentu."], why: "First the person, then ta, then how they are."}
+    change:
+      - ["Make it a whole sentence: the house is big.", "e kas grandi", "E kas ta grandi."]
+      - ["Say it about them (they).", "Mi ta kansá.", "Nan ta kansá."]
+    own: "How are you today? Say it in one sentence."
   mi_nomber_ta:
+    group: basics
     title: "Mi nòmber ta ..."
+    look: [["*Mi nòmber* ta Djuna.", "My name is Djuna."], ["Ki *bo nòmber* ta?", "What's your name?"]]
+    ask: "How does \"my name\" become \"your name\"?"
+    right: "Only the first word changes: mi becomes bo"
+    wrong: ["The word nòmber changes", "ta moves to the front"]
     rule: "Mi nòmber ta + your name = my name is .... To ask someone's name: Ki bo nòmber ta?"
+    fill: ["amigu", "ruman", "mama"]
+    judge:
+      - {en: "My name is Djuna.", right: "Mi nòmber ta Djuna.", wrong: ["Mi ta nòmber Djuna.", "Nòmber mi ta Djuna."], why: "mi nòmber (my name) stays together. Then ta, then the name."}
+    change:
+      - ["Now ask the other person for their name.", "Mi nòmber ta Djuna.", "Ki bo nòmber ta?"]
+    own: "Introduce yourself."
+  pronouns:
+    group: basics
+    title: "mi, bo, e: one word for I, me and my"
+    look: [["*Mi* ta na kas.", "I'm at home."], ["Yuda *mi*.", "Help me."], ["Esaki ta *mi* kas.", "This is my house."]]
+    ask: "I, me and my: what does mi do?"
+    right: "It stays the same every time"
+    wrong: ["It changes when it means \"me\"", "It changes when it means \"my\""]
+    rule: "Papiamentu has one small set of person words, and each one never changes: mi is I, me and my; bo is you and your; e is he, she and it; nos is we, us and our; boso is you when there are several of you; nan is they, them and their. Where it stands in the sentence tells you which meaning it has. Only his and her have a word of their own: su."
+    table: [["mi ta bon", "I'm fine"], ["yuda mi", "help me"], ["mi kas", "my house"], ["nan ta bini", "they're coming"], ["su kas", "his house, her house"]]
+    mistake: "There's no separate word for he and she: e is both."
+    fill: ["mi", "bo", "e", "nos", "boso", "nan"]
+    judge:
+      - {en: "They're coming.", right: "Nan ta bini.", wrong: ["Nos ta bini.", "Boso ta bini."], why: "nan is they, nos is we, boso is you when there are several of you."}
+      - {en: "Help us.", right: "Yuda nos.", wrong: ["Yuda nan.", "Yuda mi."], why: "nos is we, us and our: always the same word."}
+    change:
+      - ["Say it about you and a friend together.", "Mi ta kansá.", "Nos ta kansá."]
+      - ["Say it about several other people.", "E ta bini.", "Nan ta bini."]
+    own: "Say something about two people you know, with nan."
   e_the:
+    group: basics
     title: "e = the"
+    look: [["Mi tin *un* kachó.", "I have a dog."], ["*E* kachó ta chikí.", "The dog is small."], ["*E* ta dushi.", "It's sweet."]]
+    ask: "Look at both sentences with e. What can e mean?"
+    right: "\"The\" before a thing, and \"it\", \"he\" or \"she\" on its own"
+    wrong: ["Only \"the\"", "\"A\" or \"an\""]
     rule: "e before a noun means 'the': e kas = the house. un means 'a': un kas = a house. The same e also means he, she or it when it stands for a person or thing."
     table: [["e kas", "the house"], ["un kas", "a house"], ["e ta bon", "he/she/it is good"]]
-  adj_after_noun:
-    title: "The describing word comes after the noun"
-    rule: "Most describing words come after the noun, the other way round from English: un kas grandi = a big house. A few short ones, like bon (good), can come first: un bon dia."
-    table: [["un kas grandi", "a big house"], ["e outo kòrá", "the red car"], ["un bon hende", "a good person"]]
-    mistake: "un grandi kas sounds wrong; say un kas grandi."
-  ta_present:
-    title: "ta + verb: now, or usually"
-    rule: "Verbs never change their form. Put ta in front to say it is happening now or is what someone usually does: mi ta kome = I'm eating, or I eat. The same ta goes with every person."
-    table: [["mi ta traha", "I work / I'm working"], ["e ta kome", "he eats / he's eating"], ["nan ta baila", "they dance / they're dancing"]]
-    mistake: "Don't add an ending to the verb: it's always kome, whoever is eating."
+    fill: ["un", "mi", "bo"]
+    judge:
+      - {en: "The dog is small.", right: "E kachó ta chikí.", wrong: ["Un kachó ta chikí.", "Kachó e ta chikí."], why: "e goes before the thing: e kachó = the dog. un kachó is a dog."}
+    change:
+      - ["Say \"the dog\" instead of \"a dog\".", "Un kachó ta drumi.", "E kachó ta drumi."]
+      - ["Say \"it\" instead of naming the house.", "E kas ta grandi.", "E ta grandi."]
+    own: "Say something about a thing in the room where you are."
   ke_verb:
+    group: can
     title: "ke, por, mester, sa + verb"
+    look: [["Mi *ke* kome.", "I want to eat."], ["Bo *por* bini?", "Can you come?"], ["Nos *mester* bai.", "We have to go."]]
+    ask: "What comes right after ke, por and mester?"
+    right: "The next verb, with nothing in between"
+    wrong: ["ta, and then the verb", "A word for \"to\", and then the verb"]
     rule: "ke (want), por (can), mester (must, need) and sa (know how to) go straight before another verb, with no ta in between: mi ke kome = I want to eat. There is no word for 'to'. sa before a verb can also mean 'usually': e sa bini djadumingu = he usually comes on Sundays."
     table: [["mi ke kome", "I want to eat"], ["bo por bini?", "can you come?"], ["mi mester traha", "I have to work"], ["mi sa landa", "I can swim"]]
     mistake: "No ta after ke or por: mi ke kome, not mi ke ta kome."
+    fill: ["ke", "por", "mester", "sa", "ta"]
+    same: [["por", "sa"]]
+    judge:
+      - {en: "I want to eat.", right: "Mi ke kome.", wrong: ["Mi ke ta kome.", "Mi ta ke kome."], why: "ke takes no ta, not before it and not after it."}
+      - {en: "Can you come?", right: "Bo por bini?", wrong: ["Bo ta por bini?", "Bo por ta bini?"], why: "por goes straight before the verb: por bini."}
+    change:
+      - ["Say that you want to.", "Mi ta kome.", "Mi ke kome."]
+      - ["Say that she can.", "E ta baila.", "E por baila."]
+      - ["Say that we have to.", "Nos ta bai.", "Nos mester bai."]
+    own: "What do you want to do today?"
+  ta_present:
+    group: time
+    title: "ta + verb: now, or usually"
+    look: [["Mi *ta* traha.", "I'm working."], ["E *ta* traha na Punda.", "She works in Punda."], ["Nan *ta* traha awe.", "They're working today."]]
+    ask: "English says work, works, working. What does traha do?"
+    right: "It never changes: ta in front does the work"
+    wrong: ["It changes with the person", "It changes between \"now\" and \"usually\""]
+    rule: "Verbs never change their form. Put ta in front to say it is happening now or is what someone usually does: mi ta kome = I'm eating, or I eat. The same ta goes with every person."
+    table: [["mi ta traha", "I work / I'm working"], ["e ta kome", "he eats / he's eating"], ["nan ta baila", "they dance / they're dancing"]]
+    mistake: "Don't add an ending to the verb: it's always kome, whoever is eating."
+    fill: ["a", "lo", "tabata"]
+    own: "What are you doing at the moment, or what do you do every day?"
+  adj_after_noun:
+    group: things
+    title: "The describing word comes after the noun"
+    look: [["un kas *grandi*", "a big house"], ["e outo *kòrá*", "the red car"], ["un mucha *chikí*", "a small child"]]
+    ask: "Where does the describing word stand?"
+    right: "After the thing it describes"
+    wrong: ["Before it, as in English", "At the very start"]
+    rule: "Most describing words come after the noun, the other way round from English: un kas grandi = a big house. A few short ones, like bon (good), can come first: un bon dia."
+    table: [["un kas grandi", "a big house"], ["e outo kòrá", "the red car"], ["un bon hende", "a good person"]]
+    mistake: "un grandi kas sounds wrong; say un kas grandi."
+    judge:
+      - {en: "a big house", right: "un kas grandi", wrong: ["un grandi kas", "kas un grandi"], why: "First the thing, then what it is like: un kas grandi."}
+      - {en: "The red car is mine.", right: "E outo kòrá ta di mi.", wrong: ["E kòrá outo ta di mi.", "Kòrá e outo ta di mi."], why: "First the thing, then what it is like: e outo kòrá."}
+    change:
+      - ["Add that it's a big one (grandi).", "Mi tin un kas.", "Mi tin un kas grandi."]
+      - ["Say which car: the red one (kòrá).", "E outo ta aya.", "E outo kòrá ta aya."]
+    own: "Describe something you have: say what it is and what it's like."
   a_past:
+    group: time
     title: "a + verb: it happened"
+    look: [["Mi *ta* kome.", "I'm eating."], ["Mi *a* kome.", "I ate."], ["Nan *a* kome.", "They ate."]]
+    ask: "What does a in front of the verb tell you?"
+    right: "It already happened"
+    wrong: ["It's happening right now", "It will happen later"]
     rule: "Put a in front of the verb to say it happened and is finished: mi a kome = I ate, or I've eaten. Words like ayera (yesterday) are optional: a already says it's past."
     table: [["mi ta kome", "I'm eating"], ["mi a kome", "I ate"], ["lo mi kome", "I will eat"]]
     mistake: "The verb doesn't change for the past: mi a kome, never 'mi komé'."
+    fill: ["ta", "lo", "tabata"]
+    own: "Say one thing you did yesterday."
   lo_future:
+    group: time
     title: "lo: it will happen"
-    rule: "For the future, lo comes first, before the person: lo mi bai = I will go. With a name: lo Djuna bini. You can also say mi ta bai + verb (I'm going to)."
-    table: [["lo mi bai", "I'll go"], ["lo nos kome", "we'll eat"], ["lo e bini mañan", "she'll come tomorrow"]]
-    mistake: "lo goes before the person: lo mi bai, not mi lo bai."
+    look: [["*Lo* mi bai.", "I'll go."], ["*Lo* bo bai.", "You'll go."], ["Nos *lo* bai.", "We'll go."], ["Djuna *lo* bai.", "Djuna will go."]]
+    ask: "lo says it will happen. Where does it stand?"
+    right: "Before mi and bo, after everyone else"
+    wrong: ["Always at the very start", "Always right after the person"]
+    rule: "lo says that something will happen. With mi and bo it comes first: lo mi bai = I'll go. With everyone else it comes after the person: nos lo bai, nan lo bai, Djuna lo bini. With e you hear both: e lo bini, lo e bini. You can also say mi ta bai + verb (I'm going to)."
+    table: [["lo mi bai", "I'll go"], ["lo bo bai", "you'll go"], ["e lo bini", "she'll come"], ["nos lo kome", "we'll eat"], ["Djuna lo yama", "Djuna will call"]]
+    mistake: "No ta after lo for a plain will: lo mi bai, not lo mi ta bai."
+    fill: ["ta", "a", "tabata"]
+    change:
+      - ["Say that it will happen.", "Nos ta kome piská.", "Nos lo kome piská."]
+    own: "Say one thing you'll do tomorrow."
   no_negation:
+    group: no
     title: "no comes before the marker"
-    rule: "To say not, put no right after the person, before ta, a or the verb: mi no ta traha, mi no a kome, mi no ke. In the future it goes after the person: lo mi no bai."
-    table: [["mi no ta traha", "I'm not working"], ["mi no a kome", "I didn't eat"], ["lo mi no bai", "I won't go"], ["mi no ke", "I don't want to"]]
+    look: [["Mi ta traha.", "I'm working."], ["Mi *no* ta traha.", "I'm not working."], ["Mi *no* a traha.", "I didn't work."]]
+    ask: "Where does no go?"
+    right: "Right after the person, before ta or a"
+    wrong: ["After ta or a", "At the end of the sentence"]
+    rule: "To say not, put no right after the person, before ta, a or the verb: mi no ta traha, mi no a kome, mi no ke. With lo, no comes right before the verb: lo mi no bai, nos lo no bai."
+    table: [["mi no ta traha", "I'm not working"], ["mi no a kome", "I didn't eat"], ["mi no ke", "I don't want to"], ["lo mi no bai", "I won't go"], ["nos lo no bai", "we won't go"]]
     mistake: "Never after the marker: mi ta no traha is wrong."
+    fill: ["ya", "ku", "lo"]
+    own: "Say one thing you don't do, or didn't do."
   tin_have:
+    group: basics
     title: "tin = have, and there is"
+    look: [["Mi *tin* un kachó.", "I have a dog."], ["*Tin* un kachó den kura.", "There's a dog in the yard."]]
+    ask: "In the second sentence nobody stands in front of tin. What does it mean now?"
+    right: "There is, there are"
+    wrong: ["Someone had it before", "Do you have it?"]
     rule: "tin means 'have': mi tin un kachó = I have a dog. With no person in front it means 'there is / there are': tin awa = there's water. Feelings use tin too: mi tin hamber = I'm hungry (I have hunger)."
     table: [["mi tin un ruman", "I have a brother or sister"], ["tin hopi hende", "there are lots of people"], ["mi tin set", "I'm thirsty"]]
     mistake: "No ta before tin: mi tin, not mi ta tin."
+    fill: ["ta", "ke", "por"]
+    judge:
+      - {en: "I have a dog.", right: "Mi tin un kachó.", wrong: ["Mi ta tin un kachó.", "Tin mi un kachó."], why: "tin never takes ta: mi tin."}
+      - {en: "There's water.", right: "Tin awa.", wrong: ["Ta awa.", "E tin awa."], why: "With nobody in front, tin is \"there is\". \"Ta awa\" says that it is water."}
+    change:
+      - ["Say that you have one.", "Tin un kachó den kura.", "Mi tin un kachó."]
+      - ["Say that there is some.", "Mi tin awa.", "Tin awa."]
+    own: "What do you have at home?"
   questions:
+    group: basics
     title: "Questions: the question word goes first"
+    look: [["Bo ta kome piská.", "You're eating fish."], ["*Kiko* bo ta kome?", "What are you eating?"], ["*Unda* bo ta biba?", "Where do you live?"]]
+    ask: "How do you build a question with what or where?"
+    right: "The question word goes first, the rest keeps its order"
+    wrong: ["The question word goes first, and ta jumps in front of the person", "The question word goes last"]
     rule: "Put the question word at the front and keep the rest as in a normal sentence: Kiko bo ta kome? = What are you eating? For a yes/no question just raise your voice (in writing, add ?): Bo ta bini? With unda (where), ta often goes at the very end: Unda e tienda ta?"
     table: [["kiko", "what"], ["ken", "who"], ["unda", "where"], ["kon", "how"], ["pakiko", "why"], ["kuantu", "how much, how many"], ["ki ora", "what time"]]
+    fill: ["kiko", "unda", "ken", "kon", "pakiko", "kuantu", "ki"]
+    same: [["kiko", "ki"]]
+    judge:
+      - {en: "Where do you live?", right: "Unda bo ta biba?", wrong: ["Unda ta bo biba?", "Bo ta unda biba?"], why: "After unda it is a normal sentence: bo ta biba."}
+      - {en: "What are you eating?", right: "Kiko bo ta kome?", wrong: ["Kiko ta bo kome?", "Ta kiko kome bo?"], why: "After kiko it is a normal sentence: bo ta kome."}
+    change:
+      - ["Ask what the other person is eating.", "Bo ta kome piská.", "Kiko bo ta kome?"]
+      - ["Ask where the other person lives.", "Bo ta biba na Punda.", "Unda bo ta biba?"]
+    own: "Ask somebody a question about their day."
   ban_lets:
+    group: basics
     title: "ban = let's"
+    look: [["*Ban* kome.", "Let's eat."], ["*Ban* kas.", "Let's go home."], ["*Ban*!", "Come on, let's go!"]]
+    ask: "What does ban do?"
+    right: "It invites: let's do it together"
+    wrong: ["It says that someone has already gone", "It says that you have to go alone"]
     rule: "ban + verb is 'let's ...': ban kome = let's eat. On its own, Ban! means 'come on, let's go'."
     table: [["ban kome", "let's eat"], ["ban bai kas", "let's go home"], ["Ban!", "come on!"]]
-  di_possession:
-    title: "di: of, the owner comes last"
-    rule: "To say whose something is, put the thing first, then di, then the owner: e kas di mi mama = my mum's house (the house of my mum). With a person word you can just put it first: mi kas, su kas."
-    table: [["e kas di mi mama", "my mum's house"], ["e outo di Djuna", "Djuna's car"], ["su outo", "his/her car"]]
+    fill: ["laga", "lo", "bo"]
+    judge:
+      - {en: "Let's eat.", right: "Ban kome.", wrong: ["Ban ta kome.", "Nos ban kome."], why: "ban already says \"let us\". Only the verb comes after it."}
+    change:
+      - ["Invite the others: let's do it.", "Nos ta kome.", "Ban kome."]
+      - ["Invite the others: let's do it.", "Nos ta baila.", "Ban baila."]
+    own: "Invite a friend to do something with you."
   el_a:
+    group: time
     title: "e becomes el before a"
+    look: [["*E* ta bai.", "He's going."], ["*El* a bai.", "He went."], ["*E* no a bai.", "He didn't go."]]
+    ask: "When does e turn into el?"
+    right: "Only when a comes right after it"
+    wrong: ["Whenever it's about a man", "In every sentence about the past"]
     rule: "Right before the past marker a, e (he, she, it) is written and said el: el a bai = he went. Everywhere else it stays e: e ta bai, e no a bai."
     table: [["el a bai", "he/she went"], ["e ta bai", "he/she is going"], ["e no a bai", "he/she didn't go"]]
     mistake: "e a bai is not how Curaçao writes it: el a bai."
-  number_no_nan:
-    title: "After a number, no -nan"
-    rule: "After a number the noun stays as it is: dos mucha = two kids, tres kas = three houses. The number already says there's more than one."
-    mistake: "dos muchanan is wrong: say dos mucha."
+    fill: ["e", "nan", "su"]
+    own: "Say what somebody you know did yesterday, with el a."
   plural_nan:
+    group: things
     title: "-nan makes the plural"
+    look: [["e *mucha*", "the kid"], ["e *muchanan*", "the kids"], ["mi *amigunan*", "my friends"]]
+    ask: "How do you say that there is more than one?"
+    right: "Put -nan on the end of the word"
+    wrong: ["Change e into another word", "Say the word twice"]
     rule: "Add -nan to a noun for 'the ... (more than one)': e mucha = the kid, e muchanan = the kids. Use it for particular things you can point at; for things in general the noun can stay bare: mi gusta kachó = I like dogs."
     table: [["e mucha", "the kid"], ["e muchanan", "the kids"], ["mi amigunan", "my friends"]]
-  object_after_verb:
-    title: "The person it's done to comes after the verb"
-    rule: "Like English, the person or thing something is done to comes right after the verb: yuda mi = help me, mi ta stima bo = I love you. The words are the same as for I, you, we: mi, bo, nos, nan."
-    table: [["yuda mi", "help me"], ["mi ta stima bo", "I love you"], ["yama nos", "call us"]]
-  verb_e_contraction:
-    title: "é glued onto the verb: it, him, her"
-    rule: "When e (it, him, her) comes after a verb, it is glued on as é: bisa + e = bis'é (tell him/her), duna + e = dun'é. A verb ending in i keeps the i: hasi + e = hasié."
-    table: [["bis'é", "tell him/her"], ["dun'é", "give it / give him"], ["mi a mir'é", "I saw him/her"], ["hasié", "do it"]]
-  ora_when:
-    title: "ora: when"
-    rule: "ora + a whole sentence = when ...: ora mi yega kas, lo mi yama bo = when I get home, I'll call you. On its own, ora also means 'hour' or 'time': ki ora? = what time?"
-  si_if:
-    title: "si: if"
-    rule: "si at the start of a clause means 'if': si bo tin hamber, kome = if you're hungry, eat. Don't mix it up with sí, which means yes."
-  pa_clause:
-    title: "pa + person + verb: so that, for ... to"
-    rule: "pa means 'for'. Before a person and a verb it means 'so that someone does it' or 'for someone to do it': mi ta traha pa mi yu por bai skol = I work so my child can go to school."
-  mas_ku:
-    title: "mas ... ku: more ... than"
-    rule: "To compare, put mas before the describing word and ku before the other one: e ta mas grandi ku mi = he is bigger than me. Describing words never get an ending like -er."
-    table: [["mas grandi ku", "bigger than"], ["mas lihé ku", "faster than"], ["ménos karu ku", "less expensive than"]]
-  esun_di_mas:
-    title: "di mas: the most"
-    rule: "For 'the most', put di mas after the noun and before the describing word: e kas di mas bunita = the most beautiful house. Esun di mas grandi = the biggest one."
+    change:
+      - ["Say it about more than one.", "E mucha ta hunga.", "E muchanan ta hunga."]
+      - ["Say it about more than one.", "Mi amigu ta aki.", "Mi amigunan ta aki."]
+    own: "Say something about your friends."
+  number_no_nan:
+    group: things
+    title: "After a number, no -nan"
+    look: [["e *muchanan*", "the kids"], ["dos *mucha*", "two kids"], ["tres *kas*", "three houses"]]
+    ask: "What happens to -nan after a number?"
+    right: "It goes away: the number says it already"
+    wrong: ["It moves to the number", "Nothing: it stays"]
+    rule: "After a number the noun stays as it is: dos mucha = two kids, tres kas = three houses. The number already says there's more than one."
+    mistake: "dos muchanan is wrong: say dos mucha."
+    change:
+      - ["Say that there are two of them.", "E mucha ta hunga.", "Dos mucha ta hunga."]
+      - ["Say that you have three.", "Mi tin un ruman.", "Mi tin tres ruman."]
+    own: "Say how many you have of something."
+  di_possession:
+    group: things
+    title: "di: of, the owner comes last"
+    look: [["mi mama", "my mum"], ["e kas *di* mi mama", "my mum's house"], ["e outo *di* Djuna", "Djuna's car"]]
+    ask: "Djuna's car: what comes first?"
+    right: "The car, then di, then Djuna"
+    wrong: ["Djuna, then di, then the car", "Djuna, then the car"]
+    rule: "To say whose something is, put the thing first, then di, then the owner: e kas di mi mama = my mum's house (the house of my mum). With a person word you just put it first: mi kas, su kas. You'll also hear the owner first, with su: Djuna su outo."
+    table: [["e kas di mi mama", "my mum's house"], ["e outo di Djuna", "Djuna's car"], ["Djuna su outo", "Djuna's car (also said)"], ["su outo", "his car, her car"]]
+    fill: ["ku", "na", "riba"]
+    judge:
+      - {en: "my mum's house", right: "e kas di mi mama", wrong: ["mi mama di kas", "e kas mi mama di"], why: "First the thing, then di, then the owner."}
+      - {en: "Djuna's car is red.", right: "E outo di Djuna ta kòrá.", wrong: ["Djuna di outo ta kòrá.", "E Djuna di outo ta kòrá."], why: "First the thing, then di, then the owner: e outo di Djuna."}
+    change:
+      - ["Say that it's Djuna's.", "Esaki ta mi outo.", "Esaki ta e outo di Djuna."]
+      - ["Say that it's your mum's.", "Esaki ta mi kas.", "Esaki ta e kas di mi mama."]
+    own: "Say something about a thing that belongs to somebody else."
   tabata:
+    group: time
     title: "tabata: was doing, used to"
+    look: [["Mi *ta* traha.", "I'm working."], ["Mi *a* traha.", "I worked."], ["Mi *tabata* traha.", "I was working."]]
+    ask: "a and tabata are both about the past. What does tabata add?"
+    right: "It was going on, or it used to happen"
+    wrong: ["It was a very long time ago", "It happened only once"]
     rule: "tabata + verb is something that was going on, or used to happen: mi tabata traha = I was working, or I used to work. tabata on its own is 'was / were': e tabata malu = he was ill."
     table: [["mi ta traha", "I'm working"], ["mi tabata traha", "I was working / I used to work"], ["mi a traha", "I worked"]]
+    fill: ["ta", "a", "lo"]
+    own: "What did you use to do when you were a child?"
   ya_kaba:
+    group: time
     title: "ya ... kaba: already"
+    look: [["Mi a kome.", "I ate."], ["*Ya* mi a kome *kaba*.", "I've already eaten."]]
+    ask: "What do ya and kaba add?"
+    right: "Already: it's done and over"
+    wrong: ["Almost: it's nearly done", "Again: it's the second time"]
     rule: "kaba at the end says it's done already; ya at the front adds weight: ya mi a kome kaba = I've already eaten. You can use either one alone: mi a kome kaba."
-  asina_adj:
-    title: "asina: so"
-    rule: "asina + describing word = so ...: e ta asina bunita = she's so beautiful. Asina on its own means 'like this, like that'."
-  gerund_ndo:
-    title: "-ndo: right in the middle of it"
-    rule: "ta + verb + -ndo stresses that it's going on right now: mi ta trahando = I'm (busy) working. Plain ta + verb already covers most 'now' cases; -ndo is for emphasis. Some verbs change a little: kome > komiendo."
-  hopi_mas:
-    title: "hopi mas, muchu mas: much more"
-    rule: "hopi mas or muchu mas before a describing word = much more ...: esaki ta hopi mas bon = this is much better."
-  kaba_di:
-    title: "a kaba di + verb: have just done"
-    rule: "a kaba di + verb = have just done it: mi a kaba di yega = I've just arrived."
-  phase_verbs:
-    title: "kuminsá, sigui, stòp: start, keep, stop"
-    rule: "kuminsá (start), sigui (keep on) and stòp di (stop) go before another verb: el a kuminsá yora = she started crying, mi a stòp di huma = I stopped smoking."
+    fill: {"ya": ["ainda", "no", "si"], "kaba": ["ainda", "nunka", "mañan"]}
+    judge:
+      - {en: "I've already eaten.", right: "Mi a kome kaba.", wrong: ["Mi kaba a kome.", "Mi a kome ainda."], why: "kaba closes the sentence: mi a kome kaba."}
+    change:
+      - ["Say that it's already done.", "Mi a kome.", "Ya mi a kome kaba."]
+      - ["Say that it's already done.", "Nan a bai.", "Ya nan a bai kaba."]
+    own: "Say one thing you have already done today."
+  ora_when:
+    group: join
+    title: "ora: when"
+    look: [["*Ki ora* bo ta bini?", "What time are you coming?"], ["*Ora* mi yega kas, mi ta kome.", "When I get home, I eat."]]
+    ask: "What does ora do in the second sentence?"
+    right: "It links two things: when this happens, that happens"
+    wrong: ["It asks what time it is", "It says how long it takes"]
+    rule: "ora + a whole sentence = when ...: ora mi yega kas, lo mi yama bo = when I get home, I'll call you. On its own, ora also means 'hour' or 'time': ki ora? = what time?"
+    fill: ["ma", "si", "pa"]
+    judge:
+      - {en: "When I get home, I eat.", right: "Ora mi yega kas, mi ta kome.", wrong: ["Ki ora mi yega kas, mi ta kome.", "Si mi yega kas, mi ta kome."], why: "ki ora asks for the time, si is if. ora on its own is \"when\"."}
+    change:
+      - ["Join them with ora.", "Mi ta yega kas. Mi ta kome.", "Ora mi yega kas, mi ta kome."]
+    own: "What do you do when you get home?"
+  si_if:
+    group: join
+    title: "si: if"
+    look: [["*Si* bo tin hamber, kome.", "If you're hungry, eat."], ["*Sí*, mi tin hamber.", "Yes, I'm hungry."]]
+    ask: "One little accent. What does it change?"
+    right: "si is \"if\", sí is \"yes\""
+    wrong: ["Nothing: they mean the same", "sí is \"if\", si is \"yes\""]
+    rule: "si at the start of a clause means 'if': si bo tin hamber, kome = if you're hungry, eat. Don't mix it up with sí, which means yes."
+    fill: ["sí", "ora", "ma"]
+    judge:
+      - {en: "If you're hungry, eat.", right: "Si bo tin hamber, kome.", wrong: ["Bo tin hamber si, kome.", "Sí bo tin hamber, kome."], why: "si stands at the start of its half, without an accent. With one, sí is \"yes\"."}
+    change:
+      - ["Join them with si.", "Bo tin hamber. Kome.", "Si bo tin hamber, kome."]
+      - ["Join them with si.", "Bo ke. Bo por bini.", "Si bo ke, bo por bini."]
+    own: "Tell a friend what to do if they're tired."
+  pa_clause:
+    group: join
+    title: "pa + person + verb: so that, for ... to"
+    look: [["Mi ke bai.", "I want to go."], ["Mi ke *pa bo* bai.", "I want you to go."]]
+    ask: "Who would be going in the second sentence?"
+    right: "You: pa bo makes you the one who does it"
+    wrong: ["I would, and you'd wait for me", "Nobody: it's a question"]
+    rule: "pa means 'for'. Before a person and a verb it means 'so that they do it' or 'for them to do it': mi ta traha pa mi yu por bai skol = I work so my child can go to school. After ke it says what you want someone else to do: mi ke pa bo bini = I want you to come."
+    table: [["mi ke bai", "I want to go"], ["mi ke pa bo bai", "I want you to go"], ["esaki ta pa bo kome", "this is for you to eat"]]
+    mistake: "mi ke bini pa bo is something else: I want to come for you."
+    fill: ["di", "ku", "na"]
+    judge:
+      - {en: "I want you to come.", right: "Mi ke pa bo bini.", wrong: ["Mi ke bini pa bo.", "Mi ke bini ku bo."], why: "The one who has to come stands right before the verb, with pa: pa bo bini."}
+      - {en: "This is for you to eat.", right: "Esaki ta pa bo kome.", wrong: ["Esaki ta bo pa kome.", "Esaki ta kome pa bo."], why: "pa, then the person, then the verb: pa bo kome."}
+    change:
+      - ["Now you want the other person to go.", "Mi ke bai.", "Mi ke pa bo bai."]
+      - ["Now you want us to eat.", "Mi ke kome.", "Mi ke pa nos kome."]
+    own: "Say what you want somebody else to do."
+  mas_ku:
+    group: things
+    title: "mas ... ku: more ... than"
+    look: [["E kas ta *grandi*.", "The house is big."], ["E kas ta *mas grandi ku* mi kas.", "The house is bigger than my house."]]
+    ask: "How do you say \"bigger than\"?"
+    right: "mas before grandi, ku after it"
+    wrong: ["An ending on grandi", "ku before grandi, mas after it"]
+    rule: "To compare, put mas before the describing word and ku before the other one: e ta mas grandi ku mi = he is bigger than me. Describing words never get an ending like -er."
+    table: [["mas grandi ku", "bigger than"], ["mas lihé ku", "faster than"], ["ménos karu ku", "less expensive than"]]
+    fill: {"mas": ["hopi", "masha", "ménos"], "ku": ["di", "na", "pa"]}
+    judge:
+      - {en: "Djuna is bigger than me.", right: "Djuna ta mas grandi ku mi.", wrong: ["Djuna ta grandi mas ku mi.", "Djuna ta mas grandi di mi."], why: "mas goes before grandi, and ku is \"than\"."}
+    change:
+      - ["Compare it: bigger than my house.", "E kas ta grandi.", "E kas ta mas grandi ku mi kas."]
+    own: "Compare two people or things you know."
+  esun_di_mas:
+    group: things
+    title: "di mas: the most"
+    look: [["un kas *bunita*", "a beautiful house"], ["un kas *mas bunita*", "a more beautiful house"], ["e kas *di mas bunita*", "the most beautiful house"]]
+    ask: "What turns \"more\" into \"the most\"?"
+    right: "di in front of mas"
+    wrong: ["mas said twice", "An ending on bunita"]
+    rule: "For 'the most', put di mas after the noun and before the describing word: e kas di mas bunita = the most beautiful house. Esun di mas grandi = the biggest one."
+    fill: ["ku", "na", "pa"]
+    judge:
+      - {en: "the most beautiful house", right: "e kas di mas bunita", wrong: ["e di mas bunita kas", "e kas mas bunita di"], why: "First the thing, then di mas, then what it is like."}
+    change:
+      - ["Say that it's the most beautiful of all.", "Esaki ta un kas bunita.", "Esaki ta e kas di mas bunita."]
+    own: "Say which food is the best of all."
+  object_after_verb:
+    group: who
+    title: "The person it's done to comes after the verb"
+    look: [["Mi ta yuda *bo*.", "I'm helping you."], ["Bo ta yuda *mi*.", "You're helping me."]]
+    ask: "How do you know who gets the help?"
+    right: "By the place: that person comes after the verb"
+    wrong: ["By the word: mi and bo change their form", "By ta: it tells you who"]
+    rule: "Like English, the person or thing something is done to comes right after the verb: yuda mi = help me, mi ta stima bo = I love you. The words are the same as for I, you, we: mi, bo, nos, nan."
+    table: [["yuda mi", "help me"], ["mi ta stima bo", "I love you"], ["yama nos", "call us"]]
+    fill: ["mi", "bo", "nos", "nan", "boso"]
+    judge:
+      - {en: "I'm helping you.", right: "Mi ta yuda bo.", wrong: ["Bo ta yuda mi.", "Mi ta bo yuda."], why: "The one who gets the help comes after the verb: yuda bo."}
+      - {en: "She sees us.", right: "E ta mira nos.", wrong: ["E ta nos mira.", "Nos ta mir'é."], why: "nos comes after the verb: mira nos."}
+    change:
+      - ["Turn it round: now the other person helps.", "Mi ta yuda bo.", "Bo ta yuda mi."]
+      - ["Turn it round: now we see them.", "Nan ta mira nos.", "Nos ta mira nan."]
+    own: "Say who helps you, or who you help."
+  verb_e_contraction:
+    group: who
+    title: "é glued onto the verb: it, him, her"
+    look: [["Mi a mira *Djuna*.", "I saw Djuna."], ["Mi a *mir'é*.", "I saw him."], ["*Dun'é* e yabi.", "Give him the key."]]
+    ask: "Him, her and it after a verb: what happens?"
+    right: "The verb drops its last letter and takes é"
+    wrong: ["e stands alone after the verb", "e moves in front of the verb"]
+    rule: "When e (it, him, her) comes after a verb, it is glued on as é: bisa + e = bis'é (tell him/her), duna + e = dun'é. A verb ending in i keeps the i: hasi + e = hasié."
+    table: [["bis'é", "tell him/her"], ["dun'é", "give it / give him"], ["mi a mir'é", "I saw him/her"], ["hasié", "do it"]]
+    judge:
+      - {en: "I saw him.", right: "Mi a mir'é.", wrong: ["Mi a mira e.", "Mi a e mira."], why: "After a verb, e is glued on: mira + e = mir'é."}
+      - {en: "Tell her.", right: "Bis'é.", wrong: ["Bisa e.", "E bisa."], why: "bisa + e = bis'é, one word."}
+    change:
+      - ["Say \"him\" instead of Djuna.", "Mi a mira Djuna.", "Mi a mir'é."]
+      - ["Say \"him\" instead of Djuna.", "Duna Djuna e yabi.", "Dun'é e yabi."]
+    own: "Say that you saw somebody, or told somebody something."
   relative_ku:
+    group: join
     title: "ku: that, who, which"
+    look: [["Mi a mira *e hende*.", "I saw the person."], ["*e hende ku* mi a mira", "the person I saw"], ["*e hende ku* ta traha aki", "the person who works here"]]
+    ask: "English can leave out \"that\": the person I saw. And Papiamentu?"
+    right: "It always needs ku"
+    wrong: ["It can leave ku out too", "It uses ken for people"]
     rule: "To add a whole sentence about a noun, put ku after it: e hende ku mi a mira = the person (that) I saw. English can leave 'that' out; Papiamentu keeps ku."
-  bai_verb:
-    title: "bai + verb: go and do"
-    rule: "bai before another verb is 'go and do' or 'going to': mi ta bai kumpra pan = I'm going to buy bread."
-  bolbe_verb:
-    title: "bolbe + verb: do again"
-    rule: "bolbe before a verb means 'again': bolbe bisa mi = tell me again."
-  directional_serial:
-    title: "verb + bai / bini: away, towards here"
-    rule: "bai or bini after a movement verb shows the direction: kore bai = run away, kana bini = walk over here."
-  keda_passive:
-    title: "keda + done-form: ended up ..."
-    rule: "keda + the done-form of a verb = ended up ...: mi a keda sorprendí = I was surprised. The done-form moves the stress to the end and writes it: kibra > kibrá (broken)."
-  laga_causative:
-    title: "laga: let, make"
-    rule: "laga + person + verb = let someone do something: laga mi pensa = let me think."
-  no_mas:
-    title: "no ... mas: not any more"
-    rule: "no before the verb and mas after it = not any more: mi no ta huma mas = I don't smoke any more."
-  nunka_no:
-    title: "nunka ... no: never"
-    rule: "nunka means never, and it usually keeps the no as well: nunka mi no a bai Hulanda = I've never been to the Netherlands. nunka stands at the front or at the very end: e no ta yama mi nunka = he never calls me. The two don't cancel each other out."
-  otro_reciprocal:
-    title: "otro: each other"
-    rule: "otro after the verb means 'each other': nan ta yuda otro = they help each other."
+    fill: ["di", "ken", "pa"]
+    judge:
+      - {en: "The woman who works here is my friend.", right: "E muhé ku ta traha aki ta mi amiga.", wrong: ["E muhé ken ta traha aki ta mi amiga.", "E muhé ta traha aki ta mi amiga."], why: "ku does the work of who, that and which."}
+      - {en: "This is the house I bought.", right: "Esaki ta e kas ku mi a kumpra.", wrong: ["Esaki ta e kas mi a kumpra.", "Esaki ta e kas di mi a kumpra."], why: "English drops \"that\", Papiamentu keeps ku: e kas ku mi a kumpra."}
+    change:
+      - ["Join them with ku.", "E hende ta traha aki. E ta mi amigu.", "E hende ku ta traha aki ta mi amigu."]
+      - ["Join them with ku: this is the house I bought.", "Esaki ta un kas. Mi a kumpra e kas.", "Esaki ta e kas ku mi a kumpra."]
+    own: "Say something about a person you know: the person who ..."
+  gerund_ndo:
+    group: time
+    title: "-ndo: right in the middle of it"
+    look: [["E ta *traha* na Punda.", "She works in Punda."], ["Ketu! E ta *trahando*.", "Quiet! She's working."]]
+    ask: "What does -ndo add?"
+    right: "It's going on at this very moment"
+    wrong: ["It's finished", "It happens every day"]
+    rule: "ta + verb + -ndo stresses that it's going on right now: mi ta trahando = I'm (busy) working. Plain ta + verb already covers most 'now' cases; -ndo is for emphasis. Some verbs change a little: kome > komiendo."
+    judge:
+      - {en: "Quiet! She's working.", right: "Ketu! E ta trahando.", wrong: ["Ketu! E trahando.", "Ketu! E a trahando."], why: "trahando still needs ta in front of it."}
+    change:
+      - ["Say that it's going on right now.", "E ta traha.", "E ta trahando."]
+      - ["Say that it's going on right now.", "Mi ta kome.", "Mi ta komiendo."]
+    own: "Say what somebody near you is doing right now."
+  kaba_di:
+    group: time
+    title: "a kaba di + verb: have just done"
+    look: [["Mi a *yega*.", "I arrived."], ["Mi a *kaba di yega*.", "I've just arrived."]]
+    ask: "What does kaba di add?"
+    right: "It was only a moment ago"
+    wrong: ["It will be soon", "It's the second time"]
+    rule: "a kaba di + verb = have just done it: mi a kaba di yega = I've just arrived."
+    fill: {"kaba": ["keda", "bai", "sali"], "di": ["na", "ku", "pa"]}
+    judge:
+      - {en: "I've just arrived.", right: "Mi a kaba di yega.", wrong: ["Mi a yega kaba.", "Mi ta kaba di yega."], why: "kaba di before the verb is \"just now\". kaba at the end is \"already\"."}
+    change:
+      - ["Say that it has only just happened.", "Mi a yega.", "Mi a kaba di yega."]
+      - ["Say that it has only just happened.", "El a sali.", "El a kaba di sali."]
+    own: "What have you just done?"
+  phase_verbs:
+    group: can
+    title: "kuminsá, sigui, stòp: start, keep, stop"
+    look: [["El a *kuminsá* kanta.", "She started singing."], ["E ta *sigui* kanta.", "She keeps singing."], ["El a *stòp di* kanta.", "She stopped singing."]]
+    ask: "Which of the three needs a little word before the next verb?"
+    right: "stòp: stòp di kanta"
+    wrong: ["kuminsá: kuminsá di kanta", "All three of them"]
+    rule: "kuminsá (start) and sigui (keep on) go straight before another verb. stòp takes di: el a kuminsá kanta = she started singing, el a stòp di kanta = she stopped singing."
+    fill: ["kuminsá", "sigui", "stòp", "bolbe"]
+    judge:
+      - {en: "She stopped singing.", right: "El a stòp di kanta.", wrong: ["El a sigui kanta.", "El a kuminsá kanta."], why: "stòp di is stop, sigui is keep on, kuminsá is start."}
+    change:
+      - ["Say that she stopped.", "E ta kanta.", "El a stòp di kanta."]
+      - ["Say that she started.", "E ta yora.", "El a kuminsá yora."]
+    own: "Say something you've started or stopped doing."
+  asina_adj:
+    group: things
+    title: "asina: so"
+    look: [["E kas ta *bunita*.", "The house is beautiful."], ["E kas ta *asina bunita*!", "The house is so beautiful!"], ["Hasié *asina*.", "Do it like this."]]
+    ask: "What does asina do in front of bunita?"
+    right: "It makes it stronger: so beautiful"
+    wrong: ["It compares: as beautiful as something else", "It turns it into a question"]
+    rule: "asina + describing word = so ...: e ta asina bunita = she's so beautiful. Asina on its own means 'like this, like that'."
+    fill: ["mas", "ménos", "poko"]
+    judge:
+      - {en: "Why are you so tired?", right: "Pakiko bo ta asina kansá?", wrong: ["Pakiko bo asina ta kansá?", "Asina pakiko bo ta kansá?"], why: "asina goes right before the describing word: asina kansá."}
+    change:
+      - ["Make it stronger with asina.", "E kas ta bunita.", "E kas ta asina bunita!"]
+    own: "Say how good, big or beautiful something is: so ..."
+  hopi_mas:
+    group: things
+    title: "hopi mas, muchu mas: much more"
+    look: [["Esaki ta *mas* bon.", "This one is better."], ["Esaki ta *hopi mas* bon.", "This one is much better."]]
+    ask: "How do you say \"much better\"?"
+    right: "hopi (or muchu) in front of mas"
+    wrong: ["mas said twice", "hopi at the end"]
+    rule: "hopi mas or muchu mas before a describing word = much more ...: esaki ta hopi mas bon = this is much better."
+    fill: {"hopi": ["ménos", "asina", "no"], "muchu": ["ménos", "asina", "no"], "mas": ["ménos", "asina", "ku"]}
+    same: [["hopi", "muchu"]]
+    judge:
+      - {en: "This one is much bigger.", right: "Esaki ta hopi mas grandi.", wrong: ["Esaki ta mas hopi grandi.", "Esaki ta grandi hopi mas."], why: "First hopi, then mas, then what it is like."}
+    change:
+      - ["Say that it's much better.", "Esaki ta mas bon.", "Esaki ta hopi mas bon."]
+    own: "Compare two things: one is much bigger, better or cheaper."
   participle:
+    group: done
     title: "The done-form: stress at the end"
+    look: [["Mi ta *kushina*.", "I'm cooking."], ["E kuminda ta *kushiná*.", "The food is cooked."], ["E porta ta *habrí*.", "The door is open."]]
+    ask: "The stress moved to the end of the word. What does it say now?"
+    right: "The result: it has been done"
+    wrong: ["The past: someone did it yesterday", "An order: do it!"]
     rule: "Many verbs have a done-form that moves the stress to the last vowel, and the accent shows it: skirbi (write) > skirbí (written), kushina (cook) > kushiná (cooked). It describes a result: e karta ta skirbí = the letter is written."
     table: [["kibra", "break"], ["kibrá", "broken"], ["habri", "open (verb)"], ["habrí", "open (adjective)"]]
     mistake: "The accent changes the meaning: mi ta kushina = I'm cooking, but e kuminda ta kushiná = the food is cooked."
-  sin_verb:
-    title: "sin + verb: without doing"
-    rule: "sin + verb = without doing it: no sali sin kome = don't go out without eating."
-  ta_focus:
-    title: "Ta ... at the front: it's ... that"
-    rule: "To stress one part, put Ta in front of it: Ta awe mi ta bai = it's today that I'm going."
-  tin_ku:
-    title: "tin ku + verb: have to"
-    rule: "tin ku + verb = have to: mi tin ku traha = I have to work. You'll also hear tin di, which means the same: mi tin di traha. Both say much the same as mester."
+    judge:
+      - {en: "The food is cooked.", right: "E kuminda ta kushiná.", wrong: ["E kuminda ta kushina.", "E kuminda a kushina."], why: "kushiná, with the accent, is the result. kushina is what the cook does."}
+      - {en: "The door is open.", right: "E porta ta habrí.", wrong: ["E porta ta habri.", "E porta habrí ta."], why: "habrí, with the accent, is how the door is now."}
+    change:
+      - ["Say how the food is now.", "Mi a kushina e kuminda.", "E kuminda ta kushiná."]
+      - ["Say how the door is now.", "Nan a habri e porta.", "E porta ta habrí."]
+    own: "Say that something is open, broken, closed or cooked."
   wordu_passive:
+    group: done
     title: "wòrdu + done-form: was ...-ed"
+    look: [["Nan a *bende* e kas.", "They sold the house."], ["E kas *a wòrdu bendé*.", "The house was sold."]]
+    ask: "What does the second sentence leave out?"
+    right: "Who did it"
+    wrong: ["What was sold", "That it's over"]
     rule: "wòrdu + the done-form makes the passive: e kas a wòrdu bendé = the house was sold."
-  asina_ku:
-    title: "asina ku: as soon as"
-    rule: "asina ku + sentence = as soon as: asina ku mi yega, lo mi yama bo."
-  dje_forms:
-    title: "dje: it, him, her after a little word"
-    rule: "After riba, di, den, pa and similar small words, e (it, him, her) becomes dje: riba dje = on it, di dje = of it. With pa it is shortened: p'é = for him/her."
-  kada_biaha_ku:
-    title: "kada biaha ku: every time"
-    rule: "kada biaha ku or kada bes ku + sentence = every time that ...."
-  komo_ku:
-    title: "komo ku: since, because"
-    rule: "komo ku + sentence at the front = since, because: komo ku e ta malu, e no ta bini."
-  kuantu_mas:
-    title: "kuantu mas ..., mas ...: the more ..., the more ..."
-    rule: "kuantu mas bo papia, mas bo ta siña = the more you speak, the more you learn."
+    fill: ["ta", "bai", "bini"]
+    judge:
+      - {en: "The house was sold.", right: "E kas a wòrdu bendé.", wrong: ["E kas a bende.", "E kas a wòrdu bende."], why: "a wòrdu, and then the done-form with its accent: bendé."}
+    change:
+      - ["Leave out who did it.", "Nan a bende e kas.", "E kas a wòrdu bendé."]
+    own: "Say that something was sold, written or built, without saying who did it."
+  keda_passive:
+    group: done
+    title: "keda + done-form: ended up ..."
+    look: [["Mi ta *sorprendí*.", "I'm surprised."], ["Mi a *keda sorprendí*.", "I was surprised (by something)."]]
+    ask: "What does a keda add?"
+    right: "The change: something happened and I ended up that way"
+    wrong: ["The person who did it to me", "How long it lasted"]
+    rule: "keda + the done-form of a verb = ended up ...: mi a keda sorprendí = I was surprised. The done-form moves the stress to the end and writes it: kibra > kibrá (broken)."
+    fill: ["bai", "bini", "tin"]
+    judge:
+      - {en: "She was surprised.", right: "El a keda sorprendí.", wrong: ["El a keda sorprendé.", "El a sorprendí keda."], why: "a keda comes first, then the done-form: sorprendí."}
+    change:
+      - ["Say that something made her that way.", "E ta sorprendí.", "El a keda sorprendí."]
+    own: "Say how you ended up after some news."
+  ta_focus:
+    group: local
+    title: "Ta ... at the front: it's ... that"
+    look: [["Mi ta bai *awe*.", "I'm going today."], ["*Ta awe* mi ta bai.", "It's today that I'm going."]]
+    ask: "Why put Ta awe at the front?"
+    right: "To stress it: today, not another day"
+    wrong: ["To turn it into a question", "To make it the future"]
+    rule: "To stress one part, put Ta in front of it: Ta awe mi ta bai = it's today that I'm going."
+    fill: ["a", "lo", "ku"]
+    judge:
+      - {en: "It was Djuna who ate the fish.", right: "Ta Djuna a kome e piská.", wrong: ["Djuna ta kome e piská.", "Djuna a kome ta e piská."], why: "Ta goes right before the part you want to stress: Ta Djuna."}
+    change:
+      - ["Stress when: today, not another day.", "Mi ta bai awe.", "Ta awe mi ta bai."]
+      - ["Stress who: Djuna, and nobody else.", "Djuna a kome e piská.", "Ta Djuna a kome e piská."]
+    own: "Stress one part of a sentence: it's here, today or with you that ..."
+  directional_serial:
+    group: who
+    title: "verb + bai / bini: away, towards here"
+    look: [["E ta *kana*.", "She's walking."], ["E ta *kana bini*.", "She's walking over here."], ["E ta *kana bai*.", "She's walking away."]]
+    ask: "What do bini and bai tell you here?"
+    right: "The direction: towards us, or away"
+    wrong: ["The time: now, or later", "The speed: slow, or fast"]
+    rule: "bai or bini after a movement verb shows the direction: kore bai = run away, kana bini = walk over here."
+    fill: ["bai", "bini", "keda"]
+    judge:
+      - {en: "The dog came running.", right: "E kachó a kore bini.", wrong: ["E kachó bini a kore.", "E kachó a kore bai."], why: "First how it moves (kore), then which way: bini is towards us, bai is away."}
+    change:
+      - ["Say that it came towards you.", "E kachó a kore.", "E kachó a kore bini."]
+      - ["Say that it went away.", "E kachó a kore.", "E kachó a kore bai."]
+    own: "Say that somebody came or went, and how."
+  bolbe_verb:
+    group: can
+    title: "bolbe + verb: do again"
+    look: [["Bisa mi.", "Tell me."], ["*Bolbe* bisa mi.", "Tell me again."]]
+    ask: "Where does \"again\" go?"
+    right: "First: bolbe stands before the verb"
+    wrong: ["Last, as in English", "Between bisa and mi"]
+    rule: "bolbe before a verb means 'again': bolbe bisa mi = tell me again."
+    fill: ["laga", "ban", "bai"]
+    judge:
+      - {en: "I saw him again.", right: "Mi a bolbe mir'é.", wrong: ["Mi bolbe a mir'é.", "Mi a mir'é bolbe."], why: "a, then bolbe, then the verb: a bolbe mir'é."}
+    change:
+      - ["Ask to hear it once more.", "Bisa mi.", "Bolbe bisa mi."]
+      - ["Say that he did it again.", "El a bini.", "El a bolbe bini."]
+    own: "Say one thing you want to do again."
+  laga_causative:
+    group: who
+    title: "laga: let, make"
+    look: [["*Laga* mi pensa.", "Let me think."], ["*Laga* e muchanan hunga.", "Let the kids play."]]
+    ask: "In which order do the words come?"
+    right: "laga, then the person, then the verb"
+    wrong: ["laga, then the verb, then the person", "The person, then laga, then the verb"]
+    rule: "laga + person + verb = let someone do something: laga mi pensa = let me think. It can also mean 'make': e ta laga mi hari = she makes me laugh."
+    fill: ["ban", "yuda", "bisa"]
+    judge:
+      - {en: "Let me see.", right: "Laga mi mira.", wrong: ["Laga mira mi.", "Mi laga mira."], why: "First laga, then who may do it, then what."}
+    change:
+      - ["Ask for a moment: let me.", "Mi ta pensa.", "Laga mi pensa."]
+      - ["Say that they should be allowed to.", "E muchanan ta hunga.", "Laga e muchanan hunga."]
+    own: "Ask somebody to let you do something."
+  no_mas:
+    group: no
+    title: "no ... mas: not any more"
+    look: [["Mi ta huma.", "I smoke."], ["Mi *no* ta huma *mas*.", "I don't smoke any more."]]
+    ask: "Where does \"any more\" go?"
+    right: "mas goes to the end"
+    wrong: ["mas comes right after no", "mas comes right before the verb"]
+    rule: "no before the verb and mas after it = not any more: mi no ta huma mas = I don't smoke any more."
+    fill: {"no": ["ya", "ku", "si"], "mas": ["kaba", "asina", "mes"]}
+    judge:
+      - {en: "I don't smoke any more.", right: "Mi no ta huma mas.", wrong: ["Mi no mas ta huma.", "Mi ta huma no mas."], why: "no in its usual place, mas at the end."}
+    change:
+      - ["Say that it's over: not any more.", "Mi ta huma.", "Mi no ta huma mas."]
+      - ["Say that it's over: not any more.", "E ta biba aki.", "E no ta biba aki mas."]
+    own: "Say one thing you don't do any more."
+  nunka_no:
+    group: no
+    title: "nunka ... no: never"
+    look: [["E *no* ta yama mi.", "He doesn't call me."], ["E *no* ta yama mi *nunka*.", "He never calls me."]]
+    ask: "\"Not\" and \"never\" in one sentence. What do they say together?"
+    right: "Just \"never\": after the verb, nunka needs the no"
+    wrong: ["\"Always\": they cancel each other out", "\"Not now, but later\""]
+    rule: "nunka means never. At the end of the sentence it needs no as well: e no ta yama mi nunka = he never calls me. The two don't cancel each other out. nunka can also come at the front, with or without no: nunka mi no a bai Hulanda, nunka lo mi lubidá bo."
+    table: [["e no ta yama mi nunka", "he never calls me"], ["nunka mi no a bai Hulanda", "I've never been to the Netherlands"], ["nunka lo mi lubidá bo", "I'll never forget you"]]
+    fill: {"nunka": ["semper", "ainda", "awor"], "no": ["ya", "ku", "si"]}
+    judge:
+      - {en: "He never calls me.", right: "E no ta yama mi nunka.", wrong: ["E ta yama mi nunka.", "E no nunka ta yama mi."], why: "nunka comes at the end and the no stays where it always is."}
+    change:
+      - ["Say that it never happens.", "E ta yama mi.", "E no ta yama mi nunka."]
+    own: "Say one thing you never do."
+  sin_verb:
+    group: no
+    title: "sin + verb: without doing"
+    look: [["El a sali. E no a kome.", "He left. He didn't eat."], ["El a sali *sin* kome.", "He left without eating."]]
+    ask: "What does the verb look like after sin?"
+    right: "Bare: just kome"
+    wrong: ["With ta: ta kome", "With an ending: komiendo"]
+    rule: "sin + verb = without doing it: no sali sin kome = don't go out without eating."
+    fill: ["ku", "pa", "di"]
+    judge:
+      - {en: "Don't go out without eating.", right: "No sali sin kome.", wrong: ["No sali sin ta kome.", "No sali sin komiendo."], why: "After sin the verb stands alone: sin kome."}
+    change:
+      - ["Join them with sin.", "El a sali. E no a kome.", "El a sali sin kome."]
+    own: "Say something you did without doing something else."
+  tin_ku:
+    group: can
+    title: "tin ku + verb: have to"
+    look: [["Mi *tin* un kachó.", "I have a dog."], ["Mi *tin ku* traha.", "I have to work."]]
+    ask: "tin is \"have\". What does tin ku say before a verb?"
+    right: "That you have to do it"
+    wrong: ["That you want to do it", "That you have done it"]
+    rule: "tin ku + verb = have to: mi tin ku traha = I have to work. You'll also hear tin di, which means the same: mi tin di traha. Both say much the same as mester."
+    fill: {"tin": ["ta", "ke", "por"], "ku": ["na", "mas", "si"], "di": ["na", "mas", "si"]}
+    judge:
+      - {en: "I have to work.", right: "Mi tin ku traha.", wrong: ["Mi ta tin ku traha.", "Mi tin ku ta traha."], why: "No ta anywhere: tin ku, and then the verb."}
+    change:
+      - ["Say that you have to.", "Mi ta traha.", "Mi tin ku traha."]
+      - ["Say that they have to.", "Nan ta bai.", "Nan tin ku bai."]
+    own: "What do you have to do this week?"
+  bai_verb:
+    group: can
+    title: "bai + verb: go and do"
+    look: [["Mi ta *bai* Punda.", "I'm going to Punda."], ["Mi ta *bai kumpra* pan.", "I'm going to buy bread."]]
+    ask: "Going to buy: what stands between bai and kumpra?"
+    right: "Nothing: the second verb follows directly"
+    wrong: ["Another ta", "A word for \"to\""]
+    rule: "bai before another verb is 'go and do' or 'going to': mi ta bai kumpra pan = I'm going to buy bread."
+    fill: ["bini", "sali", "keda"]
+    judge:
+      - {en: "I'm going to buy bread.", right: "Mi ta bai kumpra pan.", wrong: ["Mi bai ta kumpra pan.", "Mi ta bai ta kumpra pan."], why: "One ta, then bai, then the verb: ta bai kumpra."}
+    change:
+      - ["Say that you're about to do it.", "Mi ta kumpra pan.", "Mi ta bai kumpra pan."]
+      - ["Say that we're about to do it.", "Nos ta kome.", "Nos ta bai kome."]
+    own: "What are you going to do later today?"
+  otro_reciprocal:
+    group: who
+    title: "otro: each other"
+    look: [["Mi ta yuda *bo*.", "I help you."], ["Nos ta yuda *otro*.", "We help each other."]]
+    ask: "What does otro mean after the verb?"
+    right: "Each other"
+    wrong: ["Next time", "Nobody"]
+    rule: "otro after the verb means 'each other': nan ta yuda otro = they help each other."
+    fill: ["mi", "bo", "nan"]
+    judge:
+      - {en: "They help each other.", right: "Nan ta yuda otro.", wrong: ["Nan otro ta yuda.", "Nan ta otro yuda."], why: "otro comes after the verb, where the other person would stand."}
+    change:
+      - ["Say that it goes both ways.", "Mi ta yuda bo. Bo ta yuda mi.", "Nos ta yuda otro."]
+    own: "Say something you and your friends do for each other."
   lo_ta:
+    group: time
     title: "lo ta + verb: will be doing"
-    rule: "lo + person + ta + verb = will be doing: mañan e ora aki lo mi ta trahando."
-  maske:
-    title: "maske: even if, even though"
-    rule: "maske + sentence = even if, even though: maske bo no ke, bo tin ku bini."
-  mientras_ku:
-    title: "miéntras ku: while"
-    rule: "miéntras ku + sentence = while, or as long as."
-  ni_ni:
-    title: "ni ... ni: neither ... nor"
-    rule: "ni ... ni ... = neither ... nor ...; the verb usually keeps its no as well: ni mi mama ni mi tata no sa."
-  no_solamente:
-    title: "no solamente ... sino tambe: not only ... but also"
-    rule: "no solamente ... sino tambe ... = not only ... but also ...."
-  ounke:
-    title: "ounke: although"
-    rule: "ounke + sentence = although: ounke e ta kansá, e ta sigui traha."
-  sea_of:
-    title: "sea ... òf: whether ... or"
-    rule: "sea ... òf ... = whether ... or ..., either ... or ...."
+    look: [["Mañan *lo* mi traha.", "Tomorrow I'll work."], ["Mañan *lo* mi *ta* traha.", "Tomorrow I'll be working."]]
+    ask: "What does ta add after lo mi?"
+    right: "It will be going on at that time"
+    wrong: ["It will be finished by then", "It's happening now"]
+    rule: "lo and ta together: something will be going on at that time. mañan lo mi ta traha = tomorrow I'll be working. As always, lo comes before mi and bo, and after the others: nan lo ta warda nos = they'll be waiting for us."
+    table: [["lo mi ta traha", "I'll be working"], ["nos lo ta drumi", "we'll be sleeping"], ["nan lo ta warda nos", "they'll be waiting for us"]]
+    fill: {"lo": ["a", "no", "ya"], "ta": ["a", "tin", "ke"], "tabata": ["a", "tin", "ke"]}
+    judge:
+      - {en: "Tomorrow I'll be working.", right: "Mañan lo mi ta traha.", wrong: ["Mañan ta lo mi traha.", "Mañan lo mi a traha."], why: "lo mi ta is \"I'll be doing\". lo mi a would be \"I would have done\"."}
+    change:
+      - ["Say that it will be going on.", "Mi ta traha mañan.", "Lo mi ta traha mañan."]
+      - ["Say that it will be going on.", "Nan ta warda nos.", "Nan lo ta warda nos."]
+    own: "What will you be doing tomorrow evening?"
   si_lo:
+    group: whatif
     title: "si ... lo: if ... would"
-    rule: "For something that isn't real, use tabata or tabatin after si, and lo in the other half: si mi tabatin sèn, lo mi kumpra un kas = if I had money, I'd buy a house."
+    look: [["Si bo *bini*, *lo* mi kushina.", "If you come, I'll cook."], ["Si bo *tabata* aki, *lo* mi kushina.", "If you were here, I'd cook."]]
+    ask: "Which of the two is only imagined?"
+    right: "The one with tabata: you aren't here"
+    wrong: ["The one with bini: you aren't coming", "Neither: both are real plans"]
+    rule: "For something that isn't real, use tabata or tabatin after si, and lo in the other half: si mi tabatin sèn, lo mi kumpra un kas = if I had money, I'd buy a house. For something that can still happen, use the plain verb after si: si bo bini, lo mi kushina = if you come, I'll cook."
+    table: [["si bo bini, lo mi kushina", "if you come, I'll cook"], ["si bo tabata aki, lo mi kushina", "if you were here, I'd cook"]]
+    fill: {"si": ["ora", "ma", "pa"], "lo": ["ta", "a", "no"]}
+    judge:
+      - {en: "If I had money, I'd buy a boat.", right: "Si mi tabatin sèn, lo mi kumpra un boto.", wrong: ["Si mi tin sèn, mi ta kumpra un boto.", "Ora mi tabatin sèn, mi a kumpra un boto."], why: "tabatin after si makes it unreal, and lo says what would follow."}
+    change:
+      - ["Make it unreal: you aren't here.", "Si bo ta aki, mi ta kushina.", "Si bo tabata aki, lo mi kushina."]
+      - ["Make it unreal: I have no money.", "Si mi tin sèn, mi ta kumpra un boto.", "Si mi tabatin sèn, lo mi kumpra un boto."]
+    own: "What would you do if you had a lot of money?"
+  ounke:
+    group: join
+    title: "ounke: although"
+    look: [["E ta malu, *ma* e ta traha.", "He's ill, but he's working."], ["*Ounke* e ta malu, e ta traha.", "Although he's ill, he's working."]]
+    ask: "ma stands in the middle. What does ounke do?"
+    right: "It opens the half that should have stopped him"
+    wrong: ["It opens the half that gives the reason", "It opens the half that isn't sure"]
+    rule: "ounke + a sentence = although. It says that something stands in the way, and that it happens anyway: ounke e ta malu, e ta traha = although he's ill, he's working. ma does the same job from the middle: e ta malu, ma e ta traha."
+    fill: ["pasobra", "si", "ora"]
+    judge:
+      - {en: "Although it's late, I'm not sleepy.", right: "Ounke ta lat, mi no tin soño.", wrong: ["Pasobra ta lat, mi no tin soño.", "Si ta lat, mi no tin soño."], why: "ounke is although, pasobra is because, si is if."}
+    change:
+      - ["Join them with ounke.", "E ta malu. E ta traha.", "Ounke e ta malu, e ta traha."]
+    own: "Say something that is true although something else stands in the way."
+  maske:
+    group: join
+    title: "maske: even if, even though"
+    look: [["*Si* awa kai, nos ta keda kas.", "If it rains, we're staying at home."], ["*Maske* awa kai, nos ta bai.", "Even if it rains, we're going."]]
+    ask: "Does the rain change the plan in the second sentence?"
+    right: "No: with maske the plan stays the same"
+    wrong: ["Yes: with maske the rain stops them", "Nobody knows yet"]
+    rule: "maske + a sentence = even if, even though. Whatever that half says, the other half stays the same: maske awa kai, nos ta bai = even if it rains, we're going."
+    fill: ["pasobra", "si", "ora"]
+    judge:
+      - {en: "Even if it rains, we're going.", right: "Maske awa kai, nos ta bai.", wrong: ["Si awa kai, nos ta bai.", "Pasobra awa kai, nos ta bai."], why: "maske is even if, si is if, pasobra is because."}
+    change:
+      - ["Join them with maske.", "Awa ta kai. Nos ta bai.", "Maske awa kai, nos ta bai."]
+    own: "Say something you'll do even if it's hard."
+  mientras_ku:
+    group: join
+    title: "miéntras ku: while"
+    look: [["*Ora* mi kaba di kushina, e ta kome.", "When I've finished cooking, he eats."], ["*Miéntras ku* mi ta kushina, e ta drumi.", "While I'm cooking, he's sleeping."]]
+    ask: "What does miéntras ku tell you about the two halves?"
+    right: "They go on at the same time"
+    wrong: ["One comes after the other", "One is the reason for the other"]
+    rule: "miéntras ku + a sentence = while. It's for two things that go on at the same time: miéntras ku mi ta kushina, e ta drumi. It can also mean 'as long as'."
+    fill: {"miéntras": ["asina", "komo", "sin"], "ku": ["di", "na", "pa"]}
+    judge:
+      - {en: "While I'm cooking, he's sleeping.", right: "Miéntras ku mi ta kushina, e ta drumi.", wrong: ["Asina ku mi ta kushina, e ta drumi.", "Sin ku mi ta kushina, e ta drumi."], why: "miéntras ku is while, asina ku is as soon as, sin ku is without."}
+    change:
+      - ["Join them with miéntras ku.", "Mi ta kushina. E ta drumi.", "Miéntras ku mi ta kushina, e ta drumi."]
+    own: "Say two things that go on at the same time."
+  komo_ku:
+    group: join
+    title: "komo ku: since, because"
+    look: [["E no ta bini, *pasobra* e ta malu.", "He isn't coming, because he's ill."], ["*Komo ku* e ta malu, e no ta bini.", "Since he's ill, he isn't coming."]]
+    ask: "Both give the reason. What is different with komo ku?"
+    right: "The reason comes first"
+    wrong: ["The reason isn't certain", "The reason comes last"]
+    rule: "komo ku + a sentence gives the reason first: komo ku e ta malu, e no ta bini = since he's ill, he isn't coming. pasobra does the same job from the middle: e no ta bini, pasobra e ta malu."
+    fill: {"komo": ["asina", "miéntras", "sin"], "ku": ["di", "na", "pa"]}
+    judge:
+      - {en: "Since he's ill, he isn't coming.", right: "Komo ku e ta malu, e no ta bini.", wrong: ["Asina ku e ta malu, e no ta bini.", "Komo e ta malu ku, e no ta bini."], why: "komo ku stays together at the start, and the reason follows."}
+    change:
+      - ["Join them with komo ku.", "E ta malu. E no ta bini.", "Komo ku e ta malu, e no ta bini."]
+    own: "Give a reason first, and then what follows from it."
   sin_ku:
+    group: join
     title: "sin ku + sentence: without (it happening)"
-    rule: "sin ku + a whole sentence = without something happening: el a bai sin ku niun hende a mir'é."
-  ku_wish:
-    title: "Ku + sentence: may ..."
-    rule: "Ku at the start, followed by a sentence, makes a wish: Ku Dios bendishoná bo = may God bless you."
+    look: [["El a sali *sin* kome.", "He left without eating."], ["El a sali *sin ku* mi a mir'é.", "He left without me seeing him."]]
+    ask: "When does sin need ku?"
+    right: "When a whole sentence follows, with its own person"
+    wrong: ["When it's about the past", "When it's about a person"]
+    rule: "sin ku + a whole sentence = without something happening: el a sali sin ku mi a mir'é = he left without me seeing him. If the same person does both, sin and the bare verb are enough: el a sali sin kome."
+    fill: {"sin": ["asina", "komo", "miéntras"], "ku": ["di", "na", "pa"]}
+    judge:
+      - {en: "He left without me seeing him.", right: "El a sali sin ku mi a mir'é.", wrong: ["El a sali asina ku mi a mir'é.", "El a sali ku sin mi a mir'é."], why: "sin ku is without, asina ku is as soon as."}
+    change:
+      - ["Join them with sin ku.", "El a sali. Mi no a mir'é.", "El a sali sin ku mi a mir'é."]
+    own: "Say that something happened without you knowing it."
+  asina_ku:
+    group: join
+    title: "asina ku: as soon as"
+    look: [["*Ora* mi yega, lo mi yama bo.", "When I arrive, I'll call you."], ["*Asina ku* mi yega, lo mi yama bo.", "As soon as I arrive, I'll call you."]]
+    ask: "What does asina ku add?"
+    right: "No waiting: one thing follows straight after the other"
+    wrong: ["It isn't certain that it will happen", "Both happen at the same time"]
+    rule: "asina ku + a sentence = as soon as: asina ku mi yega, lo mi yama bo. asina on its own is 'like this' or 'so'."
+    fill: {"asina": ["sin", "komo", "miéntras"], "ku": ["di", "na", "pa"]}
+    judge:
+      - {en: "As soon as I arrive, I'll call you.", right: "Asina ku mi yega, lo mi yama bo.", wrong: ["Asina mi yega, lo mi yama bo.", "Sin ku mi yega, lo mi yama bo."], why: "asina ku stays together. asina alone is \"like this\"."}
+    change:
+      - ["Join them with asina ku.", "Mi ta yega. Lo mi yama bo.", "Asina ku mi yega, lo mi yama bo."]
+    own: "Say what you'll do as soon as you get home."
+  kada_biaha_ku:
+    group: join
+    title: "kada biaha ku: every time"
+    look: [["Mi ta mir'é *tur dia*.", "I see him every day."], ["*Kada biaha ku* mi mir'é, mi ta kontentu.", "Every time I see him, I'm happy."]]
+    ask: "What comes after kada biaha ku?"
+    right: "A whole sentence: every time that ..."
+    wrong: ["A day or a time", "A number"]
+    rule: "kada biaha ku + a sentence = every time that. kada bes ku means the same: kada bes ku mi mir'é, mi ta kontentu."
+    fill: {"kada": ["un", "e", "otro"], "biaha": ["dia", "aña", "luna"], "bes": ["dia", "aña", "luna"], "ku": ["di", "na", "pa"]}
+    judge:
+      - {en: "Every time I see him, I'm happy.", right: "Kada biaha ku mi mir'é, mi ta kontentu.", wrong: ["Un biaha ku mi mir'é, mi ta kontentu.", "Kada biaha mi ta kontentu ku mir'é."], why: "kada biaha ku, and then the whole sentence."}
+    change:
+      - ["Join them with kada biaha ku.", "Mi ta mir'é. Mi ta kontentu.", "Kada biaha ku mi mir'é, mi ta kontentu."]
+    own: "Say what happens every time you do something."
+  kuantu_mas:
+    group: join
+    title: "mas ..., mas ...: the more ..., the more ..."
+    look: [["Bo ta papia hopi.", "You speak a lot."], ["*Mas* bo papia, *mas* bo ta siña.", "The more you speak, the more you learn."]]
+    ask: "How are the two halves linked?"
+    right: "When the first grows, the second grows with it"
+    wrong: ["The first is a question, the second is the answer", "The first stops the second"]
+    rule: "Two things that grow together: each half starts with mas. Mas bo papia, mas bo ta siña = the more you speak, the more you learn. Some people open with kuantu mas; it means the same."
+    fill: ["ménos", "hopi", "masha"]
+    judge:
+      - {en: "The more you speak, the more you learn.", right: "Mas bo papia, mas bo ta siña.", wrong: ["Hopi bo papia, hopi bo ta siña.", "Bo papia mas, bo ta siña mas."], why: "Each half starts with mas."}
+    change:
+      - ["Link them: the more ..., the more ....", "Bo ta papia. Bo ta siña.", "Mas bo papia, mas bo ta siña."]
+    own: "Say what you get more of when you do something more."
+  no_solamente:
+    group: join
+    title: "no solamente ... sino tambe: not only ... but also"
+    look: [["E ta papia ingles.", "She speaks English."], ["E ta papia *no solamente* ingles, *sino tambe* hulandes.", "She speaks not only English but also Dutch."]]
+    ask: "How many languages does she speak in the second sentence?"
+    right: "Two: English, and Dutch as well"
+    wrong: ["One: only Dutch", "None of the two"]
+    rule: "no solamente ... sino tambe ... = not only ... but also .... no solamente stands before the first part, sino tambe before the second: no solamente ingles, sino tambe hulandes."
+    fill: {"no": ["ya", "si", "ku"], "solamente": ["nunka", "asina", "tampoko"], "sino": ["ni", "òf", "ku"]}
+    judge:
+      - {en: "She speaks not only English but also Dutch.", right: "E ta papia no solamente ingles, sino tambe hulandes.", wrong: ["E no ta papia ni ingles ni hulandes.", "E ta papia solamente ingles, no hulandes."], why: "no solamente opens the first part, sino tambe adds the second."}
+    change:
+      - ["Join them: not only ..., but also ....", "E ta papia ingles. E ta papia hulandes.", "E ta papia no solamente ingles, sino tambe hulandes."]
+    own: "Say two things about somebody: not only this, but also that."
+  sea_of:
+    group: join
+    title: "sea ... òf: whether ... or"
+    look: [["Bo ke kòfi *òf* te?", "Do you want coffee or tea?"], ["Lo mi bini, *sea* awe *òf* mañan.", "I'll come, either today or tomorrow."]]
+    ask: "What do sea and òf say together?"
+    right: "One or the other: both are possible"
+    wrong: ["Neither of the two", "Both of them, one after the other"]
+    rule: "sea ... òf ... leaves two possibilities open: either ... or ..., whether ... or .... Lo mi bini, sea awe òf mañan. A plain òf is enough for a simple 'or': kòfi òf te?"
+    fill: {"sea": ["ni", "no", "i"], "òf": ["ni", "i", "ma"]}
+    judge:
+      - {en: "I'll come, either today or tomorrow.", right: "Lo mi bini, sea awe òf mañan.", wrong: ["Lo mi bini, awe i mañan.", "Lo mi no bini ni awe ni mañan."], why: "sea ... òf leaves both open. i is and, ni ... ni is neither."}
+    change:
+      - ["Leave both days open.", "Lo mi bini awe. Lo mi bini mañan.", "Lo mi bini, sea awe òf mañan."]
+    own: "Say something you'll do on one of two days."
+  ni_ni:
+    group: no
+    title: "ni ... ni: neither ... nor"
+    look: [["Mi mama *i* mi tata ta aki.", "My mum and dad are here."], ["*Ni* mi mama *ni* mi tata no ta aki.", "Neither my mum nor my dad is here."]]
+    ask: "Who is here in the second sentence?"
+    right: "Neither of them"
+    wrong: ["Only my mum", "One of the two"]
+    rule: "ni stands before each of the two: ni mi mama ni mi tata. The verb usually keeps its no as well: ni mi mama ni mi tata no ta aki = neither my mum nor my dad is here."
+    fill: ["i", "òf", "sea"]
+    judge:
+      - {en: "Neither my mum nor my dad knows.", right: "Ni mi mama ni mi tata no sa.", wrong: ["Òf mi mama òf mi tata no sa.", "Mi mama ni mi tata sa."], why: "ni before each of them, and the verb usually keeps its no."}
+    change:
+      - ["Say that neither of them is here.", "Mi mama ta aki. Mi tata ta aki.", "Ni mi mama ni mi tata no ta aki."]
+    own: "Say two things you don't have, or two people who aren't here."
+  dje_forms:
+    group: who
+    title: "dje: it, him, her after a little word"
+    look: [["E buki ta riba *mesa*.", "The book is on the table."], ["E buki ta riba *dje*.", "The book is on it."]]
+    ask: "What does \"it\" become after riba?"
+    right: "dje"
+    wrong: ["e, as always", "su"]
+    rule: "After riba, di, den and other little words, e (it, him, her) becomes dje: riba dje = on it, di dje = of it. With pa it is glued on: p'é = for him, for her."
+    table: [["riba mesa", "on the table"], ["riba dje", "on it"], ["den dje", "in it"], ["p'é", "for him, for her"]]
+    fill: {"dje": ["e", "su", "el"], "pa": ["di", "na", "ku"]}
+    judge:
+      - {en: "The book is on it.", right: "E buki ta riba dje.", wrong: ["E buki ta riba e.", "E buki ta dje riba."], why: "After riba, di, den and other little words, e becomes dje."}
+    change:
+      - ["Say \"it\" instead of mesa.", "E buki ta riba mesa.", "E buki ta riba dje."]
+      - ["Say \"it\" instead of e kas.", "Mi ta den e kas.", "Mi ta den dje."]
+    own: "Say that something is on it, in it or next to it."
   lo_mi_a:
+    group: whatif
     title: "lo ... a: would have"
-    rule: "lo + person + a + verb = would have done: lo mi a bai = I would have gone. It often goes with si mi a sa (if I had known)."
-  n_contraction:
-    title: "n': no in fast speech"
-    rule: "In quick speech no shrinks to n': mi n' sa = I dunno. Write the full no yourself; just recognise n' when you see it."
-  reduplication:
-    title: "Saying a word twice"
-    rule: "Saying a describing word twice makes it stronger: chikí chikí = really tiny, ketu ketu = very quietly."
-  t_contraction:
-    title: "t': ta in fast speech"
-    rule: "In speech ta is glued to the next word: t'asina = it's like that, t'ami = it's me."
+    look: [["*Lo* mi bai.", "I'll go."], ["*Lo* mi *a* bai.", "I would have gone."]]
+    ask: "Did I go in the second sentence?"
+    right: "No: it could have been, but it wasn't"
+    wrong: ["Yes: it already happened", "Not yet: I still will"]
+    rule: "lo and a together: it would have happened, but it didn't. lo mi a bai = I would have gone. nos lo a yuda bo = we would have helped you."
+    table: [["lo mi bai", "I'll go"], ["mi a bai", "I went"], ["lo mi a bai", "I would have gone"], ["nos lo a yuda bo", "we would have helped you"]]
+    fill: {"lo": ["ta", "no", "ya"], "a": ["ta", "tabata", "no"]}
+    judge:
+      - {en: "I would have gone.", right: "Lo mi a bai.", wrong: ["Mi a bai.", "Lo mi bai."], why: "lo and a together: would have. a alone is did, lo alone is will."}
+      - {en: "We would have helped you.", right: "Nos lo a yuda bo.", wrong: ["Nos a yuda bo.", "Nos lo yuda bo."], why: "lo and a together: would have."}
+    change:
+      - ["Say that you would have, but didn't.", "Lo mi bai.", "Lo mi a bai."]
+      - ["Say that we would have, but didn't.", "Nos lo yuda bo.", "Nos lo a yuda bo."]
+    own: "Say what you would have done if you had known."
   verb_fronting:
+    group: local
     title: "Ta + verb ... verb: really"
-    rule: "To insist, put Ta and the verb in front and say the verb again: Ta bini mi ta bini! = I really am coming!"
+    look: [["Mi ta bini.", "I'm coming."], ["*Ta bini* mi ta *bini*!", "I really am coming!"]]
+    ask: "Why say bini twice?"
+    right: "To insist: it really is so"
+    wrong: ["To say that it happens twice", "To ask if it's true"]
+    rule: "To insist, put Ta and the verb at the front and then say the whole sentence: Ta bini mi ta bini! = I really am coming! You'll hear it a lot in talk, hardly ever in writing."
+    fill: ["a", "lo", "no"]
+    judge:
+      - {en: "I really am working!", right: "Ta traha mi ta traha!", wrong: ["Mi ta traha traha!", "Mi ta traha ta!"], why: "Ta and the verb go to the front, and then the whole sentence follows."}
+    change:
+      - ["Insist: you really are.", "Mi ta bini.", "Ta bini mi ta bini!"]
+      - ["Insist: you really are.", "Mi ta traha.", "Ta traha mi ta traha!"]
+    own: "Somebody doesn't believe you. Insist!"
+  n_contraction:
+    group: local
+    title: "n': no in fast speech"
+    look: [["Mi *no* sa.", "I don't know."], ["Mi *n'* sa.", "I dunno."]]
+    ask: "What is n' short for?"
+    right: "no"
+    wrong: ["nan", "un"]
+    rule: "In quick speech no shrinks to n': mi n' sa = I dunno. Write the full no yourself; just recognise n' when you see it."
+    judge:
+      - {en: "I dunno.", right: "Mi n' sa.", wrong: ["N' mi sa.", "Mi sa n'."], why: "n' stands where no stands: right after the person."}
+    change:
+      - ["Say it fast.", "Mi no sa.", "Mi n' sa."]
+      - ["Say it fast.", "Mi no por bini.", "Mi n' por bini."]
+    own: "Say fast that you can't, or that you don't know."
+  t_contraction:
+    group: local
+    title: "t': ta in fast speech"
+    look: [["*Ta* asina.", "It's like that."], ["*T'asina*.", "It's like that. (fast)"], ["*T'ami*.", "It's me."]]
+    ask: "What is t' short for?"
+    right: "ta"
+    wrong: ["tin", "tur"]
+    rule: "In speech ta is glued to the next word: t'asina = it's like that, t'ami = it's me."
+    judge:
+      - {en: "It's me!", right: "T'ami!", wrong: ["Ami ta!", "Ta t'ami!"], why: "ta and ami, glued together: t'ami."}
+    change:
+      - ["Say it fast.", "Ta asina e ta.", "T'asina e ta."]
+    own: "Say that it's you, or that it's like that, the fast way."
+  reduplication:
+    group: local
+    title: "Saying a word twice"
+    look: [["un kas *chikí*", "a small house"], ["un kas *chikí chikí*", "a really tiny house"]]
+    ask: "What does saying it twice do?"
+    right: "It makes it stronger"
+    wrong: ["It makes it more than one house", "It makes it less certain"]
+    rule: "Saying a describing word twice makes it stronger: chikí chikí = really tiny, ketu ketu = very quietly."
+    judge:
+      - {en: "a really tiny house", right: "un kas chikí chikí", wrong: ["un kas kas chikí", "un chikí kas chikí"], why: "Only the describing word is said twice, and it stays after the thing."}
+    change:
+      - ["Make it stronger.", "E kas ta chikí.", "E kas ta chikí chikí."]
+    own: "Describe something by saying the word twice."
+  ku_wish:
+    group: whatif
+    title: "Ku + sentence: may ..."
+    look: [["Dios *ta* bendishoná bo.", "God blesses you."], ["*Ku* Dios bendishoná bo.", "May God bless you."]]
+    ask: "What does Ku at the front turn it into?"
+    right: "A wish: may it be so"
+    wrong: ["A fact: it is so", "A question: is it so?"]
+    rule: "Ku at the start, followed by a sentence, makes a wish: Ku Dios bendishoná bo = may God bless you."
+    fill: ["si", "ora", "ma"]
+    judge:
+      - {en: "May God bless you.", right: "Ku Dios bendishoná bo.", wrong: ["Dios ta bendishoná bo.", "Dios a bendishoná bo."], why: "Ku in front, and no ta: that makes it a wish."}
+    change:
+      - ["Turn it into a wish.", "Dios ta bendishoná bo.", "Ku Dios bendishoná bo."]
+    own: "Wish somebody something good."

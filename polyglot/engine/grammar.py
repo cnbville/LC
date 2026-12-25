@@ -65,7 +65,8 @@ class Clause:
             subj = "e"
         no = " no" if n else ""
         if t == "future":
-            s = f"lo {subj}{no} {self.verb}"
+            # lo stands before mi and bo, and after everyone else: lo mi bai, nos lo bai, Djuna lo bai.
+            s = f"lo {subj}{no} {self.verb}" if subj in ("mi", "bo") else f"{subj} lo{no} {self.verb}"
         else:
             marker = {"present": "ta", "past": "a", "was": "tabata"}[t]
             if t == "past" and subj == "e" and not n:
@@ -77,18 +78,18 @@ class Clause:
 
 _SUBJ = r"(?P<subj>" + "|".join(re.escape(n) for n in NAMES) + r"|[Mm]i|[Bb]o|[Ee]l?|[Nn]os|[Bb]oso|[Nn]an)"
 _PLAIN = re.compile(r"^" + _SUBJ + r" (?P<neg>no )?(?P<m>ta|a|tabata) (?P<verb>[^\W\d_]+)(?P<rest>.*)$")
-_LO = re.compile(r"^[Ll]o " + _SUBJ + r" (?P<neg>no )?(?P<verb>[^\W\d_]+)(?P<rest>.*)$")
+_LO = [re.compile(r"^" + who + r" (?P<neg>no )?(?P<verb>[^\W\d_]+)(?P<rest>.*)$") for who in (r"[Ll]o " + _SUBJ, _SUBJ + r" lo")]
 
 
 def parse_clause(text: str, d: Dictionary) -> Clause | None:
-    """A sentence that starts with person + (no) + ta/a/tabata + verb, or lo + person + (no) + verb."""
+    """A sentence that starts with person + (no) + ta/a/tabata + verb, or with lo mi ... / nos lo ... + (no) + verb."""
     text = text.strip()
     m = _PLAIN.match(text)
     tense = None
     if m:
         tense = {"ta": "present", "a": "past", "tabata": "was"}[m.group("m")]
     else:
-        m = _LO.match(text)
+        m = next((x for x in (rx.match(text) for rx in _LO) if x), None)
         if m:
             tense = "future"
     if not m:

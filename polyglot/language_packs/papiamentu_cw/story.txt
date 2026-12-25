@@ -112,7 +112,7 @@ Tante Mira: Mi no tin kachó! | I don't have a dog!
 ? What is her problem? = There's a dog in her house, and it isn't hers / Her dog is ill / Her dog has run away
 Tante Mira: E kachó a bini ku bo? | Did the dog come with you?
 > Sí, e kachó a bini ku mi. | Yes, the dog came with me.
-x Sí, lo e kachó bini ku mi. | Yes, the dog will come with me. | He's already here: a is past, lo is still to come.
+x Sí, e kachó lo bini ku mi. | Yes, the dog will come with me. | He's already here: a is past, lo is still to come.
 x Nò, mi a kome e kachó. | No, I ate the dog. | She's looking at him. He's fine.
 Tante Mira: Mi no ke kachó na kas! | I don't want a dog in the house!
 @ The dog puts his head on her foot and sighs. It stays quiet for a while.
@@ -345,7 +345,7 @@ Tante Mira: Mi por papia, sí! Sera e telefòn! | I can talk, yes! Put the phone
 > E por papia, sí. | She can talk, yes.
 x E no por habri e porta. | She can't open the door. | He asked about her eyes.
 x Mi no sa ken e ta. | I don't know who she is. | Of course you do!
-Hòmber: Bon. Duna su awa i lag'é drumi. Lo nos yama bo mañan. | Good. Give her water and let her sleep. We'll call you tomorrow.
+Hòmber: Bon. Duna su awa i lag'é drumi. Nos lo yama bo mañan. | Good. Give her water and let her sleep. We'll call you tomorrow.
 ? What should you do now? = Give her water and let her sleep / Bring her to the hospital / Make her some food
 @ You help her to her bed. She holds on to your hand for a moment.
 Tante Mira: Bo a yuda mi bon. Danki, dushi. | You helped me well. Thank you, dear.
@@ -690,7 +690,7 @@ Djuna: Tanta. Skucha. "Mi no a tuma e sèn. Shon Rudy a nenga di dun'é na mi." 
 ~ a nenga = refused / promised / forgot
 ? What does Elio say about the money of the sam? = He never got it / He spent it on the boat / He lost it on the road
 @ The knife stops. The onion rolls off the board, over the floor, to the dog, who doesn't want it either.
-+ Repeat it, slowly: "He didn't take the money." | E no a tuma e sèn. | El no a tuma e sèn.
++ Repeat it, slowly: "He didn't take the money." | E no a tuma e sèn. | E no a tuma e sèn.
 Tante Mira: Mi a hasi bida pisá p'é. Pa nada. | I made life hard for him. For nothing.
 @ She stands there for a while. Then she takes the biggest pan from the wall.
 Tante Mira: Mi a disidí. Mañan bo ta hiba Rudy kuminda. Ku hopi salu. | I've decided. Tomorrow you're taking Rudy food. With lots of salt.
@@ -1134,7 +1134,7 @@ x Mi ta disponibel! | I'm available! | He's talking to Shon Rudy, not to you.
 Señor: Mashá fásil. Sea bo ta bende awe, òf bo ta pèrdè tur kos. | Very easy. Either you sell today, or you lose everything.
 ~ sea ... òf ... = either ... or ... / neither ... nor ... / first ... then ...
 @ Shon Rudy dries a cup. He dries it for a very long time.
-Shon Rudy: Kuantu mas bo ta papia, mas mi ta stima mi snèk. | The more you talk, the more I love my snack bar.
+Shon Rudy: Mas bo ta papia, mas mi ta stima mi snèk. | The more you talk, the more I love my snack bar.
 ? Is that a yes or a no? = A no / A yes / He needs more time
 Señor: Bo no ta konvensé. Ta lástima. | You're not convinced. That's a pity.
 + Tell him: "That's one guilder for the coffee." | Ta un florin pa e kòfi.

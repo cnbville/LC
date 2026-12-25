@@ -1534,7 +1534,7 @@ Mi ta kuida mi wela. | I take care of my grandma.
 E ta kuida su outo bon. | He takes good care of his car.
 Ken ta kuida e kachó? | Who's looking after the dog?
 ## weganan
-E muchanan tin hopi weganan. | The kids have lots of games.
+E muchanan tin hopi wega. | The kids have lots of games.
 Pone bo weganan den e kaha. | Put your toys in the box.
 E weganan riba telefòn no ta bon pa bo. | The games on your phone aren't good for you.
 Mi gusta weganan ku bal. | I like ball games.
@@ -2763,6 +2763,8 @@ Mi ruman ta hopi mas fuerte ku mi. | My brother is much stronger than me.
 E kaminda ei ta hopi mas largu. | That road is much longer.
 Nos por hasi hopi mas. | We can do much more.
 E piská aki ta hopi mas fresku. | This fish is much fresher.
+Djuna ta hopi mas haltu ku mi. | Djuna is much taller than me.
+Bo kas ta hopi mas serka. | Your house is much closer.
 ## participle
 E bentana ta kibrá. | The window is broken.
 E porta ta habrí. | The door is open.
@@ -2778,6 +2780,9 @@ E outo a wòrdu hòrtá ayera. | The car was stolen yesterday.
 E skol ta wòrdu limpiá tur atardi. | The school is cleaned every afternoon.
 E kas a wòrdu pintá na blou. | The house was painted blue.
 E lei a wòrdu kambiá. | The law was changed.
+E kuminda a wòrdu kushiná pa mi wela. | The food was cooked by my grandma.
+E porta a wòrdu kibrá. | The door was broken down.
+E brùg a wòrdu trahá na 1974. | The bridge was built in 1974.
 ## keda_passive
 E kaminda a keda será. | The road ended up closed.
 E fiesta a keda kanselá. | The party got cancelled.
@@ -2786,6 +2791,13 @@ Mi a keda sorprendí. | I was surprised.
 E porta a keda habrí. | The door stayed open.
 Nos a keda invitá na e fiesta. | We got invited to the party.
 E kachó a keda lubidá den outo. | The dog got forgotten in the car.
+E yabi a keda lubidá. | The key got left behind.
+E lugá a keda bandoná. | The place ended up abandoned.
+E kaha a keda habrí. | The box was left open.
+Tur kos a keda pèrdí. | Everything ended up lost.
+E porta a keda será. | The door stayed closed.
+Su brasa a keda kibrá. | His arm ended up broken.
+Nos a keda sorprendí ora el a yega. | We were surprised when he arrived.
 ## ta_focus
 Ta bo mi ke mira. | It's you I want to see.
 Ta mañan e ta bini. | It's tomorrow that he's coming.
@@ -2832,6 +2844,10 @@ Nunka nos no a mira esei. | We've never seen that.
 E outo no ta kibra nunka. | The car never breaks down.
 Nunka bo no ta skucha mi. | You never listen to me.
 Mi no ta lubidá bo nunka. | I'll never forget you.
+Mi no ta huma nunka. | I never smoke.
+Bo no ta yuda mi nunka. | You never help me.
+Nan no ta yega na ora nunka. | They never arrive on time.
+E no ta paga nunka. | He never pays.
 ## sin_verb
 El a bai sin papia. | He left without speaking.
 Mi no por biba sin kanta. | I can't live without singing.
@@ -2860,21 +2876,22 @@ Nos mester skucha otro. | We have to listen to each other.
 Boso konosé otro? | Do you know each other?
 ## lo_ta
 Mañan lo mi ta traha. | Tomorrow I'll be working.
-Lo nan ta warda nos. | They'll be waiting for us.
-Awe nochi lo nos ta baila. | Tonight we'll be dancing.
+Nan lo ta warda nos. | They'll be waiting for us.
+Awe nochi nos lo ta baila. | Tonight we'll be dancing.
 Lo e ta drumi awor. | He'll be sleeping now.
 Otro aña lo mi ta biba aki. | Next year I'll be living here.
-Lo e ta kanta awe nochi. | She'll be singing tonight.
-Djasabra lo nos ta landa. | On Saturday we'll be swimming.
+E lo ta kanta awe nochi. | She'll be singing tonight.
+Djasabra nos lo ta landa. | On Saturday we'll be swimming.
 Lo mi ta pensa riba bo. | I'll be thinking of you.
+Nos lo ta traha djasabra. | We'll be working on Saturday.
 ## si_lo
 Si mi tabatin sèn, lo mi kumpra un boto. | If I had money, I'd buy a boat.
 Si bo bini, lo mi kushina. | If you come, I'll cook.
-Si e tabata aki, lo e yuda nos. | If he were here, he would help us.
+Si e tabata aki, e lo yuda nos. | If he were here, he would help us.
 Si mi tabata bo, lo mi bai. | If I were you, I'd go.
-Si nos tabatin tempu, lo nos keda. | If we had time, we'd stay.
+Si nos tabatin tempu, nos lo keda. | If we had time, we'd stay.
 Si bo puntr'é, lo e yuda bo. | If you ask her, she'll help you.
-Si awa kai, lo nos keda paden. | If it rains, we'll stay inside.
+Si awa kai, nos lo keda paden. | If it rains, we'll stay inside.
 Si bo tabata yama mi, lo mi tabata kontentu. | If you called me, I'd be happy.
 ## ounke
 Ounke ta lat, mi no tin soño. | Although it's late, I'm not sleepy.
@@ -2894,6 +2911,8 @@ Yama mi, maske ta lat. | Call me, even if it's late.
 Maske e ta karu, mi ke kumpr'é. | Even though it's expensive, I want to buy it.
 Maske bo yora, mi no ta kambia mi idea. | Even if you cry, I won't change my mind.
 Maske e ta chikí, e ta fuerte. | Even though he's small, he's strong.
+Maske mi no tin sèn, mi ta kontentu. | Even though I have no money, I'm happy.
+Maske bo bai leu, mi ta kòrda bo. | Even if you go far away, I'll remember you.
 ## mientras_ku
 Miéntras ku mi ta kushina, bo por lesa. | While I'm cooking, you can read.
 Nan ta kanta miéntras ku nan ta traha. | They sing while they work.
@@ -2903,6 +2922,10 @@ Miéntras ku tin bida, tin speransa. | While there's life, there's hope.
 Miéntras ku nos ta warda, ban bebe kòfi. | While we're waiting, let's have a coffee.
 E ta kanta miéntras ku e ta laba tayó. | She sings while she does the dishes.
 Keda paden miéntras ku awa ta kai. | Stay inside while it's raining.
+Warda aki miéntras ku mi ta paga. | Wait here while I pay.
+Miéntras ku e ta papia, tur hende ta ketu. | While he speaks, everyone is quiet.
+Mi ta lesa miéntras ku mi ta warda. | I read while I wait.
+Miéntras ku nos ta kome, awa ta kai. | While we're eating, it's raining.
 ## komo_ku
 Komo ku awa ta kai, nos ta keda kas. | Since it's raining, we're staying home.
 Komo ku bo ta aki, yuda mi un ratu. | Since you're here, help me for a moment.
@@ -2911,6 +2934,10 @@ Komo ku ta djadumingu, e tienda ta será. | Since it's Sunday, the shop is close
 Komo ku e no a yama, mi a bai drumi. | Since he didn't call, I went to bed.
 Komo ku bo ta kansá, mi ta kushina. | Since you're tired, I'll cook.
 Komo ku mi tin hamber, mi ta kome awor. | Since I'm hungry, I'm eating now.
+Komo ku ta lat, mi ta bai kas. | Since it's late, I'm going home.
+Komo ku mi no tin sèn, mi no ta kumpra nada. | Since I have no money, I'm not buying anything.
+Komo ku awe ta kayente, ban playa. | Since it's hot today, let's go to the beach.
+Komo ku nan ta drumi, papia poko poko. | Since they're sleeping, speak softly.
 ## sin_ku
 E mucha a sali sin ku su mama sa. | The child went out without his mum knowing.
 El a yuda mi sin ku mi a pidi. | He helped me without my asking.
@@ -2918,6 +2945,12 @@ Nan a drenta sin ku nos a tende. | They came in without us hearing.
 Nan a bende e kas sin ku mi tabata sa. | They sold the house without my knowing.
 E ladron a bai sin ku polis a mir'é. | The thief left without the police seeing him.
 E bùs a pasa sin ku e a para. | The bus went by without stopping.
+El a paga sin ku nos a mira. | He paid without us seeing it.
+Mi a drumi sin ku mi ke. | I fell asleep without wanting to.
+E mucha a kai sin ku niun hende a yud'é. | The child fell without anyone helping him.
+El a bai sin ku mi a papia kun'é. | She left without me speaking to her.
+Awa a kai sin ku nos a ripará. | It rained without us noticing.
+Nan a kome tur sin ku mi a haña nada. | They ate everything without me getting any.
 ## asina_ku
 Asina ku mi yega, mi ta yama bo. | As soon as I arrive, I'll call you.
 Bini asina ku bo por. | Come as soon as you can.
@@ -2926,6 +2959,8 @@ Asina ku mi haña sèn, mi ta paga bo. | As soon as I get money, I'll pay you.
 Asina ku e muchanan drumi, nos ta papia. | As soon as the kids are asleep, we'll talk.
 Asina ku nan a yega, e fiesta a kuminsá. | As soon as they arrived, the party started.
 Asina ku bo kaba, bisa mi. | As soon as you finish, tell me.
+Asina ku mi kaba, mi ta yama bo. | As soon as I finish, I'll call you.
+Asina ku e yega, nos ta kome. | As soon as she arrives, we'll eat.
 ## kada_biaha_ku
 Kada biaha ku mi yama, e no ta na kas. | Every time I call, she isn't home.
 Kada biaha ku mi mir'é, e ta hari. | Every time I see him, he's smiling.
@@ -2934,13 +2969,25 @@ Kada bes ku bo hasi un eror, bo ta siña. | Every time you make a mistake, you l
 Kada biaha ku bo bai, mi ta sinti bo falta. | Every time you leave, I miss you.
 Kada biaha ku awa kai, lus ta bai. | Every time it rains, the power goes out.
 Kada bes ku e kanta, tur hende ta baila. | Every time she sings, everyone dances.
+Kada biaha ku mi bai playa, awa ta kai. | Every time I go to the beach, it rains.
+Kada biaha ku e papia, nos ta hari. | Every time he speaks, we laugh.
+Mi ta kontentu kada biaha ku bo yama. | I'm happy every time you call.
+Kada biaha ku mi kome esaki, mi ta haña set. | Every time I eat this, I get thirsty.
+Kada bes ku mi mir'é, e ta kansá. | Every time I see her, she's tired.
+Kada biaha ku e yega lat, e ta gaña. | Every time he arrives late, he lies.
+E kachó ta kontentu kada biaha ku mi yega kas. | The dog is happy every time I get home.
+Kada biaha ku nos kushina, nos ta kanta. | Every time we cook, we sing.
 ## kuantu_mas
-Kuantu mas mi lesa, mas mi ta komprondé. | The more I read, the more I understand.
-Kuantu mas bo purba, mas fásil e ta bira. | The more you try, the easier it gets.
-Kuantu mas bo duna, mas bo ta haña. | The more you give, the more you get.
-Kuantu mas bieu mi bira, mas mi ta lubidá. | The older I get, the more I forget.
-Kuantu mas lihé bo kore, mas peligroso e ta. | The faster you drive, the more dangerous it is.
-Kuantu mas mi kome, mas hamber mi tin. | The more I eat, the hungrier I am.
+Mas mi lesa, mas mi ta komprondé. | The more I read, the more I understand.
+Mas bo purba, mas fásil e ta bira. | The more you try, the easier it gets.
+Mas bo duna, mas bo ta haña. | The more you give, the more you get.
+Mas bieu mi bira, mas mi ta lubidá. | The older I get, the more I forget.
+Mas lihé bo kore, mas peligroso e ta. | The faster you drive, the more dangerous it is.
+Mas mi kome, mas hamber mi tin. | The more I eat, the hungrier I am.
+Mas mi mir'é, mas mi ta stim'é. | The more I see her, the more I love her.
+Mas lat e ta bira, mas friu mi tin. | The later it gets, the colder I am.
+Mas bo traha, mas sèn bo ta gana. | The more you work, the more money you earn.
+Mas grandi e kas, mas karu e ta. | The bigger the house, the more expensive it is.
 ## no_solamente
 No solamente e ta kanta, sino tambe e ta baila. | She not only sings, she also dances.
 E ta no solamente bunita, sino tambe sabí. | She's not only beautiful but also clever.
@@ -2948,6 +2995,12 @@ Mi ta papia no solamente Ingles, sino tambe Spañó. | I speak not only English 
 Nan tin no solamente un kas, sino tambe un boto. | They have not only a house but also a boat.
 No solamente mi, sino tambe mi ruman a bai. | Not only I but also my brother went.
 Nos ta bende no solamente pan, sino tambe bolo. | We sell not only bread but also cake.
+E ta kanta no solamente na kas, sino tambe na radio. | She sings not only at home but also on the radio.
+Nos tin no solamente hamber, sino tambe set. | We're not only hungry but also thirsty.
+E kas ta no solamente grandi, sino tambe barata. | The house is not only big but also cheap.
+Nan a kome no solamente e piská, sino tambe e aros. | They ate not only the fish but also the rice.
+E ta traha no solamente awe, sino tambe mañan. | He's working not only today but also tomorrow.
+Mi konosé no solamente bo, sino tambe bo ruman. | I know not only you but also your brother.
 ## sea_of
 Sea awe òf mañan, mi ta bini. | Either today or tomorrow, I'm coming.
 Sea ku bùs òf ku taksi, nos ta yega. | Whether by bus or by taxi, we'll get there.
@@ -2956,6 +3009,11 @@ Nos por kome sea piská òf galiña. | We can eat either fish or chicken.
 Sea mi òf mi ruman ta yuda bo. | Either I or my brother will help you.
 Mi ta bebe sea kòfi òf te. | I drink either coffee or tea.
 Sea awa kai òf nò, nos ta hasi fiesta. | Whether it rains or not, we're having a party.
+Bini sea mainta òf atardi. | Come either in the morning or in the afternoon.
+Nos ta bai sea ku outo òf ku bùs. | We're going either by car or by bus.
+Sea bo papia òf bo keda ketu. | Either you speak or you keep quiet.
+Lo mi yama sea djaluna òf djamars. | I'll call either on Monday or on Tuesday.
+Sea e ta bon òf e ta malu, mi ke sa. | Whether it's good or bad, I want to know.
 ## ni_ni
 Mi no tin ni sèn ni tempu. | I have neither money nor time.
 Mi no gusta ni kòfi ni te. | I like neither coffee nor tea.
@@ -2964,6 +3022,9 @@ Ni bo ni mi no por hasi nada. | Neither you nor I can do anything.
 E no ta ni riku ni pober. | She's neither rich nor poor.
 E no ta papia ni Ingles ni Hulandes. | He speaks neither English nor Dutch.
 Ni solo ni áwaseru no ta stòp mi. | Neither sun nor rain stops me.
+E no ta ni grandi ni chikí. | It's neither big nor small.
+Mi no a mira ni Djuna ni su ruman. | I saw neither Djuna nor his brother.
+Ni awe ni mañan mi no por bini. | I can't come today or tomorrow.
 ## dje_forms
 E stul ta limpi, sinta riba dje. | The chair is clean, sit on it.
 Mi ta kòrda riba dje. | I'm thinking of him.
@@ -2972,14 +3033,19 @@ Kiko bo sa di dje? | What do you know about him?
 Ata e kaha, pone e buki den dje. | There's the box, put the book in it.
 E mesa ta bieu, no pone nada riba dje. | The table is old, don't put anything on it.
 Mi gusta e kas, ma e hòfi di dje ta chikí. | I like the house, but its garden is small.
+E sèn ta den dje. | The money is in it.
+Mi mama ta papia hopi di dje. | My mum talks about her a lot.
+No sinta riba dje! | Don't sit on it!
 ## lo_mi_a
 Lo mi a yuda bo. | I would have helped you.
-Lo nos a bini, ma nos tabata malu. | We would have come, but we were ill.
+Nos lo a bini, ma nos tabata malu. | We would have come, but we were ill.
 Lo bo a gusta e fiesta. | You would have liked the party.
 Lo mi a yama bo, ma mi telefòn a kibra. | I would have called you, but my phone broke.
 Sin bo lo mi a pèrdè. | Without you I would have lost.
-Lo nan a gana sin duda. | They would have won without a doubt.
+Nan lo a gana sin duda. | They would have won without a doubt.
 Lo mi a keda, ma tabata lat. | I would have stayed, but it was late.
+Lo mi a yama bo, ma mi no tabatin tempu. | I would have called you, but I didn't have time.
+Nan lo a kome tur. | They would have eaten everything.
 ## verb_fronting
 Ta kore e ta kore! | He's really running!
 Ta yora e ta yora! | She's really crying!
@@ -2987,6 +3053,10 @@ Ta traha mi ta traha, no ta hunga! | I'm working, not playing!
 Ta gaña bo ta gaña! | You're lying, you really are!
 Ta kanta nan ta kanta! | They're really singing!
 Ta kome bo ta kome atrobe? | Are you eating again?
+Ta drumi e ta drumi! | He really is sleeping!
+Ta hunga nan ta hunga! | They're just playing!
+Ta kansá mi ta kansá! | I really am tired!
+Ta warda mi ta warda. | All I do is wait.
 ## n_contraction
 Mi n' por mas! | I can't go on!
 E n' ta na kas. | He isn't home.
@@ -2994,6 +3064,11 @@ Bo n' ke kome? | Don't you want to eat?
 Nos n' tin sèn. | We've got no money.
 Mi n' ke bai. | I don't want to go.
 Nan n' sa nada. | They don't know anything.
+Mi n' tin tempu. | I've got no time.
+E n' ke bini. | He doesn't want to come.
+Bo n' sa? | You don't know?
+Nan n' por bai awe. | They can't go today.
+Mi n' ke kome mas. | I don't want to eat any more.
 ## t_contraction
 T'ami! | It's me!
 T'abo a hasié? | Was it you who did it?
@@ -3001,6 +3076,9 @@ T'aki mi ta biba. | It's here I live.
 T'asina e ta papia. | That's how he talks.
 T'e mes a bisa mi. | She told me herself.
 T'ami a kome e pastechi. | It was me who ate the pastechi.
+T'aki e ta. | It's here.
+T'e so a keda. | Only he stayed.
+T'asina bida ta. | That's how life is.
 ## reduplication
 Duna mi un pida chikí chikí. | Give me a tiny little piece.
 E mucha ta drumi ketu ketu. | The child is sleeping very quietly.
@@ -3008,8 +3086,18 @@ Kore lihé lihé! | Run really fast!
 E sòpi ta kayente kayente. | The soup is piping hot.
 Nos a kana trankil trankil. | We walked very calmly.
 E paña ta blanku blanku. | The clothes are snow white.
+E kaya ta largu largu. | The street is really long.
+E awa ta kla kla. | The water is crystal clear.
+E ta papia poko poko. | She speaks slowly.
 ## ku_wish
 Ku Dios yuda nos. | May God help us.
 Ku Dios warda bo. | May God keep you.
 Ku bo biba hopi aña mas. | May you live many more years.
 Ku nos mira otro pronto. | May we see each other soon.
+Ku bo tin un bon siman. | May you have a good week.
+Ku tur kos bai bon. | May everything go well.
+Ku bo bira bon lihé. | May you get well soon.
+Ku Dios yuda bo. | May God help you.
+Ku nos por ta huntu semper. | May we always be together.
+Ku e aña nobo trese salú. | May the new year bring health.
+Ku bo mama bira mihó. | May your mum get better.

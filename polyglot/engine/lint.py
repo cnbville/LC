@@ -1,0 +1,333 @@
+"""The common slips in a learner's own Papiamentu, found offline and explained in a sentence.
+
+The spelling check says whether each word exists. This looks at how the words stand together: "mi ta tin"
+(tin takes no ta), "mi ta no bai" (no goes first), "dos muchanan" (no -nan after a number), "un grandi kas"
+(the describing word comes after). Every rule was held against 4 million words of real Curaçao text and
+against all the course's own sentences: a slip is only reported where real text (almost) never does it.
+
+A rule says nothing when it isn't sure. No slip found does not mean the sentence is right, only that none
+of these mistakes is in it, and the app says so.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from ..dictionary import Dictionary
+
+WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]*)?|\d+")
+PERSON = {"mi", "bo", "e", "nos", "boso", "nan"}
+NUMBERS = {"dos", "tres", "kuater", "sinku", "seis", "shete", "ocho", "nuebe", "dies", "diesun", "diesdos", "binti", "trinta", "kuarenta", "sinkuenta", "shen"}
+NO_TA = {"ke": "want", "tin": "have", "sa": "know", "por": "can", "mester": "have to"}
+QUESTION = {"kiko", "unda", "ken", "kon", "pakiko", "kuantu", "dikon"}
+# Verbs that stand without ta, a or lo even in a plain sentence.
+BARE = {"ta", "tabata", "tabatin", "tin", "ke", "ker", "por", "mester", "sa", "a", "lo", "no", "n", "konosé", "gusta", "stima", "kere", "debe", "yama",
+        "meresé", "nifiká", "bal", "kosta", "falta", "parse", "nase", "dependé", "spera", "kòrda", "deseá", "prefer", "preferá", "mes", "tambe",
+        "ta'", "bai", "ban", "wèl", "dushi", "bin", "tende", "para", "keda", "konta", "konsistí", "mustra", "representá", "pertenesé", "sigui"}
+# Describing words English speakers put in front. Left out are the ones real text does put first (bon, promé, dushi, nobo, bunita ...).
+AFTER = {"grandi", "chikí", "kòrá", "blou", "bèrdè", "blanku", "pretu", "hel", "maron", "kayente", "friu", "karu", "barata", "kansá", "haltu", "largu",
+         "kòrtiku", "fuerte", "limpi", "shushi", "kontentu", "riku", "pober", "gordo", "flaku", "malu", "nèchi", "pisá", "fásil", "difísil",
+         "interesante", "importante", "nesesario", "trankil", "sigur", "peligroso", "modèrno", "lihé"}
+LITTLE = {"riba", "den", "di", "bou", "kontra", "banda"}  # little words after which e becomes dje
+KEEP_NAN = {"e", "mi", "bo", "su", "nos", "nan", "boso", "esaki", "akí", "tur"}  # "e dos muchanan" is fine
+PAST_TIME = {"ayera", "antayera", "anochi"}
+FUTURE_TIME = {"mañan"}
+MARKERS = {"ta", "a", "lo", "tabata", "tabatin"}
+_PLAIN = str.maketrans("áéíóú", "aeiou")
+
+
+@dataclass(frozen=True)
+class Slip:
+    start: int  # characters in the text
+    end: int
+    said: str
+    better: str  # what should stand there; "" when the words should go
+    why: str
+    rule: str
+
+    def json(self) -> dict:
+        return {"start": self.start, "end": self.end, "said": self.said, "better": self.better, "why": self.why, "rule": self.rule}
+
+
+@dataclass
+class _W:
+    t: str  # lower case
+    o: str  # as written
+    a: int
+    z: int
+    part: int  # which piece between commas and full stops
+    first: bool  # opens the sentence
+    abbr: bool = False  # e.o., a.i.
+
+
+class Lint:
+    def __init__(self, d: Dictionary):
+        self.d = d
+
+    # ------------------------------------------------------------------ word classes
+    def _pos(self, w: str) -> set[str]:
+        e = self.d.entries.get(w)
+        return {p.strip() for p in e.pos.split(",")} if e else set()
+
+    def _verb(self, w: str) -> bool:
+        return "verb" in self._pos(w)
+
+    def _plain_verb(self, w: str) -> bool:
+        """A verb and nothing else, in its plain form (not kushiná, which is also "cooked")."""
+        p = self._pos(w)
+        return "verb" in p and not p & {"noun", "adjective"} and w[-1] not in "áéíóú"
+
+    def _from_ndo(self, w: str) -> str | None:
+        for stem in (w[:-3], re.sub(r"i?endo$", "", w)):
+            for v in (stem, stem + "e", stem + "i"):
+                if self._verb(v):
+                    return v
+        return None
+
+    def _noun(self, w: str) -> bool:
+        return "noun" in self._pos(w)
+
+    def _plural(self, w: str) -> str | None:
+        """The bare noun behind a word in -nan."""
+        if w.endswith("nan") and len(w) > 5 and w not in self.d.entries or w.endswith("nan") and w[:-3] in self.d.entries and self._noun(w[:-3]):
+            return w[:-3] if self._noun(w[:-3]) else None
+        return None
+
+    def _glued(self, verb: str) -> str:
+        """verb + e: mira -> mir'é, hasi -> hasié."""
+        plain = verb.translate(_PLAIN)
+        return plain + "é" if plain.endswith("i") else plain[:-1] + "'é"
+
+    # ------------------------------------------------------------------ the check
+    def words(self, text: str) -> list[_W]:
+        out, part, last, fresh = [], 0, 0, True
+        for m in WORD.finditer(text):
+            gap = text[last:m.start()]
+            if re.search(r"[.?!;:,\n]", gap):
+                part += 1
+                fresh = fresh or bool(re.search(r"[.?!;:\n]", gap))
+            o = m.group(0).replace("’", "'")
+            abbr = bool(re.match(r"\.\w", text[m.end():m.end() + 2]))
+            out.append(_W(o.lower().rstrip("'") if o.lower() != "n'" else "n'", o, m.start(), m.end(), part, fresh, abbr))
+            last, fresh = m.end(), False
+        return out
+
+    def check(self, text: str) -> list[Slip]:
+        ws = self.words(text)
+        slips: list[Slip] = []
+
+        def add(i: int, j: int, better: str, why: str, rule: str) -> None:
+            """Words i..j (j not included) should be `better`."""
+            a, z = ws[i].a, ws[j - 1].z
+            if any(s.start < z and a < s.end for s in slips):
+                return  # one remark per spot
+            if ws[i].o[:1].isupper() and better:
+                better = better[0].upper() + better[1:]
+            slips.append(Slip(a, z, text[a:z], better, why, rule))
+
+        for i, w in enumerate(ws):
+            nxt = ws[i + 1] if i + 1 < len(ws) and ws[i + 1].part == w.part else None
+            two = ws[i + 2] if nxt and i + 2 < len(ws) and ws[i + 2].part == w.part else None
+            prev = ws[i - 1] if i and ws[i - 1].part == w.part else None
+            for rule in (self._ta_bare, self._no_place, self._el, self._plural_twice, self._adjective, self._question, self._doubled,
+                         self._between, self._object_first, self._accent, self._link, self._last_word, self._opener):
+                rule(ws, i, w, nxt, two, prev, add)
+        self._no_marker(ws, add)
+        self._time(ws, add)
+        self._never(ws, add)
+        return sorted(slips, key=lambda s: s.start)
+
+    def fix(self, text: str, slips: list[Slip]) -> str:
+        """The text with every slip put right."""
+        capital = text[:1].isupper()
+        for s in sorted(slips, key=lambda s: -s.start):
+            before, after = text[:s.start], text[s.end:]
+            text = before + s.better + after if s.better else before.rstrip() + (" " if after[:1].isalnum() else "") + after.lstrip()
+        text = re.sub(r"  +", " ", text).strip()
+        return text[:1].upper() + text[1:] if capital else text
+
+    # ------------------------------------------------------------------ one mistake each
+    def _ta_bare(self, ws, i, w, nxt, two, prev, add):
+        if w.t in ("ta", "a") and nxt and nxt.t in NO_TA:
+            # "loke ta por bira", "manera ta tin": after loke, ku and manera real text does have it; a person before ta never.
+            if prev is None or prev.t not in PERSON | {"no", "lo"} and not prev.o[:1].isupper():
+                return
+            past = {"tin": "tabatin", "ke": "tabata ke", "por": "por a", "mester": "mester a"}  # "el a sa di ..." is said: he managed to
+            if w.t == "ta":
+                add(i, i + 2, nxt.t, f"{nxt.t} ({NO_TA[nxt.t]}) never takes ta: just {nxt.t}.", "ta_bare")
+            elif prev.t != "lo" and nxt.t in past:
+                add(i, i + 2, past[nxt.t], f"a doesn't go before {nxt.t}. For the past, say {past[nxt.t]}.", "a_bare")
+        elif w.t in ("ke", "por", "mester") and nxt and nxt.t == "ta" and two and self._plain_verb(two.t):
+            if prev and prev.t in PERSON | {"no"} or prev and prev.o[:1].isupper():
+                add(i, i + 2, w.t, f"After {w.t} comes the verb itself: {w.t} {two.t}. No ta in between.", "ta_after")
+
+    def _no_place(self, ws, i, w, nxt, two, prev, add):
+        if w.t in ("ta", "a", "tabata", "tin", "ke", "por", "mester", "sa") and nxt and nxt.t == "no" and two and two.t not in ("solamente", "únikamente", "mas"):
+            if prev and (prev.t in PERSON | {"el"} or prev.o[:1].isupper()):
+                add(i, i + 2, f"no {w.t}", f"no goes before {w.t}, right after the person: no {w.t}.", "no_place")
+        elif w.t == "no" and nxt and nxt.t in PERSON and two and two.t in MARKERS | set(NO_TA) and w.first:
+            who = nxt.t
+            add(i, i + 3, f"{who} no {two.t}", f"no comes after the person: {who} no {two.t}.", "no_place")
+
+    def _el(self, ws, i, w, nxt, two, prev, add):
+        if w.t == "e" and nxt and nxt.t == "a" and two and (self._verb(two.t) and not self._noun(two.t) or two.t in ("bai", "bini", "bin", "ta")):
+            add(i, i + 1, "el", "Right before a, e becomes el: el a.", "el_a")
+        elif w.t == "el" and nxt and nxt.t != "a" and nxt.t in MARKERS | set(NO_TA) | {"no"}:
+            add(i, i + 1, "e", f"el is only for right before a. Here it's e: e {nxt.t}.", "el_a")
+
+    def _plural_twice(self, ws, i, w, nxt, two, prev, add):
+        if nxt is None:
+            return
+        bare = self._plural(nxt.t)
+        if not bare:
+            return
+        number = w.t in NUMBERS or w.t.isdigit() and w.t != "1"
+        if number and prev:
+            before = ws[i - 2] if i > 1 and ws[i - 2].part == w.part else None
+            between = prev.t in MARKERS | set(NO_TA) | {"no", "ku", "di"} or self._verb(prev.t)
+            if prev.t in KEEP_NAN or before and before.t in KEEP_NAN and not between:
+                return  # "e dos muchanan", "e último tres añanan": with e, both are said
+        if number:
+            add(i + 1, i + 2, bare, f"After a number there is no -nan: {w.o.lower()} {bare}.", "number_nan")
+        elif w.t in ("un", "hopi", "algun", "kada", "kuantu"):
+            what = {"un": "un is one", "kada": "kada means each one"}.get(w.t, f"{w.t} already says there are several")
+            add(i + 1, i + 2, bare, f"{what[0].upper() + what[1:]}, so no -nan: {w.t} {bare}.", "number_nan")
+
+    def _adjective(self, ws, i, w, nxt, two, prev, add):
+        if w.t in ("un", "e", "mi", "bo", "su") and nxt and two and nxt.t in AFTER:
+            noun = two.t if self._noun(two.t) else (self._plural(two.t) and two.t)
+            if noun and "adjective" not in self._pos(two.t) and not (self._verb(two.t) and w.t in PERSON):
+                add(i + 1, i + 3, f"{two.o} {nxt.t}", f"The describing word comes after the thing: {two.o} {nxt.t}.", "adjective")
+
+    def _question(self, ws, i, w, nxt, two, prev, add):
+        if w.t in QUESTION and nxt and nxt.t in ("ta", "a", "tabata") and two and two.t in PERSON - {"e"} and i + 3 < len(ws):
+            verb = ws[i + 3]
+            if verb.part == w.part and self._verb(verb.t) and not self._noun(verb.t):
+                add(i + 1, i + 3, f"{two.t} {nxt.t}", f"After {w.t} the order stays the same as in a normal sentence: {w.t} {two.t} {nxt.t} {verb.t}.", "question")
+
+    def _doubled(self, ws, i, w, nxt, two, prev, add):
+        pair = (w.t, nxt.t if nxt else "")
+        if pair in {("ta", "a"), ("ta", "tabata"), ("a", "tabata"), ("tabata", "a"), ("a", "ta")} and two and self._verb(two.t) and prev and prev.t in PERSON | {"el"}:
+            keep = "tabata" if "tabata" in pair else "a"
+            add(i, i + 2, keep, f"One of the two is enough: {pair[0]} and {pair[1]} both set the time. Use {keep} for the past.", "doubled")
+
+    def _between(self, ws, i, w, nxt, two, prev, add):
+        """Words that slip in where two verbs should stand together."""
+        if not (nxt and two and self._plain_verb(two.t)):
+            if w.t == "sin" and nxt and nxt.t.endswith("ndo") and (v := self._from_ndo(nxt.t)):
+                add(i + 1, i + 2, v, f"After sin the verb stands bare: sin {v}.", "between")
+            return
+        if w.t == "bai" and nxt.t == "a" and prev and prev.t in ("ta", "ke", "mester", "por"):
+            add(i, i + 2, "bai", f"Nothing goes between bai and the next verb: bai {two.t}.", "between")
+        elif w.t == "bai" and nxt.t == "ta" and prev and prev.t in PERSON and prev.first:
+            add(i, i + 2, "ta bai", f"One ta, then bai, then the verb: ta bai {two.t}.", "between")
+        elif w.t == "ban" and nxt.t == "ta":
+            add(i, i + 2, "ban", f"ban already says let's: ban {two.t}.", "between")
+        elif w.t == "sin" and nxt.t == "ta":
+            add(i, i + 2, "sin", f"After sin the verb stands bare: sin {two.t}.", "between")
+        elif w.t == "bolbe" and nxt.t in ("a", "ta") and prev and prev.t in PERSON:
+            add(i, i + 2, f"{nxt.t} bolbe", f"{nxt.t} comes first, then bolbe, then the verb: {nxt.t} bolbe {two.t}.", "between")
+        elif w.t == "tin" and nxt.t == "ta" and prev and prev.t in PERSON:
+            add(i, i + 2, "tin ku", f"\"Have to\" is tin ku, and then the verb: tin ku {two.t}.", "between")
+
+    def _object_first(self, ws, i, w, nxt, two, prev, add):
+        """"Mi ta bo yuda": the one who gets the help comes after the verb."""
+        if w.t in ("ta", "a", "tabata") and nxt and nxt.t in PERSON - {"e"} and two and self._plain_verb(two.t) and prev and prev.t in PERSON | {"el"}:
+            after = ws[i + 3].t if i + 3 < len(ws) and ws[i + 3].part == w.part else ""
+            if after not in MARKERS and prev.t != nxt.t:
+                add(i + 1, i + 3, f"{two.t} {nxt.t}", f"The person it is done to comes after the verb: {two.t} {nxt.t}.", "object")
+
+    def _accent(self, ws, i, w, nxt, two, prev, add):
+        """"Mi a trahá": with an accent at the end it is the finished thing (hasí = made), not the doing."""
+        if not (nxt and prev and prev.t in PERSON | {"el"}):
+            return
+        plain = nxt.t[:-1] + nxt.t[-1].translate(_PLAIN)
+        if w.t == "a" and plain != nxt.t and self._verb(plain) and not self._verb(nxt.t):
+            add(i + 1, i + 2, plain, f"After a the verb has no accent at the end: {plain}. {nxt.t} describes a thing that is done.", "accent")
+        elif w.t == "ta" and nxt.t == "kansa" and two is None:
+            add(i + 1, i + 2, "kansá", "Tired is kansá, with an accent. kansa is the verb.", "accent")
+
+    def _link(self, ws, i, w, nxt, two, prev, add):
+        """The little words that join: e hende ku ..., hopi mas ..., and -ndo with its ta."""
+        if w.t == "ken" and prev and self._noun(prev.t) and nxt and nxt.t in ("ta", "a", "tabata") and ws[0].t not in QUESTION and i > 1:
+            add(i, i + 1, "ku", f"Who, that and which are all ku here: {prev.t} ku {nxt.t} ...", "ku")
+        elif w.t == "mas" and nxt and nxt.t in ("hopi", "muchu") and two and "adjective" in self._pos(two.t):
+            add(i, i + 2, f"{nxt.t} mas", f"Much more is {nxt.t} mas, in that order.", "hopi_mas")
+        elif w.t in PERSON and w.first and nxt and nxt.t.endswith("ndo") and self._from_ndo(nxt.t):
+            add(i, i + 2, f"{w.t} ta {nxt.t}", f"-ndo still needs ta: {w.t} ta {nxt.t}.", "ndo")
+
+    def _last_word(self, ws, i, w, nxt, two, prev, add):
+        if nxt is not None or prev is None:
+            return
+        if w.abbr or w.o == "E":
+            return
+        if w.t == "e" and prev.t in LITTLE:
+            add(i, i + 1, "dje", f"After {prev.t}, e becomes dje: {prev.t} dje.", "dje")
+        elif w.t == "e" and prev.t == "pa":
+            add(i - 1, i + 1, "p'é", "pa and e melt together: p'é.", "dje")
+        elif w.t == "e" and prev.t == "ku":
+            add(i - 1, i + 1, "kuné", "ku and e melt together: kuné.", "dje")
+        elif w.t == "e" and self._verb(prev.t) and prev.t not in MARKERS and len(prev.t) > 3:
+            glued = self._glued(prev.t)
+            add(i - 1, i + 1, glued, f"After a verb, e is glued on: {glued}.", "glued")
+        elif w.t == "muchu" and prev.t not in ("ku",):
+            add(i, i + 1, "hopi", "At the end it's hopi (a lot). muchu is \"too\" and needs a word after it: muchu karu.", "muchu")
+
+    def _opener(self, ws, i, w, nxt, two, prev, add):
+        if not w.first or i + 1 >= len(ws) or ws[i + 1].part == w.part:
+            return  # only "Si, ..." and "No, ...": a word on its own before a comma
+        if w.t == "si" and ws[i + 1].t in PERSON | {"danki", "tin", "klaro", "dushi", "mama", "tata", "ta"}:
+            add(i, i + 1, "sí", "Yes is sí, with an accent. si is \"if\".", "si")
+
+    # ------------------------------------------------------------------ the sentence as a whole
+    def _no_marker(self, ws, add):
+        """"Mi kome piská": when? A person and an action need ta, a or lo between them, at least in a main sentence."""
+        for i, w in enumerate(ws):
+            if not w.first or not (w.t in PERSON - {"e"}) or i + 1 >= len(ws) or ws[i + 1].part != w.part:
+                continue
+            v = ws[i + 1]
+            if v.t in BARE or v.t.endswith("'é") or not self._verb(v.t) or self._noun(v.t) or "adjective" in self._pos(v.t):
+                continue
+            if i + 2 < len(ws) and ws[i + 2].part == w.part and ws[i + 2].t in MARKERS | set(NO_TA) | {"no"}:
+                continue  # "mi studio ta ...": the word is a thing here
+            add(i, i + 2, f"{w.t} ta {v.t}", f"When? Put ta (now, usually), a (it's done) or lo (later) with {v.t}: {w.t} ta {v.t}, {w.t} a {v.t}, "
+                + (f"lo {w.t} {v.t}." if w.t in ("mi", "bo") else f"{w.t} lo {v.t}."), "no_marker")
+
+    def _time(self, ws, add):
+        """Yesterday with ta, tomorrow with a. Only in a sentence with one marker, so nothing else can explain it."""
+        for part in {w.part for w in ws}:
+            idx = [i for i, w in enumerate(ws) if w.part == part]
+            marks = [i for i in idx if ws[i].t in MARKERS]
+            words = {ws[i].t for i in idx}
+            if len(marks) != 1 or words & {"ku", "si", "ora", "loke", "di", "for", "te", "pa"}:
+                continue
+            m = marks[0]
+            if m == 0 or m + 1 >= len(ws) or not self._verb(ws[m + 1].t) or ws[m + 1].t in ("ta", "tin"):
+                continue
+            who = ws[m - 1]
+            if ws[m].t == "ta" and words & {"ayera", "antayera"}:
+                if who.t == "e":
+                    add(m - 1, m + 1, "el a", "Yesterday is over: use a, not ta. And e becomes el before a.", "time")
+                else:
+                    add(m, m + 1, "a", "Yesterday is over: use a (it happened) or tabata (it was going on), not ta.", "time")
+            elif ws[m].t in ("a", "tabata") and words & FUTURE_TIME and who.t in PERSON | {"el"}:
+                p = "e" if who.t == "el" else who.t
+                add(m - 1, m + 1, f"lo {p}" if p in ("mi", "bo") else f"{p} lo", "Tomorrow is still to come: use lo, or ta.", "time")
+
+    def _never(self, ws, add):
+        """"Mi ta huma nunka": at the end, nunka keeps the no."""
+        for i, w in enumerate(ws):
+            last = i + 1 == len(ws) or ws[i + 1].part != w.part
+            if w.t != "nunka" or not last:
+                continue
+            idx = [k for k in range(i) if ws[k].part == w.part]
+            if not idx or any(ws[k].t in ("no", "n'", "ni", "niun", "o", "òf", "ku", "podisé", "kasi", "mas") for k in idx):
+                continue
+            m = next((k for k in idx if ws[k].t in ("ta", "a", "tabata", "tin", "ke", "por", "sa", "mester")), None)
+            if m is not None and m > 0:
+                who = "e" if ws[m - 1].t == "el" else None
+                if who:
+                    add(m - 1, m + 1, f"e no {ws[m].t}", "With nunka at the end, the no has to stay: e no a ... nunka.", "nunka")
+                else:
+                    add(m, m + 1, f"no {ws[m].t}", f"With nunka at the end, the no has to stay: no {ws[m].t} ... nunka.", "nunka")

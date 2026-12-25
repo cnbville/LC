@@ -6,13 +6,9 @@ On top of the three offline tasks (spot, meaning, gap) a lesson can use:
   translate  a Papiamentu sentence: choose the English that matches it      (whole-sentence reading)
   fill       a word is taken out: choose it from four                       (second meeting)
   build      the English is given: put the Papiamentu words in order        (writing, word order)
-  notice     a grammar pattern is marked: choose what it does               (first meeting of a pattern)
-  pfill      the key of a grammar pattern is taken out: choose it           (using a pattern)
-  rule       the pattern explained: title, rule, a small table, examples    (after the learner has had a go)
-  judge      "Which one says: I ate fish?": the sentence among changed ones (the rule, by contrast)
-  transform  "Say it in the past": rebuild the sentence with another marker  (using the rule)
-  write      "Write your own sentence with ta + verb": typed, checked for   (making your own)
-             spelling and for the pattern, offline
+
+The exercises about sentence structure (notice, rule, judge, transform, pfill, build, write) are in
+pattern_tasks.py. Sentences the learner writes are checked offline for spelling and for the pattern.
 
 Choosing from options counts for less than writing or typing, as everywhere in the app.
 """
@@ -29,26 +25,26 @@ from ..db import Episode, Learner, StudySession, utcnow
 from ..dictionary import Dictionary, Sentence, words_of
 from ..langpack import Item, LanguagePack, _bare
 from .offline import OfflinePractice
-from .grammar import load_grammar, transform_for, variants_for
-from .orders import fit_case, orders
+from .grammar import load_grammar
+from .orders import orders, other_order_note
+from .pattern_tasks import BUILD_MAX, PatternTasks
 from .patterns import load_patterns, _orig_words
+from .proof import Proof
 
 CHOICE = {"pick", "translate", "fill", "notice", "pfill", "judge"}
 TILES = {"build", "transform"}
 WITH_HELP = {"pick", "meaning", "translate", "gap", "fill", "pfill", "notice"}  # untaught words can be tapped for their meaning
 CREDIT = {"spot": 0.6, "gap": 0.9, "pick": 0.35, "translate": 0.35, "fill": 0.5, "build": 0.8, "notice": 0.5, "pfill": 0.6,
           "judge": 0.5, "transform": 0.8, "write": 0.9}
-MARKERS = ["ta", "a", "lo", "tabata", "no", "ku", "pa", "di", "na", "mas", "e", "el", "ya", "kaba", "si", "ora", "tin",
-           "bai", "bini", "laga", "sin", "otro", "nunka", "ni", "sea", "òf", "asina", "komo", "maske", "ounke"]
-BUILD_MAX = 9  # words; longer sentences are too fiddly to put in order
 
 
-class Exercises(OfflinePractice):
+class Exercises(PatternTasks, OfflinePractice):
     def __init__(self, db: Session, pack: LanguagePack, dictionary: Dictionary, settings: Settings,
                  rng: random.Random | None = None, pack_name: str = "papiamentu_cw"):
         super().__init__(db, pack, dictionary, settings, rng, pack_name)
         self.patterns = load_patterns(dictionary, pack_name)
         self.grammar = load_grammar(pack_name)
+        self.proof = Proof(pack, dictionary)
         self.session_id: int | None = None  # set by the lesson runner: episodes go into the lesson's session
 
     def _session(self, learner: Learner) -> StudySession:
@@ -66,13 +62,7 @@ class Exercises(OfflinePractice):
         lvl = learner.level or 0
         forced = (extra or {}).get("kind")
         if it.kind == "pattern":
-            kinds = {"intro": ["notice", "pfill"], "use": ["transform", "judge", "build", "pfill"],
-                     "review": ["transform", "judge", "build", "pfill", "notice"],
-                     "check": ["judge", "transform", "build", "pfill"], "retry": ["judge", "build", "pfill", "notice"]}[mode]
-            if mode in ("use", "review", "check"):
-                self.rng.shuffle(kinds)
-            if forced:
-                kinds = [forced] + ([] if forced in ("rule", "write") else [k for k in kinds if k != forced])
+            kinds = self._pattern_kinds(mode, forced)
         else:
             if mode == "intro":
                 kinds = ["spot", "pick", "translate", "meaning"] if self.rng.random() < 0.6 else ["pick", "spot", "translate", "meaning"]
@@ -95,53 +85,7 @@ class Exercises(OfflinePractice):
     def _make_kind(self, learner, it: Item, k: str, known, avoid, extra) -> Episode | None:
         lvl = learner.level or 0
         if it.kind == "pattern":
-            hits = [(s, m) for s, m in self.patterns.sentences_for(it.id) if s.id not in avoid and s.en]
-            if not hits:
-                return None
-            if k == "build":
-                hits = [(s, m) for s, m in hits if s.en and 2 <= len(s.words) <= BUILD_MAX]
-            elif k in ("notice", "rule", "write"):
-                hits = [(s, m) for s, m in hits if s.en] or hits
-            elif k == "judge":
-                hits = [(s, m) for s, m in hits if s.en and len(s.words) <= BUILD_MAX + 2 and variants_for(it.id, s.pap, self.d)]
-            elif k == "transform":
-                hits = [(s, m) for s, m in hits if len(s.words) <= BUILD_MAX and transform_for(it.id, s.pap, self.d, self.rng)]
-            if k == "rule" and it.id not in self.grammar:
-                return None
-            if not hits:
-                return None
-            recent = extra.get("recent") or {}
-            s, m = min(hits, key=lambda h: self._cost(h[0], known, lvl, k) + self._seen_cost(recent, h[0].id))
-            keys = [s.words[i] for i in m.keys]
-            scene = {"pattern": True, "keys": m.keys, "span": [m.start, m.end], "form": keys[0]}
-            if k == "notice":
-                scene["options"] = self._pattern_options(it)
-                scene["answer"] = it.gloss
-            elif k == "pfill":
-                scene["blank"] = m.keys[0]
-                scene["answer"] = keys[0]
-                scene["options"] = self._marker_options(it, keys[0])
-            elif k == "build":
-                scene.update(self._tiles(s, known, it))
-            elif k == "rule":
-                g = self.grammar[it.id]
-                ex = sorted((h for h in hits if h[0].en), key=lambda h: self._cost(h[0], known, lvl, k))[:3]
-                scene.update({"title": g.get("title", it.form), "rule": g.get("rule", ""), "table": g.get("table") or [],
-                              "mistake": g.get("mistake", ""),
-                              "examples": [{"pap": x.pap, "en": x.en, "tokens": self._marked({"pap": x.pap, "keys": mm.keys, "span": [mm.start, mm.end]})}
-                                           for x, mm in ex]})
-            elif k == "judge":
-                opts = [s.pap] + variants_for(it.id, s.pap, self.d)[:3]
-                self.rng.shuffle(opts)
-                scene.update({"options": opts, "answer": s.pap})
-            elif k == "transform":
-                t = transform_for(it.id, s.pap, self.d, self.rng)
-                scene.update({"instruction": t["instruction"], "source": t["source"], "target": t["target"]})
-                scene.update(self._tiles_for(t["target"], extra_pool=["ta", "a", "lo", "no", "tabata", "el", "e"]))
-            elif k == "write":
-                g = self.grammar.get(it.id, {})
-                scene.update({"title": g.get("title", it.form), "example": s.pap, "example_en": s.en, "max_tries": 2})
-            return self._new_episode(learner, it, s, k, scene, extra)
+            return self._make_pattern(learner, it, k, known, avoid, extra)
         uses = [u for u in self.pool.uses(it.id) if u.s.en and u.s.id not in avoid]
         if k == "build":
             uses = [u for u in uses if 2 <= len(u.s.words) <= BUILD_MAX]
@@ -246,25 +190,6 @@ class Exercises(OfflinePractice):
         self.rng.shuffle(opts)
         return opts
 
-    def _marker_options(self, it: Item, answer: str) -> list[str]:
-        variants = []
-        if answer.endswith("nan") and len(answer) > 5:
-            variants.append(answer[:-3])
-        elif answer in self.d.entries and "noun" in self.d.entries[answer].pos:
-            variants.append(answer + "nan")
-        pool = [w for w in self.patterns.key_words(it.id) | set(MARKERS) if w != answer and w not in variants]
-        self.rng.shuffle(pool)
-        opts = list(dict.fromkeys(variants + pool))[:3] + [answer]
-        self.rng.shuffle(opts)
-        return opts
-
-    def _pattern_options(self, it: Item) -> list[str]:
-        pool = [o for o in self.pack.items.values() if o.kind == "pattern" and o.id != it.id and abs(o.difficulty - it.difficulty) <= 3]
-        picks = self.rng.sample(pool, min(3, len(pool)))
-        opts = [o.gloss for o in picks] + [it.gloss]
-        self.rng.shuffle(opts)
-        return opts
-
     def _translation_options(self, s: Sentence) -> list[str]:
         """Two wrong translations from sentences of about the same length and level, sharing words if possible."""
         cands = [x for x in self.d.sentences if x.en and x.id != s.id and x.authored == s.authored and abs(len(x.words) - len(s.words)) <= 2]
@@ -281,14 +206,14 @@ class Exercises(OfflinePractice):
     def _plain_words(self, text: str) -> list[str]:
         """The words for the tiles: lower case where only the start of a sentence made it a capital."""
         words, breaks, _ = _orig_words(text)
-        return [w.lower() if (i == 0 or i in breaks) and self.pack._accepted(w.lower()) and not (i + 1 < len(words) and i + 1 not in breaks
-                and w.lower() in ("shon", "mener") and words[i + 1][:1].isupper()) else w for i, w in enumerate(words)]
+        out = [w.lower() if (i == 0 or i in breaks) and self.pack._accepted(w.lower()) and not (i + 1 < len(words) and i + 1 not in breaks
+               and w.lower() in ("shon", "mener") and words[i + 1][:1].isupper()) else w for i, w in enumerate(words)]
+        return ["n'" if w == "n" else w for w in out]
 
     def _tiles_for(self, text: str, extra_pool: list[str]) -> dict:
         """Tiles for a sentence that isn't in the bank (a changed one): its words plus two wrong markers."""
         words = self._plain_words(text)
-        pool = [w for w in extra_pool if w not in {x.lower() for x in words}]
-        self.rng.shuffle(pool)
+        pool = [w for w in dict.fromkeys(extra_pool) if w.lower() not in {x.lower() for x in words}]
         tiles = words + pool[:2]
         self.rng.shuffle(tiles)
         return {"tiles": tiles, "order": words, "orders": orders(text, words)}
@@ -341,7 +266,7 @@ class Exercises(OfflinePractice):
             shown = [{"t": "_____", "gap": True} if t.get("target") else {"t": t["t"]} for t in tokens]
             prompt, english = "Which word goes in the gap?", sc["en"]
         elif k == "notice":
-            shown, prompt, english = tokens, "What does the marked part do here?", sc["en"]
+            shown, prompt = [], sc["ask"]
         elif k == "pfill":
             shown = self._marked(sc, blank=True)
             prompt, english = "Which word goes in the gap?", sc["en"]
@@ -355,7 +280,7 @@ class Exercises(OfflinePractice):
             shown = self._plain(sc["source"])
             prompt, english = sc["instruction"], ""
         elif k == "write":
-            shown, prompt, english = [], f"Write your own sentence with {it.form}.", ""
+            shown, prompt, english = [], sc.get("own") or f"Write your own sentence with {it.form}.", ""
         else:
             shown, prompt = tokens, ""
         hidden_opts = set(sc.get("removed", []))
@@ -369,7 +294,8 @@ class Exercises(OfflinePractice):
             "new": sc.get("mode") == "intro",
             "rule": {"title": sc["title"], "text": sc["rule"], "table": sc["table"], "mistake": sc["mistake"],
                      "examples": sc["examples"]} if k == "rule" else None,
-            "write": {"title": sc["title"], "example": sc.get("example") if ep.hint_rung else None} if k == "write" else None,
+            "write": {"title": sc["title"], "form": it.form, "gloss": it.gloss} if k == "write" else None,
+            "look": self._look_rows(sc) if k == "notice" else None,
             "gloss": it.gloss if k in ("write", "transform", "judge") else None,
         }
 
@@ -425,7 +351,7 @@ class Exercises(OfflinePractice):
             gone = self.rng.sample(wrong, max(0, len(wrong) - 1))
             sc["removed"] = gone
             out["removed"] = gone
-            out["text"] = "Two of them can't be right. They're gone."
+            out["text"] = "Two of them can't be right. They're gone." if len(gone) > 1 else "One of them can't be right. It's gone."
         elif step == "example":
             out["example"] = sc["example"]
             out["text"] = f"Here's one: {sc['example']} ({sc['example_en']}). Now make your own, change a word or two."
@@ -477,7 +403,7 @@ class Exercises(OfflinePractice):
         if right:
             out = self._reveal(learner, ep, sc, credit=credit, success=True, verdict="right")
             if other_order:
-                out["note"] = "Your order is just as right: " + fit_case(order or []) + "."
+                out["note"] = other_order_note(order or [], sc["order"])
             return out
         out = self._reveal(learner, ep, sc, credit=0.0, success=False, verdict="wrong")
         out["chosen"] = option
@@ -488,7 +414,7 @@ class Exercises(OfflinePractice):
         it = self.pack.items[ep.item_id]
         if sc.get("pattern"):
             out["full"]["tokens"] = self._marked(sc)
-            out["note"] = self.patterns.note(it.id)
+            out["note"] = sc.get("why") or self.patterns.note(it.id)
             out["entry"] = None
         out["full"]["authored"] = sc.get("authored", False)
         if sc["type"] in CHOICE:
@@ -525,32 +451,26 @@ class Exercises(OfflinePractice):
         return {"done": True, "verdict": "read", "success": True, "rule": True}
 
     def check_own(self, item_id: str, text: str, key: str = "own") -> dict:
-        """Is a learner's own sentence spelled with known words, and does it use the pattern? Offline, no model."""
+        """A learner's own sentence: known words, the pattern in it, and none of the common slips. Offline, no model."""
         words = words_of(text)
-        origs, breaks, _ = _orig_words(text)
-        if len(words) < 3:
-            return {"ok": False, "why": "short", "text": "Write a whole sentence: at least three words."}
-        unknown = []
-        for i, (w, o) in enumerate(zip(words, origs)):
-            if self.pack._accepted(w) or w.endswith("nan") and self.pack._accepted(w[:-3]):
-                continue
-            if o[:1].isupper() and i > 0 and i not in breaks:
-                continue  # a name
-            if "'" in w:
-                continue
-            unknown.append(o)
-        s = Sentence(id=f"own:{key}", pap=text, en="", source="learner", words=words)
+        least = 2 if item_id in ("ban_lets", "t_contraction", "verb_e_contraction") else 3
+        if len(words) < least:
+            return {"ok": False, "why": "short", "text": f"Write a whole sentence: at least {'two' if least == 2 else 'three'} words."}
+        rep = self.proof.read(text)
+        s = Sentence(id=f"own:{key}", pap=rep.fixed, en="", source="learner", words=words_of(rep.fixed))
         self.patterns._orig.pop(s.id, None)
         m = self.patterns.find(item_id, s)
         self.patterns._orig.pop(s.id, None)
-        tokens = self._marked({"pap": text, "keys": m.keys, "span": [m.start, m.end]}) if m else self._plain(text)
-        if unknown:
-            return {"ok": False, "why": "spelling", "unknown": unknown, "tokens": tokens,
-                    "text": "I don't know " + ", ".join(unknown) + ". Check the spelling, or use words from the lessons."}
+        if rep.unknown:
+            return {"ok": False, "why": "spelling", "unknown": [u["word"] for u in rep.unknown], "tokens": rep.marked(), "text": rep.unknown_text()}
+        if rep.slips:
+            things = "Two things: " if len(rep.slips) > 1 else "One thing: "
+            return {"ok": False, "why": "slip", "tokens": rep.marked(), "slips": [x.json() for x in rep.slips], "better": rep.better,
+                    "text": "Every word is spelled right. " + things + " ".join(x.why for x in rep.slips[:2])}
         if not m:
-            return {"ok": False, "why": "pattern", "tokens": tokens,
-                    "text": f"Every word checks out, but I can't find “{self.pack.items[item_id].form}” in it."}
-        return {"ok": True, "tokens": tokens}
+            return {"ok": False, "why": "pattern", "tokens": self._plain(rep.fixed),
+                    "text": f"Nothing wrong with it, but I can't find “{self.pack.items[item_id].form}” in it."}
+        return {"ok": True, "tokens": self._marked({"pap": rep.fixed, "keys": m.keys, "span": [m.start, m.end]}), "accents": rep.accents}
 
     def _answer_write(self, learner: Learner, ep: Episode, sc: dict, text: str) -> dict:
         text = text.strip()
@@ -561,14 +481,15 @@ class Exercises(OfflinePractice):
         if got["ok"]:
             credit = max(0.1, CREDIT["write"] - 0.15 * ep.max_rung)
             out = self._reveal(learner, ep, sc, credit=credit, success=True, verdict="right")
-            out["text"] = ("It uses the pattern and every word is spelled right. I can check spelling and the pattern, "
-                           "not whether it means what you wanted.")
+            fixed = got.get("accents")
+            out["text"] = ("It uses the pattern, every word is spelled right and none of the common slips is in it. I can't tell whether it means what you wanted."
+                           if not fixed else "Right, except for the accents: " + ", ".join(b for _, b in fixed) + ".")
             return out
-        if sc["tries"] < sc.get("max_tries", 2):
+        if sc["tries"] < sc.get("max_tries", 3):
             self.db.flush()
-            return {"done": False, "verdict": "not_yet", "tries": sc["tries"], "text": got["text"] + " Try once more.", "tokens": got.get("tokens")}
+            return {"done": False, "verdict": "not_yet", "tries": sc["tries"], "text": got["text"] + " Try again.", "tokens": got.get("tokens")}
         out = self._reveal(learner, ep, sc, credit=0.0, success=False, verdict="wrong")
-        out["text"] = got["text"]
+        out["text"] = got["text"] + (f" Put right, it's: {got['better']}" if got.get("better") else "")
         return out
 
     def _record(self, learner: Learner, ep: Episode, credit: float, success: bool):

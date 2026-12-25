@@ -2,7 +2,8 @@
 
 "Awe mi ta traha" and "Mi ta traha awe" are the same sentence said two ways. When a learner puts the
 tiles in the other order, that is right, not wrong. Only changes that are always possible are made
-here: moving a time word between the start and the end, a "please" or a name at either end.
+here: moving a time word between the start and the end, a "please" or a name at either end, and lo on
+either side of a person word.
 Anything rarer is written next to the sentence in the course file.
 """
 
@@ -23,6 +24,7 @@ _TIME = sorted({tuple(t.split()) for t in TIME}, key=len, reverse=True)
 _VOCATIVE = {"mama", "tata", "dushi", "amigu", "djuna", "ruman", "wela", "welo", "bisiña", "tanta", "tio", "dòkter"}
 _VOC2 = {("tante", "mira"), ("shon", "rudy"), ("mener", "eduard")}
 _QUESTION = {"kiko", "ken", "kon", "unda", "pakiko", "kuantu", "kua", "dikon", "ki", "ta", "si", "ora", "ounke", "maske", "komo", "mientras", "miéntras"}
+_PERSON = {"mi", "bo", "e", "nos", "boso", "nan"}
 _JOIN = {"i", "ma", "pasobra", "anto", "òf", "ku", "si", "ora", "ounke", "maske", "despues"}
 
 
@@ -33,6 +35,15 @@ def _lead(ws: list[str]) -> int:
 
 def _tail(ws: list[str]) -> int:
     return next((len(t) for t in _TIME if tuple(ws[-len(t):]) == t), 0)
+
+
+def _lo_swapped(words: list[str]) -> list[str] | None:
+    """The same sentence with lo on the other side of the person word."""
+    low = [w.lower() for w in words]
+    for i, (x, y) in enumerate(zip(low, low[1:])):
+        if (x == "lo" and y in _PERSON) or (y == "lo" and x in _PERSON):
+            return words[:i] + [words[i + 1], words[i]] + words[i + 2:]
+    return None
 
 
 def orders(text: str, words: list[str]) -> list[list[str]]:
@@ -63,6 +74,8 @@ def orders(text: str, words: list[str]) -> list[list[str]]:
                 if (len(part) == 1 and part[0] in _VOCATIVE or tuple(part) in _VOC2) and other:
                     out.append(words[k:] + words[:k])
                     break
+    # "Nos lo bai" and "lo nos bai" are both said; so are "e lo" and "lo e".
+    out += [x for o in [words, *out] if (x := _lo_swapped(o))]
     keep: list[list[str]] = []
     for o in out:
         if [w.lower() for w in o] != low and o not in keep:
@@ -74,3 +87,13 @@ def fit_case(words: list[str]) -> str:
     """The tiles as a sentence again, for "this order is right too"."""
     s = " ".join(words)
     return s[:1].upper() + s[1:]
+
+
+def other_order_note(got: list[str], usual: list[str]) -> str:
+    """What to say when the learner's order isn't the one in the bank, but is right."""
+    pairs = {(a.lower(), b.lower()) for a, b in zip(got, got[1:])}
+    if pairs & {("mi", "lo"), ("bo", "lo")}:
+        return f"You can read that too, mostly in formal writing. People usually say: {fit_case(usual)}."
+    if pairs & {("lo", "nos"), ("lo", "boso"), ("lo", "nan")}:
+        return f"That's understood, but lo usually comes after nos, boso and nan: {fit_case(usual)}."
+    return f"Your order is just as right: {fit_case(got)}."

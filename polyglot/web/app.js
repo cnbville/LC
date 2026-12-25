@@ -446,7 +446,7 @@ function renderEntry(box, e, opts = {}) {
       const li = el("li");
       li.append(highlight(x.pap, e.word));
       if (x.en) li.append(el("small", "", x.en));
-      if (x.authored) li.append(el("small", "src-note", "written for the course, not yet checked by a native speaker"));
+      if (x.authored) li.append(el("small", "src-note", "written for the course"));
       if (x.source && x.source.startsWith("http")) { const a = el("a", "src", "source"); a.href = x.source; a.target = "_blank"; a.rel = "noopener"; li.append(a); }
       ul.append(li);
     });

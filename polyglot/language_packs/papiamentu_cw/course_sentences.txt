@@ -147,9 +147,9 @@ Mi a wak e laman. | I looked at the sea.
 Mañan mi ta bai playa. | Tomorrow I'm going to the beach.
 Mañan lo mi bai playa. | Tomorrow I'll go to the beach.
 Lo mi bini mañan. | I'll come tomorrow.
-Lo nos kome piská mañan. | We'll eat fish tomorrow.
+Nos lo kome piská mañan. | We'll eat fish tomorrow.
 Lo e bini ku su yu. | She'll come with her child.
-Lo nan bini mañan. | They'll come tomorrow.
+Nan lo bini mañan. | They'll come tomorrow.
 Lo bo bini? | Will you come?
 Sí, lo mi bini. | Yes, I'll come.
 Mañan lo mi traha. | Tomorrow I'll work.
@@ -283,7 +283,7 @@ Mener Eduard tin un outo bieu. | Mener Eduard has an old car.
 Kiko bo a hasi ayera? | What did you do yesterday?
 Mi a papia ku Tante Mira. | I talked with Tante Mira.
 Nos a wak e solo. | We watched the sun.
-Lo nos bai na playa mañan. | We'll go to the beach tomorrow.
+Nos lo bai na playa mañan. | We'll go to the beach tomorrow.
 Mi no ta drumi ainda. | I'm not asleep yet.
 ## level 3
 Ki bo nòmber ta? | What's your name?
@@ -950,7 +950,7 @@ Bo ta sigur? | Are you sure?
 Skohe un. | Choose one.
 Mi no por skohe. | I can't choose.
 Un yuana ta kore den yerba. | An iguana is running in the grass.
-Podisé lo e bini. | Maybe she'll come.
+Podisé e lo bini. | Maybe she'll come.
 E hòmber ta hopi fuerte. | The man is very strong.
 Mi ta preferá te. | I prefer tea.
 E buriku ta para den kaya. | The donkey is standing in the street.
@@ -1176,16 +1176,16 @@ Mi ta deseá bo un bon Pasku. | I wish you a merry Christmas.
 Bo a hasié bon mes! | You did it really well!
 E doño di e tienda ta Shon Rudy. | The owner of the shop is Shon Rudy.
 Mi bario ta trankil. | My neighbourhood is quiet.
-Siguiente siman lo nos bai. | We'll go the following week.
+Siguiente siman nos lo bai. | We'll go the following week.
 Mener Eduard semper ta bisa: "Pokopoko nos ta yega." | Mener Eduard always says: "Slowly but surely we'll get there."
 Tante Mira a keda kontentu ku e regalo. | Tante Mira was pleased with the present.
 Ta Shon Rudy ta traha e mihó pastechi. | It's Shon Rudy who makes the best pastechi.
 ## level 8
 Mañan e ora aki lo mi ta trahando. | Tomorrow at this time I'll be working.
-Lo e ta warda bo na airopuerto. | She'll be waiting for you at the airport.
+E lo ta warda bo na airopuerto. | She'll be waiting for you at the airport.
 Si mi tabatin sèn, lo mi kumpra un kas. | If I had money, I'd buy a house.
-Si bo tabata aki, lo nos a bai playa. | If you were here, we'd go to the beach.
-Si e tabata sa, lo e bisa nos. | If he knew, he would tell us.
+Si bo tabata aki, nos lo a bai playa. | If you were here, we'd go to the beach.
+Si e tabata sa, e lo bisa nos. | If he knew, he would tell us.
 Ounke e ta kansá, e ta sigui traha. | Although he's tired, he keeps working.
 Ounke tabatin áwaseru, nos a bai. | Although it was raining, we went.
 Maske bo no ke, bo tin ku bini. | Even if you don't want to, you have to come.
@@ -1199,8 +1199,8 @@ Asina ku mi yega, lo mi yama bo. | As soon as I arrive, I'll call you.
 Asina ku e fiesta a kaba, nos a bai kas. | As soon as the party ended, we went home.
 Kada biaha ku mi bini, bo no ta na kas. | Every time I come, you're not home.
 Kada bes ku mi tende e kantika ei, mi ta kòrda bo. | Every time I hear that song, I remember you.
-Kuantu mas bo papia, mas bo ta siña. | The more you speak, the more you learn.
-Kuantu mas e tin, mas e ke. | The more he has, the more he wants.
+Mas bo papia, mas bo ta siña. | The more you speak, the more you learn.
+Mas e tin, mas e ke. | The more he has, the more he wants.
 No solamente e ta bunita, sino tambe e ta inteligente. | Not only is she beautiful, she's also smart.
 E ta papia no solamente Papiamentu, sino tambe Hulandes. | He speaks not only Papiamentu but also Dutch.
 Sea bo bini awe òf mañan, tur kos ta bon. | Whether you come today or tomorrow, it's all fine.
@@ -1220,7 +1220,7 @@ Bo ta kla? | Are you ready?
 Asina ku bo bira kla, nos ta bai. | As soon as you're ready, we'll go.
 Esaki ta un bon oportunidat pa bo. | This is a good opportunity for you.
 Tin hopi violensia den mundu. | There's a lot of violence in the world.
-Tin un posibilidat ku lo e bini. | There's a chance she'll come.
+Tin un posibilidat ku e lo bini. | There's a chance she'll come.
 Esei ta bo responsabilidat. | That's your responsibility.
 E ladron a kai den prizòn. | The thief ended up in prison.
 Kiko ta e diferensia? | What's the difference?
@@ -1272,7 +1272,7 @@ Solamente un hende a bini. | Only one person came.
 Hopi turista ta bini Kòrsou. | Lots of tourists come to Curaçao.
 Pasenshi, dushi. | Patience, darling.
 E tin hopi kurashi. | She has a lot of courage.
-Probablemente lo e bini lat. | He'll probably come late.
+Probablemente e lo bini lat. | He'll probably come late.
 Spesialmente pa bo. | Especially for you.
 Realmente? | Really?
 E trabou ta kompletamente kla. | The work is completely done.
@@ -1297,7 +1297,7 @@ Ounke Djuna ta kansá, e ke bai baila. | Although Djuna is tired, she wants to g
 ## level 9
 Si mi a sa, lo mi a bini. | If I had known, I would have come.
 Lo mi a bai, ma mi tabata malu. | I would have gone, but I was ill.
-Lo nos a gana, si nos tabata hunga mihó. | We would have won if we had played better.
+Nos lo a gana, si nos tabata hunga mihó. | We would have won if we had played better.
 Ta bini mi ta bini! | I really am coming!
 Ta kome e ta kome, e no ta papia. | He's eating and eating, he doesn't talk.
 Mi n' sa. | I dunno.

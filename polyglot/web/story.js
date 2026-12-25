@@ -29,6 +29,7 @@ function enterScene(r) {
 function leaveScene() {
   $("#ls-scene").hidden = true; $("#ls-tally").hidden = false; $("#sc-people-panel").hidden = true;
   scene.data = null; scene.act = null;
+  finder(null);
 }
 
 function sceneBar() {
@@ -139,6 +140,7 @@ function saidNode(s, d) {
 function showAct(s, i) {
   scene.act = { s, i, misses: 0 }; scene.order = [];
   const box = $("#sc-act"); box.innerHTML = ""; box.className = "scene-act " + s.kind;
+  finder(null);
   box.append(el("p", "sc-prompt", s.prompt));
   const why = el("p", "sc-why"); why.setAttribute("role", "status"); why.hidden = true;
   if (s.options) {
@@ -173,6 +175,7 @@ function showAct(s, i) {
     form.append(inp, acc);
     form.onsubmit = (e) => { e.preventDefault(); if (inp.value.trim()) act({ answer: inp.value.trim() }); };
     box.append(form, why, actButtons("Say it", () => form.requestSubmit(), "Show me one"));
+    finder(inp);
     setTimeout(() => inp.focus({ preventScroll: true }), 60);
   }
 }
@@ -185,12 +188,7 @@ function actButtons(label, go, show) {
   return row;
 }
 
-function putWord(w) {
-  const inp = $("#sc-act input"); if (!inp) return;
-  const a = inp.selectionStart ?? inp.value.length, z = inp.selectionEnd ?? a;
-  const before = inp.value.slice(0, a), pad = before && !/\s$/.test(before) ? " " : "";
-  inp.setRangeText(pad + w + " ", a, z, "end"); inp.focus();
-}
+function putWord(w) { const inp = $("#sc-act input"); if (inp) insertWord(inp, w); }
 
 function drawTiles() {
   const line = $("#sc-act .answer-line"), bank = $("#sc-act .bank");

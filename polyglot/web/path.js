@@ -2,7 +2,7 @@
 
 const KIND_LABEL = {
   spot: "Find the word", meaning: "What does it mean", gap: "Write the word", pick: "What does it mean",
-  translate: "Read it", fill: "Fill the gap", build: "Say it", notice: "Spot the pattern", pfill: "Use the pattern",
+  translate: "Read it", fill: "Fill the gap", build: "Say it", notice: "Look closely", pfill: "Fill the gap",
   rule: "How it works", judge: "Which is right", transform: "Change it", write: "Your own sentence",
 };
 const pathState = { data: null, pop: null };
@@ -295,8 +295,12 @@ function renderExercise() {
   sent.hidden = !x.tokens.length;
   $("#ls-en").textContent = x.english || ""; $("#ls-en").hidden = !x.english;
   renderSecond(x.second, "");
+  renderLook(x.look);
+  finder(x.type === "write" ? $("#ls-form").answer : null);
+  const use = $("#ls-use"); use.textContent = ""; use.hidden = !x.write;
+  if (x.write) use.append("Use ", el("b", "", x.write.form));
   $("#ls-hints").innerHTML = "";
-  $("#ls-src").textContent = x.authored ? "Sentence written for the course (not yet checked by a native speaker)." : x.source?.startsWith("http") ? "Real sentence from gobiernu.cw." : x.source === "sib200" ? "Real sentence from SIB-200 / FLORES (CC BY-SA 4.0)." : "";
+  $("#ls-src").textContent = x.authored ? "Written for the course and checked against real Curaçao texts, not by a native speaker." : x.source?.startsWith("http") ? "Real sentence from gobiernu.cw." : x.source === "sib200" ? "Real sentence from SIB-200 / FLORES (CC BY-SA 4.0)." : "";
   // interaction
   $("#ls-choices").hidden = !x.options; $("#ls-bank").hidden = !x.tiles; $("#ls-line").hidden = !x.tiles;
   $("#ls-form").hidden = !(x.type === "gap" || x.type === "meaning" || x.type === "write");
@@ -334,6 +338,50 @@ function renderSecond(tokens, en) {
   const p = $("#ls-second"); p.innerHTML = ""; p.hidden = !tokens?.length;
   (tokens || []).forEach((t) => p.append(lessonToken(t)));
   $("#ls-en2").textContent = en; $("#ls-en2").hidden = !en;
+}
+
+// Put a word where the cursor is, with a space before it if it needs one.
+function insertWord(input, w) {
+  const a = input.selectionStart ?? input.value.length, before = input.value.slice(0, a);
+  input.setRangeText((before && !/\s$/.test(before) ? " " : "") + w + " ", a, input.selectionEnd ?? a, "end");
+  input.dispatchEvent(new Event("input", { bubbles: true })); input.focus();
+}
+
+// While writing: find the word you need, in English or Papiamentu. A tap puts it in the sentence.
+function finder(input) {
+  const form = $("#ls-find"), list = $("#ls-found");
+  form.hidden = !input; list.hidden = true; list.innerHTML = ""; form.q.value = ""; finder.input = input;
+}
+$("#ls-find").addEventListener("submit", (e) => e.preventDefault());
+$("#ls-find").addEventListener("input", () => {
+  clearTimeout(finder.timer);
+  finder.timer = setTimeout(async () => {
+    const q = $("#ls-find").q.value.trim(), list = $("#ls-found");
+    if (!q) { list.hidden = true; return; }
+    const rows = await api(`/api/dictionary/search?q=${encodeURIComponent(q)}`).catch(() => []);
+    if (q !== $("#ls-find").q.value.trim()) return; // a later keystroke got there first
+    list.innerHTML = ""; list.hidden = false;
+    rows.filter((r) => r.brief).slice(0, 7).forEach((r) => {
+      const li = el("li"), b = el("button"); b.type = "button";
+      b.append(el("b", "", r.word), el("small", "", r.brief)); b.lang = "pap";
+      b.onclick = async () => {
+        if (finder.input?.offsetParent) insertWord(finder.input, r.word);
+        renderEntry($("#ls-entry"), await lookup(r.word), { missing: r.word });
+      };
+      li.append(b); list.append(li);
+    });
+    if (!list.children.length) list.append(el("li", "st-muted small", "Nothing found. Try another word for it."));
+  }, 160);
+});
+
+// Two to four short sentences side by side: what changes between them is what the question is about.
+function renderLook(rows) {
+  const box = $("#ls-look"); box.innerHTML = ""; box.hidden = !rows?.length;
+  (rows || []).forEach((r) => {
+    const row = el("div", "look-row"), p = el("p", "sentence small-s"); p.lang = "pap";
+    r.tokens.forEach((t) => p.append(lessonToken(t)));
+    row.append(p, el("p", "st-muted", r.en)); box.append(row);
+  });
 }
 
 // Letters an English keyboard hides. A tap puts one where the cursor is.
@@ -375,7 +423,7 @@ function renderRule(x) {
 function lessonToken(tok) {
   if (tok.gap) return el("span", "gap", "_____");
   if (!/\p{L}/u.test(tok.t)) return el("span", tok.span ? "span" : "", tok.t);
-  const b = el("button", "w" + (tok.target ? " target" : "") + (tok.span ? " span" : "") + (tok.help ? " help" : ""), tok.t);
+  const b = el("button", "w" + (tok.target ? " target" : "") + (tok.span ? " span" : "") + (tok.mark ? " mark" : "") + (tok.slip ? " slip" : "") + (tok.help ? " help" : ""), tok.t);
   b.type = "button";
   b.onclick = async () => {
     const x = lesson.ex;
@@ -466,6 +514,7 @@ async function answerLesson(body, btn) {
       if (btn) { btn.classList.add("miss"); setTimeout(() => btn.classList.remove("miss"), 900); }
       const h = el("div", "hint miss"); h.append(el("p", "", r.text));
       if (r.tokens) { const p = el("p", "sentence small-s"); r.tokens.forEach((t) => p.append(lessonToken(t))); h.append(p); }
+      if (lesson.ex.type === "write") $$("#ls-hints .hint.miss").forEach((old) => { old.hidden = true; });  // only the newest remark still counts
       $("#ls-hints").append(h);
       if (lesson.ex.tiles) { $("#ls-line").classList.add("shake"); setTimeout(() => $("#ls-line").classList.remove("shake"), 500); }
     } else showLessonResult(r, body);
@@ -517,10 +566,11 @@ function showLessonResult(r, body) {
   if (r.note && !x.pattern) txt += (/[.!?”]$/.test(txt) ? " " : ". ") + r.note;
   $("#ls-vtext").textContent = txt;
   // show the full sentence with the answer in place
-  const sent = $("#ls-sentence"); sent.innerHTML = ""; sent.hidden = false;
+  const sent = $("#ls-sentence"); sent.innerHTML = ""; sent.hidden = x.type === "notice";
   (x.type === "write" && r.yours_tokens ? r.yours_tokens : r.full?.tokens || []).forEach((t) => sent.append(lessonToken(t)));
   if (x.type === "write" && ok) $("#ls-hints").innerHTML = "";
-  if (x.type === "write") { $("#ls-en").textContent = ""; $("#ls-en").hidden = true; }
+  if (x.type === "notice") { if (r.full?.en) renderLook([...x.look, { tokens: r.full.tokens, en: r.full.en }]); }
+  else if (x.type === "write") { $("#ls-en").textContent = ""; $("#ls-en").hidden = true; }
   else if (r.full?.en) { $("#ls-en").textContent = r.full.en; $("#ls-en").hidden = false; }
   renderSecond(r.second?.tokens, r.second?.en || "");
   if (x.options) $$("#ls-choices .choice").forEach((c) => { c.classList.toggle("right", c.dataset.v === r.correct); c.classList.toggle("wrong", c.dataset.v === lesson.picked && c.dataset.v !== r.correct); c.disabled = true; });

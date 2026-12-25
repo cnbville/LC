@@ -233,9 +233,9 @@ class Path:
                   {"item": p, "mode": "intro", "kind": "rule"},
                   {"item": p, "mode": "use", "kind": "judge"},
                   {"item": p, "mode": "use", "kind": "transform"},
-                  {"item": p, "mode": "use", "kind": "build"},
                   {"item": p, "mode": "use", "kind": "pfill"},
                   {"item": p, "mode": "use", "kind": "build"},
+                  {"item": p, "mode": "use", "kind": "transform"},
                   {"item": p, "mode": "use", "kind": "write"}]
         # One or two earlier patterns, so the rules keep building on each other.
         q += [{"item": r, "mode": "review"} for r in self._structure_items(learner, nd, 2)]

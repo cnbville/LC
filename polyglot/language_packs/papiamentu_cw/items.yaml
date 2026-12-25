@@ -59,7 +59,7 @@ items:
   - {id: ayera, form: "ayera", kind: word, gloss: "yesterday", difficulty: 2, evidence: text}
   - {id: a_past, form: "a + verb", kind: pattern, gloss: "completed past action (mi a bai)", difficulty: 2, requires: [mi, bai, ayera], evidence: text}
   - {id: manan, form: "mañan", kind: word, gloss: "tomorrow", difficulty: 2, evidence: text}
-  - {id: lo_future, form: "lo + subject + verb", kind: pattern, gloss: "future (lo mi bai)", difficulty: 2, requires: [mi, bai, manan], evidence: text}
+  - {id: lo_future, form: "lo + verb", kind: pattern, gloss: "future: will (lo mi bai, nos lo bai)", difficulty: 2, requires: [mi, bai, manan], evidence: text}
   - {id: no_negation, form: "no + ta/a/tin + verb", kind: pattern, gloss: "negation goes before the marker (mi no ta traha)", difficulty: 2, requires: [ta_present], evidence: text}
   - {id: tin_have, form: "tin", kind: pattern, gloss: "have; with no person: there is (tin awa)", difficulty: 2, evidence: grammar}
   - {id: questions, form: "kiko / unda / ken ... first", kind: pattern, gloss: "questions: the question word goes first", difficulty: 2, evidence: grammar}
@@ -698,7 +698,7 @@ items:
   - {id: bai_laga, form: "bai laga", kind: word, gloss: "go and leave behind", difficulty: 8, requires: [bai, laga], evidence: text}
   - {id: kondishon, form: "kondishon", kind: word, gloss: "condition", difficulty: 8, evidence: text}
   - {id: konvense, form: "konvensé", kind: word, gloss: "convince", difficulty: 8, evidence: text}
-  - {id: kuantu_mas, form: "kuantu mas ..., mas ...", kind: pattern, gloss: "the more ..., the more ...", difficulty: 8, requires: [mas, kuantu_word], evidence: text}
+  - {id: kuantu_mas, form: "mas ..., mas ...", kind: pattern, gloss: "the more ..., the more ...", difficulty: 8, requires: [mas], evidence: text}
   - {id: kla, form: "kla", kind: word, gloss: "ready, done; clear", difficulty: 8, evidence: text}
   - {id: relashon, form: "relashon", kind: word, gloss: "relationship", difficulty: 8, evidence: text}
   - {id: ofrese, form: "ofresé", kind: word, gloss: "offer", difficulty: 8, evidence: text}
@@ -806,7 +806,7 @@ items:
   - {id: eksperensia, form: "eksperensia", kind: word, gloss: "experience", difficulty: 8, evidence: text}
   - {id: hustisia, form: "hustisia", kind: word, gloss: "justice", difficulty: 8, evidence: text}
   # --- level 9: fast speech, formal phrases, history and culture
-  - {id: lo_mi_a, form: "lo + person + a + verb", kind: pattern, gloss: "would have (lo mi a bai = I would have gone)", difficulty: 9, requires: [lo_future, a_past], evidence: text}
+  - {id: lo_mi_a, form: "lo ... a + verb", kind: pattern, gloss: "would have (lo mi a bai = I would have gone)", difficulty: 9, requires: [lo_future, a_past], evidence: text}
   - {id: makamba, form: "makamba", kind: word, gloss: "European Dutch person (informal, can be rude)", difficulty: 9, evidence: spelling_only}
   - {id: outonomia, form: "outonomia", kind: word, gloss: "autonomy", difficulty: 9, evidence: text}
   - {id: fortifika, form: "fortifiká", kind: word, gloss: "strengthen", difficulty: 9, requires: [fuerte], evidence: text}
