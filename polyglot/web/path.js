@@ -3,7 +3,7 @@
 const KIND_LABEL = {
   spot: "Find the word", meaning: "What does it mean", gap: "Write the word", pick: "What does it mean",
   translate: "Read it", fill: "Fill the gap", build: "Say it", notice: "Look closely", pfill: "Fill the gap",
-  rule: "How it works", judge: "Which is right", transform: "Change it", write: "Your own sentence",
+  rule: "How it works", judge: "Which is right", transform: "Change it", write: "Your own sentence", say: "Say it yourself",
 };
 const NODE_STATE = { done: "done", current: "next", open: "still to do", locked: "locked" };
 const pathState = { data: null, pop: null, opened: new Set() };
@@ -392,6 +392,8 @@ function renderExercise() {
   x.tokens.forEach((t) => sent.append(lessonToken(t)));
   sent.hidden = !x.tokens.length;
   $("#ls-en").textContent = x.english || ""; $("#ls-en").hidden = !x.english;
+  const fromEnglish = x.type === "say" || x.type === "build";  // the English is all there is to go by, so it leads
+  $("#ls-ex").classList.toggle("from-english", fromEnglish); $("#ls-en").classList.toggle("lead", fromEnglish);
   renderSecond(x.second, "");
   renderLook(x.look);
   finder(x.type === "write" ? $("#ls-form").answer : null);
@@ -401,7 +403,7 @@ function renderExercise() {
   $("#ls-src").textContent = x.authored ? "Written for the course and checked against real Curaçao texts, not by a native speaker." : x.source?.startsWith("http") ? "Real sentence from gobiernu.cw." : x.source === "sib200" ? "Real sentence from SIB-200 / FLORES (CC BY-SA 4.0)." : "";
   // interaction
   $("#ls-choices").hidden = !x.options; $("#ls-bank").hidden = !x.tiles; $("#ls-line").hidden = !x.tiles;
-  $("#ls-form").hidden = !(x.type === "gap" || x.type === "meaning" || x.type === "write");
+  $("#ls-form").hidden = !["gap", "meaning", "write", "say"].includes(x.type);
   const from = $("#ls-from"); from.innerHTML = ""; from.hidden = true;
   if (x.type === "transform") {
     // the sentence to change is shown on its own line; the learner builds the changed one below it
@@ -416,7 +418,7 @@ function renderExercise() {
   if (x.tiles) renderTiles();
   if (!$("#ls-form").hidden) {
     const inp = $("#ls-form").answer; inp.value = "";
-    inp.placeholder = x.type === "gap" ? "Type the missing word…" : x.type === "write" ? "Write a sentence of your own in Papiamentu…" : "What it means here, and how you worked it out…";
+    inp.placeholder = { gap: "Type the missing word…", write: "Write a sentence of your own in Papiamentu…", say: "The whole sentence…" }[x.type] || "What it means here, and how you worked it out…";
     accentKeys($("#ls-accents"), inp); $("#ls-accents").hidden = x.type === "meaning";
     setTimeout(() => inp.focus(), 30);
   }
@@ -624,7 +626,7 @@ async function answerLesson(body, btn) {
       const h = el("div", "hint miss"); h.append(el("p", "", r.text));
       if (r.tokens) { const p = el("p", "sentence small-s"); r.tokens.forEach((t) => p.append(lessonToken(t))); h.append(p); }
       if (r.names?.length) h.append(nameButtons(r.names, () => answerLesson(body)));
-      if (lesson.ex.type === "write") $$("#ls-hints .hint.miss").forEach((old) => { old.hidden = true; });  // only the newest remark still counts
+      if (lesson.ex.type === "write" || lesson.ex.type === "say") $$("#ls-hints .hint.miss").forEach((old) => { old.hidden = true; });  // only the newest remark still counts
       $("#ls-hints").append(h);
       if (lesson.ex.tiles) { $("#ls-line").classList.add("shake"); setTimeout(() => $("#ls-line").classList.remove("shake"), 500); }
     } else showLessonResult(r, body);
@@ -682,26 +684,32 @@ function showLessonResult(r, body) {
   const x = lesson.ex;
   if (x.type === "write") txt = ok ? r.text : `${r.text} One that works: ${r.correct}`;
   else if (x.type === "transform") txt = ok ? r.correct : `It goes: ${r.correct}`;
+  else if (x.type === "say") txt = (ok ? "" : "It goes: ") + stopped(r.correct) + (r.note ? " " + r.note : "");
   else if (x.type === "judge") txt = (ok ? "" : `It's “${stopped(r.correct)}” `) + (r.note || "");
   else if (x.pattern) txt = r.note || r.answer.gloss;
   else if (x.type === "translate") txt = `“${r.full.en}”`;
   else if (x.type === "build") txt = ok ? r.full.pap : `It goes: ${r.full.pap}`;
   else txt = `${r.answer.form} = ${stopped(r.answer.gloss)}`;
   if (!ok && r.verdict !== "skipped" && x.type !== "write") txt += " It comes back at the end, in another sentence.";
-  if (r.note && !x.pattern) txt += (/[.!?”]$/.test(txt) ? " " : ". ") + r.note;
+  if (r.note && !x.pattern && x.type !== "say") txt += (/[.!?”]$/.test(txt) ? " " : ". ") + r.note;
   $("#ls-vtext").textContent = txt;
   // show the full sentence with the answer in place
   const sent = $("#ls-sentence"); sent.innerHTML = ""; sent.hidden = x.type === "notice";
   (x.type === "write" && r.yours_tokens ? r.yours_tokens : r.full?.tokens || []).forEach((t) => sent.append(lessonToken(t)));
-  if (x.type === "write" && ok) $("#ls-hints").innerHTML = "";
+  if (x.type === "say" || (x.type === "write" && ok)) $("#ls-hints").innerHTML = "";
+  if (x.type === "say" && r.yours_tokens && body.answer) {
+    const h = el("div", "hint miss"), p = el("p", "sentence small-s"); p.lang = "pap";
+    r.yours_tokens.forEach((t) => p.append(lessonToken(t))); h.append(el("p", "", "You wrote:"), p); $("#ls-hints").append(h);
+  }
   if (x.type === "notice") { if (r.full?.en) renderLook([...x.look, { tokens: r.full.tokens, en: r.full.en }]); }
   else if (x.type === "write") { $("#ls-en").textContent = ""; $("#ls-en").hidden = true; }
   else if (r.full?.en) { $("#ls-en").textContent = r.full.en; $("#ls-en").hidden = false; }
+  $("#ls-en").classList.remove("lead");
   renderSecond(r.second?.tokens, r.second?.en || "");
   if (x.options) $$("#ls-choices .choice").forEach((c) => { c.classList.toggle("right", c.dataset.v === r.correct); c.classList.toggle("wrong", c.dataset.v === lesson.picked && c.dataset.v !== r.correct); c.disabled = true; });
   if (x.tiles) { $("#ls-line").classList.add(ok ? "good" : "bad"); $("#ls-bank").hidden = true; }
   $("#ls-form").hidden = true;
-  $("#ls-claim").hidden = !r.can_claim;
+  $("#ls-claim").hidden = !r.can_claim; $("#ls-claim").textContent = x.type === "say" ? "Mine is right too" : "That's what I meant";
   $("#ls-check").disabled = false; $("#ls-check").textContent = ""; $("#ls-check").append("Continue ", el("kbd", "", "↵"));
   if (r.entry) renderEntry($("#ls-entry"), r.entry, {});
   if (r.mastered) moment(r.item);

@@ -46,6 +46,8 @@ def solve(pack, ep, right=True):
         return {}
     if t == "write":
         return {"answer": sc["example"]}
+    if t == "say":
+        return {"answer": sc["pap"]}
     if t == "spot":
         return {"token": sc["form"].split()[0]}
     if t == "gap":

@@ -27,7 +27,7 @@ AGAIN = 10  # how many slipped items one round of "go over them again" takes
 TWICE = 7  # up to this many are each met in two sentences
 ANSWER_TIME = timedelta(minutes=2)  # a lesson left open over lunch doesn't count as an hour of study
 SCENE_TIME = timedelta(minutes=12)
-MADE = ("build", "transform")  # exercises where the learner puts a whole sentence together
+MADE = ("build", "transform", "say")  # exercises where the learner puts a whole sentence together
 NO_LESSON = ("story", "read")  # a scene, or a text from the library
 
 

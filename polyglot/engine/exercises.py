@@ -6,6 +6,7 @@ On top of the three offline tasks (spot, meaning, gap) a lesson can use:
   translate  a Papiamentu sentence: choose the English that matches it      (whole-sentence reading)
   fill       a word is taken out: choose it from four                       (second meeting)
   build      the English is given: put the Papiamentu words in order        (writing, word order)
+  say        the English is given: type the whole sentence                  (writing, for what they know well)
 
 The exercises about sentence structure (notice, rule, judge, transform, pfill, build, write) are in
 pattern_tasks.py. Sentences the learner writes are checked offline for spelling and for the pattern.
@@ -22,7 +23,7 @@ from sqlalchemy.orm import Session
 from ..config import Settings
 from ..db import Episode, Learner, StudySession, utcnow
 from ..dictionary import Dictionary, Sentence, words_of
-from ..langpack import Item, LanguagePack
+from ..langpack import Item, LanguagePack, _bare
 from .offline import OfflinePractice
 from .grammar import load_grammar
 from .orders import orders, other_order_note
@@ -30,13 +31,22 @@ from .pattern_tasks import BUILD_MAX, PatternTasks
 from .patterns import load_patterns, _orig_words
 from .proof import Proof
 from .story import load_story
+from .typed import Held, closest
 
 CHOICE = {"pick", "translate", "fill", "notice", "pfill", "judge"}
 TILES = {"build", "transform"}
 TWO_WORDS = {"ban_lets", "t_contraction", "verb_e_contraction", "imperative", "tin_have"}  # Ban landa! Tin pan?
 WITH_HELP = {"pick", "meaning", "translate", "gap", "fill", "pfill", "notice"}  # untaught words can be tapped for their meaning
 CREDIT = {"spot": 0.6, "gap": 0.9, "pick": 0.35, "translate": 0.35, "fill": 0.5, "build": 0.8, "notice": 0.5, "pfill": 0.6,
-          "judge": 0.5, "transform": 0.8, "write": 0.9}
+          "judge": 0.5, "transform": 0.8, "write": 0.9, "say": 1.0}
+SAY_FROM = 0.65  # mastery from which a word or pattern can come back as a whole sentence to type
+SAY_SHARE = 0.4  # and how often it then does
+SAY_MAX = 7  # words
+
+
+def _english(text: str) -> str:
+    """Two sentences with the same English say the same thing, whatever their full stops."""
+    return text.strip().lower().rstrip(".!")
 
 
 class Exercises(PatternTasks, OfflinePractice):
@@ -47,6 +57,10 @@ class Exercises(PatternTasks, OfflinePractice):
         self.grammar = load_grammar(pack_name)
         self.proof = Proof(pack, dictionary)
         self.story_names = frozenset(load_story(pack_name).names)
+        self._by_english: dict[str, list[Sentence]] = {}
+        for s in dictionary.sentences:
+            if s.authored and s.en:
+                self._by_english.setdefault(_english(s.en), []).append(s)
         self.session_id: int | None = None  # set by the lesson runner: episodes go into the lesson's session
 
     def _session(self, learner: Learner) -> StudySession:
@@ -79,6 +93,9 @@ class Exercises(PatternTasks, OfflinePractice):
                 kinds = ["gap", "build", "meaning", "translate", "fill"]
                 self.rng.shuffle(kinds)
         extra = {**(extra or {}), "shown": self._shown(learner, item_id)}
+        li = self.profile.get(learner, item_id, create=False)
+        if not forced and mode in ("review", "use") and li and li.mastery >= SAY_FROM and self.rng.random() < SAY_SHARE:
+            kinds = ["say", *kinds]
         for k in kinds:
             ep = self._make_kind(learner, it, k, known, avoid, extra)
             if ep is not None:
@@ -92,6 +109,8 @@ class Exercises(PatternTasks, OfflinePractice):
         uses = [u for u in self.pool.uses(it.id) if u.s.en and u.s.id not in avoid]
         if k == "build":
             uses = [u for u in uses if 2 <= len(u.s.words) <= BUILD_MAX]
+        elif k == "say":
+            uses = [u for u in uses if self._sayable(u.s, known)]
         elif k == "spot":
             uses = [u for u in uses if self._cue(it, u.s, u.form) and len(set(u.s.words) - set(words_of(u.form))) >= 2]
         elif k in ("fill", "gap"):
@@ -125,7 +144,19 @@ class Exercises(PatternTasks, OfflinePractice):
             scene["answer"] = s.en
         elif k == "build":
             scene.update(self._tiles(s, known, it))
+        elif k == "say":
+            scene.update(self._said(s))
         return self._new_episode(learner, it, s, k, scene, extra)
+
+    def _sayable(self, s: Sentence, known: set[str]) -> bool:
+        """Short, plain and made of words they have all met: then they can be asked to write it from nothing."""
+        return s.authored and 2 <= len(s.words) <= SAY_MAX and "(" not in s.en and all(self._is_known(w, known) for w in s.words)
+
+    def _said(self, s: Sentence) -> dict:
+        """The sentence and every other way the course has of saying the same English."""
+        words = self._plain_words(s.pap)
+        same = [x for x in self._by_english.get(_english(s.en), []) if x.id != s.id]
+        return {"order": words, "orders": [*orders(s.pap, words), *(self._plain_words(a) for a in s.alt), *(self._plain_words(x.pap) for x in same)]}
 
     def _cost(self, s: Sentence, known: set[str], level: float, kind: str = "") -> float:
         """Short sentences made of words the learner has met. Real text (news, government) only for reading,
@@ -275,6 +306,8 @@ class Exercises(PatternTasks, OfflinePractice):
             prompt, english = "Which word goes in the gap?", sc["en"]
         elif k == "build":
             shown, prompt, english = [], "Put the words in order to say this in Papiamentu.", sc["en"]
+        elif k == "say":
+            shown, prompt, english = [], "Write this in Papiamentu.", sc["en"]
         elif k == "rule":
             shown, prompt, english = [], sc["title"], ""
         elif k == "judge":
@@ -329,7 +362,7 @@ class Exercises(PatternTasks, OfflinePractice):
     def _ladder(self, kind: str) -> list[str]:
         if kind in CHOICE:
             return ["fifty", "reveal"]
-        if kind in TILES:
+        if kind in TILES or kind == "say":
             return ["first", "reveal"]
         if kind == "write":
             return ["example", "reveal"]
@@ -340,7 +373,7 @@ class Exercises(PatternTasks, OfflinePractice):
     def hint(self, learner: Learner, ep: Episode) -> dict:
         sc = dict(ep.scene)
         k = sc["type"]
-        if k not in CHOICE and k not in TILES and k not in ("write", "rule"):
+        if k not in CHOICE and k not in TILES and k not in ("write", "rule", "say"):
             return super().hint(learner, ep)
         ladder = self._ladder(k)
         if sc.get("answered") or ep.hint_rung >= len(ladder):
@@ -360,9 +393,12 @@ class Exercises(PatternTasks, OfflinePractice):
             out["text"] = f"Here's one: {sc['example']} ({sc['example_en']}). Now make your own, change a word or two."
         elif step == "first":
             n = max(1, len(sc["order"]) // 2)
-            sc["placed"] = sc["order"][:n]
-            out["placed"] = sc["placed"]
-            out["text"] = "It starts like this."
+            if k == "say":
+                out["text"] = "It starts like this: " + " ".join(sc["order"][:n]) + " …"
+            else:
+                sc["placed"] = sc["order"][:n]
+                out["placed"] = sc["placed"]
+                out["text"] = "It starts like this."
         else:
             ep.scene = sc
             out.update(self._reveal(learner, ep, sc, credit=0.0, success=False))
@@ -382,6 +418,8 @@ class Exercises(PatternTasks, OfflinePractice):
             return self.seen_rule(ep)
         if k == "write":
             return self._answer_write(learner, ep, sc, answer or "")
+        if k == "say":
+            return self._answer_say(learner, ep, sc, answer or "")
         if k not in CHOICE and k not in TILES:
             out = super().answer(learner, ep, answer=answer, token=token, option=option)
             if not out.get("done") and ep.scene.get("tries", 0) >= sc.get("max_tries", 3):
@@ -427,6 +465,9 @@ class Exercises(PatternTasks, OfflinePractice):
             out["second"] = {"tokens": self._tokens(x["pap"], x["form"], x["at"]), "en": x["en"]}
         if sc["type"] == "build":
             out["correct"] = " ".join(sc["order"])
+        if sc["type"] == "say":
+            out["correct"] = sc["pap"]
+            out["yours_tokens"] = None if success else sc.get("yours_tokens")
         if sc["type"] == "transform":
             out["correct"] = sc["target"]
             out["full"]["pap"] = sc["target"]
@@ -504,13 +545,69 @@ class Exercises(PatternTasks, OfflinePractice):
         out["text"] = got["text"] + (f" Put right, it's: {got['better']}" if got.get("better") else "")
         return out
 
+    # ------------------------------------------------------------------ a whole sentence, typed
+    def _same_word(self, typed: list[str], i: int, goal: list[str], j: int) -> str | None:
+        """None if the typed word can't stand here; else what to say about it, "" for nothing."""
+        a, b = typed[i], goal[j]
+        if a == b:
+            return ""
+        if {a, b} == {"bo", "boso"}:
+            return "“Bo” is you for one person, “boso” for more. Both are right here."
+        if _bare(a) == _bare(b):
+            return f"With its accent it's “{b}”."
+        if i and j and typed[i - 1] == goal[j - 1] and goal[j - 1] in ("ta", "tabata") and (self._ndo(b) == a or self._ndo(a) == b):
+            return f"“{goal[j - 1]} {a}” and “{goal[j - 1]} {b}” both say it."
+        return f"“{a}” works here too." if self.pool.alike(a, b) else None
+
+    def _answer_say(self, learner: Learner, ep: Episode, sc: dict, text: str) -> dict:
+        text = " ".join(text.split())
+        got = closest(words_of(text), [sc["order"], *(sc.get("orders") or [])], self._same_word)
+        sc["tries"] = sc.get("tries", 0) + 1
+        sc["yours"], sc["yours_tokens"] = text, got.marked(text)
+        ep.scene = sc
+        if got.right:
+            out = self._reveal(learner, ep, sc, credit=max(0.1, CREDIT["say"] - 0.15 * ep.max_rung - 0.1 * (sc["tries"] - 1)), success=True, verdict="right")
+            notes, usual = list(dict.fromkeys(got.notes)), [w.lower() for w in sc["order"]]
+            if got.goal != usual:
+                notes.append(other_order_note(got.goal, sc["order"]) if sorted(got.goal) == sorted(usual) else f"You can also say: {sc['pap']}")
+            if notes:
+                out["note"] = " ".join(notes)
+            return out
+        rep = self.proof.read(text, self.names_for(learner))
+        if sc["tries"] < sc.get("max_tries", 2):
+            self.db.flush()
+            return {"done": False, "verdict": "not_yet", "tries": sc["tries"], "text": self._what_is_off(got, rep), "tokens": sc["yours_tokens"]}
+        out = self._reveal(learner, ep, sc, credit=0.0, success=False, verdict="wrong")
+        # Good Papiamentu that has the word in question may simply be a way of putting it that the course doesn't have.
+        mine = {_bare(w) for w in got.words}
+        out["can_claim"] = got.close and not rep.unknown and not rep.slips and all(_bare(w) in mine for w in words_of(sc["form"]))
+        return out
+
+    @staticmethod
+    def _what_is_off(got: Held, rep) -> str:
+        """One remark, the most useful one first: a word that doesn't exist, a slip with its reason, the order, a word too few."""
+        if rep.unknown:
+            return rep.unknown_text()
+        if rep.slips:
+            return rep.slips[0].why
+        if got.moved:
+            return "All the right words. Now look at the order."
+        wrong, extra = got.odd.count("other"), got.odd.count("extra")
+        if got.missing and not wrong and not extra:
+            return "So far so good, but a word is missing." if len(got.missing) == 1 else f"So far so good, but {len(got.missing)} words are missing."
+        if extra and not wrong and not got.missing:
+            return "Nearly. The marked word is one too many." if extra == 1 else "Nearly. The marked words shouldn't be there."
+        if got.close:
+            return "Nearly. Look at the marked word again." if wrong + extra == 1 else "Nearly. Look at the marked words again."
+        return "Not quite. Read the English again, or take a hint."
+
     def _record(self, learner: Learner, ep: Episode, credit: float, success: bool):
         sc = ep.scene
         # A second success inside one lesson helps mastery but doesn't push the next check out.
         advance = sc.get("mode") not in ("use", "retry")
         li = self.profile.record(learner, ep.item_id, credit=credit, context=f"lesson:{sc['type']}", rungs=ep.max_rung,
                                  spacing="short", success=success, advance=advance)
-        skill = "writing" if sc["type"] in ("gap", "build", "transform", "write") else "reading"
+        skill = "writing" if sc["type"] in ("gap", "build", "transform", "write", "say") else "reading"
         self.profile.update_skill(learner, skill, {"used_target_correctly": success, "verdict": "correct" if success else "wrong"})
         self.profile.update_level(learner, self.pack)
         return li

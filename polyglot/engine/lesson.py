@@ -305,7 +305,7 @@ class Path:
         """One pattern on its own. Somebody who hasn't met it yet works it out first, as in its lesson."""
         met = any(li.item_id == pattern for li in self.profile.all(learner))
         first = [] if met else [{"item": pattern, "mode": "intro", "kind": "notice"}, {"item": pattern, "mode": "intro", "kind": "rule"}]
-        kinds = ["judge", "transform", "pfill", "build", "transform", "judge", "write"]
+        kinds = ["judge", "transform", "pfill", "build", "transform", "say", "write"]
         return first + [{"item": pattern, "mode": "use" if k else "review", "kind": kind} for k, kind in enumerate(kinds)]
 
     def shaky_patterns(self, learner: Learner, n: int) -> list[str]:

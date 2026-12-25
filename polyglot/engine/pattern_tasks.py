@@ -6,6 +6,7 @@
   transform  "Say that you want to": the learner rebuilds a sentence the pattern's way
   pfill      the key word is taken out: choose it from words that would say something else
   build      the English is given: put the words in order
+  say        the English is given: type the whole sentence
   write      a question about the learner's own life, answered with the pattern; the example answers the same question
 
 The questions, the wrong sentences and the changes are written by hand, one set per pattern (grammar.yaml).
@@ -160,6 +161,9 @@ class PatternTasks:
             if 2 <= len(s.words) <= BUILD_MAX:
                 return s, m, self._tiles(s, known, it)
         return None
+
+    def _p_say(self, it, g, hits, known, avoid, shown):
+        return next(((s, m, self._said(s)) for _, _, s, m in hits if self._sayable(s, known)), None)
 
     def _p_write(self, it, g, hits, known, avoid, shown):
         asks = []

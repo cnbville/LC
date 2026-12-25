@@ -12,7 +12,7 @@ The course works on its own, offline. The live tutor is an extra on top of it.
 
 | Part | Where |
 |---|---|
-| **Learn**: the course path, 10 sections, 63 units, 313 lessons (75 of them on how a sentence is built, at least one in every unit), unit reviews, checks and jump-ahead tests | `polyglot/engine/course.py`, `lesson.py`, `exercises.py`, `pattern_tasks.py` |
+| **Learn**: the course path, 10 sections, 63 units, 313 lessons (75 of them on how a sentence is built, at least one in every unit), unit reviews, checks and jump-ahead tests | `polyglot/engine/course.py`, `lesson.py`, `exercises.py`, `pattern_tasks.py`, `typed.py` |
 | **Story**: one story in 63 scenes, a scene at the end of each unit | `polyglot/engine/story.py`, `scene_play.py` |
 | **Grammar**: a sentence lab, a map of all 75 patterns, and "Change one thing" | `polyglot/engine/lab.py`, `grammar_map.py` |
 | **Write**: short texts about your own days, read over offline and turned around as practice | `polyglot/engine/desk.py`, `proof.py`, `lint.py` |
@@ -37,7 +37,9 @@ Everything except the live tutor works with no internet and no API key.
 - **Learn**: 1,012 words, phrases and sentence patterns, about three quarters of the running words in a real text. A new word is met in a sentence first and worked out from
   there. Each pattern has a "How it works" lesson: a few sentences side by side and the question what changes
   between them, then the rule, then the learner changes and builds sentences with it. Later lessons bring the
-  pattern back with other words. Skipping ahead is a test, not a button.
+  pattern back with other words. What a learner knows well comes back as a whole sentence to type, checked word by
+  word (`polyglot/engine/typed.py`). Each unit has a guidebook that starts with its grammar. Skipping ahead is a
+  test, not a button.
 - **The story**: "Un aña na Otrobanda". The learner is in every scene and has things to say in it. A scene uses
   only what the course has taught by then, plus a few words that are explained on the spot.
 - **Grammar**: in the lab a sentence stands in its parts, and changing one part (who, when, not, asking) shows what

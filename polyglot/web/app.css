@@ -346,7 +346,7 @@ kbd { font: inherit; font-size: 12px; opacity: .55; margin-left: 2px; }
 .ex-prompt { margin: 0; font-size: clamp(24px, 2.3vw, 34px); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
 .ex-sentence { font-size: clamp(30px, 3.4vw, 52px); line-height: 1.35; }
 .ex-sentence .span:not(.w), .w.span { background: color-mix(in oklab, var(--accent-2) 16%, transparent); }
-.ex-en { font-size: clamp(18px, 1.6vw, 22px); }
+.ex-en { font-size: clamp(18px, 1.6vw, 22px); } .from-english .ex-prompt { font-size: 18px; font-weight: 500; letter-spacing: 0; color: var(--fg2); } .ex-en.lead { font-size: clamp(24px, 2.3vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -.015em; color: var(--fg); }
 .ex-sentence.second { margin-top: -6px; }
 .w.help { position: relative; text-decoration: underline dotted color-mix(in oklab, var(--fg3) 80%, transparent) 2px; text-underline-offset: .22em; }
 .word-tip { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); z-index: 20; width: max-content; max-width: 280px; padding: 8px 14px; border-radius: 12px;
