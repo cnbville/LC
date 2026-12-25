@@ -53,7 +53,7 @@ UNITS = {
     "s4u1": ("Around the house", "Every day, always and never", {"nunka_no": END}),
     "s4u2": ("Reading and writing", "Whose is it? School things", {"di_possession": 4}),
     "s4u3": ("Help!", "Ask people to help you, say you don't understand", {"object_after_verb": 8}),
-    "s4u4": ("How much?", "Prices, how you feel, the body; buy it, look for it", {"verb_e_contraction": 8}),
+    "s4u4": ("How much?", "Prices, how you feel, the body; buy it, look for it", {"verb_e_contraction": 8, "tens_ones": END}),
     "s4u5": ("Going out", "Go in and out, colours, the neighbours, each other", {"otro_reciprocal": 12}),
     "s4u6": ("Weather and fun", "Rain, wind, dancing and singing; so hot, so much", {"asina_adj": 8}),
     "s4u7": ("The week", "Days of the week, and what you don't do any more", {"no_mas": 4}),

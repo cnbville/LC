@@ -29,6 +29,7 @@ async function api(path, opts = {}) {
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const pct = (x) => (x == null ? "–" : Math.round(x * 100) + "%");
 const nice = (s) => s.replaceAll("_", " ");
+const stopped = (s) => (/[.!?…]$/.test(s) ? s : s + ".");  // "where are you from?" needs no full stop
 
 // ------------------------------------------------------------------ navigation
 function show(view) {
@@ -669,9 +670,9 @@ function showResult(r) {
   const v = { right: "✓", right_with_options: "≈", wrong: "✕", shown: "→" }[r.verdict] || "→";
   $("#t-verdict").firstChild.textContent = v;
   $("#t-verdict").className = "st-verdict " + (r.success ? "ok" : "no");
-  const msg = r.verdict === "right" ? `Worked out. ${r.answer.form} means ${r.answer.gloss}.`
-    : r.verdict === "right_with_options" ? `Right pick. ${r.answer.form} means ${r.answer.gloss}. It comes back soon so you can get it without the list.`
-    : `${r.answer.form} means ${r.answer.gloss}. It comes back soon in another sentence.`;
+  const msg = r.verdict === "right" ? `Worked out. ${r.answer.form} means ${stopped(r.answer.gloss)}`
+    : r.verdict === "right_with_options" ? `Right pick. ${r.answer.form} means ${stopped(r.answer.gloss)} It comes back soon so you can get it without the list.`
+    : `${r.answer.form} means ${stopped(r.answer.gloss)} It comes back soon in another sentence.`;
   $("#t-verdict-text").textContent = msg + (r.note ? " " + r.note : "");
   const top = $("#t-sentence"); top.innerHTML = "";
   r.full.tokens.forEach((t) => top.append(tokenNode(t, "meaning")));
@@ -679,7 +680,7 @@ function showResult(r) {
   $("#t-claim").hidden = !r.can_claim;
   $("#t-reveal").hidden = false;
   renderEntry($("#t-entry"), r.entry, { noExamples: false });
-  if (r.mastered) moment({ form: r.answer.form, gloss: r.answer.gloss });
+  if (r.mastered) moment(r.item);
   $("#t-next").focus();
 }
 $("#t-next").onclick = nextTask;

@@ -23,6 +23,7 @@ patterns:
   el_a: {find: ["[el] a V", "[el] a no V"], own: ["[el] a V|'E|no"], note: "e becomes el right before a: el a bai = he went."}
   plural_nan: {find: ["e [PL]", "[PL] ta|a|tabata", "mi|bo|su|nos|nan [PL]"], own: ["[PL]"], own_not: [akinan, einan, ayanan], exclude: [akinan, einan, ayanan], note: "-nan on the end makes the plural: e muchanan = the kids."}
   number_no_nan: {find: ["# [N]"], note: "After a number the noun stays bare: dos mucha, not dos muchanan."}
+  tens_ones: {find: ["[##]"], note: "The ten ends in -i and the small number is stuck on: trinta + sinku = trintisinku."}
   di_possession: {find: ["N [di] mi|bo|su|nos|boso|nan|e N", "N [di] S"], own: ["N|PL [di] mi|bo|su|nos|boso|nan|e|un N|PL", "N|PL [di] S"], note: "The owner comes after di: e kas di mi mama = my mum's house."}
   tabata: {find: ["S [tabata] V", "S no [tabata] V"], own: ["W [tabata] *", "W no [tabata] *"], note: "tabata + verb: was doing, or used to do."}
   ya_kaba: {find: ["[ya] ~ [kaba]", "a V [kaba] $"], own: ["a|ta * ~ [kaba]", "^ [ya] W a|ta|tin|no"], own_not: [di], note: "kaba at the end = already: mi a kome kaba. With ya in front as well: ya mi a kome kaba."}

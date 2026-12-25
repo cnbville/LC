@@ -89,6 +89,7 @@ sections:
     - nos
     - no_negation
     - papia
+    - pero
   - id: s2u2
     title: This and that
     goal: Ask questions, point at things and people
@@ -163,6 +164,7 @@ sections:
     - kon_ta_bo_nomber
     - kore
     - outo
+    - mi_ta_di
   - id: s3u2
     title: In town
     goal: Go and buy, sell, go places
@@ -179,6 +181,11 @@ sections:
     - for_di
     - duna
     - merdia
+    - siudat
+    - banko
+    - misa
+    - restorant
+    - baiskel
   - id: s3u3
     title: Times of day
     goal: Ask where and who, tell the time
@@ -196,6 +203,9 @@ sections:
     - ki_ora
     - hasi
     - siman
+    - diesun_diesdos
+    - minut
+    - di_unda_bo_ta
     - clock
   - id: s3u4
     title: Why and how
@@ -213,6 +223,10 @@ sections:
     - mi_tin_hamber
     - por
     - konose
+    - ingles_spano_hulandes
+    - kuantu_ana_bo_tin
+    - diestres_dieskuater_diessinku
+    - diesseis_diesshete
     - bare_verbs
   - id: s3u5
     title: I like it here
@@ -231,6 +245,10 @@ sections:
     - stima
     - sinta
     - aya
+    - keshi
+    - bolo
+    - bibida
+    - sopi
 - n: 4
   title: Home and body
   goal: Talk about the house, your body, how you feel, colours and days; say whose, never, each other.
@@ -250,6 +268,9 @@ sections:
     - bentana
     - su
     - nunka
+    - kura
+    - sala
+    - bek
     - nunka_no
   - id: s4u2
     title: Reading and writing
@@ -270,6 +291,8 @@ sections:
     - puntra
     - buki
     - of
+    - klas
+    - studia
   - id: s4u3
     title: Help!
     goal: Ask people to help you, say you don't understand
@@ -289,6 +312,8 @@ sections:
     - mi_no_ta_kompronde
     - kontentu
     - sera
+    - diskulpa
+    - salu_health
   - id: s4u4
     title: How much?
     goal: Prices, how you feel, the body; buy it, look for it
@@ -309,6 +334,13 @@ sections:
     - barika
     - algu
     - limpi
+    - kuenta
+    - florin
+    - binti_trinta_kuarenta
+    - sinkuenta_sesenta_setenta
+    - ochenta_nobenta_shen
+    - mil
+    - tens_ones
   - id: s4u5
     title: Going out
     goal: Go in and out, colours, the neighbours, each other
@@ -328,6 +360,8 @@ sections:
     - otro_reciprocal
     - bula
     - bisina
+    - pidi
+    - hospital
   - id: s4u6
     title: Weather and fun
     goal: Rain, wind, dancing and singing; so hot, so much
@@ -348,6 +382,7 @@ sections:
     - mas
     - blanku
     - hunga
+    - seku_muha
   - id: s4u7
     title: The week
     goal: Days of the week, and what you don't do any more
@@ -367,6 +402,8 @@ sections:
     - prome
     - djadumingu
     - kushina
+    - djamars_djarason_djaweps
+    - wikent
 - n: 5
   title: Telling a story
   goal: Tell what used to happen, what was going on, when and if; compare things; say what you think.
@@ -388,6 +425,11 @@ sections:
     - bisti
     - regalo
     - ya
+    - yanuari_februari_mart
+    - aprel_mei_yuni
+    - yuli_ougustus_september
+    - oktober_november_desember
+    - fecha
   - id: s5u2
     title: Already, still, since
     goal: Say when, and what's done already
@@ -406,6 +448,9 @@ sections:
     - historia
     - anto
     - banda_di
+    - hasi_ana
+    - selebra
+    - pronto
   - id: s5u3
     title: If you ask me
     goal: Say if, and say what you think, know and hope
@@ -421,6 +466,8 @@ sections:
     - kontesta_noun
     - pensa
     - bishita
+    - konseho
+    - sita
     - bisa_ku
   - id: s5u4
     title: Better or worse
@@ -439,6 +486,9 @@ sections:
     - lubida
     - pana
     - kos
+    - mesun
+    - persona
+    - skur
   - id: s5u5
     title: Starting out
     goal: Start, go on, stop; the countryside
@@ -454,6 +504,8 @@ sections:
     - bida
     - kune
     - sigui
+    - karson_kamisa
+    - sombre
     - phase_verbs
   - id: s5u6
     title: Out in the country
@@ -473,6 +525,7 @@ sections:
     - luga
     - keda
     - flor
+    - piedra
   - id: s5u7
     title: Left and right
     goal: Directions, away and towards you, paying, winning
@@ -491,6 +544,8 @@ sections:
     - gana
     - para
     - bo_por_yuda_mi
+    - trafiko
+    - sentro
   - id: s5u8
     title: Up and down
     goal: Lost things, aches, letting someone do it
@@ -509,6 +564,8 @@ sections:
     - pafo
     - trese
     - mi_tin_dolo_di_kabes
+    - edifisio
+    - ofisina
 - n: 6
   title: Everyday detail
   goal: Join ideas with 'that', 'after', 'since'; the kitchen, shopping, feelings and opinions.
@@ -531,6 +588,8 @@ sections:
     - kaha
     - otro_siman
     - kai
+    - karchi
+    - grupo
   - id: s6u2
     title: Just now
     goal: What you've just done, easy and difficult
@@ -547,6 +606,9 @@ sections:
     - kohe
     - kuchara
     - importante
+    - eksamen
+    - tarea
+    - yamada
   - id: s6u3
     title: In the kitchen
     goal: Knives, forks, plates; what you want someone to do
@@ -567,6 +629,7 @@ sections:
     - dal
     - boter
     - niun
+    - berdura
   - id: s6u4
     title: Seasoning
     goal: Taste, salt, sugar, some, most and much more
@@ -587,6 +650,7 @@ sections:
     - largu
     - disidi
     - siboyo
+    - batata
   - id: s6u5
     title: Funchi and stew
     goal: Half, full, empty, cooked and open
@@ -607,6 +671,7 @@ sections:
     - djis
     - habri_adj
     - mustra
+    - duru
   - id: s6u6
     title: Are you sure?
     goal: Choose, prefer, maybe, one way or the other
@@ -627,6 +692,7 @@ sections:
     - porko
     - pues
     - pober
+    - henter
   - id: s6u7
     title: Rich and poor
     goal: Borrow, owe, save, and say because of what
@@ -647,6 +713,7 @@ sections:
     - benta
     - nanishi
     - entre
+    - gastu
   - id: s6u8
     title: You're right
     goal: Opinions, blame, and exactly who it was
@@ -667,6 +734,7 @@ sections:
     - yudansa
     - nase
     - kara
+    - propio
   - id: s6u9
     title: Together
     goal: Ideas, decisions, what you'll be doing
@@ -687,6 +755,7 @@ sections:
     - ront
     - kustumber
     - kontrola
+    - komparti
   - id: s6u10
     title: Trust
     goal: Trust and respect, on it, in it, for them
@@ -707,6 +776,7 @@ sections:
     - prome_ku
     - priminti
     - avion
+    - kumpli
 - n: 7
   title: Island life
   goal: Say that things were done, again, without, even if; family, celebrations and island life.
@@ -727,6 +797,7 @@ sections:
     - katibu
     - fuera_di
     - dosente
+    - servisio
   - id: s7u2
     title: Freedom
     goal: Freedom and struggle, doing it again
@@ -743,6 +814,8 @@ sections:
     - kandela
     - strea
     - no_wori
+    - pueblo
+    - kontinua
   - id: s7u3
     title: Sky and land
     goal: Light, soil and sand; without doing something
@@ -759,6 +832,8 @@ sections:
     - pa_bo_mes
     - piskado
     - santu
+    - siglo
+    - forma
   - id: s7u4
     title: Prices
     goal: Cheap, expensive, careful, even if
@@ -778,6 +853,8 @@ sections:
     - trankil
     - karu
     - tene
+    - kalidat
+    - kantidat
   - id: s7u5
     title: News and letters
     goal: Messages, newspapers, and how it ended up
@@ -798,6 +875,7 @@ sections:
     - kualke
     - yalurs
     - radio
+    - informashon
   - id: s7u6
     title: Surprise!
     goal: Everyone, nobody, everywhere, right in the middle of it
@@ -818,6 +896,7 @@ sections:
     - protesta
     - tur_loke
     - hoben
+    - eksito
   - id: s7u7
     title: Family ties
     goal: Parents, grandparents, every time that ...
@@ -838,6 +917,7 @@ sections:
     - weganan
     - trata
     - mi_ta_kere_ku
+    - edat
   - id: s7u8
     title: Games and sport
     goal: Cousins, football, and the one who does it
@@ -858,6 +938,7 @@ sections:
     - kasa_spouse
     - ehempel
     - konfia
+    - tim
   - id: s7u9
     title: Rules and law
     goal: Thanks, forgiveness, government; the more, the more
@@ -878,6 +959,7 @@ sections:
     - bon_mes
     - dono
     - bario
+    - publiko
 - n: 8
   title: Making a point
   goal: If only, although, not only ... but also, as soon as; society, news and work.
@@ -899,6 +981,10 @@ sections:
     - tene_kuenta_ku
     - diferensia
     - aksidente
+    - solushon
+    - riesgo
+    - kousa
+    - balor
   - id: s8u2
     title: Meanwhile
     goal: While, pay attention, find out, get ready
@@ -916,6 +1002,10 @@ sections:
     - bira_kla
     - situashon
     - sekreto
+    - proseso
+    - sistema
+    - prepara
+    - reunion
   - id: s8u3
     title: Not only that
     goal: Not only ... but also; conditions and offers
@@ -933,6 +1023,10 @@ sections:
     - nesesario
     - siudadano
     - eksigi
+    - miembro
+    - organisashon
+    - aktividat
+    - programa
   - id: s8u4
     title: Rights and duties
     goal: Neither ... nor, possible, forbidden
@@ -952,6 +1046,8 @@ sections:
     - serio
     - parlamento
     - defende
+    - partido
+    - forsa
   - id: s8u5
     title: However
     goal: Although, besides, on the contrary
@@ -972,6 +1068,8 @@ sections:
     - apesar_di
     - sufisiente
     - negoshi
+    - ekonomiko
+    - nashonal_internashonal
   - id: s8u6
     title: In the end
     goal: As soon as, finally, business and tourism
@@ -1077,6 +1175,10 @@ sections:
     - frega
     - bandabou
     - implementa
+    - maneho
+    - sektor
+    - area
+    - futuro
   - id: s9u2
     title: Gossip
     goal: Doubling words, gossip, island birds
@@ -1095,6 +1197,9 @@ sections:
     - m_a
     - watapana
     - tula
+    - krea
+    - alabes
+    - tema
   - id: s9u3
     title: History
     goal: Culture, history, festivals, and ta in fast speech

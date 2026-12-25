@@ -319,6 +319,42 @@ grammar:
     own:
       - ["Say how many you have of something.", "Mi tin dos ruman.", "I have two brothers."]
       - ["Look in your kitchen. How many eggs are there?", "Tin seis webu.", "There are six eggs."]
+  tens_ones:
+    group: things
+    title: "trintisinku: thirty-five in one word"
+    look: [["Mi tin *trinta* florin.", "I have thirty guilders."], ["Mi tin *sinku* florin.", "I have five guilders."], ["Mi tin *trintisinku* florin.", "I have thirty-five guilders."]]
+    ask: "trinta and sinku become one word. What changes?"
+    right: "trinta ends in -i now"
+    wrong: ["The small number comes first", "There's a word for \"and\" between them"]
+    rule: "From 21 to 99 the ten comes first, its last letter is an -i, and the small number is stuck on: trinta + sinku = trintisinku, kuarenta + dos = kuarentidos. binti ends in -i already: bintiun, bintidos."
+    table: [["binti + un = bintiun", "21"], ["trinta + tres = trintitres", "33"], ["kuarenta + sinku = kuarentisinku", "45"], ["nobenta + nuebe = nobentinuebe", "99"], ["dosshen, tresshen", "200, 300"]]
+    mistake: "One word, no i on its own: trintisinku, not trinta i sinku."
+    fill:
+      sinkuentidos: [bintisinku, sinkuentitres, kuarentidos]
+      bintisinku: [sinkuentidos, bintikuater, trintisinku]
+      trintiun: [bintiun, trintidos, trinta]
+      bintitres: [trintidos, bintidos, trintitres]
+      trintisinku: [sinkuentitres, trintiseis, kuarentisinku]
+      sesentiocho: [ochentiseis, sesentishete, setentiocho]
+      nobentiun: [ochentiun, nobentidos, nobenta]
+      kuarentisinku: [sinkuentikuater, kuarentikuater, trintisinku]
+      bintikuater: [kuarentidos, bintisinku, trintikuater]
+      setentisinku: [sinkuentishete, setentikuater, ochentisinku]
+      bintinuebe: [nobentidos, bintiocho, trintinuebe]
+      trintitres: [trintidos, bintitres, sesentitres]
+      ochentiseis: [sesentiocho, ochentishete, nobentiseis]
+      bintiun: [diesun, bintidos, trintiun]
+    judge:
+      - {en: "My father is sixty-four.", right: "Mi tata tin sesentikuater aña.", wrong: ["Mi tata tin kuarentiseis aña.", "Mi tata tin sesenta i kuater aña."], why: "sesenta + kuater. kuarentiseis is 46: the ten always comes first."}
+      - {en: "It costs twenty-eight guilders.", right: "E ta kosta bintiocho florin.", wrong: ["E ta kosta ochentidos florin.", "E ta kosta ocho binti florin."], why: "binti + ocho in one word. ochentidos is 82."}
+      - {en: "There are thirty-two eggs.", right: "Tin trintidos webu.", wrong: ["Tin bintitres webu.", "Tin trintadós webu."], why: "trinta gets its -i: trintidos. bintitres is 23."}
+    change:
+      - ["Five guilders more.", "E ta kosta trinta florin.", "E ta kosta trintisinku florin."]
+      - ["She's a year older now.", "E tin kuarentisinku aña.", "E tin kuarentiseis aña."]
+      - ["Ten more came.", "Bintidos hende a bini.", "Trintidos hende a bini."]
+    own:
+      - ["How old is somebody in your family?", "Mi mama tin sinkuentisinku aña.", "My mother is fifty-five."]
+      - ["What does something in your house cost?", "E mesa ta kosta nobentisinku florin.", "The table costs ninety-five guilders."]
   di_possession:
     group: things
     title: "di: of, the owner comes last"

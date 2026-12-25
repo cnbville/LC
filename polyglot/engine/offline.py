@@ -27,6 +27,7 @@ from ..config import Settings
 from ..db import Episode, Learner, StudySession, utcnow
 from ..dictionary import TOKEN, WORDLIKE, Dictionary, Sentence, words_of
 from ..langpack import Item, LanguagePack, _bare
+from ..number_words import in_english
 from .pool import Use, load_pool
 from .profile import Profile, puzzle_credit
 
@@ -168,7 +169,7 @@ class OfflinePractice:
                        level: float = 0, shown: Shown | None = None, cue: bool = False) -> Use | None:
         uses = [u for u in self.pool.uses(it.id) if u.s.id not in exclude and (u.s.en or not need_en)]
         if cue:
-            uses = [u for u in uses if self._cue(it, u.s)]
+            uses = [u for u in uses if self._cue(it, u.s, u.form)]
         if not uses:
             return None
         target_len = 7 + 2 * min(level, 6)  # beginners get short sentences, so the context stays small
@@ -182,12 +183,12 @@ class OfflinePractice:
 
         return min(uses, key=cost)
 
-    def _cue(self, it: Item, s: Sentence) -> str | None:
+    def _cue(self, it: Item, s: Sentence, form: str) -> str | None:
         """An English word from the translation that stands for the item, so "which word means X" is fair."""
         if not s.en:
             return None
-        en_words = re.findall(r"[A-Za-z']+", s.en)
-        gloss = it.gloss.split("(")[0]
+        en_words = [w for w in re.findall(r"[A-Za-z']+", s.en) if "'" not in w]  # "there's a beach over there": the last one
+        gloss = it.sense(form).split("(")[0]
         for part in re.split(r"[;,/]", gloss):
             words = [w for w in re.findall(r"[a-z']+", part.lower()) if w not in _STOP]
             if len(words) != 1:
@@ -196,7 +197,7 @@ class OfflinePractice:
             for w in en_words:
                 lw = w.lower()
                 if lw == g or (len(g) > 3 and (lw.startswith(g) and len(lw) - len(g) <= 3)):
-                    return w
+                    return w if g.capitalize() in part else lw  # "January" keeps its capital, the first word of a sentence doesn't
         return None
 
     def _build(self, learner: Learner, it: Item, known: set[str], kind: str | None, is_new: bool) -> dict | None:
@@ -226,7 +227,7 @@ class OfflinePractice:
         s, form = u.s, u.form
         tokens = self._tokens(s.pap, form, u.at)
         scene = {"type": kind, "form": form, "at": list(u.at), "sentence": s.id, "pap": s.pap, "en": s.en, "source": s.origin,
-                 "cue": self._cue(it, s) if kind == "spot" else None, "tries": 0, "answered": False}
+                 "cue": self._cue(it, s, u.form) if kind == "spot" else None, "tries": 0, "answered": False}
         ep = Episode(session_id=ss.id, learner_id=learner.id, item_id=it.id, kind="offline", step=kind, scene=scene)
         self.db.add(ep)
         self.db.flush()
@@ -297,7 +298,7 @@ class OfflinePractice:
         }
         clue = None
         if sc["type"] == "gap" and not sc["en"]:
-            clue = f"It means: {it.gloss}"
+            clue = f"It means: {it.sense(sc['form'])}"
         return {
             "id": ep.id, "type": sc["type"], "item": it.id, "level": it.difficulty, "prompt": prompts[sc["type"]],
             "tokens": shown, "english": sc["en"] if sc["type"] in ("spot", "gap") else "", "clue": clue,
@@ -355,7 +356,7 @@ class OfflinePractice:
                     return self.hint(learner, ep)
                 out["text"] = " ".join(bits)
         elif step == "options":
-            out["options"] = self._options(it, sc["type"])
+            out["options"] = self._options(it, sc["type"], sc["form"])
             sc["options"] = out["options"]
             out["text"] = "Pick one."
         elif step == "reveal":
@@ -365,14 +366,10 @@ class OfflinePractice:
         self.db.flush()
         return {"hint": out}
 
-    def _options(self, it: Item, kind: str) -> list[str]:
+    def _options(self, it: Item, kind: str, form: str) -> list[str]:
         """The right answer among three wrong ones of the same sort (a day among days, a verb among verbs)."""
-        forms = self._forms(it)
-        picks = self._rivals(it, forms[0] if forms else it.form)
-        if kind == "gap":
-            opts = [f for _, f in picks] + [forms[0] if forms else it.form]
-        else:
-            opts = [o.gloss for o, _ in picks] + [it.gloss]
+        picks = self._rivals(it, form)
+        opts = [f for _, f in picks] + [form] if kind == "gap" else [o.sense(f) for o, f in picks] + [it.sense(form)]
         opts = list(dict.fromkeys(opts))
         self.rng.shuffle(opts)
         return opts
@@ -389,13 +386,13 @@ class OfflinePractice:
         pos = self._pos(form)
         near_ids = set(near or [])
         skip = skip or set()
-        gloss = _content_words(it.gloss)
+        gloss = _content_words(it.sense(form))
         rows = []
         for o in self.pack.items.values():
-            if o.id == it.id or o.kind == "pattern" or (o.kind != it.kind and not (o.kind in ("word", "chunk") and it.kind in ("word", "chunk"))):
+            if (o.id == it.id and not it.senses) or o.kind == "pattern" or (o.kind != it.kind and not (o.kind in ("word", "chunk") and it.kind in ("word", "chunk"))):
                 continue
             for f in self._forms(o):
-                if f == form or f in skip or self.pool.alike(f, form) or (gloss and gloss & _content_words(o.gloss)):
+                if f == form or f in skip or self.pool.alike(f, form) or (gloss and gloss & _content_words(o.sense(f))):
                     continue
                 fam = f in family
                 if not fam and (abs(o.difficulty - it.difficulty) > 2 or (" " in f) != (" " in form)):
@@ -407,7 +404,7 @@ class OfflinePractice:
         rows.sort(key=lambda r: r[:2])
         out: list[tuple[Item, str]] = []
         for _, _, o, f in rows:
-            if all(o.id != x.id and not self.pool.alike(f, y) for x, y in out):
+            if all((o.id != x.id or o.senses) and not self.pool.alike(f, y) for x, y in out):
                 out.append((o, f))
             if len(out) == n:
                 break
@@ -424,14 +421,14 @@ class OfflinePractice:
         ep.scene = sc
         right, note = False, ""
         if option is not None:
-            right = option in (it.gloss, sc["form"])
+            right = option in (it.sense(sc["form"]), sc["form"])
             if right:
                 return self._reveal(learner, ep, sc, credit=OPTIONS_CREDIT, success=False, verdict="right_with_options")
         elif sc["type"] == "spot":
             key, _ = self.d.resolve(token or "")
             right = (token or "").lower() in sc["form"].split() or self._is_form(token or "", sc["form"]) or (key == sc["form"])
         elif sc["type"] == "meaning":
-            right = self._meaning_matches(it, answer or "")
+            right = self._meaning_matches(it, sc["form"], answer or "")
         elif sc["type"] == "gap":
             a = (answer or "").strip().lower().strip(".!?")
             right = a == sc["form"] or self._is_form(a, sc["form"])
@@ -460,18 +457,21 @@ class OfflinePractice:
                          "meaning": "Not quite. What would make sense in that sentence? A hint can help.",
                          "gap": "Not that word. Check the English again, or take a hint."}[sc["type"]]}
 
-    def _meaning_matches(self, it: Item, answer: str) -> bool:
+    def _meaning_matches(self, it: Item, form: str, answer: str) -> bool:
         if not answer.strip():
             return False
+        gloss = it.sense(form)
+        if answer.strip(" .").isdecimal():  # somebody who types 12 for diesdos has understood it
+            answer = in_english(int(answer.strip(" ."))) or answer
         # Little words like "at" or "a" are stop words: an answer that is one of the gloss's parts counts as it is.
-        parts = {p.strip() for p in re.split(r"[,;/]", re.sub(r"\(.*?\)", "", it.gloss.lower())) if p.strip()}
+        parts = {p.strip() for p in re.split(r"[,;/]", re.sub(r"\(.*?\)", "", gloss.lower())) if p.strip()}
         if answer.strip().lower().strip(".!? ") in parts:
             return True
         words = set(re.findall(r"[a-z']+", answer.lower()))
         if any(p in words for p in parts if " " not in p) and len(words) <= 3:
             return True
-        want = set(_content_words(it.gloss))
-        e = self.d.entries.get(self._forms(it)[0]) if self._forms(it) else None
+        want = set(_content_words(gloss))
+        e = self.d.entries.get(form)
         if e:
             for g in e.en + e.nl + e.es:
                 want |= _content_words(g)
@@ -500,7 +500,8 @@ class OfflinePractice:
         it = self.pack.items[ep.item_id]
         return {
             "done": True, "verdict": verdict, "success": success,
-            "answer": {"form": it.form, "gloss": it.gloss, "word": sc["form"]},
+            "answer": {"form": sc["form"] if it.senses else it.form, "gloss": it.sense(sc["form"]), "word": sc["form"]},
+            "item": {"form": it.form, "gloss": it.gloss},
             "full": {"pap": sc["pap"], "en": sc["en"], "source": sc["source"],
                      "tokens": self._tokens(sc["pap"], sc["form"], sc.get("at"))},
             "entry": self.d.lookup(sc["form"]),

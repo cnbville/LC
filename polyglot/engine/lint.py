@@ -15,10 +15,10 @@ import re
 from dataclasses import dataclass
 
 from ..dictionary import Dictionary
+from ..number_words import NUMBERS
 
 WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]*)?|\d+")
 PERSON = {"mi", "bo", "e", "nos", "boso", "nan"}
-NUMBERS = {"dos", "tres", "kuater", "sinku", "seis", "shete", "ocho", "nuebe", "dies", "diesun", "diesdos", "binti", "trinta", "kuarenta", "sinkuenta", "shen"}
 NO_TA = {"ke": "want", "tin": "have", "sa": "know", "por": "can", "mester": "have to"}
 QUESTION = {"kiko", "unda", "ken", "kon", "pakiko", "kuantu", "dikon"}
 # Verbs that stand without ta, a or lo even in a plain sentence.

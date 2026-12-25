@@ -11,6 +11,7 @@ patterns.yaml, written as a row of tokens:
   S            a subject: mi bo e el nos boso nan, or a capitalised name
   W            the last word of any subject: as S, or a noun (mi mama), a plural, or aki/ei after a thing
   #            a number word or digits
+  ##           a number made of two words (trintisinku)
   PL           a plural noun (ends in -nan)
   NDO          a verb in -ndo (trahando, komiendo)
   'E           a verb with é glued on (bis'é, dun'é)
@@ -33,18 +34,17 @@ from dataclasses import dataclass
 
 from ..dictionary import Dictionary, Sentence
 from ..langpack import PACKS_DIR, _bare, read_yaml
+from ..number_words import COMPOUND, NUMBERS
 
 SUBJECTS = {"mi", "bo", "e", "el", "nos", "boso", "nan", "ami", "abo", "m"}
 MARKERS = {"ta", "a", "lo", "tabata"}  # they say when; a verb comes after them
 POINTING = {"aki", "ei", "aya", "akinan", "einan", "ayanan", "esaki", "esei", "tur", "hende"}
-NUMBERS = {"dos", "tres", "kuater", "sinku", "seis", "shete", "ocho", "nuebe", "dies", "diesun", "diesdos", "binti", "trinta",
-           "kuarenta", "sinkuenta", "shen", "mil"}
 GAP = 5
 
 
 @dataclass
 class Tok:
-    kind: str  # lit | V | N | A | P | S | W | # | PL | NDO | E | T | DO | MENTE | = | * | ~ | ^ | $
+    kind: str  # lit | V | N | A | P | S | W | # | ## | PL | NDO | E | T | DO | MENTE | = | * | ~ | ^ | $
     words: frozenset[str] = frozenset()
     key: bool = False
     classes: frozenset[str] = frozenset()  # for a mix of words and classes: ta|a|V
@@ -69,7 +69,7 @@ def parse(spec: str) -> list[Tok]:
     for raw in spec.split():
         key = raw.startswith("[") and raw.endswith("]")
         t = raw.strip("[]")
-        kind = {"V": "V", "N": "N", "A": "A", "AJ": "AJ", "P": "P", "S": "S", "W": "W", "#": "#", "PL": "PL", "NDO": "NDO", "'E": "E",
+        kind = {"V": "V", "N": "N", "A": "A", "AJ": "AJ", "P": "P", "S": "S", "W": "W", "#": "#", "##": "##", "PL": "PL", "NDO": "NDO", "'E": "E",
                 "T'": "T", "-dó": "DO", "-mente": "MENTE", "=": "=", "*": "*", "~": "~", "^": "^", "$": "$"}.get(t)
         if kind:
             out.append(Tok(kind, key=key))
@@ -128,6 +128,8 @@ class PatternBank:
             return w in SUBJECTS or w in POINTING or orig[:1].isupper() or self._pos(w, "noun") or self._is(Tok("PL"), w, prev, orig)
         if k == "#":
             return w in NUMBERS or w.isdigit()
+        if k == "##":
+            return w in COMPOUND
         if k == "PL":
             return w.endswith("nan") and len(w) > 5 and w not in ("tambenan",) and (self._pos(w[:-3], "noun") or w[:-3] in self.d.entries)
         if k == "NDO":

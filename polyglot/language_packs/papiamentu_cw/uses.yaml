@@ -93,6 +93,18 @@ opaque:
 names: [Tante Mira, Shon Rudy, Djuna, Mener Eduard, "Kòrsou", Papiamentu, Aruba, Boneiru, Hulanda, Willemstad, Punda, Otrobanda, Nanzi]
 
 items:
+  mi_ta_di: {next_not: [akuerdo, opinion], en: "\\bfrom\\b"}
+  kuenta: {only: own}
+  kura: {en: "\\b(yard|garden)"}
+  banko: {en: "\\bbank"}
+  sita: {en: "\\bappointment"}
+  bibida: {en: "\\bdrink"}
+  bek: {en: "\\bback\\b"}
+  sala: {en: "\\bliving room"}
+  misa: {en: "\\b(church|mass)\\b"}
+  sentro: {en: "\\bcent(re|er)"}
+  partido: {en: "\\bpart(y|ies)\\b"}
+  forma: {en: "\\b(way|form|shape)s?\\b"}
   mes_ku: {forms: [mes], pap: "\\bmes [^ ]+ ku\\b"}
   mes: {not_pap: "\\bmes [^ ]+ ku\\b", en: "self|same"}
   bon_dia: {en: "morning"}
@@ -201,6 +213,17 @@ same:
   - [solamente, so, djis]
   - ["finalmente", "na final"]
   - [sinembargo, ma]
+  - [pero, ma]
+  - [pero, sinembargo]
+  - [persona, hende]
+  - ["diskulpá", despensa]
+  - [forma, manera]
+  - ["kontinuá", sigui]
+  - [karchi, karta]
+  - [tarea, trabou]
+  - [kousa, motibu]
+  - [pidi, puntra]
+  - [servisio, yudansa]
   - [ounke, maske]
   - [pesei, "p'esei"]
   - [anto, "antó", pues]
@@ -287,6 +310,19 @@ contrast:
   - [mas, "ménos", muchu, mes]
   - [tur, algun, ningun, "vários"]
   - [i, "òf", ma, pasobra]
+  - [pero, i, "òf", pasobra]
+  - [ingles, "spañó", hulandes]
+  - [dies, diesun, diesdos, diestres, dieskuater, diessinku, diesseis, diesshete, diesocho, diesnuebe]
+  - [dies, binti, trinta, kuarenta, sinkuenta, sesenta, setenta, ochenta, nobenta, shen, mil]
+  - [djaluna, djamars, "djárason", djaweps, "djabièrnè"]
+  - ["yanüari", "febrüari", mart, aprel, mei, "yüni", "yüli", "ougùstùs", "sèptèmber", "òktober", "novèmber", "desèmber"]
+  - ["minüt", ora, dia, siman]
+  - [siudat, banko, misa, restorant, tienda, skol]
+  - [sala, kura, kamber, kushina, "baño"]
+  - [keshi, bolo, "sòpi", pan]
+  - [seku, "muhá", limpi, shushi]
+  - [karson, kamisa, sapatu, "sombré"]
+  - [kalidat, kantidat, preis]
   - [ora, si, ma, pasobra]
   - [promé, despues, "último"]
   - ["promé ku", "despues ku", "te ora ku"]

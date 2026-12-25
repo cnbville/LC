@@ -50,7 +50,7 @@ def solve(pack, ep, right=True):
         return {"token": sc["form"].split()[0]}
     if t == "gap":
         return {"answer": sc["form"]}
-    return {"answer": pack.items[ep.item_id].gloss.split(",")[0].split("(")[0]}
+    return {"answer": pack.items[ep.item_id].sense(sc["form"]).split(",")[0].split("(")[0]}
 
 
 def play(db, learner, p, node, right=lambda i: True):
@@ -315,3 +315,33 @@ def test_a_word_comes_back_in_another_sentence(tmp_path):
                 db.add(Episode(session_id=ep.session_id, learner_id=learner.id, item_id="ta", kind="lesson", scene={"sentence": "x"}))
             db.flush()
         assert len(set(first)) == 4, (item, first)
+
+
+def test_words_taught_together_each_have_their_own_meaning(tmp_path):
+    """"diesun, diesdos" is one entry of the course, but a question is about one of the two."""
+    db, learner, p = path(tmp_path)
+    twelve = p.pack.items["diesun_diesdos"]
+    assert twelve.sense("diesdos") == "twelve" and twelve.gloss == "eleven, twelve" and not p.pack.items["mira"].senses
+    known = {w for i in ("un_dos_tres", "diesun_diesdos", "kumpra", "webu", "mi") for w in p._item_words(i)}
+    seen = set()
+    for _ in range(12):
+        ep = p.ex.make(learner, twelve.id, "intro", known, set(), {"kind": "pick"})
+        ep = p.ex._make_kind(learner, twelve, "pick", known, set(), {"shown": p.ex._shown(learner, twelve.id)})
+        seen.add(ep.scene["form"])
+        assert ep.scene["answer"] == twelve.sense(ep.scene["form"])
+        assert {"eleven", "twelve"} <= set(ep.scene["options"])
+    assert seen == {"diesun", "diesdos"}
+    assert p.ex._meaning_matches(twelve, "diesdos", "twelve") and p.ex._meaning_matches(twelve, "diesdos", "12")
+    assert not p.ex._meaning_matches(twelve, "diesdos", "eleven") and not p.ex._meaning_matches(twelve, "diesdos", "11")
+
+
+def test_a_word_that_joins_a_finished_lesson_comes_in_the_next_one(tmp_path):
+    db, learner, p = path(tmp_path)
+    first, later = [n for n in p.course.order if p.course.nodes[n].kind == "lesson"][:2]
+    play(db, learner, p, first)
+    word = p.course.nodes[first].items[-1]
+    asked = lambda: [q["item"] for q in p.start(learner, later).queue if q["mode"] == "intro"]
+    assert word not in asked()
+    db.delete(p.profile.get(learner, word))  # as if the course had got this word only now
+    db.flush()
+    assert word in asked()

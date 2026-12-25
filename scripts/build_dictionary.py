@@ -34,7 +34,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
-import yaml
+from polyglot.langpack import Item, load_pack, read_yaml
 
 PACK = Path(__file__).resolve().parent.parent / "polyglot" / "language_packs" / "papiamentu_cw"
 
@@ -84,6 +84,43 @@ def hand_table(name: str) -> list[dict]:
     return list(csv.DictReader((ln for ln in lines if not ln.startswith("#")), delimiter="\t"))
 
 
+def norm(g: str) -> str:
+    return re.sub(r"^\(?to\s+", "", g.lower().strip()).strip(" .()!")
+
+
+def says(glosses: list[str], g: str) -> bool:
+    """The glosses have this one already, or all its parts ("work, job")."""
+    parts = lambda x: [norm(p) for p in re.split(r",\s*|\s*/\s*", x)]
+    have = {norm(x) for x in glosses} | {p for x in glosses for p in parts(x)}
+    return norm(g) in have or all(p in have for p in parts(g))
+
+
+def taught() -> dict[str, list[tuple[Item, str]]]:
+    """Every word, phrase and pattern the course teaches, with the meaning it has there."""
+    out: dict[str, list[tuple[Item, str]]] = collections.defaultdict(list)
+    for it in load_pack(PACK.name).items.values():
+        for form, gloss in (it.senses or {it.form.lower(): it.gloss}).items():
+            out[form].append((it, gloss))
+    return out
+
+
+def link_course(rows: list[dict]) -> None:
+    """Which words are in the course, from which level, and the course's meaning of them first."""
+    lessons = taught()
+    rows[:] = [r for r in rows if r["word"].lower() in lessons or r["en_source"] != "course" or " " not in r["word"]]  # phrases it had once
+    have = {r["word"].lower() for r in rows}
+    rows += [dict.fromkeys(rows[0], "") | {"word": w, "pos": "phrase", "count": "0"} for w in lessons if " " in w and w not in have]
+    for r in rows:
+        its = lessons.get(r["word"].lower(), [])
+        r["items"] = ",".join(it.id for it, _ in its)
+        r["level"] = min((it.difficulty for it, _ in its), default="")
+        glosses = split_gloss(r["en"])
+        new = [g for _, meaning in its for g in split_gloss(meaning) if not says(glosses, g)]
+        if new:
+            r["en"] = "; ".join((new + [g for g in glosses if not says(new, g)])[:6])
+            r["en_source"] = ",".join(sorted({"course", *filter(None, r["en_source"].split(","))}))
+
+
 def by_hand(rows: list[dict]) -> None:
     """Corrections by hand, over whatever the lists said."""
     fixed = {r["word"]: r for r in hand_table("dictionary_corrections.tsv")}
@@ -113,6 +150,7 @@ def only_by_hand() -> None:
             rows.append(have[w])
         if not have[w]["en"]:
             have[w] |= {"en": r["en"], "en_source": "claude"}
+    link_course(rows)
     by_hand(rows)
     write_dictionary(sorted(rows, key=lambda r: bare(r["word"].lower())))
 
@@ -131,7 +169,6 @@ def main() -> None:
     # Three wrong matches this script once made were taken out by hand: años (Spanish for years), ko (only co-) and bano (baño).
     attested = [ln.strip() for ln in (PACK / "attested_words.txt").read_text(encoding="utf-8").splitlines()
                 if ln.strip() and not ln.startswith("#")]
-    items = yaml.safe_load((PACK / "items.yaml").read_text(encoding="utf-8"))["items"]
 
     # Word classes and plurals from the official list (the "Buki di Oro" import).
     pos: dict[str, set[str]] = collections.defaultdict(set)
@@ -154,31 +191,16 @@ def main() -> None:
     en: dict[str, list[tuple[str, str]]] = collections.defaultdict(list)  # word -> [(gloss, source)]
     nl: dict[str, list[str]] = collections.defaultdict(list)
     es: dict[str, list[str]] = collections.defaultdict(list)
-    item_of: dict[str, list[dict]] = collections.defaultdict(list)
-
-    def norm(g: str) -> str:
-        g = re.sub(r"^\(?to\s+", "", g.lower().strip()).strip(" .()")
-        return g
 
     def add(w: str, gloss: str, source: str) -> None:
         w = w.lower()
         for g in split_gloss(gloss):
-            have = {norm(p) for x, _ in en[w] for p in re.split(r",\s*|\s*/\s*", x)} | {norm(x) for x, _ in en[w]}
-            parts = [norm(p) for p in re.split(r",\s*|\s*/\s*", g)]
-            if norm(g) in have or all(p in have for p in parts):
-                continue
-            en[w].append((g, source))
+            if not says([x for x, _ in en[w]], g):
+                en[w].append((g, source))
 
-    for it in items:
-        form = it["form"].lower()
-        if it["kind"] == "word":
-            for part in [p.strip() for p in form.split("/")]:
-                if part:
-                    item_of[part].append(it)
-                    add(part, it["gloss"], "course")
-        else:
-            item_of[form].append(it)
-            add(form, it["gloss"], "course")
+    for w, its in taught().items():
+        for _, gloss in its:
+            add(w, gloss, "course")
 
     # The file name says the direction; the "sl" field inside is not reliable.
     for name in ("pap_en.jsonl", "en_pap.jsonl"):
@@ -214,7 +236,7 @@ def main() -> None:
     headwords: dict[str, str] = {}  # lower -> display form
     for w in official + attested:
         headwords.setdefault(w.lower(), w)
-    for w in item_of:
+    for w in taught():
         headwords.setdefault(w, w)
 
     aruban_form: dict[str, str] = {}
@@ -250,8 +272,6 @@ def main() -> None:
     rows = []
     for w, disp in sorted(headwords.items(), key=lambda kv: bare(kv[0])):
         base = plural_of.get(w) or (w[:-3] if w.endswith("nan") and w[:-3] in headwords and w not in en else None)
-        its = item_of.get(w, [])
-        level = min((it["difficulty"] for it in its), default="")
         glosses = en.get(w, [])
         rows.append({
             "word": disp,
@@ -262,18 +282,19 @@ def main() -> None:
             "es": "; ".join(es.get(w, [])[:4]),
             "plural_of": base or "",
             "aruba": aruban_form.get(w, ""),
-            "items": ",".join(it["id"] for it in its),
-            "level": level,
+            "items": "",
+            "level": "",
             "count": counts.get(w, 0),
             "official": "yes" if w in {x.lower() for x in official} else "",
         })
 
+    link_course(rows)
     by_hand(rows)
     write_dictionary(rows)
 
     # Sentences: the course's real examples (no translation) and SIB-200 (FLORES) with its English line.
     sents = []
-    ex = yaml.safe_load((PACK / "examples.yaml").read_text(encoding="utf-8"))["examples"]
+    ex = read_yaml(PACK / "examples.yaml")["examples"]
     for item_id, e in ex.items():
         sents.append({"id": f"gob-{item_id}", "pap": e["text"].strip(), "en": "", "source": e["url"]})
     for split in ("train", "dev", "test"):

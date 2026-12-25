@@ -376,7 +376,9 @@ Dòkter: Kome bon, kana un tiki, i papia. Papia ta yuda. | Eat well, walk a litt
 + Promise the doctor: "I'll help her." | Lo mi yud'é. | Mi ta yud'é.
 @ At the desk you take out your money.
 + Ask: "How much does it cost?" | Kuantu e ta kosta?
-? What did the doctor tell her to do? = Eat, walk and talk / Take three pills a day / Stay in bed
+Señora: Trintisinku florin. | Thirty-five guilders.
+? You give her forty guilders. How much do you get back? = Five guilders / Fifteen guilders / Nothing
+? What did the doctor tell Tante Mira to do? = Eat, walk and talk / Take three pills a day / Stay in bed
 
 # s4u5 | E bisiña | The neighbour
 @ Next door, in the red house, lives a woman who sees everything. Today she is standing at her window when you come out.

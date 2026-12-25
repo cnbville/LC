@@ -609,11 +609,11 @@ function showLessonResult(r, body) {
   const x = lesson.ex;
   if (x.type === "write") txt = ok ? r.text : `${r.text} One that works: ${r.correct}`;
   else if (x.type === "transform") txt = ok ? r.correct : `It goes: ${r.correct}`;
-  else if (x.type === "judge") txt = (ok ? "" : `It's “${r.correct}”. `) + (r.note || "");
+  else if (x.type === "judge") txt = (ok ? "" : `It's “${stopped(r.correct)}” `) + (r.note || "");
   else if (x.pattern) txt = r.note || r.answer.gloss;
   else if (x.type === "translate") txt = `“${r.full.en}”`;
   else if (x.type === "build") txt = ok ? r.full.pap : `It goes: ${r.full.pap}`;
-  else txt = `${r.answer.form} = ${r.answer.gloss}.`;
+  else txt = `${r.answer.form} = ${stopped(r.answer.gloss)}`;
   if (!ok && r.verdict !== "skipped" && x.type !== "write") txt += " It comes back at the end, in another sentence.";
   if (r.note && !x.pattern) txt += (/[.!?”]$/.test(txt) ? " " : ". ") + r.note;
   $("#ls-vtext").textContent = txt;
@@ -631,7 +631,7 @@ function showLessonResult(r, body) {
   $("#ls-claim").hidden = !r.can_claim;
   $("#ls-check").disabled = false; $("#ls-check").textContent = ""; $("#ls-check").append("Continue ", el("kbd", "", "↵"));
   if (r.entry) renderEntry($("#ls-entry"), r.entry, {});
-  if (r.mastered) moment({ form: r.answer.form, gloss: r.answer.gloss });
+  if (r.mastered) moment(r.item);
   updateBar(lesson.run);
   $("#ls-right").textContent = lesson.run.right; $("#ls-miss").textContent = lesson.run.done - lesson.run.right;
   $("#ls-check").focus();

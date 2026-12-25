@@ -89,7 +89,7 @@ everyday lines are checked against far less evidence.
 
 ## Grammar explanations (grammar.yaml)
 
-One short rule per sentence pattern (74), written by Claude from published descriptions of Papiamentu grammar
+One short rule per sentence pattern (75), written by Claude from published descriptions of Papiamentu grammar
 (APiCS survey chapter 47 on Papiamentu, and the official Curaçao spelling rules) and checked against the real
 sentences the pattern matcher finds. They are shown in the "How it works" lessons only after the learner has
 had a go at working the pattern out from examples, and in each unit's guidebook once the pattern has been met.
@@ -123,7 +123,7 @@ Every rule in `grammar.yaml` and every sentence in the pack was held against it.
 | `miéntras ku`, `komo ku`, `asina ku`, `sin ku` | 110, 173, 98, 69 | | |
 | `mihó`, `famia`, `spesial`, `ainda` | 948, 5,080, 348, 570 | `mihor`, `familia`, `espesial`, `ahinda` | 18, 138, 32, 35 |
 
-- **`item_sentences.txt`** (about 2,400 lines) and **`story.txt`** (63 scenes) were written by Claude so that every
+- **`item_sentences.txt`** (about 2,900 lines) and **`story.txt`** (63 scenes) were written by Claude so that every
   word and pattern shows up in several situations. **`writing.txt`** has the 49 questions of the Write page with the
   characters' answers. Each line passed the spelling gate and the grammar check, and every pair of neighbouring words
   that the real text doesn't have was read again by hand. They are marked "written for the course" in the app.
@@ -143,6 +143,11 @@ Every rule in `grammar.yaml` and every sentence in the pack was held against it.
   source lists gave the wrong word class or sense) and `word_classes.txt` (the class of little words such as `di` and
   `esaki`, which the lists leave open).
 
+- **The commonest words that were missing.** Counted over the 4.1 million words, 72% of the running words in real text
+  were taught by the course. The 104 commonest everyday ones it lacked came in after that (`pero`, `siudat`, `kuenta`,
+  the numbers above ten, the months, languages, `Kuantu aña bo tin?` …), each with three to eight
+  sentences, which makes it 77%. Numbers such as `trintisinku` follow the ones in the official list (`bintiun`,
+  `trintitres`, `kuarentidos`); the ones it leaves out are made by the same rule in `polyglot/number_words.py`.
 - **`readings.txt`** has 21 short texts from the Papiamentu Wikipedia, only from articles its editors marked as written
   in the Curaçao spelling (`{{Variante|c}}`). Sentences were cut and a few reworded, and slips against the official word
   list put right (`Bandabou` → `Bándabou`, `komersio` → `komèrsio`, `ambos` → `ámbos`, `kada uno` → `kada unu`). The

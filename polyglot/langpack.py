@@ -12,10 +12,12 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass, field
-from functools import lru_cache
+from functools import cached_property, lru_cache
 from pathlib import Path
 
 import yaml
+
+from .number_words import COMPOUND
 
 PACKS_DIR = Path(__file__).resolve().parent / "language_packs"
 
@@ -36,6 +38,21 @@ class Item:
     requires: list[str] = field(default_factory=list)
     evidence: str = ""  # how the form was checked; see the pack's SOURCES.md
     example: str = ""  # one real sentence that uses it, when there is one
+
+    @cached_property
+    def senses(self) -> dict[str, str]:
+        """Words that are taught together, each with its own meaning: "un, dos, tres" is "one, two, three", so dos
+        is two. Empty for everything else."""
+        forms = [f.strip().lower() for f in re.split(r"[/,]", self.form)]
+        said, _, note = self.gloss.partition(" (")
+        glosses = [g.strip() for g in re.split(r"[/,]", said)]
+        if self.kind != "word" or len(forms) < 2 or len(forms) != len(glosses):
+            return {}
+        return {f: f"{g} ({note}" if note else g for f, g in zip(forms, glosses)}
+
+    def sense(self, form: str) -> str:
+        """What this written form of the item means."""
+        return self.senses.get(form.lower(), self.gloss)
 
 
 @dataclass
@@ -76,7 +93,7 @@ class LanguagePack:
         return out
 
     def _accepted(self, w: str) -> bool:
-        if w in self.words or (w.endswith("nan") and w[:-3] in self.words):
+        if w in self.words or (w.endswith("nan") and w[:-3] in self.words) or w in COMPOUND:
             return True
         # e (it, him, her) glued onto a verb in -i: hasi -> hasié, skirbi -> skirbié.
         if w.endswith("ié") and w[:-1] in self.words:

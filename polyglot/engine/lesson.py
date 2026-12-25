@@ -38,6 +38,7 @@ JUMP_ITEMS = 15
 REVIEWS_PER_LESSON = 3  # more when a lot is due, up to MAX_REVIEWS
 MAX_REVIEWS = 6
 STRUCTURE_PER_LESSON = 2  # grammar patterns practised (changed, judged, built) in every ordinary lesson
+LATE_PER_LESSON = 2  # words that joined an earlier lesson after it was finished
 REFRESH_SIZE = 12
 DAILY_XP = 30
 PATTERN_MIX = 10
@@ -243,8 +244,15 @@ class Path:
         self.rng.shuffle(due)
         return [{"item": i, "mode": "review"} for i in due]
 
+    def _joined_later(self, learner: Learner, nd: Node) -> list[str]:
+        """Words that came into an earlier lesson after the learner had finished it, because the course grew."""
+        finished = {r.node_id for r in self._runs(learner) if r.finished_at and r.kind == "lesson"}
+        met = {li.item_id for li in self.profile.all(learner)}
+        before = self.course.order[:self.course.order.index(nd.id)]
+        return [i for n in before if n in finished for i in self.course.nodes[n].items if i not in met]
+
     def _lesson_queue(self, learner: Learner, nd: Node) -> list[dict]:
-        new = list(nd.items)
+        new = list(nd.items) + self._joined_later(learner, nd)[:LATE_PER_LESSON]
         n_due = len(self.due_in_path(learner))
         reviews = self._review_items(learner, nd, min(MAX_REVIEWS, REVIEWS_PER_LESSON + n_due // 15))
         q: list[dict] = []

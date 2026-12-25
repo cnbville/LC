@@ -12,9 +12,9 @@ The course works on its own, offline. The live tutor is an extra on top of it.
 
 | Part | Where |
 |---|---|
-| **Learn**: the course path, 10 sections, 63 units, 292 lessons (74 of them on how a sentence is built, at least one in every unit), unit reviews, checks and jump-ahead tests | `polyglot/engine/course.py`, `lesson.py`, `exercises.py`, `pattern_tasks.py` |
+| **Learn**: the course path, 10 sections, 63 units, 313 lessons (75 of them on how a sentence is built, at least one in every unit), unit reviews, checks and jump-ahead tests | `polyglot/engine/course.py`, `lesson.py`, `exercises.py`, `pattern_tasks.py` |
 | **Story**: one story in 63 scenes, a scene at the end of each unit | `polyglot/engine/story.py`, `scene_play.py` |
-| **Grammar**: a sentence lab, a map of all 74 patterns, and "Change one thing" | `polyglot/engine/lab.py`, `grammar_map.py` |
+| **Grammar**: a sentence lab, a map of all 75 patterns, and "Change one thing" | `polyglot/engine/lab.py`, `grammar_map.py` |
 | **Write**: short texts about your own days, read over offline and turned around as practice | `polyglot/engine/desk.py`, `proof.py`, `lint.py` |
 | **Read**: a library of real texts, the story so far, and texts of your own | `polyglot/engine/readings.py` |
 | **Dictionary** and **Practice** | `polyglot/dictionary.py`, `polyglot/engine/offline.py` |
@@ -34,7 +34,7 @@ Left out on purpose: voice, accounts, a second language pack.
 
 Everything except the live tutor works with no internet and no API key.
 
-- **Learn**: 907 words, phrases and sentence patterns. A new word is met in a sentence first and worked out from
+- **Learn**: 1,012 words, phrases and sentence patterns, about three quarters of the running words in a real text. A new word is met in a sentence first and worked out from
   there. Each pattern has a "How it works" lesson: a few sentences side by side and the question what changes
   between them, then the rule, then the learner changes and builds sentences with it. Later lessons bring the
   pattern back with other words. Skipping ahead is a test, not a button.
@@ -47,7 +47,7 @@ Everything except the live tutor works with no internet and no API key.
   also answered by somebody from the story. The text is read over while it is being typed: spelling, accents and
   about 25 common grammar slips. A slip gets a hint first and the answer only on request. A saved text comes back
   as practice: the learner's own sentences, now in the past, about somebody else, or as a question.
-- **Dictionary**: 24,200 words and word forms, 7,200 of them with English (many also Dutch and Spanish), word
+- **Dictionary**: 24,300 words and word forms, 7,600 of them with English (many also Dutch and Spanish), word
   class, how common a word is, the Aruban spelling, and example sentences. Forms are explained: kumprá is "bought",
   from kumpra. Aruban spellings (cas, amigo) and missing accents (manan) find the Curaçao word.
 - **Read**: 21 short texts from the Papiamentu Wikipedia, about places, animals, music and people of the island, with

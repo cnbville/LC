@@ -3101,3 +3101,571 @@ Ku Dios yuda bo. | May God help you.
 Ku nos por ta huntu semper. | May we always be together.
 Ku e aña nobo trese salú. | May the new year bring health.
 Ku bo mama bira mihó. | May your mum get better.
+# The commonest words of real texts that the course didn't have yet: numbers above ten, months, days, places.
+## pero
+Mi ke bini, pero mi no por. | I want to come, but I can't.
+E kas ta chikí, pero e ta dushi. | The house is small, but it's nice.
+Mi tin pan, pero mi no tin kòfi. | I have bread, but I don't have coffee.
+Nan a bai laman, pero mi a traha. | They went to the sea, but I worked.
+E kachó ta chikí, pero e ta kome hopi. | The dog is small, but it eats a lot.
+## mi_ta_di
+Mi ta di Kòrsou. | I'm from Curaçao.
+Mi ta di Boneiru. I bo? | I'm from Bonaire. And you?
+Mi ta di Aruba, pero mi ta biba na Kòrsou. | I'm from Aruba, but I live in Curaçao.
+Mi ta di un famia grandi. | I'm from a big family.
+## siudat
+Nos ta biba den siudat. | We live in the city.
+E siudat ta grandi i bunita. | The city is big and beautiful.
+Nan a bini for di un siudat chikí. | They came from a small city.
+Tin hopi outo den siudat. | There are a lot of cars in the city.
+Mi ke mira e siudat. | I want to see the city.
+## banko
+Mi mama ta traha na banko. | My mother works at the bank.
+Mi tin sèn na banko. | I have money in the bank.
+E hòmber ei ta traha na un banko. | That man works at a bank.
+Mi mester bai na banko awe. | I have to go to the bank today.
+## misa
+Awe mainta nos a bai misa. | This morning we went to church.
+E misa ta bieu i bunita. | The church is old and beautiful.
+Nan ta na misa awor. | They are at church now.
+Tin hopi hende den misa. | There are a lot of people in the church.
+## restorant
+Nos a kome den un restorant. | We ate in a restaurant.
+E restorant ta bende piská. | The restaurant sells fish.
+Mi ruman ta traha den un restorant. | My brother works in a restaurant.
+Bo ke kome den e restorant aki? | Do you want to eat in this restaurant?
+E restorant nobo ta riba playa. | The new restaurant is on the beach.
+## baiskel
+E mucha ta kore baiskel. | The child is riding a bicycle.
+Mi tin un baiskel nobo. | I have a new bicycle.
+Bo por kore baiskel? | Can you ride a bicycle?
+E baiskel ta di mi ruman. | The bicycle is my brother's.
+Mi ta bai skol riba baiskel. | I go to school by bicycle.
+## diesun_diesdos
+Mi a kumpra diesdos webu. | I bought twelve eggs.
+Nan tin diesun galiña. | They have eleven chickens.
+Mi ta kome diesdos or. | I eat at twelve o'clock.
+Diesun hende a bini ayera. | Eleven people came yesterday.
+Un aña tin diesdos luna. | A year has twelve months.
+E bùs ta yega diesun or. | The bus arrives at eleven o'clock.
+## minut
+Un minüt, por fabor. | One minute, please.
+E bùs ta bini den sinku minüt. | The bus is coming in five minutes.
+Nos ta yega den dies minüt. | We'll arrive in ten minutes.
+Mi tin dies minüt. | I have ten minutes.
+E mucha a kana diesdos minüt. | The child walked for twelve minutes.
+## di_unda_bo_ta
+Di unda bo ta? | Where are you from?
+Bon dia! Di unda bo ta? | Good morning! Where are you from?
+Di unda bo ta? Mi ta di Aruba. | Where are you from? I'm from Aruba.
+Ki bo nòmber ta, i di unda bo ta? | What's your name, and where are you from?
+## ingles_spano_hulandes
+Bo por papia ingles? | Can you speak English?
+Nan ta papia spañó na kas. | They speak Spanish at home.
+Mi sa un tiki hulandes. | I know a little Dutch.
+Kon bo ta bisa esei na spañó? | How do you say that in Spanish?
+Na skol nan ta papia hulandes. | At school they speak Dutch.
+Mi ta papia ingles, pero mi no ta papia hulandes. | I speak English, but I don't speak Dutch.
+## kuantu_ana_bo_tin
+Kuantu aña bo tin? Mi tin dies aña. | How old are you? I'm ten.
+Kuantu aña bo tin awor? | How old are you now?
+Ki bo nòmber ta, i kuantu aña bo tin? | What's your name, and how old are you?
+## diestres_dieskuater_diessinku
+Mi yu tin diestres aña. | My child is thirteen.
+Mi ruman tin dieskuater aña. | My brother is fourteen.
+E bùs ta yega den diessinku minüt. | The bus arrives in fifteen minutes.
+Dieskuater mucha a bai playa. | Fourteen children went to the beach.
+Mi a biba na Aruba diestres aña. | I lived in Aruba for thirteen years.
+Tin diessinku hende den e bùs. | There are fifteen people in the bus.
+## diesseis_diesshete
+Mi ruman tin diesseis aña. | My brother is sixteen.
+Awor bo tin diesocho aña! | Now you're eighteen!
+Nos a traha diesseis dia. | We worked for sixteen days.
+Mi tin diesshete aña. | I'm seventeen.
+Tin diesnuebe mucha den e bùs. | There are nineteen children in the bus.
+Mi yu tin diesnuebe aña awor. | My child is nineteen now.
+E tin diesshete galiña. | He has seventeen chickens.
+Diesocho hende a kome aki ayera. | Eighteen people ate here yesterday.
+## keshi
+Mi gusta pan ku keshi. | I like bread with cheese.
+E keshi hulandes ta dushi. | The Dutch cheese is nice.
+Tin keshi i lechi na kas. | There's cheese and milk at home.
+Bo ke un tiki keshi? | Do you want a bit of cheese?
+## bolo
+Ban kome bolo! | Let's eat cake!
+Mi mama ta hasi un bolo. | My mother is making a cake.
+Bo ke bolo tambe? | Do you want cake too?
+E bolo ta dushi, danki! | The cake is delicious, thanks!
+## bibida
+Nos tin kuminda i bibida. | We have food and drinks.
+Mi ke un bibida friu. | I want a cold drink.
+Ken tin bibida? | Who has drinks?
+Nan ta bende bibida riba playa. | They sell drinks on the beach.
+## sopi
+E sòpi ta kayente. | The soup is hot.
+Mi gusta sòpi di piská. | I like fish soup.
+Mama ta hasi sòpi di galiña. | Mum is making chicken soup.
+Ban kome sòpi! | Let's eat soup!
+## kura
+E kachó ta den kura. | The dog is in the yard.
+Nos tin un kura grandi. | We have a big yard.
+Mi tata ta traha den kura. | My father is working in the yard.
+E ta limpia su kura kada siman. | She cleans her yard every week.
+## sala
+Nos ta sinta den sala. | We're sitting in the living room.
+E sala ta grandi. | The living room is big.
+Mi a drumi den sala. | I slept in the living room.
+E mucha ta den sala ku su tata. | The child is in the living room with his father.
+## bek
+E ta bini bèk mañan. | He's coming back tomorrow.
+Mi ke bai bèk. | I want to go back.
+Duna mi e sèn bèk. | Give me the money back.
+Nan a bai Aruba, i nan no ta bini bèk. | They went to Aruba, and they aren't coming back.
+## klas
+E mucha ta den klas. | The child is in class.
+Awe no tin klas. | There's no class today.
+Mi tin klas di hulandes mañan. | I have a Dutch class tomorrow.
+Tin diesocho mucha den mi klas. | There are eighteen children in my class.
+## studia
+Mi mester studia awe nochi. | I have to study tonight.
+Bo ta studia òf bo ta traha? | Do you study or work?
+Mi ruman a studia na Hulanda. | My sister studied in the Netherlands.
+E no ke studia, e ke traha. | He doesn't want to study, he wants to work.
+## diskulpa
+Diskulpá, mi no a tende bo. | Sorry, I didn't hear you.
+Diskulpá, bo por yuda mi? | Excuse me, can you help me?
+Diskulpá, unda e baño ta? | Excuse me, where is the bathroom?
+Diskulpá, mi ta lat. | Sorry, I'm late.
+## salu_health
+Salú! | Cheers!
+Fruta ta bon pa bo salú. | Fruit is good for your health.
+E tin bon salú. | He's in good health.
+Kana ta bon pa salú. | Walking is good for your health.
+## kuenta
+E kuenta, por fabor! | The bill, please!
+Mi por haña e kuenta? | Can I have the bill?
+Mi a laga e kuenta riba mesa. | I left the bill on the table.
+Ken tin e kuenta? | Who has the bill?
+## florin
+E ta kosta dies florin. | It costs ten guilders.
+Kuantu florin bo tin? | How many guilders do you have?
+Duna mi sinku florin, por fabor. | Give me five guilders, please.
+E buki ta kosta diessinku florin. | The book costs fifteen guilders.
+## binti_trinta_kuarenta
+E ta kosta binti florin. | It costs twenty guilders.
+Un luna tin trinta dia. | A month has thirty days.
+Mi mama tin kuarenta aña. | My mother is forty.
+E bùs ta yega den binti minüt. | The bus arrives in twenty minutes.
+Tin trinta mucha den mi klas. | There are thirty children in my class.
+Nos a kana kuarenta minüt. | We walked for forty minutes.
+## sinkuenta_sesenta_setenta
+E karni ta kosta sinkuenta florin. | The meat costs fifty guilders.
+Un ora tin sesenta minüt. | An hour has sixty minutes.
+E hòmber ei tin setenta aña. | That man is seventy.
+Sinkuenta hende a bini. | Fifty people came.
+Mi tata tin sesenta aña. | My father is sixty.
+Mi a paga setenta florin. | I paid seventy guilders.
+## ochenta_nobenta_shen
+E stul ta kosta ochenta florin. | The chair costs eighty guilders.
+E muhé ei tin nobenta aña. | That woman is ninety.
+Tin shen hende riba playa. | There are a hundred people on the beach.
+Mi tin shen florin. | I have a hundred guilders.
+Nan kas tin ochenta aña. | Their house is eighty years old.
+E mesa ta kosta nobenta florin. | The table costs ninety guilders.
+## mil
+E ta kosta mil florin. | It costs a thousand guilders.
+Dos mil hende a bini. | Two thousand people came.
+E outo ta kosta dies mil florin. | The car costs ten thousand guilders.
+Mi no tin mil florin. | I don't have a thousand guilders.
+## pidi
+Mi ke pidi un kòfi. | I'd like to order a coffee.
+E mucha ta pidi awa. | The child is asking for water.
+Mi por pidi bo algu? | Can I ask you for something?
+Nos a pidi piská, pero nan a duna nos karni. | We ordered fish, but they gave us meat.
+## hospital
+Mi bisiña ta den hospital. | My neighbour is in hospital.
+E hospital nobo ta grandi. | The new hospital is big.
+E dòkter ta traha den hospital. | The doctor works in the hospital.
+El a sali for di hospital ayera. | She came out of hospital yesterday.
+## seku_muha
+E pan ta seku. | The bread is dry.
+E kachó ta muhá. | The dog is wet.
+No sinta, e stul ta muhá! | Don't sit down, the chair is wet!
+Mi boka ta seku, mi ke bebe awa. | My mouth is dry, I want to drink water.
+Mi a landa, i awor mi ta muhá. | I went swimming, and now I'm wet.
+E kaya ta seku awor. | The street is dry now.
+## djamars_djarason_djaweps
+Djamars mi ta traha. | On Tuesday I work.
+Nos ta bini djárason. | We're coming on Wednesday.
+Djaweps mi ta bai landa. | On Thursday I'm going swimming.
+Awe ta djárason. | Today is Wednesday.
+Tur djaweps e ta kushina pa su mama. | Every Thursday he cooks for his mother.
+Mi tin klas di ingles djamars. | I have English class on Tuesday.
+## wikent
+Bon wikènt! | Have a nice weekend!
+Den wikènt nos ta bai playa. | At the weekend we go to the beach.
+E wikènt aki mi no ta traha. | This weekend I'm not working.
+Kiko bo a hasi den wikènt? | What did you do at the weekend?
+## yanuari_februari_mart
+Yanüari ta e promé luna di aña. | January is the first month of the year.
+Na febrüari tin hopi fiesta. | In February there are a lot of parties.
+Mi ta bai Aruba na mart. | I'm going to Aruba in March.
+Nos a bini biba aki na yanüari. | We came to live here in January.
+Febrüari tin ménos dia. | February has fewer days.
+Na mart tabatin hopi bientu. | In March there was a lot of wind.
+## aprel_mei_yuni
+Na aprel mi ta bai Hulanda. | In April I'm going to the Netherlands.
+Nan ta bini dia dies di mei. | They're coming on the tenth of May.
+Na yüni no tin hopi áwaseru. | In June there isn't much rain.
+E fiesta tabata na aprel. | The party was in April.
+E luna di mei tabata masha kayente. | The month of May was very hot.
+Mi ta bai Boneiru na yüni. | I'm going to Bonaire in June.
+## yuli_ougustus_september
+Na yüli e muchanan no tin skol. | In July the children have no school.
+Mi ta traha te sèptèmber. | I'm working until September.
+Na ougùstùs nos ta bai Aruba. | In August we're going to Aruba.
+Na sèptèmber ta hasi hopi kalor. | In September it's very hot.
+Na yüli nos tabata na Boneiru. | In July we were in Bonaire.
+E ta bini kas na ougùstùs. | She's coming home in August.
+## oktober_november_desember
+Na òktober tin mas áwaseru. | In October there's more rain.
+Mi ruman ta bini na novèmber. | My brother is coming in November.
+Na desèmber tur hende ta bini kas. | In December everyone comes home.
+Nos a kumpra e kas na novèmber. | We bought the house in November.
+Mi ta warda te òktober. | I'm waiting until October.
+Na desèmber nos ta hasi un fiesta. | In December we're having a party.
+## fecha
+Skirbi bo nòmber i e fecha. | Write your name and the date.
+Mi no sa e fecha. | I don't know the date.
+E fecha ta dia dos di mei. | The date is the second of May.
+Nos no tin un fecha pa e fiesta. | We don't have a date for the party.
+## hasi_ana
+Mañan mi ta hasi aña. | It's my birthday tomorrow.
+E ta hasi aña na mei. | Her birthday is in May.
+Ki dia bo ta hasi aña? | When is your birthday?
+Ora mi mama ta hasi aña, nos ta kanta. | When it's my mother's birthday, we sing.
+## selebra
+Nos ta selebrá su aña djasabra. | We're celebrating her birthday on Saturday.
+Nan a selebrá ku músika i kuminda. | They celebrated with music and food.
+Awe nos ta selebrá! | Today we're celebrating!
+Kon boso ta selebrá aña nobo? | How do you celebrate New Year?
+## pronto
+Mi ta bini pronto. | I'm coming soon.
+Pronto nos ta bai Boneiru. | Soon we're going to Bonaire.
+E bùs lo yega pronto. | The bus will arrive soon.
+E ta hasi aña pronto. | It's her birthday soon.
+## konseho
+Mi tin un konseho pa bo. | I have some advice for you.
+Mi mama ta duna mi bon konseho. | My mother gives me good advice.
+Mi ke pidi bo un konseho. | I want to ask you for some advice.
+Danki pa bo konseho. | Thanks for your advice.
+## sita
+Mi tin sita serka dòkter. | I have an appointment at the doctor's.
+Bo tin sita? | Do you have an appointment?
+Mi ke hasi un sita pa mañan. | I'd like to make an appointment for tomorrow.
+Mi sita ta nuebe or. | My appointment is at nine o'clock.
+## mesun
+Nos ta papia e mesun idioma. | We speak the same language.
+E ta bisa semper e mesun kos. | He always says the same thing.
+Nos ta biba den e mesun kaya. | We live in the same street.
+Mi tin e mesun problema ku bo. | I have the same problem as you.
+## persona
+E ta un bon persona. | She's a good person.
+E mesa ta pa seis persona. | The table is for six people.
+Mi no konosé e persona ei. | I don't know that person.
+Un persona a puntra pa bo. | A person asked for you.
+## skur
+Ta skur den e kamber. | It's dark in the room.
+E kaya ta skur anochi. | The street is dark in the evening.
+Mi no gusta ora ta skur. | I don't like it when it's dark.
+Su outo ta blou skur. | His car is dark blue.
+## karson_kamisa
+Mi a kumpra un karson nobo. | I bought new trousers.
+E kamisa blanku ta shushi. | The white shirt is dirty.
+Purba e karson aki! | Try these trousers on!
+E ta bisti un kamisa kòrá. | He's wearing a red shirt.
+E karson ta muchu grandi pa bo. | The trousers are too big for you.
+Unda mi kamisa ta? | Where is my shirt?
+## sombre
+Bisti bo sombré, tin hopi solo. | Put your hat on, there's a lot of sun.
+E bientu a hiba mi sombré. | The wind took my hat away.
+Mi tata tin un sombré bieu. | My father has an old hat.
+## piedra
+Tin hopi piedra riba e kaminda. | There are a lot of stones on the road.
+E ta sinta riba un piedra. | He's sitting on a rock.
+E mucha a buska piedra chikí na playa. | The child looked for little stones on the beach.
+E piedranan ta kayente. | The stones are hot.
+## trafiko
+Tin hopi tráfiko awe. | There's a lot of traffic today.
+Mi ta lat pasobra tabatin hopi tráfiko. | I'm late because there was a lot of traffic.
+Mi tabata para den tráfiko un ora. | I stood in traffic for an hour.
+## sentro
+E banko ta den sentro. | The bank is in the centre.
+Kon mi por yega na sentro? | How can I get to the centre?
+E bùs ta pasa den sentro. | The bus goes through the centre.
+Nan a kumpra un kas leu for di sentro. | They bought a house far from the centre.
+## edifisio
+E edifisio ei ta bieu. | That building is old.
+E ta traha den un edifisio grandi. | She works in a big building.
+Warda mi pafó di e edifisio. | Wait for me outside the building.
+E tienda ta patras di e edifisio kòrá. | The shop is behind the red building.
+## ofisina
+Mi ta na ofisina te sinku or. | I'm at the office until five o'clock.
+E ofisina ta ariba. | The office is upstairs.
+Manda e buki pa e ofisina. | Send the book to the office.
+Mi mama ta traha na un ofisina. | My mother works at an office.
+## karchi
+Mi a kumpra dos karchi pa e fiesta. | I bought two tickets for the party.
+El a manda mi un karchi di Aruba. | She sent me a card from Aruba.
+Skirbi bo nòmber riba e karchi. | Write your name on the card.
+Mi a pèrdè e karchi ku bo a duna mi. | I lost the ticket you gave me.
+## grupo
+Un grupo di mucha ta warda pafó. | A group of children is waiting outside.
+Nos a bai ku un grupo grandi. | We went with a big group.
+E grupo ku ta kanta ta di Boneiru. | The group that's singing is from Bonaire.
+Mi ta den e mesun grupo ku bo. | I'm in the same group as you.
+## eksamen
+E èksamen tabata difísil. | The exam was difficult.
+Mi tin èksamen mañan. | I have an exam tomorrow.
+Mi ta studia pa mi èksamen. | I'm studying for my exam.
+El a hasi dos fout den su èksamen. | He made two mistakes in his exam.
+## tarea
+Bo a hasi bo tarea kaba? | Have you done your homework yet?
+E tarea aki ta fásil. | This task is easy.
+Mi yu no ke hasi su tarea. | My child doesn't want to do his homework.
+Nos tin un tarea importante. | We have an important task.
+## yamada
+Mi a haña un yamada for di skol. | I got a call from the school.
+Mi mester hasi un yamada. | I have to make a call.
+Tabatin un yamada pa bo. | There was a call for you.
+Danki pa bo yamada. | Thanks for your call.
+## berdura
+Kome bo bèrdura! | Eat your vegetables!
+Nos ta kumpra bèrdura i fruta kada djasabra. | We buy vegetables and fruit every Saturday.
+E mucha no gusta bèrdura. | The child doesn't like vegetables.
+Laba e bèrdura promé. | Wash the vegetables first.
+## batata
+Kushina e batatanan ku un tiki salu. | Cook the potatoes with a little salt.
+Mi ke piská ku batata. | I'd like fish with potatoes.
+Kòrta e batata na dos. | Cut the potato in two.
+Nos a kome karni, batata i bèrdura. | We ate meat, potatoes and vegetables.
+## duru
+E pan ta duru. | The bread is hard.
+Nan ta traha duru. | They work hard.
+No papia asina duru! | Don't talk so loud!
+E piedra ta duru. | The stone is hard.
+## henter
+Mi a traha henter dia. | I worked the whole day.
+Henter su famia ta bini. | His whole family is coming.
+Henter Kòrsou a tende e notisia. | The whole of Curaçao heard the news.
+Nos a baila henter anochi. | We danced the whole evening.
+## gastu
+Nos tin muchu gastu e luna aki. | We have too many expenses this month.
+E gastunan ta haltu. | The costs are high.
+Mi ta skirbi tur mi gastu den un buki. | I write all my expenses in a book.
+Un outo ta trese hopi gastu. | A car brings a lot of costs.
+## propio
+Mi tin mi propio kas. | I have my own house.
+E ke su propio kamber. | She wants her own room.
+Ta su propio kulpa. | It's his own fault.
+Nan ta kushina nan propio kuminda. | They cook their own food.
+## komparti
+Kompartí e bolo ku bo ruman. | Share the cake with your brother.
+Nos dos ta kompartí un kamber. | The two of us share a room.
+E ta kompartí su idea ku nos. | He shares his idea with us.
+Nan ta kompartí tur kos. | They share everything.
+## kumpli
+E ta kumpli ku su palabra. | He keeps his word.
+Mi a primintí, i mi ta kumpli. | I promised, and I'll keep it.
+Bo mester kumpli ku bo palabra. | You have to keep your word.
+El a kumpli ku tur loke el a primintí. | She did everything she promised.
+## servisio
+E servisio aki ta bon. | The service here is good.
+E restorant tin bon servisio. | The restaurant has good service.
+Danki pa bo bon servisio. | Thank you for your good service.
+Nos ta duna servisio na tur kliente. | We give service to every customer.
+## pueblo
+E pueblo ke libertat. | The people want freedom.
+Un pueblo mester konosé su historia. | A people must know its history.
+E ta papia ku pueblo. | He's speaking to the people.
+Pueblo di Kòrsou a lucha pa su libertat. | The people of Curaçao fought for their freedom.
+## kontinua
+E lucha ta kontinuá. | The struggle continues.
+Nos ta kontinuá mañan. | We'll continue tomorrow.
+Despues di e orkan bida ta kontinuá. | After the hurricane life goes on.
+El a kontinuá ku su trabou. | He went on with his work.
+## siglo
+Un siglo ta shen aña. | A century is a hundred years.
+E misa ei ta di siglo diesocho. | That church is from the eighteenth century.
+E palu aki tin mas ku un siglo. | This tree is more than a century old.
+Nos ta biba den siglo bintiun. | We live in the twenty-first century.
+## forma
+Esaki ta un bon forma di siña. | This is a good way to learn.
+Tin otro forma di hasié. | There's another way to do it.
+E baranka tin forma di un kabes. | The rock has the shape of a head.
+Di un òf otro forma nos ta yega. | One way or another we'll get there.
+## kalidat
+E ta barata, pero e kalidat ta malu. | It's cheap, but the quality is bad.
+E sapatunan aki ta di bon kalidat. | These shoes are of good quality.
+Kalidat ta mas importante ku preis. | Quality is more important than price.
+Nan ta bende piská di bon kalidat. | They sell fish of good quality.
+## kantidat
+Un kantidat grandi di piská a muri. | A large number of fish died.
+Ki kantidat di aros nos mester kumpra? | How much rice do we have to buy?
+E kantidat ta chikí, pero e kalidat ta bon. | The amount is small, but the quality is good.
+Mi a paga e mesun kantidat. | I paid the same amount.
+## informashon
+Mi mester di mas informashon. | I need more information.
+E informashon ta den e karta. | The information is in the letter.
+Unda mi por haña informashon? | Where can I get information?
+Esaki ta informashon importante. | This is important information.
+## eksito
+Hopi éksito mañan! | Lots of success tomorrow!
+E fiesta tabata un éksito. | The party was a success.
+E grupo tin hopi éksito na Hulanda. | The group has a lot of success in the Netherlands.
+Sin trabou duru no tin éksito. | Without hard work there's no success.
+## edat
+Nan tin e mesun edat. | They're the same age.
+Mi wela a muri na edat di nobenta aña. | My grandmother died at the age of ninety.
+Na bo edat mi tabata traha kaba. | At your age I was already working.
+Edat no ta importante. | Age isn't important.
+## tim
+Nos tim a gana e wega. | Our team won the game.
+E ta hunga den e tim di futbòl. | She plays in the football team.
+Nos tin un bon tim. | We have a good team.
+E tim ta traha duru. | The team works hard.
+## publiko
+E playa aki ta públiko. | This beach is public.
+E baño públiko ta será. | The public toilet is closed.
+E no gusta papia den públiko. | He doesn't like speaking in public.
+E públiko a kanta huntu kuné. | The audience sang along with him.
+## solushon
+Tin un solushon pa tur problema. | There's a solution for every problem.
+Nos mester buska un solushon. | We have to look for a solution.
+Sèn no ta e solushon pa tur kos. | Money isn't the solution to everything.
+E solushon ta fásil. | The solution is easy.
+## riesgo
+E riesgo ta muchu grandi. | The risk is too big.
+Mi no ke kore e riesgo ei. | I don't want to run that risk.
+Tin riesgo di aksidente riba e kaminda ei. | There's a risk of accidents on that road.
+Tur kos tin su riesgo. | Everything has its risk.
+## kousa
+Niun hende sa e kousa. | Nobody knows the cause.
+Kiko tabata e kousa di e aksidente? | What was the cause of the accident?
+E kousa ta un fout chikí. | The cause is a small mistake.
+Nan ta buska e kousa di e kandela. | They're looking for the cause of the fire.
+## balor
+Bo opinion tin balor. | Your opinion has value.
+E outo no tin balor mas. | The car has no value any more.
+E balor di e kas ta haltu. | The value of the house is high.
+E potrèt aki tin hopi balor pa mi. | This photo has a lot of value for me.
+## proseso
+Siña un idioma ta un proseso largu. | Learning a language is a long process.
+E proseso ta tuma tempu. | The process takes time.
+Nos ta meimei di e proseso. | We're in the middle of the process.
+E proseso a kuminsá na yanüari. | The process started in January.
+## sistema
+E sistema aki ta difísil. | This system is difficult.
+Nan ke kambia e sistema. | They want to change the system.
+E skol tin un sistema nobo. | The school has a new system.
+Mi no ta komprondé e sistema aki. | I don't understand this system.
+## prepara
+Nos mester prepará pa e orkan. | We have to prepare for the hurricane.
+Mi ta prepará kuminda pa dies hende. | I'm preparing food for ten people.
+Prepará bo mes bon pa e èksamen. | Prepare yourself well for the exam.
+Nan ta prepará un fiesta grandi. | They're preparing a big party.
+## reunion
+E reunion ta kuminsá nuebe or. | The meeting starts at nine o'clock.
+Mi tin un reunion ku mi hefe. | I have a meeting with my boss.
+Durante e reunion niun hende a papia. | During the meeting nobody spoke.
+E reunion di awe ta importante. | Today's meeting is important.
+## miembro
+E ta miembro di nos grupo. | He's a member of our group.
+Tur miembro por proponé algu. | Every member can propose something.
+Kon mi por bira miembro? | How can I become a member?
+Nos grupo tin shen miembro. | Our group has a hundred members.
+## organisashon
+E organisashon ta yuda mucha. | The organisation helps children.
+Mi ta traha pa un organisashon chikí. | I work for a small organisation.
+E organisashon ta buska hende pa yuda. | The organisation is looking for people to help.
+Nos organisashon tin miembro nobo. | Our organisation has new members.
+## aktividat
+Tin hopi aktividat pa mucha. | There are a lot of activities for children.
+E aktividat ta kuminsá tres or. | The activity starts at three o'clock.
+Ki aktividat boso tin den wikènt? | What activities do you have at the weekend?
+Skol ta organisá un aktividat riba playa. | The school is organising an activity on the beach.
+## programa
+Kiko tin riba e programa awe? | What's on the programme today?
+Mi ta skucha un programa na radio. | I'm listening to a programme on the radio.
+E programa ta yuda hóben haña trabou. | The programme helps young people get a job.
+E programa a kaba lat. | The programme ended late.
+## partido
+Nos parlamento tin vários partido. | Our parliament has several parties.
+E partido nobo ke kambia e lei. | The new party wants to change the law.
+E no ta miembro di niun partido. | She isn't a member of any party.
+E partido ta defendé derecho di trahadó. | The party defends workers' rights.
+## forsa
+Hopi forsa! | Lots of strength!
+Mi no tin forsa mas. | I have no strength left.
+E bientu tin hopi forsa awe. | The wind has a lot of force today.
+Huntu nos tin mas forsa. | Together we have more strength.
+## ekonomiko
+E situashon ekonómiko ta difísil. | The economic situation is difficult.
+E pais tin problema ekonómiko. | The country has economic problems.
+Minister a papia tokante e situashon ekonómiko. | The minister spoke about the economic situation.
+E pais ta den un krísis ekonómiko. | The country is in an economic crisis.
+## nashonal_internashonal
+Dia dos di yüli ta un fiesta nashonal. | The second of July is a national holiday.
+E tim nashonal a gana. | The national team won.
+E ta traha pa un organisashon internashonal. | She works for an international organisation.
+Esei ta un problema internashonal. | That's an international problem.
+Nos himno nashonal ta bunita. | Our national anthem is beautiful.
+Kòrsou tin un airopuerto internashonal. | Curaçao has an international airport.
+## maneho
+Gobièrnu tin un maneho nobo. | The government has a new policy.
+E maneho di e skol ta kla. | The school's policy is clear.
+Nan ke implementá e maneho nobo. | They want to implement the new policy.
+Mi no ta di akuerdo ku e maneho aki. | I don't agree with this policy.
+## sektor
+E sektor di turismo ta krese. | The tourism sector is growing.
+Hopi hende ta traha den e sektor aki. | A lot of people work in this sector.
+Gobièrnu ke stimulá e sektor. | The government wants to stimulate the sector.
+## area
+Bándabou ta un área trankil. | Bándabou is a quiet area.
+Den e área aki no por landa. | You can't swim in this area.
+E área rònt di e lanthùis ta bèrdè. | The area around the plantation house is green.
+Nan ke protehá e área aki. | They want to protect this area.
+## futuro
+Nos yunan ta nos futuro. | Our children are our future.
+Kiko bo ke hasi den futuro? | What do you want to do in the future?
+Niun hende sa kiko futuro ta trese. | Nobody knows what the future will bring.
+Mi ta papia tokante futuro di mi yunan. | I'm talking about my children's future.
+## krea
+E proyekto ta krea trabou. | The project creates jobs.
+Redu ta krea problema. | Gossip creates problems.
+Nan a krea un hòfi nobo. | They created a new hòfi.
+## alabes
+E ta papia i kome alabes. | He talks and eats at the same time.
+E ta un buki bunita i alabes importante. | It's a beautiful book and at the same time an important one.
+Mi no por skucha i skirbi alabes. | I can't listen and write at the same time.
+E ta hari i yora alabes. | She laughs and cries at the same time.
+## tema
+Esei ta un tema difísil. | That's a difficult topic.
+Redu ta su tema preferá. | Gossip is her favourite topic.
+E tema di e programa ta salubridat. | The topic of the programme is health.
+Tokante ki tema nan a papia? | What topic did they talk about?
+## tens_ones
+Mi mama tin sinkuentidos aña. | My mother is fifty-two.
+E buki ta kosta bintisinku florin. | The book costs twenty-five guilders.
+E luna aki tin trintiun dia. | This month has thirty-one days.
+Tin bintitres mucha den mi klas. | There are twenty-three children in my class.
+E bùs ta yega den trintisinku minüt. | The bus arrives in thirty-five minutes.
+Mi tata tin sesentiocho aña. | My father is sixty-eight.
+E hòmber ei tin nobentiun aña. | That man is ninety-one.
+E karni ta kosta kuarentisinku florin. | The meat costs forty-five guilders.
+Nos a kumpra bintikuater webu. | We bought twenty-four eggs.
+E stul ta kosta setentisinku florin. | The chair costs seventy-five guilders.
+Mi ruman tin bintinuebe aña. | My brother is twenty-nine.
+Mi a biba na Aruba trintitres aña. | I lived in Aruba for thirty-three years.
+E kas tin ochentiseis aña. | The house is eighty-six years old.
+Bintiun hende a bini. | Twenty-one people came.

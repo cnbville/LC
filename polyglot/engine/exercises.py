@@ -93,7 +93,7 @@ class Exercises(PatternTasks, OfflinePractice):
         if k == "build":
             uses = [u for u in uses if 2 <= len(u.s.words) <= BUILD_MAX]
         elif k == "spot":
-            uses = [u for u in uses if self._cue(it, u.s) and len(set(u.s.words) - set(words_of(u.form))) >= 2]
+            uses = [u for u in uses if self._cue(it, u.s, u.form) and len(set(u.s.words) - set(words_of(u.form))) >= 2]
         elif k in ("fill", "gap"):
             uses = [u for u in uses if len(u.s.words) > len(u.at)] or uses
         if not uses:
@@ -106,10 +106,10 @@ class Exercises(PatternTasks, OfflinePractice):
         s, form = u.s, u.form
         scene: dict = {"form": form, "at": list(u.at)}
         if k == "spot":
-            scene["cue"] = self._cue(it, s)
+            scene["cue"] = self._cue(it, s, form)
         elif k == "pick":
             scene["options"] = self._meaning_options(it, form, known, extra.get("mates", []))
-            scene["answer"] = it.gloss
+            scene["answer"] = it.sense(form)
             second = next((x for x in uses[1:4] if x.form == form and len(x.s.words) > 1), None)
             if second:  # the same word in a second sentence: two contexts to work it out from
                 scene["second"] = {"pap": second.s.pap, "en": second.s.en, "at": list(second.at), "form": second.form}
@@ -189,7 +189,7 @@ class Exercises(PatternTasks, OfflinePractice):
         return opts
 
     def _meaning_options(self, it: Item, form: str, known: set[str], mates: list[str]) -> list[str]:
-        opts = list(dict.fromkeys([o.gloss for o, _ in self._rivals(it, form, 3, known, mates)] + [it.gloss]))
+        opts = list(dict.fromkeys([o.sense(f) for o, f in self._rivals(it, form, 3, known, mates)] + [it.sense(form)]))
         self.rng.shuffle(opts)
         return opts
 

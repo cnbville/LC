@@ -19,10 +19,10 @@ from functools import lru_cache
 
 from ..dictionary import Dictionary
 from ..langpack import PACKS_DIR, read_yaml
+from ..number_words import NUMBERS
 
 PRONOUNS = {"mi", "bo", "e", "el", "nos", "boso", "nan"}
 NAMES = ["Tante Mira", "Shon Rudy", "Mener Eduard", "Djuna", "Mama", "Tata", "Kompa Nanzi"]
-NUMBERS = {"dos", "tres", "kuater", "sinku", "seis", "shete", "ocho", "nuebe", "dies"}
 TIME_WORDS = {"ayera", "mañan", "kaba", "ainda", "nunka", "semper", "pasá", "otro", "awor", "trempan", "lat", "promé"}
 NEG_WORDS = {"mas", "nada", "niun", "ningun", "nunka", "tampoko", "ni", "ainda"}
 TENSES = ("present", "past", "future", "was")
