@@ -165,3 +165,24 @@ Every rule in `grammar.yaml` and every sentence in the pack was held against it.
   of first names, so that a name isn't taken for a spelling mistake.
 
 As before, no native speaker has read any of this.
+
+## Everyday usage (1 January 2027)
+
+`everyday_usage.yaml` compares the forms the course teaches with how Papiamentu is written in everyday and
+artistic text. For 62 points (contractions, short forms, accents, tense, focus, particles, borrowed words) it
+counts the standard form and the everyday variant in each source. Counts only: no lyrics, poems or articles
+are stored.
+
+| Source | Words | Terms |
+|---|---|---|
+| Song lyrics on [Genius](https://genius.com/) (179 songs in Curaçao spelling, 57 in Aruban spelling, 58 artists, mostly 2015-2025) | 71,552 | Counts only; lyrics © their writers |
+| Song lyrics on [LyricsTranslate](https://lyricstranslate.com/en/language/papiamento-lyrics) not already on Genius (127 + 22 songs) | 32,466 | Counts only |
+| Poems in the magazine Watapana (1968-1971) and by Pierre Lauffer, on [DBNL](https://www.dbnl.org/) | 4,308 | Counts only; older spelling |
+| [FineWeb-2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) and [GlotCC](https://huggingface.co/datasets/cis-lmu/GlotCC-V1) `pap_Latn` web crawls, split by site into news, Wikipedia, blogs, other pages and quoted speech | 9.1 million (Curaçao spelling) | ODC-By; counts only |
+| [Dushi Papiamentu](https://github.com/GoldMineY-hub/DushiPapiamentu) phrases | 1,016 | Counts only |
+
+How: each page or song is put under Curaçao or Aruba by its spelling (ku, kon, kos, i against cu, con, cos, y),
+not by the artist or site. In songs only the lines that are Papiamentu count, so Dutch, English and Spanish
+lines don't dilute the rates; borrowed words inside Papiamentu lines do count. The patterns are word matches,
+not a parser, so a few points are rough (`kiko_ki` also counts standard uses such as "ki bo nòmber"). Lyrics are
+typed by fans, so their spelling is the transcriber's. As before, no native speaker has checked this.
