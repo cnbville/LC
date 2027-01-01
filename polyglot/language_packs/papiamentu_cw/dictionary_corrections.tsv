@@ -1,0 +1,138 @@
+# Rows where the source lists give the wrong word class or sense: a done-form glossed like its verb (trahá: to work),
+# a verb given its noun's meaning (piska: fish). build_dictionary.py puts these over what it finds in the lists.
+word	pos	en	en_source	nl	es
+alabá	adjective, verb	praise, worship	gatitos		
+drama	noun, verb	to spill, shed; drama	gatitos		
+kansa	verb	to tire, get tired	aruba	moe; vermoeien	cansado; cansar
+mata	noun, verb	plant, tree; to kill; bush	course,gatitos	plant; doden	planta; matar
+namorá	adjective, verb	to fall in love; in love; crush	aruba,gatitos	verliefd worden; verliefd	enamorarse; enamorado
+pidi	verb	to ask for; to order; to request	aruba,gatitos	vragen; verzoeken	pedir
+piska	verb	to fish	aruba	vissen	pescar
+putri	verb	to rot, spoil	gatitos		
+salta	verb	to jump; skip	gatitos		
+sintá	adjective	sitting, seated	claude	zittend	sentado
+trahá	adjective	made; built	aruba	gemaakt; gebouwd	hecho; construido
+zundrá	adjective	scolded; insulted	aruba	uitschelden; schelden	insultar; regañar
+ekstendí	adjective	extended; extensive	claude		
+ekstendé	verb	to extend	claude		
+kerí	adjective	dear, beloved	claude	dierbaar	querido
+nasí	adjective	born	claude	geboren	nacido
+papel	noun	paper; role	gatitos	papier; rol	papel
+snèk	noun	snack bar; snack	claude		
+no	adverb	not; do not	course,gatitos	niet; geen	no
+nò	interjection	no	aruba	nee	no
+si	conjunction	if; whether	aruba,gatitos	als; of	si
+sí	interjection	yes	aruba	ja	sí
+set	noun	thirst; set (of things)	claude	dorst; set	sed; juego
+abou	adjective, adverb	down, below; low	course,gatitos	beneden; laag	abajo; bajo
+rason	noun	reason; right (mi tin rason: I'm right)	course	reden; gelijk	razón
+lei	noun	law	course	wet	ley
+lomba	noun	back (body)	course	rug	espalda
+òf	conjunction	or	course	of	o
+playa	noun	beach	course	strand	playa
+kaña	noun	cane, sugar cane	claude	riet; suikerriet	caña
+kañamentu	noun				
+awá	adjective				
+kampana	noun	bell	claude	klok; bel	campana
+kuna	noun	cradle	claude	wieg	cuna
+kolo	noun	cabbage	claude	kool	col
+salu	noun	salt	course	zout	sal
+salú	noun	health; cheers (a toast)	course,claude	gezondheid	salud
+kuminda	noun	food, meal; dish	course	eten; maaltijd	comida
+kumindá	verb	to greet; to send regards	claude	groeten	saludar
+palabrá	adjective, verb	to agree, arrange; agreed	claude	afspreken; afgesproken	acordar; acordado
+operá	verb	to operate; to have surgery	claude	opereren	operar
+banderá	adjective				
+barbá	adjective	bearded	claude	met een baard	barbudo
+belá	adjective				
+boká	noun				
+changá	adjective				
+demandá	adjective, verb	to sue; sued	claude	aanklagen; aangeklaagd	demandar; demandado
+diplomá	adjective	qualified, with a diploma	claude	gediplomeerd	diplomado
+figurá	adjective, verb				
+ideá	adjective, verb	to think up, devise; devised	claude	bedenken; bedacht	idear; ideado
+listá	adjective	listed	claude		
+mafiá	adjective				
+plumá	adjective	feathered	claude	gevederd	
+programá	adjective, verb	to plan, program; planned	claude	programmeren; gepland	programar; programado
+protestá	adjective, verb	to protest	course	protesteren	protestar
+reformá	adjective, verb	to reform; reformed	claude	hervormen; hervormd	reformar; reformado
+presensiá	adjective, verb	to witness, be present at	claude	bijwonen; getuige zijn van	presenciar
+diferensiá	verb	to differ; to tell apart	claude	verschillen; onderscheiden	diferenciar
+distansiá	verb	to distance	claude	distantiëren	distanciar
+diskulpá	interjection, verb	sorry, excuse me; to excuse; to apologise	course,claude	verontschuldigen	disculpar
+envidiá	adjective, verb	to envy	claude	benijden	envidiar
+sentensiá	adjective, verb	to sentence; sentenced	claude	veroordelen; veroordeeld	sentenciar; sentenciado
+strukturá	adjective, verb	to structure; structured	claude	structureren; gestructureerd	estructurar; estructurado
+tapá	adjective	covered; closed	claude	bedekt; dicht	tapado
+tormentá	adjective, verb	to torment; tormented	claude	kwellen; gekweld	atormentar; atormentado
+rayá	adjective	striped, lined	claude	gestreept	rayado
+menasá	adjective, verb	to threaten; threatened	claude	bedreigen; bedreigd	amenazar; amenazado
+batayá	adjective, verb	to battle, fight	claude	strijden	batallar
+paginá	adjective, verb				
+serká	adjective, noun	fenced in	claude	omheind	cercado
+zetá	adjective	oiled	claude	geolied	aceitado
+pika	adjective, noun	spicy; sting; hot pepper	claude	heet; steek	picante; picadura
+suku	noun	sugar	course	suiker	azúcar
+basta	adjective, adverb, interjection	quite, enough; plenty; fairly; as long as (basta ku)	aruba,course,gatitos	genoeg; tamelijk; mits (basta ku)	suficiente; bastante; con tal que (basta cu)
+diferensia	noun	difference	aruba,course	verschil	diferencia
+kura	verb	yard, garden; to cure; to heal	aruba,gatitos	erf; tuin; genezen	patio; jardín; curar
+nòmber	noun	name	aruba,course	naam	nombre
+pasenshi	noun	patience	course,gatitos	geduld	paciencia
+porta	noun	door	course,gatitos	deur	puerta
+posibilidat	noun	possibility	course,gatitos	mogelijkheid	posibilidad
+sa	verb	know (a fact, how to); usually (before another verb)	aruba,course	weten; plegen (gewoonte)	saber; soler
+sali	verb	go out, leave; to come out	aruba,course,gatitos	uitgaan; vertrekken; naar buiten gaan	salir
+skirbi	verb	write	aruba,course	schrijven	escribir
+skirbí	adjective	written	aruba	geschreven	escrito
+tabatin	verb	had; there was, there were	aruba,course,gatitos	had; er was; er waren	tenía; había
+tin	verb	have, has; there is, there are (with no person: tin awa)	course,gatitos	hebben; er is, er zijn	tener; haber (hay)
+frei	noun	boyfriend or girlfriend; to date	course,gatitos		
+tabata	verb	was, were; marks what was going on or used to happen	aruba,course,gatitos	(partikel voor de onvoltooid verleden tijd); was; waren	(marcador de pasado progresivo); era; estaba
+ta	verb	is, am, are (never changes with the person); be; marks the present; puts stress on what follows (Ta mi: it's me)	aruba,course,gatitos	(partikel voor de tegenwoordige tijd); zijn; (focuspartikel)	(marcador de presente); ser; estar
+pakiko	question word	why	course	waarom	por qué
+kon	question word	how	course	hoe	cómo
+pa	preposition, conjunction	for, to, in order to; so that; toward	aruba,course	voor; om te; door	para; por
+te	preposition, noun	until, as far as; tea	aruba,course,gatitos	tot; thee	hasta; té
+kontra	preposition	against	course	tegen	contra
+desde	preposition	since; from	aruba,course	sinds; vanaf	desde
+segun	preposition	according to	course	volgens	según
+durante	preposition	during	course	tijdens; gedurende	durante
+tokante	preposition	about, concerning	course	over; betreffende	acerca de; sobre
+serka	preposition, adverb	near, close by; at someone's place	aruba,course,gatitos	dichtbij; bij	cerca; en casa de
+sino	conjunction	but rather; otherwise	aruba,course	maar	sino
+ningun	adjective	no, not any; none	aruba,course	geen	ninguno; ningún
+niun	adjective	not one, no ...; none; not any	aruba,course,gatitos	geen	ninguno; ningún
+kada	adjective	every, each	course	elk; ieder	cada
+estrecho	adjective	narrow, close; tight	aruba,course	nauw; smal; eng	estrecho
+einan	adverb	there (near you)	claude,course		
+kuné	preposition, pronoun	with it, with him/her	course		
+p'é	preposition, pronoun	for him/her/it (pa e); for it / him / her (pa e)	claude,course		
+m'a	pronoun, tense marker	I did (mi a)	course		
+tula	name	leader of the 1795 slave uprising on Curaçao	course		
+kalor	noun	heat; warmth	aruba,course	hitte; warmte	calor
+mama	noun	mum, mother; mom	course,gatitos	moeder; mama	madre; mamá
+mei	noun	May	gatitos	mei	mayo
+mitar	noun	half	course		
+amigu	noun	friend; mate	course,gatitos	vriend	amigo
+baranka	noun	rock, cliff; boulder	aruba,course	rots; rotsblok	roca; peña
+bisiña	noun	neighbour; neighbor	course,gatitos	buur; buurvrouw; buurman	vecino
+buriku	noun	donkey	course	ezel	burro
+dosente	noun	teacher	course	docent; leraar	docente; profesor
+muhé	noun	woman; wife; female	aruba,course	vrouw; echtgenote	mujer; esposa
+hóben	adjective, noun	young; young person	course	jong; jongere	joven
+lat	adjective, adverb	late	course		
+diesnuebe	number	nineteen	gatitos	negentien	diecinueve
+diesseis	number	sixteen	gatitos	zestien	dieciséis
+diesshete	number	seventeen	gatitos	zeventien	diecisiete
+diessinku	number	fifteen	aruba	vijftien	quince
+nobenta	number	ninety	gatitos	negentig	noventa
+seguro	noun, adjective	insurance; sure; secure; surely	aruba,course,gatitos	verzekering; zeker	seguro
+pabien	interjection, noun	congratulations; happy birthday; congrats	course,gatitos		
+danki	interjection, noun	thanks; thank you	course,gatitos	dank; dank je	gracias
+a	tense marker	marks what happened (mi a kome: I ate, I've eaten)	aruba		
+lo	tense marker	will (lo mi bai: I'll go)	aruba,gatitos	(partikel voor de toekomende tijd); zullen	(marcador de futuro)
+sende	verb	to turn on (a light, the radio); to light (a fire)	claude		
+paga	verb	pay; to turn off (a light)	course	betalen	pagar
+kuida	verb	look after; to take care of	course		
+tantu	adjective	so much, so many; as much	aruba,course	zoveel; zowel	tanto

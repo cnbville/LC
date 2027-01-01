@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from ..config import Settings
 from ..db import Learner, LearnerItem, utcnow
+from ..langpack import LanguagePack
 from .strategy import SPACING_DAYS
 
 # How much each kind of evidence counts. Picking from a list never counts on its own.
@@ -18,6 +19,11 @@ CREDIT = {
     "transfer": 0.9,  # understood it in a new context with no hints
     "explained": 0.7,  # explained or paraphrased it in their own words
 }
+
+
+LEVEL_KNOWN = 15  # words and patterns worked out in lessons before the tutor takes the learner's level from the course
+USABLE = 0.25  # mastery after one successful first meeting; a failed first check drops below it
+LEVEL_REACHED = 0.8  # share of a level's items that must be known before the level counts
 
 
 def puzzle_credit(rungs_needed: int, reasoning_shown: bool) -> float:
@@ -48,6 +54,16 @@ class Profile:
             )
         )
 
+    def usable(self, learner: Learner) -> list[LearnerItem]:
+        """Items worked out at least once and not failed since. Scenes may use them and later items
+        may build on them. `known` is stricter: it also needs a passed check on a later day, and
+        only that counts for the level."""
+        return self.known(learner, USABLE)
+
+    def knows_level(self, learner: Learner) -> bool:
+        """The tutor's first session finds the level. Whoever is well into the course has shown it already."""
+        return bool(learner.placed) or len(self.usable(learner)) >= LEVEL_KNOWN
+
     def all(self, learner: Learner) -> list[LearnerItem]:
         return list(self.db.scalars(select(LearnerItem).where(LearnerItem.learner_id == learner.id)))
 
@@ -73,7 +89,12 @@ class Profile:
         spacing: str,
         success: bool,
         error_tag: str | None = None,
+        advance: bool = True,
+        band: bool = True,
     ) -> LearnerItem:
+        """advance=False: a second success on the same day (inside one lesson) counts for mastery but
+        does not push the next check further out; only a success on a later day should.
+        band=False: it says nothing about how hard tasks should be, like the twenty words of a text."""
         li = self.get(learner, item_id)
         li.mastery = round(li.mastery + 0.45 * (credit - li.mastery), 4)
         li.hint_history = ([rungs] + list(li.hint_history))[:10]
@@ -83,7 +104,8 @@ class Profile:
             day = utcnow().date().isoformat()
             if day not in li.days_correct:
                 li.days_correct = list(li.days_correct) + [day]
-            li.spacing_stage = min(li.spacing_stage + 1, len(SPACING_DAYS[spacing]) - 1)
+            if advance or li.spacing_stage == 0:
+                li.spacing_stage = min(li.spacing_stage + 1, len(SPACING_DAYS[spacing]) - 1)
         else:
             li.spacing_stage = 0
         if error_tag:
@@ -97,7 +119,8 @@ class Profile:
             and len(li.days_correct) >= self.s.mastery_days
             and li.mastery >= 0.7
         )
-        self.push_result(learner, success)
+        if band:
+            self.push_result(learner, success)
         return li
 
     def update_skill(self, learner: Learner, skill: str, assessment: dict) -> None:
@@ -109,6 +132,21 @@ class Profile:
         skills = dict(learner.skills or {})
         skills[skill] = round(skills.get(skill, 0.0) + 0.15 * (score - skills.get(skill, 0.0)), 3)
         learner.skills = skills
+
+    def update_level(self, learner: Learner, pack: LanguagePack) -> None:
+        """Raise the level as the course is learned: a level counts as reached when most of its
+        items are known, and the one after it adds its known share as the decimal. It never goes
+        down here; bad stretches are handled by the difficulty offset and the delayed checks."""
+        known = {li.item_id for li in self.known(learner)}
+        level = 0.0
+        for n in sorted({i.difficulty for i in pack.items.values()}):
+            ids = [i.id for i in pack.items.values() if i.difficulty == n]
+            share = sum(i in known for i in ids) / len(ids)
+            if share < LEVEL_REACHED:
+                level += share
+                break
+            level = float(n)
+        learner.level = max(learner.level or 0.0, round(level, 1))
 
     def push_result(self, learner: Learner, success: bool) -> None:
         learner.recent_results = (list(learner.recent_results) + [bool(success)])[-20:]

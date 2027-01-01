@@ -19,6 +19,9 @@ def _target(messages: list[dict]) -> str:
 
 def demo_responder(system: str, messages: list[dict], schema: dict) -> dict:
     props = schema.get("properties", {})
+    if "what_works" in props:
+        return {"what_works": ["(demo mode) Answers fast when the scene is about food."], "what_does_not": [], "recurring_mistakes": [],
+                "ideas_to_test": ["Longer scenes with two people."], "papiamentu_concerns": []}
     target = _target(messages)
     if "scene_lines" in props:
         lines = [f"Bon dia! Mi tin un palabra nobo pa bo: {target}."]

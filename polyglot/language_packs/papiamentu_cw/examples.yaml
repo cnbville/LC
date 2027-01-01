@@ -1,0 +1,592 @@
+# One real sentence per item, from news on the Curaçao government site (source linked). The tutor sees it as
+# evidence of how the item behaves; it is not shown to the learner as a lesson. Short quotations, © Gobièrnu di Kòrsou.
+examples:
+  danki: {text: "Danki na boso, nos por sigui krese i mehorá!", url: "https://gobiernu.cw/nieuw/loket-di-komunidat-na-sambil-ta-selebra-su-di-dos-aniversario/"}
+  si_no: {text: "Pa awor no por hasi muchu mas.", url: "https://gobiernu.cw/nieuw/molester-di-huma-na-dam-pretu/"}
+  mi: {text: "Huntu ku boso mi ta bati glas.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-gobernador-di-korsou-pa-2020/"}
+  bo: {text: "Kiko esaki ta nifiká pa bo?", url: "https://gobiernu.cw/nieuw/entrega-separa-di-shushi-komersial-entrante-prome-di-yanuari-2027/"}
+  ta_be: {text: "Konekshon tambe ta un kondishon pa prosperidat.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-apertura-di-ana-parlamentario-2026-2027/"}
+  bon_bini: {text: "Bon bini i saludo kordial na tur e invitadonan distinguí.", url: "https://gobiernu.cw/nieuw/diskurso-di-minister-charles-cooper-na-okashon-di-inougurashon-di-cpost-cargo-warehouse/"}
+  un: {text: "Hustisia ta konta pa un i tur.", url: "https://gobiernu.cw/nieuw/ekspreshonnan-di-bosero-di-om-no-ta-kuadra-ku-tarea-di-e-instituto-i-ta-inaseptabel/"}
+  bon: {text: "Ku un bon salario.", url: "https://gobiernu.cw/nieuw/gobiernu-di-korsou-na-nationale-carrierebeurs/"}
+  kon_ta_bai: {text: "Òf … Kon ta bai?", url: "https://gobiernu.cw/nieuw/mensahe-di-pasku-2019-gobernador-di-korsou/"}
+  dushi: {text: "Nos kultura karnavalesko ta dushi i bunita.", url: "https://gobiernu.cw/nieuw/simposio-di-karnaval-24-i-25-di-mei-2024/"}
+  awa: {text: "Mester kontrolá tur kaminda ku awa a keda para.", url: "https://gobiernu.cw/nieuw/kombatimentu-di-sangura-despues-di-awaseru-ta-asuntu-di-nos-tur/"}
+  pan: {text: "Tambe a traha pan pizza pa mustra e diferensia den simplesa.", url: "https://gobiernu.cw/nieuw/tayernan-di-pasaboka-pa-klientenan-di-sdkk/"}
+  kas: {text: "Pues pa kada kas haña su nòmber i e number di kaya.", url: "https://gobiernu.cw/nieuw/inougurashon-borchinan-di-nomber-di-kaya-pa-area-di-weto-i-herst/"}
+  mama: {text: "Eventualmente e mama a risibí su pèrmit di estadia tambe.", url: "https://gobiernu.cw/nieuw/minister-di-hustisia-ta-tuma-un-desishon-den-kaso-di-menor-di-edat/"}
+  hende: {text: "Tur hende ta nesesario i kada hende ta konta.", url: "https://gobiernu.cw/nieuw/diskurso-di-pasku-2022-di-gobernador-di-korsou/"}
+  amigu: {text: "Amor pa famia i amigu por salta kualke barera i salta kualke distansia.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-senora-lucille-george-wout-na-okashon-di-selebrashon-di-pasku-25-desember-2021/"}
+  nomber: {text: "Pa kita nòmber no mester di sita.", url: "https://gobiernu.cw/nieuw/dianan-spesial-pa-kita-nomber-for-di-registro-na-departamento-di-asuntunan-publiko/"}
+  grandi: {text: "Pabien Kòrsou, nos ta grandi!", url: "https://gobiernu.cw/nieuw/honor-na-nos-kampionnan-di-little-league-world-series-2019/"}
+  chiki: {text: "Esaki ta pasa ora un isla chikí nenga di aseptá limitashon.", url: "https://gobiernu.cw/nieuw/harris-county-texas-ta-deklara-14-di-yuni-2026-komo-korsou-historic-world-cup-debut-day/"}
+  hopi: {text: "Evitá di usa hopi salu i suku.", url: "https://gobiernu.cw/nieuw/karnaval-2020/"}
+  masha_danki: {text: "Masha danki pa boso kooperashon!", url: "https://gobiernu.cw/nieuw/registrashon-pa-prekario-karnavl-2027-a-sera/"}
+  por_fabor: {text: "Por fabor klek riba e potrèt pa por wak e presentashon.", url: "https://gobiernu.cw/nieuw/sifranan-di-kriminalidat-2022/"}
+  dia: {text: "Aki ta sigui e programa di e dia.", url: "https://gobiernu.cw/nieuw/dia-habri-na-archivo-nashonal-di-korsou-ku-charlanan-interesantisimo/"}
+  solo: {text: "Tin kuminda ku ta daña hopi lihé den solo.", url: "https://gobiernu.cw/nieuw/karnaval-2020/"}
+  laman: {text: "E Pèchi Portugues ta relativamente fásil pa mira den laman.", url: "https://gobiernu.cw/nieuw/personanan-ku-bishita-playa-e-dianan-aki-mester-tene-kuenta-ku-presensia-di-pechi-portugues/"}
+  bai: {text: "Kon abo, ami i nos ta bai krese.", url: "https://gobiernu.cw/nieuw/relato-konsulta-ku-prome-minister-rhuggenaath-6-ougustus-2019/"}
+  bini: {text: "Adelanto ta bini ku kurashi .", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-ana-2019-di-prome-minister-di-korsou/"}
+  kome: {text: "No ta pèrmití sinta kome ni bebe na ningun establesimentu.", url: "https://gobiernu.cw/nieuw/ta-introdusi-reglanan-temporal-kon-pa-atende-kuminda-i-bebida/"}
+  bebe: {text: "Si bo ta bebe no stür, i si bo ta stür no bebe.", url: "https://gobiernu.cw/nieuw/ban-selebra-e-periodo-di-karnaval-di-un-manera-digno-sin-uso-eksesivo-di-alkohol/"}
+  traha: {text: "Huntu nos ta traha pa un komunidat mas sigur!", url: "https://gobiernu.cw/nieuw/3-personal-di-sdkk-ta-sigui-kurso-kon-pa-atende-ku-violensia-relashonal/"}
+  drumi: {text: "Otro faktor importante ta minimalisá strès i drumi sufisiente.", url: "https://gobiernu.cw/nieuw/dia-mundial-di-hypertenshon-ta-para-ketu-na-konose-bo-numbernan-paso-preshon-haltu-ta-un-enemigo-silensioso/"}
+  papia: {text: "P’esei papia ku otro ta asina importante.", url: "https://gobiernu.cw/nieuw/mensahe-di-pasku-2019-gobernador-di-korsou/"}
+  ke: {text: "Nos mester ke, nos mester skohe p’e i nos mester traha p’e.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-ana-2020-di-prome-minister-di-korsou/"}
+  tin: {text: "I tin tantu kos ainda na kaminda.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-dia-di-rei-2023/"}
+  mira: {text: "Den dje nos ta mira nos identidat.", url: "https://gobiernu.cw/nieuw/diskurso-di-prome-minister-gilmar-pisas-riba-dia-di-bandera-2026/"}
+  wak: {text: "Ta investigando esaki pa wak kiko a sosodé.", url: "https://gobiernu.cw/nieuw/aklarashonnan-rondo-di-vehikulonan-man-drechi/"}
+  playa: {text: "Pa wikènt e playa mester ta kompletamente aksesibel atrobe pa usuarionan.", url: "https://gobiernu.cw/nieuw/parasasa-beach-lo-ta-aksesibel-atrobe-proksimo-wikent/"}
+  e_he_she: {text: "E no tabata fásil pa nan.", url: "https://gobiernu.cw/nieuw/diskurso-di-prome-minister-gilmar-pisas-riba-dia-di-bandera-2026/"}
+  esaki: {text: "Esaki tambe ta responsabilidat di tur minister.", url: "https://gobiernu.cw/nieuw/desishon-di-konseho-di-minister-di-reino-riba-petishon-di-korsou-pa-hana-sosten-di-likides/"}
+  esei: {text: "Esei ta loke ami ta sinti i mira.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-okashon-di-dia-di-rei-2026/"}
+  i: {text: "Un kaminda pa drenta i un kaminda pa sali.", url: "https://gobiernu.cw/nieuw/apertura-ofishal-entrada-nobo-jjic/"}
+  ku: {text: "Boso a hasi mas ku hunga futbòl.", url: "https://gobiernu.cw/nieuw/diskurso-di-prome-minister-gilmar-pisas-riba-dia-di-bandera-2026/"}
+  na: {text: "Na final tur kliente a yuda limpia.", url: "https://gobiernu.cw/nieuw/den-kuadro-di-resosialisashon-sdkk-normal-nobo-a-para-ketu-na-dia-di-tata/"}
+  kuminda: {text: "Kiko esaki ta nifiká pa e preis di kuminda?", url: "https://gobiernu.cw/nieuw/faq-s-tokante-situashon-relashona-ku-seramentu-di-fronteranan-dor-di-venezuela/"}
+  piska: {text: "Pone piská den esaki.", url: "https://gobiernu.cw/nieuw/kasonan-di-dengue-ta-di-preokupashon/"}
+  fruta: {text: "Tin di nan ku a kuminsá planta nan mes fruta i bèrdura.", url: "https://gobiernu.cw/nieuw/klientenan-di-soaw-a-termina-proyekto-mi-ke-mi-por-ku-eksito/"}
+  sen: {text: "Asina ta kontribuí pa pone sèn den kaha di gobièrnu.", url: "https://gobiernu.cw/nieuw/tur-siudadano-por-hasi-petishon-pa-sanea-debe-di-impuesto/"}
+  mucha: {text: "No ta posibel pa laga mucha drenta edifisio.", url: "https://gobiernu.cw/nieuw/entrante-20-di-yuli-awor-registrashon-pa-transport-pa-skol-ta-pasa-pa-loket-di-permit/"}
+  homber: {text: "Ta trata di un grupo di hende hòmber.", url: "https://gobiernu.cw/nieuw/hobennan-di-formashon-social-sociaal-vormings-traject-svt-a-risibi-nan-baret-na-marina-kazerne-suffisant/"}
+  muhe: {text: "Seguridat pa hende muhé den nos komunidat no ta sufisiente garantisá.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-2026-di-gobernador-di-korsou/"}
+  yu: {text: "Bo salú i di bo yu ta bo responsabilidat.", url: "https://gobiernu.cw/nieuw/informashon-importante-pa-tur-esnan-ku-ta-bishita-playa-durante-siman-santuntu/"}
+  famia: {text: "Bienestar di e famia ta hopi importante.", url: "https://gobiernu.cw/nieuw/karnaval-ta-bou-di-bo-kontrol-ban-hala-mara-konstruyendo-un-karnaval-yena-ku-harmonia-seif-i-sigur-pa-un-i-tur/"}
+  bunita: {text: "Por mira bèk riba un aña bunita i eksitoso.", url: "https://gobiernu.cw/nieuw/invitashon-na-korsou-pa-huntu-ban-sera-e-ana-di-kaha-di-orgel-riba-plaza-brion/"}
+  nobo: {text: "Esaki no ta nada nobo.", url: "https://gobiernu.cw/nieuw/tur-siudadano-por-hasi-petishon-pa-sanea-debe-di-impuesto/"}
+  bieu: {text: "Pero echo ta ku un edifisio bieu mester di mantenshon kontinuo.", url: "https://gobiernu.cw/nieuw/prizon-ta-duna-trato-humano-na-tur-detenido/"}
+  un_dos_tres: {text: "Un Kòrsou mas limpi ta kuminsá ku nos!", url: "https://gobiernu.cw/nieuw/ultimo-wikent-ku-bakinan-di-sushi-den-region-zuit/"}
+  kuater_sinku_seis: {text: "Kada ora lo tin kuater charla ku ta tuma lugá na mes momentu.", url: "https://gobiernu.cw/nieuw/simposio-prevenshon-seguridat-i-abo-na-kaminda-pa-2019-ana-di-prevenshon/"}
+  shete_ocho_nuebe_dies: {text: "E último dies añanan nos a pasa huntu den hopi kos.", url: "https://gobiernu.cw/nieuw/diskurso-di-pasku-2023-di-gobernador-di-korsou/"}
+  awe: {text: "Awe esaki a sosodé.", url: "https://gobiernu.cw/nieuw/tula-formalmente-rehabilita/"}
+  ayera: {text: "Hende a produsí ayera, awe i mañan pa fasilitá i aklará bida.", url: "https://gobiernu.cw/nieuw/kiko-ta-kultura/"}
+  manan: {text: "Ta awe nos ta planta e simianan, pa por kosechá mañan.", url: "https://gobiernu.cw/nieuw/deseo-di-pasku-2018-di-prome-minister-rhuggenaath/"}
+  awor: {text: "P’esei mester kuminsá for di awor.", url: "https://gobiernu.cw/nieuw/kondekorashon-real-2022/"}
+  ta_present: {text: "Kon nos ta bai krese den nos responsabilidat?", url: "https://gobiernu.cw/nieuw/relato-konsulta-ku-prome-minister-rhuggenaath-6-ougustus-2019/"}
+  a_past: {text: "Esaki meskos ku e otro puerto ku nan a bai despues.", url: "https://gobiernu.cw/nieuw/e-barku-krusero-aidaperla-konforme-su-skema-a-yega-korsou/"}
+  lo_future: {text: "Pero boso no ta so … semper kaminda ta posibel lo mi apoyá boso.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-huramentu-di-gabinete-pisas/"}
+  nos: {text: "Kiko nos a siña for di dje?", url: "https://gobiernu.cw/nieuw/50-ana-30-mei-sweet-sour/"}
+  boso: {text: "Mi ta konta ku boso tur !", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-di-gobernador-di-korsou-2023/"}
+  nan: {text: "No laga nan lucha ta por nada.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-dia-di-sakrifisio-patrimonial/"}
+  di: {text: "Mi tambe a pone di mi nan.", url: "https://gobiernu.cw/nieuw/nos-a-drenta-un-ana-nobo/"}
+  pa: {text: "Esaki ta pa nos mes seguridat.", url: "https://gobiernu.cw/nieuw/mantenshon-na-commandeursweg/"}
+  den: {text: "Ban krese den nos responsabilidat.", url: "https://gobiernu.cw/nieuw/relato-konsulta-ku-prome-minister-rhuggenaath-6-ougustus-2019/"}
+  riba: {text: "Djis pensa riba hipotek di bo kas.", url: "https://gobiernu.cw/nieuw/deklarashon-di-prome-minister-riba-e-ultimo-desaroyonan-entre-korsou-i-ulanda/"}
+  for_di: {text: "Nos outonomia no ta algu ku a kai for di shelu.", url: "https://gobiernu.cw/nieuw/reflekshon-65-ana-statut-momentu-pa-aspirashon-kompromiso-i-akshon/"}
+  kiko: {text: "Kiko realmente e negoshi ta?", url: "https://gobiernu.cw/nieuw/alerta-publiko-tene-kuidou-ku-plataformanan-ku-ta-priminti-plaka-fasil/"}
+  unda: {text: "Tene kuenta ku bo konsumo i unda bo ta kumpra kos.", url: "https://gobiernu.cw/nieuw/karnaval-2020/"}
+  ken: {text: "Mundu a siña ken nos ta.", url: "https://gobiernu.cw/nieuw/diskurso-di-prome-minister-gilmar-pisas-riba-dia-di-bandera-2026/"}
+  ki_ora: {text: "Gobièrnu ta anunsiá ki ora evakuashon ta nesesario.", url: "https://gobiernu.cw/nieuw/esf7-di-soaw-ta-informa-pueblo-tokante-evakuashon-i-refugio-durante-ami-ta-prepara-expo/"}
+  kon: {text: "Kada un tin su manera kon pa kore!", url: "https://gobiernu.cw/nieuw/kon-pa-kore-rotonde-konsiente/"}
+  por: {text: "Nos ta spera di por sigui konta ku boso.", url: "https://gobiernu.cw/nieuw/loket-di-komunidat-na-sambil-ta-selebra-su-prome-aniversario/"}
+  mester: {text: "Ainda tin hopi trabou ku mester tuma lugá.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-okashon-di-dia-di-emansipashon/"}
+  gusta: {text: "Hasi trabou ku bo ta gusta i ku bo por kontribuí na komunidat?", url: "https://gobiernu.cw/nieuw/gobiernu-di-korsou-na-nationale-carrierebeurs/"}
+  stima: {text: "Un kaminda pa nan siña stima nan mes i un kaminda pa éksito.", url: "https://gobiernu.cw/nieuw/apertura-ofishal-entrada-nobo-jjic/"}
+  biba: {text: "Mi ta masha ansioso pa biba tal eksperensia.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-di-gobernador-di-korsou-2023/"}
+  yama: {text: "Tambe e ministernan a yama nan danki pa e gran logro akí.", url: "https://gobiernu.cw/nieuw/gobiernu-ta-hasi-entrega-di-sertifikado-na-atleta-matthew-sophia/"}
+  kumpra: {text: "Finalmente si bo no ta konfia no kumpra kos einan.", url: "https://gobiernu.cw/nieuw/karnaval-2020/"}
+  bende: {text: "E trahadó tin pèrmit pa bende kos.", url: "https://gobiernu.cw/nieuw/karnaval-2020/"}
+  duna: {text: "Nos historia ta duna nos un mensahe di konfiansa.", url: "https://gobiernu.cw/nieuw/diskurso-di-pasku-2023-di-gobernador-di-korsou/"}
+  tuma: {text: "Esaki ta tuma lugá dos bes pa aña.", url: "https://gobiernu.cw/nieuw/a-kuminsa-ku-preparashon-pa-e-proseso-di-limpia-playanan-ku-yena-ku-sargassum/"}
+  hana: {text: "Esaki ta konta solamente pa outo ku ta haña number nobo.", url: "https://gobiernu.cw/nieuw/pago-di-belasten-di-outo-pa-ana-2020/"}
+  hasi: {text: "Lo tin oportunidat pa hasi pregunta.", url: "https://gobiernu.cw/nieuw/seshon-di-informashon-tokante-borchinan-di-propaganda-den-areanan-publiko/"}
+  bisa: {text: "Loke mester bisa, bisa.", url: "https://gobiernu.cw/nieuw/diskurso-di-pasku-2022-di-gobernador-di-korsou/"}
+  sa: {text: "Ta klaro ku nos mes tambe sa esei.", url: "https://gobiernu.cw/nieuw/mensahe-di-pasku-2018-di-gobernador/"}
+  konose: {text: "Ta pa medio di dokumentashon nos konosé nos historia.", url: "https://gobiernu.cw/nieuw/partisipashon-di-korsou-na-foro-di-unesco/"}
+  skucha: {text: "No solamente mester puntra pa nan opinion, pero mester skucha nan tambe.", url: "https://gobiernu.cw/nieuw/plataforma-ivrk-ku-inskripshon-pa-hoben/"}
+  sinta: {text: "Di otro banda e kompanianan den e sektor no por sinta man krusá.", url: "https://gobiernu.cw/nieuw/deklarashon-di-minister-kenneth-gijsbertha-tokante-inisiativa-di-gobiernu-pa-modernisashon-di-e-sektor-di-igaming/"}
+  lanta: {text: "Tampoko no ta aseptá ku ta lanta insinuashonnan kontra integridat di e ámtenarnan.", url: "https://gobiernu.cw/nieuw/ban-mustra-komprenshon-i-respet-pa-e-amtenar/"}
+  kana: {text: "Kon a kuminsá kana?", url: "https://gobiernu.cw/nieuw/no-por-kibra-heru-ku-man-lantamentu-di-bureau-integriteit-ta-pega-pa-falta-di-espasio-finansiero/"}
+  kore: {text: "Kore trankil riba ruta ora e ta habri.", url: "https://gobiernu.cw/nieuw/kore-ku-koutela-riba-ruta-di-karnaval-ora-esaki-ta-habri/"}
+  yega: {text: "Nos no a yega ainda.", url: "https://gobiernu.cw/nieuw/nos-a-drenta-un-ana-nobo/"}
+  mainta: {text: "Di e manera aki a klousura e mainta.", url: "https://gobiernu.cw/nieuw/entrega-di-material-pa-skol-na-plaza-p-l-brion/"}
+  merdia: {text: "Despues di mèrdia nan ta habri bèk.", url: "https://gobiernu.cw/nieuw/ministerio-di-eskd-ta-sera-parti-mainta-dia-31-oktober-2024/"}
+  atardi: {text: "Na final a sera e atardi ku un bríndis.", url: "https://gobiernu.cw/nieuw/konmemorashon-71-ana-statut/"}
+  anochi: {text: "Danki pa boso atenshon i felis anochi.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-prome-minister-di-korsou/"}
+  siman: {text: "Esaki lo tin un durashon di un siman.", url: "https://gobiernu.cw/nieuw/mantenshon-di-kaya-cinthia-i-kaya-consolea/"}
+  luna: {text: "E asignashon lo tin un durashon di tres luna.", url: "https://gobiernu.cw/nieuw/korsou-i-surnam-ta-profundisa-nan-kolaborashon-pa-fortalese-justitiele-jeugdinrichting-curacao-jjic/"}
+  ana: {text: "E aña aki no ta un eksepshon.", url: "https://gobiernu.cw/nieuw/domeinbeheer-ta-introdusi-proyekto-micro-ppp-ban-biba-barber/"}
+  ora: {text: "No ta tur ora ta bai pa e sèn ku bo por gana.", url: "https://gobiernu.cw/nieuw/klientenan-di-sdkk-ta-yuda-drecha-buki-nan-pa-skol-mgr-willem-ellis/"}
+  tambe: {text: "Esaki tambe ta un realidat di bida.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-okashon-di-dia-di-rei-2026/"}
+  aki: {text: "Aki nos ta papia di naturalesa.", url: "https://gobiernu.cw/nieuw/kiko-ta-kultura/"}
+  serka: {text: "Esaki ta fortifiká e konosementu di historia serka nos hóbennan.", url: "https://gobiernu.cw/nieuw/konmemorashon-30-mei-2023-2/"}
+  leu: {text: "Te ora ta asina leu, ta kuestion di perseveransia.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-okashon-di-dia-di-rei-27-di-aprel-2021/"}
+  outo: {text: "Tene bentana di outo será i usa èrko mas tantu posibel.", url: "https://gobiernu.cw/nieuw/santu-di-sahara-por-okashona-molester-respiratorio-i-visual-e-dianan-ku-ta-bini/"}
+  bus: {text: "Na un parada di bùs ta pèrmití solamente pa baha òf rekohé pasahero.", url: "https://gobiernu.cw/nieuw/bus-chiki-por-kore-ku-pasahero-segun-e-ruta-indika-den-e-permit/"}
+  skol: {text: "Gobièrnu ta tuma su responsabilidat pa seguridat na skol na serio.", url: "https://gobiernu.cw/nieuw/gobiernu-ta-kumpli-ku-palabrashonnan-i-ta-kuminsa-ku-akshonnan-konkreto-pa-seguridat-na-skol/"}
+  trabou: {text: "Mester tene kuenta ku e balansa entre trabou i famia.", url: "https://gobiernu.cw/nieuw/ministerio-di-dslb-a-organisa-un-kurso-pa-personal/"}
+  tienda: {text: "Tur tienda, negoshi, ofisina i kas ta keda aksesibel pa usuarionan.", url: "https://gobiernu.cw/nieuw/trabounan-di-mantenshon-na-viadukto-riba-breedestraat-den-otrobanda/"}
+  kaya: {text: "Esaki ta nifiká ku e kaya lo ta será.", url: "https://gobiernu.cw/nieuw/mantenshon-den-area-di-koraalspechtweg/"}
+  un_tiki: {text: "Solamente mester tene na kuenta ku por tin un tiki tardansa.", url: "https://gobiernu.cw/nieuw/kranshi-temporalmente-ku-servisio-limita/"}
+  ban: {text: "Ban papia tokante e barionan ku nos tin mester.", url: "https://gobiernu.cw/nieuw/seshon-pa-pueblo-di-banda-bou-e-bario-di-bo-sono/"}
+  no_negation: {text: "Un parti di nan no tin pasaporte.", url: "https://gobiernu.cw/nieuw/biaha-ku-karchi-di-identifikashon-den-parti-karibense-di-reino-ku-eksepshon-di-aruba/"}
+  el_a: {text: "El a gana tambe pa mihó presentashon i mihó sabor.", url: "https://gobiernu.cw/nieuw/ganadonan-premio-charlwin-broertje-marshall-2020/"}
+  plural_nan: {text: "Ta prinsipalmente e hendenan akí ta duna mi masha speransa pa futuro.", url: "https://gobiernu.cw/nieuw/michele-russel-capriles-a-hura-komo-gobernador-interino-di-korsou/"}
+  number_no_nan: {text: "A keda dos dia mas promé ku e konferensia finalisá.", url: "https://gobiernu.cw/nieuw/kompilashon-di-reunionnan-di-caricom-na-barbados/"}
+  su: {text: "Esei ta duna e hende oportunidat di habri su kurason ku bo.", url: "https://gobiernu.cw/nieuw/mensahe-di-pasku-2019-gobernador-di-korsou/"}
+  di_possession: {text: "Sea nan a fayesé na kas, kas di kuido òf den hospital.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-dia-di-sakrifisio-patrimonial/"}
+  ami_abo: {text: "Ami ta kere ku no.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-okashon-di-dia-di-rei-2026/"}
+  of: {text: "Tin Reparashon hustu si òf no?", url: "https://gobiernu.cw/nieuw/dialogo-den-kuadro-di-dia-internashonal-di-komersio-di-katibu-i-su-abolishon/"}
+  pasobra: {text: "Pasobra ta esei prinsipalmente ta konta!", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-dia-di-rei-2023/"}
+  kua: {text: "Pues no ta importá for di kua pais e vehíkulo ta bini.", url: "https://gobiernu.cw/nieuw/sistema-pa-registrashon-online-di-vehikulo-nobo-crib-nummer-ta-obligatorio/"}
+  algu: {text: "Algu ku lo keda pa nan pa bida largu.", url: "https://gobiernu.cw/nieuw/gobiernu-ta-duna-inisio-na-programa-pa-drecha-kasnan-den-bario/"}
+  nada: {text: "Den kaso ku ta asina no tin nada di paga.", url: "https://gobiernu.cw/nieuw/prom-ku-fin-di-a-a-inspekshon-di-impuesto-ta-repart-papel-di-belasting-definitivo/"}
+  tur: {text: "E ta mishi ku nos tur.", url: "https://gobiernu.cw/nieuw/awe-nos-ta-selebra-35-ana-dia-di-bandera/"}
+  otro: {text: "Nos tur tin mester di otro pa hasi esaki.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-okashon-di-dia-di-rei-2026/"}
+  mes: {text: "A bira tempu pa nos tin mas konfiansa den nos mes.", url: "https://gobiernu.cw/nieuw/spich-di-su-ekselensia-gobernador-sra-lucille-george-wout-den-kuadro-di-apertura-ana-parlamentario-2020-2021/"}
+  asina: {text: "No ta asina tampoko ku ta para ketu.", url: "https://gobiernu.cw/nieuw/no-por-kibra-heru-ku-man-lantamentu-di-bureau-integriteit-ta-pega-pa-falta-di-espasio-finansiero/"}
+  so: {text: "Kòrsou no ta pará su so den mundu.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-apertura-di-ana-parlamentario-2026-2027/"}
+  mas: {text: "No por pèrdè mas tempu.", url: "https://gobiernu.cw/nieuw/diskurso-di-su-ekselensia-gobernador-sra-lucille-george-wout-den-kuadro-di-apertura-ana-parlamentario-2021-2022/"}
+  menos: {text: "Detenshon preventivo ta bira posibel den ménos kaso.", url: "https://gobiernu.cw/nieuw/ku-13-pro-i-0-kontra-minister-di-hustisia-shalten-hato-ta-logra-aprobashon-di-kodigo-di-prosedura-penal-nobo-den-parlamento/"}
+  muchu: {text: "Pa e motibu aki, e aspekto di seguridat ta muchu mas importante.", url: "https://gobiernu.cw/nieuw/seshon-tokante-seguridat-pa-kontratista-enkarga-ku-limpiesa-di-kaya-prinsipal/"}
+  basta: {text: "E numbernan aki pa basta tempu kaba no ta den funshon mas.", url: "https://gobiernu.cw/nieuw/formanan-di-hasi-petishon-na-loket-di-permit/"}
+  prome: {text: "Kòrsou ta e promé pais riba e plataforma.", url: "https://gobiernu.cw/nieuw/di-40-edishon-di-canto-lo-ta-na-korsou-na-2025/"}
+  despues: {text: "Despues a sigui ku e parti di pregunta.", url: "https://gobiernu.cw/nieuw/nihayra-leona-ta-direktor-na-servisio-di-skolnan-publiko/"}
+  kada: {text: "Kada un a aseptá.", url: "https://gobiernu.cw/nieuw/10-kandidato-a-asepta-pa-risibi-krus-di-merito-2023/"}
+  semper: {text: "Kòrsou semper tabata un lugá kaminda diferente mundu ta topa.", url: "https://gobiernu.cw/nieuw/prome-minister-pisas-ta-habri-e-di-24-asamblea-general-di-canoc/"}
+  nunka: {text: "E gran mayoria di nan no a regresá prizòn nunka mas.", url: "https://gobiernu.cw/nieuw/klientenan-di-sentro-di-detenshon-i-korekshon-korsou-a-batisa/"}
+  lat: {text: "Mas lat mainta a tene un di dos seremonia di konmemorashon.", url: "https://gobiernu.cw/nieuw/gobiernu-a-konmemora-esnan-ku-a-perde-nan-bida-den-ii-guera-mundial-i-tambe-militarnan-ku-a-sirbi-reino-hulandes/"}
+  trempan: {text: "Ta importante pa kontrolá trempan si tur dokumento di identifikashon ta na òrdu.", url: "https://gobiernu.cw/nieuw/traha-sita-adelanta-pa-renoba-dokumento-di-identifikashon/"}
+  kontentu: {text: "Di e forma aki, nos tur ta keda kontentu riba kaminda!", url: "https://gobiernu.cw/nieuw/diferente-proyektonan-di-mantenshon-di-kaminda-ta-kuminsa-den-siman-di-22-di-oktober/"}
+  malu: {text: "Evitá di ta den serkania di hende malu.", url: "https://gobiernu.cw/nieuw/ultimo-informashon-situashon-mundial-di-novel-corona-virus-2019-2019-ncov/"}
+  bunita_mahos: {text: "Huntu nos ta mantené nos isla limpi, salú i bunita.", url: "https://gobiernu.cw/nieuw/e-kampana-di-bo-pa-bo-ku-bo-i-bakinan-di-shushi-ta-bai-drenta-region-ost/"}
+  limpi: {text: "Kòrsou ta di nos tur i huntu nos mester tene nos isla limpi.", url: "https://gobiernu.cw/nieuw/di-bo-pa-bo-ku-bo-den-rekta-final-ku-bakinan-di-shushi-den-zona-ost/"}
+  blou: {text: "Pa sostené esaki, e personal a bisti na blou i mustra nan empatia.", url: "https://gobiernu.cw/nieuw/ministerio-di-hustisia-tambe-ta-bisti-na-blou-pa-sostene-e-luna-di-outismo/"}
+  berde: {text: "Nos pais i nos pueblo ta karga responsabilidat pa futuro, bèrdè?", url: "https://gobiernu.cw/nieuw/diskurso-na-okashon-di-resepshon-di-ana-nobo-2024/"}
+  djaluna: {text: "Esaki ta tuma lugá den oranan tempran di djaluna mainta.", url: "https://gobiernu.cw/nieuw/kranshi-ta-habri-11or-di-mainta-riba-3-di-aprel/"}
+  djabierne: {text: "Riba djabièrnè, djasabra i djadumingu tin diferente aktividat.", url: "https://gobiernu.cw/nieuw/minister-cooper-presente-pa-apertura-di-wikent-di-selebrashon-willemstad25/"}
+  djasabra: {text: "E trabounan ta tuma un máksimo di dies dia, inkluyendo djasabra.", url: "https://gobiernu.cw/nieuw/kaminda-pa-bai-wespen-na-altura-di-tera-cora-ta-bira-mas-bunita/"}
+  djadumingu: {text: "Riba djadumingu a kuminsá traha mesora pa remediá e situashon.", url: "https://gobiernu.cw/nieuw/trabounan-pa-drecha-vangrail-na-bahada-di-seri-domi/"}
+  laba: {text: "Sigur laba man despues di nister, tosa i bai baño.", url: "https://gobiernu.cw/nieuw/update-situashon-mundial-di-novel-corona-virus-2019-covid-19/"}
+  limpia: {text: "Lo limpia mei-mei i na banda di e kaya.", url: "https://gobiernu.cw/nieuw/limpiesa-di-weg-naar-welgelegen/"}
+  lesa: {text: "Bo ta deseá di lesa e dokumento kompletu?", url: "https://gobiernu.cw/nieuw/dirigi-na-konstrui-i-reforsa-pilanan-ekonomiko-nobo-pa-medio-di-nes/"}
+  skirbi: {text: "Si ta posibel skirbi di ki tipo di para ta trata.", url: "https://gobiernu.cw/nieuw/derame-di-zeta-ta-eksihi-su-prome-viktimanan/"}
+  sina: {text: "Tabatin komprenshon mutuo i tambe nos a siña di otro.", url: "https://gobiernu.cw/nieuw/deklarashon-di-prome-minister-riba-e-ultimo-desaroyonan-entre-korsou-i-hulanda-4/"}
+  puntra: {text: "Tur lokual no ta komprendibel por puntra komishon pa risibí splikashon.", url: "https://gobiernu.cw/nieuw/nos-ta-den-e-temporada-pa-pidi-lintje-pa-2021/"}
+  kontesta: {text: "Nan a duna splikashon tokante e investigashon i a kontestá tur pregunta relevante.", url: "https://gobiernu.cw/nieuw/gabinete-pisas-iii-a-huramenta/"}
+  yuda: {text: "Tambe e ta yuda gobièrnu ekonomisá riba un parti grandi di e presupuesto.", url: "https://gobiernu.cw/nieuw/ete-ta-ranka-sali-ku-e-prome-parti-di-digitalisashon/"}
+  habri: {text: "Kada dia ku habri ta duna posibilidat nobo pa nos kumpli.", url: "https://gobiernu.cw/nieuw/mensahe-di-pasku-2019-gobernador-di-korsou/"}
+  sera: {text: "I e akuerdo ku a sera awe, ta un ehèmpel di esaki.", url: "https://gobiernu.cw/nieuw/akuerdo-di-koperashon-entre-kuerpo-polisial-c3-i-kompanianan-di-seguridat/"}
+  warda: {text: "Tin un enkargo pisá ta warda boso.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-huramentu-di-gabinete-pisas/"}
+  buska: {text: "No mester bin buska esaki mas personal.", url: "https://gobiernu.cw/nieuw/adaptashon-di-servisio-na-publiko-pa-servisionan-na-ministerio-di-ensenansa-siensia-kultura-deporte/"}
+  laga: {text: "Laga nos spera ku lo ta prinsipalmente hopi kos bon.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-dia-di-rei-2023/"}
+  pone: {text: "Palabra ta pone hende pensa.", url: "https://gobiernu.cw/nieuw/herensia-kultural-musikal-di-kaha-di-orgel-ta-krusa-laman/"}
+  sali: {text: "Nan mester por drenta i sali skol na un manera sigur.", url: "https://gobiernu.cw/nieuw/trabounan-pa-alsa-seguridat-di-trafiko-rondo-di-80-skol-ront-korsou/"}
+  drenta: {text: "No bai fia sèn pa drenta den un sistema asina.", url: "https://gobiernu.cw/nieuw/alerta-publiko-tene-kuidou-ku-plataformanan-ku-ta-priminti-plaka-fasil/"}
+  hunga: {text: "Lo pone klenku, banki, kos di hunga, i mas.", url: "https://gobiernu.cw/nieuw/union-europeo-i-gobiernu-di-korsou-ta-traha-pa-mehora-otrobanda-sapate-i-fortuna-ariba/"}
+  kamber: {text: "E promé fase ta un kombinashon di apartamento ku dos kamber.", url: "https://gobiernu.cw/nieuw/16-bibienda-mas-pronto-den-area-di-cas-cora/"}
+  kushina: {text: "Kashinan kaminda ta warda produktonan pa kushina kuné mester ta liber di pèst.", url: "https://gobiernu.cw/nieuw/karnaval-2020/"}
+  porta: {text: "Remplasá kozein i porta di palu, pone kandal i lòk nobo.", url: "https://gobiernu.cw/nieuw/skol-angela-jessurun-ta-renoba-ban-sigui-ku-skolnan-magnetiko/"}
+  mesa: {text: "Na e momentu aki tin un proposishon riba mesa.", url: "https://gobiernu.cw/nieuw/aktividatnan-di-festival-di-seu-2020-lo-ser-pospone/"}
+  stul: {text: "Esaki ta konta pa tur kliente ku ta buta banki i stul tambe.", url: "https://gobiernu.cw/nieuw/ta-permiti-kuminsa-marka-riba-ruta-di-karnaval-entrante-4-di-februari/"}
+  buki: {text: "E buki ta para ketu riba diferente fasetanan di idioma.", url: "https://gobiernu.cw/nieuw/23-aprel-2019-dia-mundial-di-buki-i-derechi-di-outor/"}
+  telefon: {text: "Tin e opshon pa yena number di telefòn i email.", url: "https://gobiernu.cw/nieuw/awor-bo-mes-por-traha-sita-online-pa-kur-bo-vehikulo/"}
+  man: {text: "Esaki ta keda den man di direktivanan di skol.", url: "https://gobiernu.cw/nieuw/minister-di-ensenansa-sithree-van-heydoorn-tin-atenshon-pa-e-situashon-di-kalor-na-skol/"}
+  pia: {text: "Mashá esfuerso ta nesesario pa huntu nos pone nos pais bèk riba pia.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-dia-di-rei-2020/"}
+  boka: {text: "Un di nan ta entre otro pa shofùrnan bisti tapa-boka.", url: "https://gobiernu.cw/nieuw/shofurnan-di-bus-taksi-i-tourwagen-lo-kuminsa-bisti-tapa-boka-mondkapje/"}
+  dokter: {text: "Un karta di dòkter ku bo ta bon di salú.", url: "https://gobiernu.cw/nieuw/shofurnan-mester-registra-pa-transporta-mucha-di-skol-pa-gobiernu/"}
+  polis: {text: "Si situashon kambia lo mester sigui òrdu di polis.", url: "https://gobiernu.cw/nieuw/djamars-4-di-mei-ta-konmemora-viktimanan-di-di-dos-guera-mundial/"}
+  awaseru: {text: "Esaki teniendo kuenta ku e periodo di áwaseru.", url: "https://gobiernu.cw/nieuw/limpiamentu-di-roinan-a-kuminsa-pa-algun-siman-kaba/"}
+  bientu: {text: "Rosa durante e periodo di transporte di e mulinanan di bientu.", url: "https://gobiernu.cw/nieuw/funshon-di-e-rotonde-na-st-rosa-ta-keda-normal-pa-publiko/"}
+  tabata_was: {text: "Loke te ku awor akí no tabata e kaso.", url: "https://gobiernu.cw/nieuw/deklarashon-di-minister-kenneth-gijsbertha-tokante-inisiativa-di-gobiernu-pa-modernisashon-di-e-sektor-di-igaming/"}
+  tabata: {text: "Tur dia di nobo e tabata bai lès ku smak.", url: "https://gobiernu.cw/nieuw/sdkk-nos-tin-talento-di-fishi-nos-a-demostra-esaki-ku-resultadonan-positivo/"}
+  tabatin: {text: "No tabatin ningun partikularidat serka nan tampoko.", url: "https://gobiernu.cw/nieuw/e-barku-krusero-aidaperla-konforme-su-skema-a-yega-korsou/"}
+  ya: {text: "Tin diferente otro pais ku ya a tuma e mes un medida aki.", url: "https://gobiernu.cw/nieuw/korsou-ta-sera-espasio-aereo-pa-tur-boeing-tipo-737-8-max-i-737-9-max/"}
+  ainda: {text: "Ainda esaki no ta e kaso.", url: "https://gobiernu.cw/nieuw/konseho-di-alumno-pa-dividivischool/"}
+  ya_kaba: {text: "E trabounan a kuminsá kaba i pa fin di siman ta kla.", url: "https://gobiernu.cw/nieuw/un-medida-pa-yuda-frena-aksidentenan-riba-kaminda-entre-plenchi-di-trafiko-na-zegu-i-grote-berg/"}
+  anto: {text: "Anto nèt awor no por i … esei ta hasi doló.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-senora-lucille-george-wout-na-selebrashon-di-pasku-desember-2020-final/"}
+  ora_when: {text: "Ora bo ta registrá pa trabou bo oportunidat pa haña trabou ta oumentá.", url: "https://gobiernu.cw/nieuw/registrashon-na-soaw-ta-kontinua/"}
+  si_if: {text: "Kon pa aktua si bo ta sinti bo mes malu?", url: "https://gobiernu.cw/nieuw/informashon-i-tepnan-pa-preveni-entre-otro-corona-virus/"}
+  pa_clause: {text: "Dikon mi mester paga promé pa mi por gana plaka?", url: "https://gobiernu.cw/nieuw/alerta-publiko-tene-kuidou-ku-plataformanan-ku-ta-priminti-plaka-fasil/"}
+  mas_ku: {text: "Pero tin resolushonnan mas grandi ku nos tin ku tuma!", url: "https://gobiernu.cw/nieuw/nos-a-drenta-un-ana-nobo/"}
+  miho: {text: "Esaki ta pa por sirbi e kliente mihó.", url: "https://gobiernu.cw/nieuw/servisio-pa-trafiko-i-transporte-ta-introdusi-sistema-di-traha-sita-pa-hasi-intake-pa-permit-of-eksonerashon/"}
+  esun_di_mas: {text: "Athunto un video ku e momentunan di mas bunita durante di e aktividat.", url: "https://gobiernu.cw/nieuw/dia-di-alumno-2020/"}
+  object_after_verb: {text: "Esaki ta un bon preparashon pa duna nos komunidat mas oportunidat!", url: "https://gobiernu.cw/nieuw/kompromiso-entre-chata-i-ensenansa/"}
+  kune: {text: "Loke Gobièrnu a i ta kumpliendo kuné.", url: "https://gobiernu.cw/nieuw/gobiernu-a-informa-staten-empleadonan-publiko-i-sindikatonan-debidamente/"}
+  akinan_einan: {text: "I kaminda ta duna oportunidat pa talentonan krese, einan e ta krea forma.", url: "https://gobiernu.cw/nieuw/sdkk-premionan-sosial-i-duradero-inovativo-pa-kliente-gilberto-baldovino/"}
+  kaminda: {text: "Drecha algun kaminda di tera.", url: "https://gobiernu.cw/nieuw/plan-di-emergensha-pa-drecha-kamindanan-ta-progresa/"}
+  luga: {text: "Mundialmente tin diferente desaroyo ta tuma lugá.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-apertura-di-ana-parlamentario-2026-2027/"}
+  robes: {text: "Riba e foto di robes pa drechi.", url: "https://gobiernu.cw/nieuw/cpost-international-a-hasi-entrega-di-nan-relato-anual-2018/"}
+  dilanti: {text: "Nos mester keda konektá i sigui bai dilanti.", url: "https://gobiernu.cw/nieuw/konbenio-di-ensenansa-ku-sitek-dirigi-riba-sirkunstansianan-di-labor-ta-den-pleno-ehekushon/"}
+  patras: {text: "A sera e kushinanan parti patras di e edifisio kontra invashon di djaka.", url: "https://gobiernu.cw/nieuw/plasa-bieu-ta-habri-atrobe/"}
+  ariba: {text: "Demas servisionan no por tuma lugá riba e dia ariba menshoná.", url: "https://gobiernu.cw/nieuw/kranshi-i-departamento-di-reibeweis-lo-ta-sera-dia-27-di-ougustus-2021/"}
+  pafo: {text: "Huntu nos a trese e mensahe den nos organisashon tambe pafó.", url: "https://gobiernu.cw/nieuw/justitiele-zorg-ta-dal-stapnan-grandi-kreando-konsientisashon-tokante-violensia-bou-di-e-kampana-mundial-orange-the-world-pa-un-futuro-sin-violensia/"}
+  paden: {text: "Trata di keda mas tantu paden i evitá aktividat físiko fuerte.", url: "https://gobiernu.cw/nieuw/kandela-grandi-na-ronde-klip/"}
+  meimei: {text: "Kaminda nos pueblo por biba ku dignidat meimei di tur nashon na mundu.", url: "https://gobiernu.cw/nieuw/diskurso-di-prome-minister-gilmar-pisas-riba-dia-di-bandera-2026/"}
+  te: {text: "Lo hasi esaki te na momentu ku e kliente no tin debe mas.", url: "https://gobiernu.cw/nieuw/desmantelashon-di-servisio-di-kobransa-entrante-1-di-oug-st-s-2018/"}
+  for: {text: "Pues ta kuminsá selebrá for di awor.", url: "https://gobiernu.cw/nieuw/tito-den-e-top-10-miho-dosentenan/"}
+  durante: {text: "Durante di e siman tin diferente aktividat ta tuma lugá.", url: "https://gobiernu.cw/nieuw/siman-di-seguridat-den-trafiko-a-kuminsa/"}
+  banda_di: {text: "Banda di e proyektonan grandi aki, mester sigui yena buraku.", url: "https://gobiernu.cw/nieuw/yenamentu-di-buraku-den-kareteranan-ta-kontinua/"}
+  spera: {text: "Ta spera ku pa mèrdia e situashon ta normalisá!", url: "https://gobiernu.cw/nieuw/posibel-inkumbinensia-debi-na-reunion-di-sindikato/"}
+  kere: {text: "Kere den bo mes i bai p’e, saka lo máksimo di dje!", url: "https://gobiernu.cw/nieuw/klousura-ana-eskolar-2022-2023/"}
+  pensa: {text: "Mi ta pensa ku mayoria di boso lo ta di akuerdo ku mi.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-gobernador-di-korsou-pa-2020/"}
+  sinti: {text: "Podisé boso tambe a sinti boso abatí meskos ku mi.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-senora-lucille-george-wout-na-selebrashon-di-pasku-desember-2020-final/"}
+  korda: {text: "Kòrda menshoná ku a biaha.", url: "https://gobiernu.cw/nieuw/ultimo-informashon-situashon-mundial-di-novel-corona-virus-2019-2019-ncov/"}
+  lubida: {text: "Tin hopi hende ta sea lubidá òf neglishá di laga kùr nan vehíkulo.", url: "https://gobiernu.cw/nieuw/laga-revisa-bo-vehikulo-prome-ku-bai-kur-i-kur-na-tempu-i-evita-problema/"}
+  kuminsa: {text: "Un ratu asina a parse ku kos a kuminsá bai mihó.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-okashon-di-dia-di-rei-27-di-aprel-2021/"}
+  kaba: {text: "Tin ehersisionan kaba tumando lugá pa logra e meta aki.", url: "https://gobiernu.cw/nieuw/dia-mundial-di-oseano-2018/"}
+  sigui: {text: "Kiko ta sigui despues di e registrashon?", url: "https://gobiernu.cw/nieuw/trayekto-di-ribe-luga-ta-pasa-pa-siguiente-fase-despues-di-klousura-periodo-di-registrashon/"}
+  stop: {text: "Kiko ta pasa ku bo plaka si mañan e plataforma stòp di operá?", url: "https://gobiernu.cw/nieuw/alerta-publiko-tene-kuidou-ku-plataformanan-ku-ta-priminti-plaka-fasil/"}
+  bira: {text: "No tin mas márgen pa keda bira rònt.", url: "https://gobiernu.cw/nieuw/deklarashon-di-prome-minister-riba-e-ultimo-desaroyonan-entre-korsou-i-hulanda/"}
+  keda: {text: "Esaki ta di lamentá i no por keda aseptá.", url: "https://gobiernu.cw/nieuw/ban-mustra-komprenshon-i-respet-pa-e-amtenar/"}
+  kambia: {text: "Aki tin e posibilidat ainda pa kambia e eskoho.", url: "https://gobiernu.cw/nieuw/awor-bo-mes-por-traha-sita-online-pa-kur-bo-vehikulo/"}
+  paga: {text: "Pero nos tur huntu ta paga un preis haltu pa esaki.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-dia-di-rei-2020/"}
+  gana: {text: "Kòrsou a sa di gana kurason di e fanátikonan di pueblo merikano.", url: "https://gobiernu.cw/nieuw/honor-na-nos-kampionnan-di-little-league-world-series-2019/"}
+  perde: {text: "Hopi di boso mester a pèrdè lès di skol.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-senora-lucille-george-wout-na-selebrashon-di-pasku-desember-2020-final/"}
+  manda: {text: "Pa kada persona mester manda un mail separá.", url: "https://gobiernu.cw/nieuw/kambio-den-entrega-di-petishon-pa-un-deklarshon-van-rechtswege-toelating-i-niet-van-toepassing/"}
+  risibi: {text: "Mayoria hende ta risibí mayoria formashon den famia.", url: "https://gobiernu.cw/nieuw/15-di-mei-ta-konmemora-dia-internashonal-di-famia/"}
+  trese: {text: "Mester trese e karta ku e yu ta den e instituto.", url: "https://gobiernu.cw/nieuw/orario-spesial-pa-hasi-petishon-pa-transporte-eskolar-2025-2026/"}
+  hiba: {text: "Esaki ta hiba nos na bienestar di e hende.", url: "https://gobiernu.cw/nieuw/siman-di-kultura-2021-konope-halse-i-traspase/"}
+  kita: {text: "Lo kita nan i remplasá nan pa nobo.", url: "https://gobiernu.cw/nieuw/trabounan-di-mantenshon-na-vangrail-for-di-domi-te-ku-kadaster/"}
+  bisti: {text: "Bisti paña kómodo i no paña ku ta hopi pèrtá.", url: "https://gobiernu.cw/nieuw/karnaval-2020/"}
+  kibra: {text: "Mester sigui traha huntu pa kibra i pasa riba tur barera.", url: "https://gobiernu.cw/nieuw/entrega-di-dokumento-memorandum-of-foreign-trade-regime-curacao-na-minister-cijntje-di-desaroyo-ekonomiko/"}
+  drecha: {text: "E final ta un kaminda drecha i un kaya seif pa tur hende.", url: "https://gobiernu.cw/nieuw/fase-2-di-rekonstrukshon-di-suffisantweg-a-kuminsa/"}
+  usa: {text: "Usa bon produkto pa evitá ku bo ta soda hopi.", url: "https://gobiernu.cw/nieuw/karnaval-2020/"}
+  splika: {text: "E komentario aki ta duna motibu pa splika e proseso.", url: "https://gobiernu.cw/nieuw/minister-di-hustisia-ta-splika-proseso-pa-nombra-notario/"}
+  invita: {text: "Nos ta invitá tur interesadonan pa asistí na e seshon aki.", url: "https://gobiernu.cw/nieuw/komienso-di-trabounan-na-santa-rosaweg-i-seshon-di-informashon-pa-habitantenan/"}
+  bishita: {text: "Esaki ta nifiká ku nan por baha i bishitá e isla.", url: "https://gobiernu.cw/nieuw/lay-up-di-barkunan-ta-kuminsa/"}
+  topa: {text: "Tambe e lo topa ku algun di e boluntarionan.", url: "https://gobiernu.cw/nieuw/prinsesa-beatrix-ta-bishita-korsou-november/"}
+  pana: {text: "Limpia muebelnan di kas ku un paña muhá pa kita stòf.", url: "https://gobiernu.cw/nieuw/santu-di-sahara-por-okashona-molester-respiratorio-i-visual-e-dianan-ku-ta-bini/"}
+  sapatu: {text: "Sapatu ta bisa masha hopi di e tipo di hende ku nos ta.", url: "https://gobiernu.cw/nieuw/eksposishon-walk-like-a-woman/"}
+  palu: {text: "E palu di pasku ta bunita dòrná atrobe.", url: "https://gobiernu.cw/nieuw/mensahe-di-pasku-2018-di-gobernador/"}
+  para: {text: "A para ketu na e kurason di e maneho.", url: "https://gobiernu.cw/nieuw/soaw-ta-tuma-paso-importante-ku-maneho-di-subsidio-i-programa-di-eksigensia-nobo/"}
+  malesa: {text: "Esta, gran mayoria di persona no ta kore ningun riesgo pa e malesa.", url: "https://gobiernu.cw/nieuw/korsou-ta-tuma-tur-prekoushonnan-nesesario-pa-atende-e-kaso-di-sarampi-na-bordo-di-e-barku-freewinds/"}
+  remedi: {text: "Venezuela tin un eskases di remedi i kombustibel ta difísil pa haña.", url: "https://gobiernu.cw/nieuw/konseho-pa-biaha-pa-venezuela/"}
+  fiesta: {text: "Esaki ku konekshon ku dianan di fiesta i vakashon di kontratistanan.", url: "https://gobiernu.cw/nieuw/trabounan-di-mantenshon-di-kaya-ta-stop-pa-un-periodo/"}
+  regalo: {text: "Tambe e mandatarionan a interkambiá regalo ku otro.", url: "https://gobiernu.cw/nieuw/reunion-entre-prome-minister-pisas-i-prome-minister-di-hulanda-rob-jetten/"}
+  musika: {text: "Músika ta un parti esensial di nos kultura.", url: "https://gobiernu.cw/nieuw/siman-di-kultura-2025/"}
+  historia: {text: "Ademas, ademas a konta historia di e radio.", url: "https://gobiernu.cw/nieuw/70-aniversario-radio-hoyer/"}
+  pregunta: {text: "Tin oportunidat pa hasi pregunta.", url: "https://gobiernu.cw/nieuw/webinar-beka-tula/"}
+  palabra: {text: "Esaki sigur ta un desishon positivo den tur sentido di palabra.", url: "https://gobiernu.cw/nieuw/gobiernu-ta-traha-di-forma-efektivo-na-solushon-pa-oranjeschool/"}
+  idioma: {text: "A kòmbersá tokante kultura, edukashon, idioma i músika.", url: "https://gobiernu.cw/nieuw/bishita-di-embahador-di-azerbaijan/"}
+  problema: {text: "Violensia ta sin mas un problema serio den nos komunidat.", url: "https://gobiernu.cw/nieuw/gobiernu-di-korsou-i-ngo-nan-ta-trahando-di-forma-integral-na-kombatimentu-di-violensia/"}
+  kos: {text: "Tur kos ta kla pa ranka sali.", url: "https://gobiernu.cw/nieuw/reclassering-den-presensia-di-minister-di-hustisia-sr-shalten-hato-a-lansa-e-proyekto-ekipa-na-kaminda-pa-mi-trabou/"}
+  tempu: {text: "Esaki lo ta pa un tempu indefiní.", url: "https://gobiernu.cw/nieuw/lusnan-di-trafiko-na-altura-di-krusada-abraham-de-veerstraat-ta-for-di-servisio-pa-tempu-indefini-2/"}
+  biaha: {text: "Bo ta biaha pa eksterior?", url: "https://gobiernu.cw/nieuw/korsou-ta-pidi-eventual-residente-ku-ta-den-medio-oriente-i-besindario-pa-registra/"}
+  bida: {text: "Un guera ku a eksigí hopi bida di militar i siudadano.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-dia-di-sakrifisio-patrimonial/"}
+  mundu: {text: "I mi ta apresiá esaki un mundu.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-okashon-di-dia-di-rei-2026/"}
+  pais: {text: "Esaki ta tokante nos pais.", url: "https://gobiernu.cw/nieuw/un-brisa-nobo-na-kas-di-korsou/"}
+  isla: {text: "Kòrsou, komo isla den serkania, no ta eksepshon den esaki.", url: "https://gobiernu.cw/nieuw/deklarashon-di-prome-minister-na-parlamento-tokante-e-situashon-di-venezuela/"}
+  relative_ku: {text: "Tin hopi kos ku a krea lòs for di hende.", url: "https://gobiernu.cw/nieuw/kiko-ta-kultura/"}
+  loke: {text: "Loke mester hasi, hasi.", url: "https://gobiernu.cw/nieuw/diskurso-di-pasku-2022-di-gobernador-di-korsou/"}
+  kaminda_ku: {text: "Bai un otro kaminda ku si. bo tin konfiansa.", url: "https://gobiernu.cw/nieuw/karnaval-2020/"}
+  gerund_ndo: {text: "E investigashon aki ta andando aktualmente i no ta kla.", url: "https://gobiernu.cw/nieuw/aklarashonnan-rondo-di-vehikulonan-man-drechi/"}
+  phase_verbs: {text: "P’esei nos ta sigui traha ku kurason na adelanto.", url: "https://gobiernu.cw/nieuw/simposio-di-karnaval-24-i-25-di-mei-2024/"}
+  hopi_mas: {text: "Ademas, e tin hopi mas espasio pa por akomodá e kliente.", url: "https://gobiernu.cw/nieuw/domeinbeheer-ta-habri-sentro-di-servisio/"}
+  ni: {text: "Esaki no ta nifiká ku ta tolerá agreshon ni violensia.", url: "https://gobiernu.cw/nieuw/sdkk-ta-para-ketu-na-siman-internashonal-kontra-agreshon-i-violensia/"}
+  ningun: {text: "Nan no ta forma peliger pa ningun hende.", url: "https://gobiernu.cw/nieuw/resultadonan-di-laboratorio-di-okupantenan-di-freewinds-relashona-ku-e-kaso-di-sarampi-i-e-proksimo-pasonan-den-e-maneho-di-kare/"}
+  niun: {text: "Niun hende no ta perfekto.", url: "https://gobiernu.cw/nieuw/den-programa-krimen-i-hustisia-sdkk-ta-enfoka-riba-traha-huntu/"}
+  algun: {text: "E meta tabata pa nan pasa algun ratu sosialisando ku otro.", url: "https://gobiernu.cw/nieuw/sdkk-ta-fortifika-lasonan-familiar-entre-mama-i-yunan/"}
+  varios: {text: "Lo bai tin tambe vários charla spesial dirihí riba mayornan.", url: "https://gobiernu.cw/nieuw/simposio-prevenshon-seguridat-i-abo-na-kaminda-pa-2019-ana-di-prevenshon/"}
+  mayoria: {text: "Kòrsou ya a kumpli ku mayoria kondishon.", url: "https://gobiernu.cw/nieuw/desishon-di-konseho-di-minister-di-reino-riba-petishon-di-korsou-pa-hana-sosten-di-likides/"}
+  tantu: {text: "Miéntras tantu, ta yena tur kaminda ku tin buraku.", url: "https://gobiernu.cw/nieuw/ta-tapa-tur-buraku-pa-evita-aksidente/"}
+  kasi: {text: "Trabounan ta kanando bon i ta kasi kla.", url: "https://gobiernu.cw/nieuw/ta-re-inisia-trabounan-di-asfaltamentu-di-kaminda-na-soto/"}
+  djis: {text: "Esaki a resultá di ta mas ku djis un eksperensia laboral pa nan.", url: "https://gobiernu.cw/nieuw/formando-nos-futuro-50-hoben-ta-klousura-nan-plan-di-fakansi-ku-eksito/"}
+  sigur: {text: "Esaki ta sigur un bon komienso di aña.", url: "https://gobiernu.cw/nieuw/alignment-pa-realisashon-di-minister-cooper-su-plannan-pa-2024/"}
+  berdat: {text: "Ta bèrdat ku nos mester di sosten finansiero… anto urgente!", url: "https://gobiernu.cw/nieuw/deklarashon-di-prome-minister-riba-e-ultimo-desaroyonan-entre-korsou-i-ulanda/"}
+  pues: {text: "Pues e yerba ta di bon kalidat.", url: "https://gobiernu.cw/nieuw/yerba-nobo-pa-stadion-ergilio-hato/"}
+  sino: {text: "No di un pais so, sino di nos pueblo.", url: "https://gobiernu.cw/nieuw/diskurso-di-prome-minister-gilmar-pisas-riba-dia-di-bandera-2026/"}
+  sin: {text: "Sin embargo, esei a sigui ta e kaso.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-s-e-lucille-george-wout-na-dia-di-rei-2024/"}
+  kontra: {text: "Otro punto importante tabata e lucha kontra trafikashon di hende.", url: "https://gobiernu.cw/nieuw/minister-di-hustisia-shalten-hato-ta-bishita-embahada-di-colombia-na-den-haag/"}
+  entre: {text: "Entre otro no ta pèrmití niun persona drenta paden sin tapaboka.", url: "https://gobiernu.cw/nieuw/elekshon-pa-representantenan-pa-komishon-di-bus-chiki-i-mediano-taksi-i-toerwagen-djasabra-awor-na-klup-di-shell/"}
+  tokante: {text: "Aña pasá a kuminsá un investigashon tokante funshonamentu di gobièrnu.", url: "https://gobiernu.cw/nieuw/gobiernu-di-korsou-ta-tuma-pasonan-importante-den-trayekto-pa-mehora-funshonamentu-di-aparato-gubernamental-di-forma-duradero/"}
+  segun: {text: "Kada skol, a duna nòmber di e alumno ku segun nan meresé rekonosementu.", url: "https://gobiernu.cw/nieuw/dia-21-di-yanuari-a-keda-proklama-komo-dia-di-alumno/"}
+  dor_di: {text: "Esaki ta dor di situashon imprevisto ku a presentá.", url: "https://gobiernu.cw/nieuw/trabounan-riba-nieuwe-haven-ta-start-awor-14-di-oktober/"}
+  huntu: {text: "Huntu nos ta sigui krese i logra éksito.", url: "https://gobiernu.cw/nieuw/meo-den-bo-bario-edishon-sta-maria/"}
+  tras_di: {text: "Ehèmpel ta e dianan tras di lomba.", url: "https://gobiernu.cw/nieuw/minister-di-ensenansa-sithree-van-heydoorn-tin-atenshon-pa-e-situashon-di-kalor-na-skol/"}
+  ront: {text: "Monumentonan i edifisio antiguo ta un herensia pa nos tur rònt mundu.", url: "https://gobiernu.cw/nieuw/18-di-aprel-ta-dia-mundial-di-patrimonio/"}
+  mesora: {text: "E di dos fase, ta sigui mesora despues.", url: "https://gobiernu.cw/nieuw/trabounan-pa-realisashon-di-parke-di-mangrove-i-ta-bai-kuminsa/"}
+  aworaki: {text: "Pero aworaki no ta momento pa nos laga informashonnan deskabeyá dividí nos.", url: "https://gobiernu.cw/nieuw/relato-konsulta-ku-prome-minister-rhuggenaath-6-ougustus-2019/"}
+  prome_ku: {text: "Esaki a tuma lugá promé ku marcha hubenil.", url: "https://gobiernu.cw/nieuw/konstrui-na-ordu-durante-karnaval-pa-garantisa-seguridat/"}
+  despues_ku: {text: "Lo sigui despues ku revishon di sobrá di e organisashon.", url: "https://gobiernu.cw/nieuw/diskurso-di-su-ekselensia-gobernador-sra-lucille-george-wout-na-inougurashon-di-ana-parlamentario-2022-2023/"}
+  ana_pasa: {text: "E promé evento a tuma lugá aña pasá na luna di òktober.", url: "https://gobiernu.cw/nieuw/eu-desk-curacao-ta-organisa-siman-di-informashon-tokante-fondonan-oropeo/"}
+  otro_siman: {text: "Nos ta trahando duru pa otro siman e problema ta kompletamente solushoná.", url: "https://gobiernu.cw/nieuw/sdkk-ta-liber-di-covid-19/"}
+  fout: {text: "Anto, awor ku a deskubrí e fout ei mester koregí esaki.", url: "https://gobiernu.cw/nieuw/no-ta-korsou-ta-disidi-ken-ta-hana-nashonalidat-hulandes-duna-i-kita-nashonalidat-ta-bai-segun-lei-di-nashonalidat/"}
+  difisil: {text: "Kòrsou ta den tempu difísil i insigur.", url: "https://gobiernu.cw/nieuw/spich-di-su-ekselensia-gobernador-sra-lucille-george-wout-den-kuadro-di-apertura-ana-parlamentario-2020-2021/"}
+  fasil: {text: "Lo no bai ta fásil.", url: "https://gobiernu.cw/nieuw/deklarashon-di-prome-minister-riba-e-ultimo-desaroyonan-entre-korsou-i-hulanda/"}
+  importante: {text: "Seguridat di nos muchanan ta hopi importante.", url: "https://gobiernu.cw/nieuw/trabounan-pa-alsa-seguridat-di-trafiko-rondo-di-80-skol-ront-korsou/"}
+  diferente: {text: "Tin diferente motibu ku kada mayor ta duna.", url: "https://gobiernu.cw/nieuw/na-mayornan-ku-tin-yunan-ku-ta-bishita-un-sentro-pre-eskolar/"}
+  pisa: {text: "Krímen sinembargo nunka ta inisiá den un komunidat ku komportashonnan pisá.", url: "https://gobiernu.cw/nieuw/minister-di-hustisia-ta-komparti-e-preokupashon-enkuanto-komportashon-desviante-den-nos-komunidat/"}
+  haltu: {text: "Kon bo por evitá di tin preshon haltu?", url: "https://gobiernu.cw/nieuw/dia-mundial-di-hypertenshon-ta-para-ketu-na-konose-bo-numbernan-paso-preshon-haltu-ta-un-enemigo-silensioso/"}
+  largu: {text: "Mundu a keda hopi largu den suspenso!", url: "https://gobiernu.cw/nieuw/ekipo-di-curacao-i-louisiana-pabien/"}
+  kortiku: {text: "Teksto kòrtiku di e situashon pa resolvé.", url: "https://gobiernu.cw/nieuw/instalashon-di-stent-of-stelazje-riba-ruta-di-karnaval/"}
+  yen: {text: "Gobièrnu sa ku komunidat ta enfrentá ku yen reto.", url: "https://gobiernu.cw/nieuw/relato-konsulta-ku-prome-minister-rhuggenaath-6-ougustus-2019/"}
+  habri_adj: {text: "Si e ta habrí, por pone piská ku ta kome bichi aden.", url: "https://gobiernu.cw/nieuw/kombatimentu-di-sangura-despues-di-awaseru-ta-asuntu-di-nos-tur/"}
+  sera_adj: {text: "Nos lo ta será pa públiko riba djabièrnè mèrdia.", url: "https://gobiernu.cw/nieuw/archivo-nashonal-ku-orario-nobo-durante-di-siman/"}
+  fuerte: {text: "Un Gobièrnu fuerte ta dependé di un empleado públiko fuerte.", url: "https://gobiernu.cw/nieuw/spich-di-su-ekselensia-gobernador-sra-lucille-george-wout-den-kuadro-di-apertura-ana-parlamentario-2020-2021/"}
+  pober: {text: "Pero labamentu di man no ta importante na paisnan pober so.", url: "https://gobiernu.cw/nieuw/awe-ta-dia-internashonal-di-laba-man-2021/"}
+  riku: {text: "Kòrsou ta riku na historia.", url: "https://gobiernu.cw/nieuw/gobiernu-di-korsou-a-konmemora-225-ana-matansa-di-tula-i-su-kompaneronan/"}
+  miedu: {text: "Tur hende tin e derechi pa biba trankil i sin miedu.", url: "https://gobiernu.cw/nieuw/konferensha-di-trabou-di-unidat-di-korekshon-den-sdkk/"}
+  rason: {text: "Ta di komprendé i ku rason.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-senora-lucille-george-wout-na-selebrashon-di-pasku-desember-2020-final/"}
+  yudansa: {text: "Nos ta sera aliansa ku otro paisnan pa por risibí yudansa.", url: "https://gobiernu.cw/nieuw/minister-cooper-ta-risibi-sekretario-di-estado-sra-van-huffelen-na-meteo/"}
+  desishon: {text: "Ta trata aki di un desishon di emergensia.", url: "https://gobiernu.cw/nieuw/prosedura-venesolanonan-indokumenta-no-a-kambia/"}
+  idea: {text: "Bo organisashon tin un idea pa un proyekto?", url: "https://gobiernu.cw/nieuw/eu-funds-week-korsou-a-partisipa-den-alrededor-di-100-proyekto-europeo/"}
+  opinion: {text: "Bo opinion ta konta!", url: "https://gobiernu.cw/nieuw/loket-di-permit-ta-kondusi-sondeo-di-satisfakshon-di-kliente/"}
+  konfiansa: {text: "Skol mester keda un ambiente di pas, rèspèt i konfiansa.", url: "https://gobiernu.cw/nieuw/seguridat-na-skol-ta-nifika-mas-ku-solamente-mas-kontrol/"}
+  respet: {text: "E kòmbersashon a kana den un ambiente ameno i ku rèspèt mutuo.", url: "https://gobiernu.cw/nieuw/konseho-di-minister-ta-risibi-representantenan-sindikal/"}
+  kompronde: {text: "Esaki lo no ta fásil pa tur hende i mi ta komprondé esei.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-okashon-di-dia-di-emansipashon/"}
+  priminti: {text: "Shonnan, primintí ta debe.", url: "https://gobiernu.cw/nieuw/deklarashon-di-prome-minister-riba-e-ultimo-desaroyonan-entre-korsou-i-hulanda-4/"}
+  hisa: {text: "Finalmente, ta mi plaser hisa glas i brinda pa aña nobo.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-di-gobernador-di-korsou-2023/"}
+  kai: {text: "Si esei sosodé e por kai den awa i hoga.", url: "https://gobiernu.cw/nieuw/derame-di-zeta-ta-eksihi-su-prome-viktimanan/"}
+  subi: {text: "Kualifiká buskadó di trabou pa asina subi nan posibilidat pa haña trabou.", url: "https://gobiernu.cw/nieuw/spich-di-su-ekselensia-gobernador-sra-lucille-george-wout-den-kuadro-di-apertura-ana-parlamentario-2020-2021/"}
+  baha: {text: "I un kolega a baha ku penshun.", url: "https://gobiernu.cw/nieuw/130-ana-di-servisio-i-un-penshun-meresi-komo-amtenar/"}
+  hinka: {text: "Un dietista ta hinka e menú di dia den otro i kontrolá esaki.", url: "https://gobiernu.cw/nieuw/indokumentadonan-ta-wordu-trata-segun-regla-i-leinan-stipula/"}
+  saka: {text: "Tambe lo pone aviso den korant ku a saka e kartanan.", url: "https://gobiernu.cw/nieuw/minister-zita-jesus-leito-ta-redusi-listanan-di-petishon-na-domeinbeheer-i-fkp/"}
+  tira: {text: "No tira sushi òf potoshi den nan.", url: "https://gobiernu.cw/nieuw/limpiamentu-di-roinan-a-kuminsa-pa-algun-siman-kaba/"}
+  dal: {text: "Den e aña ku a pasa a dal pasonan definitivo.", url: "https://gobiernu.cw/nieuw/apertura-ana-parlamentario-2019-2020/"}
+  mishi: {text: "Pues penshonadonan por keda trankil pasobra lo no mishi ku nan penshun.", url: "https://gobiernu.cw/nieuw/no-ta-bai-perhudika-penshonadonan-nan-por-keda-trankil/"}
+  asepta: {text: "No ta aseptá otro karta!", url: "https://gobiernu.cw/nieuw/djabierne-6-di-desember-ta-ultimo-dia-pa-paga-permit-di-prekario/"}
+  disidi: {text: "E kuerpo di hurado ta disidí si e nominashon ta bálido.", url: "https://gobiernu.cw/nieuw/premio-unesco-curacao-pa-idioma-materno-papiamentu/"}
+  logra: {text: "Pa logra esaki, lo tin mester di fondo.", url: "https://gobiernu.cw/nieuw/maneho-di-fondonan-pa-mantenshon-di-kaminda-i-desaroyo-di-rif-i-colon/"}
+  yena: {text: "Despues no ta posibel mas pa yena e formulario konserní.", url: "https://gobiernu.cw/nieuw/yu-di-korsou-pega-na-medio-oriente-por-pidi-yudansa-pa-por-sali-for-di-e-area-si-esaki-ta-nesesario/"}
+  konta: {text: "Nos ta konta ku bo!", url: "https://gobiernu.cw/nieuw/kickstart-curacao-innovathon-pa-konhuntamente-duna-un-empuhe-na-nos-ekonomia/"}
+  mustra: {text: "I pa mustra komprenshon pa situashon di otro.", url: "https://gobiernu.cw/nieuw/mensahe-di-pasku-2019-gobernador-di-korsou/"}
+  skohe: {text: "Pa kada bario ta skohe un tema.", url: "https://gobiernu.cw/nieuw/inougurashon-borchinan-di-nomber-di-kaya-pa-area-di-weto-i-herst/"}
+  prefera: {text: "Bo ta preferá servisio personal?", url: "https://gobiernu.cw/nieuw/mas-servisio-digital-awor-por-hasi-petishon-pa-permit-di-evento-online/"}
+  hur: {text: "Mayoria di e edifisionan aki a keda restourá i di hür.", url: "https://gobiernu.cw/nieuw/minister-cooper-ta-reuni-ku-n-v-stadsherstel-willemstad/"}
+  debe: {text: "Debe di gobièrnu a bai oumentando segun añanan a pasa.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-gobernador-di-korsou/"}
+  benta: {text: "Pues esakinan no ta disponibel pa benta mas.", url: "https://gobiernu.cw/nieuw/findishi-pa-benta-di-vehikulonan-di-motor/"}
+  hala: {text: "Ta bai drecha e iluminashon públiko i ta hala e kapa di asfalt.", url: "https://gobiernu.cw/nieuw/kontrato-di-11th-edf-works-contracts-aproba-ofisialmente-pa-eud/"}
+  nase: {text: "Adelanto ta nase for di speransa.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-ana-2019-di-prome-minister-di-korsou/"}
+  muri: {text: "Emoshonnan no ekspresá, nunka ta muri!", url: "https://gobiernu.cw/nieuw/un-entrega-di-premio-cola-debrot-fenomenal/"}
+  krese: {text: "Ku ‘Krese’ nos ta demostrá kurashi i vishon.", url: "https://gobiernu.cw/nieuw/minister-di-hustisia-mr-shalten-hato-ta-stimula-trayekto-di-desaroyo-krese-na-jjic-bou-di-gabinete-pisas-3/"}
+  kontrola: {text: "P’esei ta importante pa bo laga kontrolá bo preshon.", url: "https://gobiernu.cw/nieuw/dia-mundial-di-hypertenshon-ta-para-ketu-na-konose-bo-numbernan-paso-preshon-haltu-ta-un-enemigo-silensioso/"}
+  barku: {text: "E barku ku e kònteinernan a yega inesperá.", url: "https://gobiernu.cw/nieuw/outoridatnan-na-korsou-a-purba-na-tur-manera-pa-evita-destrukshon-di-produktonan-humanitario-di-venex/"}
+  brug: {text: "E brùg ta den un medio ambiente agresivo ku hopi salpeter i chèmènè.", url: "https://gobiernu.cw/nieuw/trabounan-di-mantenshon-di-brug-juliana-ta-kuminsa/"}
+  kaha: {text: "Den tur skina nos por a topa un kaha di òrgel.", url: "https://gobiernu.cw/nieuw/invitashon-na-korsou-pa-huntu-ban-sera-e-ana-di-kaha-di-orgel-riba-plaza-brion/"}
+  saku: {text: "Por kumpra e simianan den saku grandi òf pa kilo.", url: "https://gobiernu.cw/nieuw/avb-a-risibi-simia-di-maishi-chiki/"}
+  yabi: {text: "Un fundeshi sólido den infansia ta e yabi pa éksito den futuro.", url: "https://gobiernu.cw/nieuw/apertura-ana-parlamentario-2019-2020/"}
+  boter: {text: "Kana ku un bòter di awa chikí pa bo uso personal.", url: "https://gobiernu.cw/nieuw/karnaval-2020/"}
+  yerba: {text: "A kita e yerba artifisial i tur e materialnan bou di esaki.", url: "https://gobiernu.cw/nieuw/felt-di-futbol-na-sentro-deportivo-korsou-sdk-ta-keda-kompletamente-renoba/"}
+  sangura: {text: "P’esei ta importante pa sa kon e sangura su siklo di bida ta.", url: "https://gobiernu.cw/nieuw/kombatimentu-di-sangura-despues-di-awaseru-ta-asuntu-di-nos-tur/"}
+  lenga: {text: "Luis Daal tabata traduktor i intérprete na tres lenga.", url: "https://gobiernu.cw/nieuw/konmemorashon-na-sr-luis-henrique-placido-daal/"}
+  lomba: {text: "Kultura ta wesu di lomba i base pa desaroyo di un komunidat.", url: "https://gobiernu.cw/nieuw/diskurso-di-su-ekselensia-gobernador-sra-lucille-george-wout-den-kuadro-di-apertura-ana-parlamentario-2021-2022/"}
+  kurason: {text: "Manera semper, mi pensamentunan i kurason ta ku boso.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-senora-lucille-george-wout-na-okashon-di-selebrashon-di-pasku-25-desember-2021/"}
+  participle: {text: "Kaya lo ta será durante ehekushon di e trabounan aki.", url: "https://gobiernu.cw/nieuw/penstraat-lo-ta-sera/"}
+  wordu_passive: {text: "Bo kas a wòrdu selektá?", url: "https://gobiernu.cw/nieuw/cbs-ta-start-ku-enkuesta-sosial-2025-na-korsou/"}
+  keda_passive: {text: "Tur resolushon a keda aseptá pa medio di votashon.", url: "https://gobiernu.cw/nieuw/mikrofiansa-komo-instrumento-di-inklushon-sosial/"}
+  ta_focus: {text: "Ambos ta indiká ku ta nan ta doño.", url: "https://gobiernu.cw/nieuw/ta-atende-regularmente-ku-konstrukshon-sin-permit-i-okupashon-ilegal-di-tereno-di-gobiernu/"}
+  laga_causative: {text: "I laga nos ta franko.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-na-huramentu-di-gabinete-pisas/"}
+  no_mas: {text: "No tin mas kaso menshoná por lo pronto.", url: "https://gobiernu.cw/nieuw/molester-di-awa-den-area-di-bandabou/"}
+  sin_verb: {text: "Echo ta ku keda sin hasi nada, no ta un opshon.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-prome-minister-di-korsou/"}
+  tin_ku: {text: "Di otro banda, nos tin ku tene kuenta ku nos leinan di imigrashon.", url: "https://gobiernu.cw/nieuw/deklarashon-di-prome-minister-na-parlamento-tokante-e-situashon-di-venezuela/"}
+  bai_verb: {text: "Esaki ta pa motibu ku ta bai hasi reparashon na e edifisio.", url: "https://gobiernu.cw/nieuw/sektor-di-kultura-deporte-ta-sera-djabierne-13-september-2019-parti-merdia/"}
+  otro_reciprocal: {text: "Ku nos ta kompartí, e tiki ku nos por tin ku otro.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-ana-2019-di-prome-minister-di-korsou/"}
+  kende: {text: "Hooi kende a sa di representá nos nashon di un forma impreshonante.", url: "https://gobiernu.cw/nieuw/honor-na-nos-baluarte-sr-pedro-celestino-shon-pe-hooi/"}
+  tal: {text: "Tal manera di aktuashon pues ta traha kontrario.", url: "https://gobiernu.cw/nieuw/gobiernu-di-korsou-ta-entrega-ofisialmente-un-karta-di-apelashon-kontra-aanwijzing/"}
+  kualke: {text: "Esaki, pa evitá kualke situashon inkómodo na momentu di kontrol.", url: "https://gobiernu.cw/nieuw/tur-bendedo-ambulante-mester-ta-dispone-di-un-ventvergunning-balido/"}
+  tur_hende: {text: "Mi ke hasi un yamada na tur hende.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-dia-di-sakrifisio-patrimonial/"}
+  niun_hende: {text: "Niun hende muhé no a klasifiká pa por bai e kampionato.", url: "https://gobiernu.cw/nieuw/sdkk-ta-organisa-huntu-ku-fdk-kampionato-di-dam-rapido/"}
+  tur_loke: {text: "No ta tur loke tin den nos bisindario ta kreá pa akshon humano.", url: "https://gobiernu.cw/nieuw/kiko-ta-kultura/"}
+  tur_ora: {text: "Tur hende ta kore riesgo di bira víktima di kriminalidat tur ora.", url: "https://gobiernu.cw/nieuw/minister-di-hustisia-i-kpc-ta-presenta-datos-di-kriminalidat-pa-ana-2019/"}
+  tin_biaha: {text: "Tin biaha, resultadonan ta kompliká pa interpretá.", url: "https://gobiernu.cw/nieuw/resultadonan-diferente-pa-test-di-covid-19/"}
+  un_ratu: {text: "Na final lo tin un ratu ameno riba e patio.", url: "https://gobiernu.cw/nieuw/dia-di-idioma-materno-2023/"}
+  ultimo: {text: "No warda te na último momentu pa pasa èksamen.", url: "https://gobiernu.cw/nieuw/eksamen-reibeweis-pa-studiantenan-ku-ta-bai-den-eksterior-pa-studia/"}
+  siguiente: {text: "Na ki sorto di isla e siguiente generashonnan ta bai krese?", url: "https://gobiernu.cw/nieuw/diskurso-di-pasku-2023-di-gobernador-di-korsou/"}
+  resien: {text: "El a yega di duna inspektornan training kaba den pasado resien.", url: "https://gobiernu.cw/nieuw/training-riba-nivel-internashonal-pa-inspektornan-di-outoridat-di-aviashon-sivil/"}
+  manera: {text: "Manera ta konosí esaki ta konsistí di dos parti.", url: "https://gobiernu.cw/nieuw/michele-russel-capriles-a-hura-komo-gobernador-interino-di-korsou/"}
+  meskos: {text: "E proseso pa esaki si a keda meskos.", url: "https://gobiernu.cw/nieuw/servisio-di-atmishon-ta-optimalisa-e-proseso-di-pago-di-deposito-na-ofisina-di-impuesto/"}
+  fuera_di: {text: "Pa motibu fuera di nos alkanse no por sigurá un servisio optimal.", url: "https://gobiernu.cw/nieuw/kranshi-temporalmente-ku-servisio-limita/"}
+  kiko_ta_pasa: {text: "Kiko ta pasa despues?", url: "https://gobiernu.cw/nieuw/kondekorashon-real-2022/"}
+  pabien: {text: "Masha pabien na kada unu di nan.", url: "https://gobiernu.cw/nieuw/rumbo-magnetiko/"}
+  trankil: {text: "Minister ta pidi komunidat pa keda trankil.", url: "https://gobiernu.cw/nieuw/aklarashonnan-rondo-di-vehikulonan-man-drechi/"}
+  ketu: {text: "Dikon ta importante pa nos para ketu na e desaroyonan aki?", url: "https://gobiernu.cw/nieuw/spich-di-prome-minister-den-kuadro-di-10-ana-outonomia-di-korsou/"}
+  orguyoso: {text: "Nan lo ta orguyoso di nos?", url: "https://gobiernu.cw/nieuw/prolongashon-di-fecha-pa-entrega-konkurso-bibando-ku-libertat/"}
+  hoben: {text: "Sigur esun di esnan ku tin yu i esnan ku ta hóben.", url: "https://gobiernu.cw/nieuw/den-programa-krimen-i-hustisia-sdkk-ta-enfoka-riba-traha-huntu/"}
+  mayornan: {text: "Mayornan por pidi dispensashon pa e yu no bai skol.", url: "https://gobiernu.cw/nieuw/e-proyekto-piloto-homeschooling-ta-kontinua-den-ana-eskolar-2019-2020/"}
+  kolega: {text: "Dos kolega mas tambe a kaba pero nan no tabata por tei presente.", url: "https://gobiernu.cw/nieuw/minister-ta-hasi-entrega-di-sertifikado/"}
+  dono: {text: "E doño tin e deber di hasi mantenshon na su edifisio.", url: "https://gobiernu.cw/nieuw/apelashon-na-tur-dono-di-edifisionan-ku-ta-den-mal-estado-den-sentro-di-siudat/"}
+  kliente: {text: "No ta risibí kliente ku no tin sita.", url: "https://gobiernu.cw/nieuw/den-kuadro-di-covid-19-ministerio-di-trafiko-transporte-i-planifikashon-urbano-ta-adapta-su-servisio-na-kliente/"}
+  trahado: {text: "Tres trahadó di ministerio a partisipá na esaki.", url: "https://gobiernu.cw/nieuw/un-wikent-komo-proefboef-na-jicn/"}
+  dosente: {text: "Ta importante pa informá dosente i alumno debidamente i na tempu.", url: "https://gobiernu.cw/nieuw/tin-skol-normal-djaluna-14-di-desember/"}
+  alumno: {text: "Esaki ta e intenshon pa tur alumno.", url: "https://gobiernu.cw/nieuw/selebrando-otro-logro-mas-pa-digitalisashon/"}
+  huma: {text: "Ta trata di un kandela grandi di tayer ku ta plamando bastante huma.", url: "https://gobiernu.cw/nieuw/kandela-grandi-na-malpais/"}
+  kandela: {text: "Kousa di e kandela no ta konosí.", url: "https://gobiernu.cw/nieuw/debi-na-kandela-ontvanger-inspekshon-di-impuesto-i-bab-ta-sera-pa-publiko-awe-djaweps-22-i-djabierne-23-di-ougustus-2019/"}
+  lus: {text: "Tin un kontrakt pa mantenshon di lus te ku fin di aña aki.", url: "https://gobiernu.cw/nieuw/outoridat-maritimo-di-korsou-mac-a-laga-drecha-faro-na-ostpunt/"}
+  koriente: {text: "No malgastá koriente i kore outo di forma konsiente.", url: "https://gobiernu.cw/nieuw/tema-polushon-di-airu-dia-5-di-yuni-ta-dia-di-medio-ambiente-2019/"}
+  kosta: {text: "Kontaminashon ta menasá e futuro di nos kosta i naturalesa.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-2026-di-gobernador-di-korsou/"}
+  preis: {text: "Desafortunadamente, hopi di nos tin di paga un preis haltu pa esaki.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-senora-lucille-george-wout-na-okashon-di-selebrashon-di-pasku-25-desember-2021/"}
+  karta: {text: "Fundashon mester trese karta ku e yu ta den e instituto.", url: "https://gobiernu.cw/nieuw/petishon-pa-transporte-eskolar/"}
+  mensahe: {text: "E mensahe sentral tabata ku preparashon ta un responsabilidat kompartí.", url: "https://gobiernu.cw/nieuw/ami-ta-prepara-expo-un-eksperensia-interaktivo-pa-grandi-i-chiki/"}
+  radio: {text: "Tambe e a aktua den novelanan na radio i televishon.", url: "https://gobiernu.cw/nieuw/ministerio-di-eskd-ta-duna-honor-na-nos-baluarte-rina-penso/"}
+  potret: {text: "Riba potrèt, por mira momentu ku kursistanan ta haña demostrashon.", url: "https://gobiernu.cw/nieuw/karniseronan-ta-hana-kurso-pa-amplia-konosementu-di-e-manera-pa-atende-ku-karni/"}
+  karnaval: {text: "Nos a drenta e temporada di karnaval kaminda tin hopi aglomerashon di hende.", url: "https://gobiernu.cw/nieuw/ultimo-desaroyonan-enkuanto-covid-19/"}
+  baile: {text: "E produkshon ta konsistí di kanto, wega i baile.", url: "https://gobiernu.cw/nieuw/plataforma-di-derechinan-di-mucha-plataforma-ivrk-korsou-ta-konsientisa-mucha-tokante-derechinan-di-mucha-pa-medio-di-arte/"}
+  wega: {text: "Preshon no ta kos di hasi wega kuné ta un enemigu silensioso!", url: "https://gobiernu.cw/nieuw/dia-mundial-di-hypertenshon-ta-para-ketu-na-konose-bo-numbernan-paso-preshon-haltu-ta-un-enemigo-silensioso/"}
+  deporte: {text: "Den e kaso aki un sentro di deporte di pueblo.", url: "https://gobiernu.cw/nieuw/vandalismo-sdk/"}
+  ehempel: {text: "Nan ta un ehèmpel pa no.", url: "https://gobiernu.cw/nieuw/awe-nos-ta-selebra-35-ana-dia-di-bandera/"}
+  regla: {text: "Esaki pa motibu ku e proseso interno no a kana segun regla.", url: "https://gobiernu.cw/nieuw/264337-2/"}
+  lei: {text: "Mester ankra esaki awor den un lei.", url: "https://gobiernu.cw/nieuw/gobiernu-ta-duna-status-relashona-ku-kondishonnan-mara-na-di-dos-transh/"}
+  gobiernu: {text: "Gobièrnu a tene kuenta ku tur senario.", url: "https://gobiernu.cw/nieuw/gobiernu-di-korsou-ta-kansela-konsulta-gubernamental-ku-hulanda/"}
+  bario: {text: "Un bon infrastruktura ta importante pa kada bario.", url: "https://gobiernu.cw/nieuw/enkuentro-ku-habitantenan-di-schelpwijk/"}
+  komunidat: {text: "P’esei nos ta un komunidat.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-dia-di-rei-2020/"}
+  kultura: {text: "Kada kultura tin su sistema di famia.", url: "https://gobiernu.cw/nieuw/15-di-mei-ta-konmemora-dia-internashonal-di-famia/"}
+  katibu: {text: "Tula a sigui guia e grupo di plantashi pa plantashi, liberando mas katibu.", url: "https://gobiernu.cw/nieuw/sta-cruz-the-black-revolt/"}
+  libertat: {text: "Sin nan sakrifisio, nos no lo ta konosé libertat manera nos konosé awe.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-dia-di-sakrifisio-patrimonial/"}
+  lucha: {text: "Ami den tur kaso ta kompletamente kla pa e lucha!", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-gobernador-di-korsou-pa-2020/"}
+  tera: {text: "Tin algun deportista profeshonal yu di tera mas ku a inskribí.", url: "https://gobiernu.cw/nieuw/gobiernu-a-firma-akuerdo-ku-9-organisashon-pa-nan-maneha-e-fasilidatnan-deportivo/"}
+  boto: {text: "Mayoria biaha e grupo grandi ta bini riba lancha òf boto.", url: "https://gobiernu.cw/nieuw/sdkk-ta-krea-oportunidat-pa-ilegalnan-tambe-enfoka-riba-aktividatnan-positivo/"}
+  tene: {text: "Tene kuenta ku esaki.", url: "https://gobiernu.cw/nieuw/voogdijraad-lo-sera-mas-tempran-djabierne-5-di-aprel-2019/"}
+  pasa: {text: "Tur otro kliente mester pasa segun nan sita indiká.", url: "https://gobiernu.cw/nieuw/kliente-ku-sita-pa-kur-vehikulo-riba-djaweps-por-pasa-durante-siman/"}
+  resulta: {text: "Esaki por ta resultá difísil, spesialmente ora tin pèrdida personal.", url: "https://gobiernu.cw/nieuw/diskurso-di-pasku-2024-di-gobernador-di-korsou/"}
+  respeta: {text: "Ban evitá esaki i asina respetá nos reglanan di tráfiko!", url: "https://gobiernu.cw/nieuw/no-ta-permiti-pa-parker-riba-e-dos-vianan-prinsipal-di-hamelbergweg/"}
+  kuida: {text: "Danki pa kuida otro.", url: "https://gobiernu.cw/nieuw/diskurso-di-minister-president-na-konmemorashon-4-mei-2020/"}
+  trata: {text: "Ta trata aki di dos lei distinto.", url: "https://gobiernu.cw/nieuw/no-por-ofrese-servisio-di-transporte-di-pasahero-kontra-pago-sin-un-permit-of-eksonerashon/"}
+  merese: {text: "Boso tur meresé di keda honrá riba boso dia.", url: "https://gobiernu.cw/nieuw/gobiernu-di-korsou-ta-felisita-tur-maestro-dosente-riba-nan-dia/"}
+  gradisi: {text: "Di antemano nos ta gradisí bo pa bo komprenshon.", url: "https://gobiernu.cw/nieuw/loket-di-permit-i-loket-di-komunidat-tin-interupshon-temporal-di-lianan-di-telefon/"}
+  desea: {text: "Nos tur ta deseá pa esaki sosodé na un manera seif i sigur.", url: "https://gobiernu.cw/nieuw/entrega-di-sertifikado-na-partisipantenan-di-e-workshop-titula-state-safety-program/"}
+  lo_ta: {text: "Esaki lo tin un durashon di un dia.", url: "https://gobiernu.cw/nieuw/mantenshon-di-cadushistraat-entre-kaya-milon-di-seru-i-kaya-kuihi/"}
+  ounke: {text: "Ounke ku bo fecha a pasa, bin buska bo karchi.", url: "https://gobiernu.cw/nieuw/ultimo-dia-pa-kobrado-di-onderstant-tuma-karchi-sosial-pa-kumpra-komestibel/"}
+  maske: {text: "Esaki no ta prueba di legitimidat ni maske kon profeshonal e ta mustra.", url: "https://gobiernu.cw/nieuw/alerta-publiko-tene-kuidou-ku-plataformanan-ku-ta-priminti-plaka-fasil/"}
+  komo_ku: {text: "Tantu den pais komo ku den hopi kasnan di famia.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-ana-2019-di-prome-minister-di-korsou/"}
+  sin_ku: {text: "E selebrashon ei no por tuma lugá sin ku tin un konmemorashon promé.", url: "https://gobiernu.cw/nieuw/a-para-ketu-na-libertat-di-eskoho-durante-seremonianan-solem-4-di-mei/"}
+  asina_ku: {text: "Asina ku esaki ta e kaso, lo bolbe por informá.", url: "https://gobiernu.cw/nieuw/sentral-di-telefon-di-vvrp-ta-for-di-servisio/"}
+  no_solamente: {text: "Nos bandera no ta solamente loke nos por mira.", url: "https://gobiernu.cw/nieuw/diskurso-di-prome-minister-gilmar-pisas-riba-dia-di-bandera-2026/"}
+  sea_of: {text: "Nan ta sea material òf inmaterial.", url: "https://gobiernu.cw/nieuw/kiko-ta-kultura/"}
+  dje_forms: {text: "Un lucha ku nos ta den dje huntu ku henter mundu.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-dia-di-sakrifisio-patrimonial/"}
+  p_esei: {text: "Ta p’esei su mensahenan semper ta yega.", url: "https://gobiernu.cw/nieuw/dia-di-idioma-materno-2023/"}
+  sinembargo: {text: "Sinembargo, mi por bisa si ku nan ta produktivo.", url: "https://gobiernu.cw/nieuw/deklarashon-di-prome-minister-riba-e-ultimo-desaroyonan-entre-korsou-i-ulanda/"}
+  ademas: {text: "Ademas, lo tin tambe e opshon pa paga ku moneda.", url: "https://gobiernu.cw/nieuw/minister-cooper-i-willemstad-parkeer-beheer-ta-firma-akuerdo-pa-maneho-di-parkermentu-den-punda-i-otrobanda/"}
+  al_kontrario: {text: "Al kontrario, tin benefisionan hopi importante pa tur hende.", url: "https://gobiernu.cw/nieuw/deklarashon-di-minister-kenneth-gijsbertha-tokante-inisiativa-di-gobiernu-pa-modernisashon-di-e-sektor-di-igaming/"}
+  apesar_di: {text: "Nos ta traha pa realisá esei, apesar di tur nos limitashonnan .", url: "https://gobiernu.cw/nieuw/minister-zita-jesus-leito-ta-redusi-listanan-di-petishon-na-domeinbeheer-i-fkp/"}
+  na_prome_luga: {text: "Semper bai ku interes di pueblo na promé lugá.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-senora-lucille-george-wout-na-selebrashon-di-pasku-desember-2020-final/"}
+  na_final: {text: "Na final, ta trata di nos muchanan, nan desaroyo i nan futuro.", url: "https://gobiernu.cw/nieuw/konferensia-tokante-raport-edukashonal-okr/"}
+  finalmente: {text: "Finalmente por mira bèk riba un bishita di trabou eksitoso i balioso.", url: "https://gobiernu.cw/nieuw/personal-di-sdkk-ta-bishita-boneiru/"}
+  solamente: {text: "E kambio aki ta konta solamente pa e dia aki.", url: "https://gobiernu.cw/nieuw/orario-temporalmente-adapta-di-sera-atardi/"}
+  prinsipalmente: {text: "Esaki ta konta prinsipalmente pa krusadanan.", url: "https://gobiernu.cw/nieuw/propaganda-politiko-rumbo-pa-elekshon-2025/"}
+  spesialmente: {text: "Esaki ta spesialmente pa e parti afrokaribense ku nos tin den nos komunidat.", url: "https://gobiernu.cw/nieuw/honor-na-profesor-dr-rose-mary-allen/"}
+  realmente: {text: "Realmente …, nos mester hasi algu.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-gobernador-di-korsou-pa-2020/"}
+  kompletamente: {text: "E flur mester ta kompletamente kubri i fásil pa limpia.", url: "https://gobiernu.cw/nieuw/karnaval-2020/"}
+  aktualmente: {text: "Aktualmente ta trahando hopi duru pa baha e tempu di espera aki.", url: "https://gobiernu.cw/nieuw/domeinbeheer-ta-formalisa-okupashon-ilegal-te-kaminda-lei-i-maneho-ta-permiti/"}
+  unabes: {text: "Unabes ku e empleado yena su formulario di aplikashon, esaki ta keda registrá.", url: "https://gobiernu.cw/nieuw/aplikashon-pa-retiru-boluntario-di-empleadonan-publiko-a-kuminsa/"}
+  delaster: {text: "I e delaster dianan akí e kontagio na nos isla ta birando ménos.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-senora-lucille-george-wout-na-selebrashon-di-pasku-desember-2020-final/"}
+  hopi_bia: {text: "Hopi bia nos no ta kòrda riba importansia di e grupo ak í.", url: "https://gobiernu.cw/nieuw/diskurso-di-su-ekselensia-gobernador-sra-lucille-george-wout-na-inougurashon-di-ana-parlamentario-2022-2023/"}
+  den_kaso_ku: {text: "Den kaso ku esaki no ta asina, lo revoká e pèrmit.", url: "https://gobiernu.cw/nieuw/permit-pa-artistanan-den-fin-di-ana/"}
+  di_akuerdo_ku: {text: "Mi ta totalmente di akuerdo ku importansia di e pensamentu akí.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-gobernador-di-korsou-pa-2020/"}
+  tuma_luga: {text: "Esaki a tuma lugá pa medio di lòt.", url: "https://gobiernu.cw/nieuw/elekshon-representante-di-dono-di-permit-di-taksi/"}
+  tuma_na_kuenta: {text: "Esaki relashoná ku e dos meter di distansia ku mester tuma na kuenta.", url: "https://gobiernu.cw/nieuw/loket-di-permit-ku-servisio-adapta-entrante-13-di-mei-2020/"}
+  tene_kuenta_ku: {text: "Mester tene kuenta ku e prosedura ta tuma tempu.", url: "https://gobiernu.cw/nieuw/nos-tur-konose-un-persona-ku-merese-un-kondekorashon-real/"}
+  pone_atenshon: {text: "Tambe lo pone atenshon na algun inisiativa sosial den nos komunidat.", url: "https://gobiernu.cw/nieuw/prinsesa-beatrix-ta-bishita-korsou-november/"}
+  hasi_uso_di: {text: "Kon ta hasi uso di e servisio?", url: "https://gobiernu.cw/nieuw/permit-di-evento-awor-kompletamente-online-no-tin-mester-di-trese-stampia-di-xcg-10-mas/"}
+  hana_sa: {text: "Òf por aktivá e chip den dje pa haña sa unda e ta.", url: "https://gobiernu.cw/nieuw/topa-mi-na-entrega-a-ranka-sali/"}
+  kla: {text: "E konseptonan di lei no ta kla ainda.", url: "https://gobiernu.cw/nieuw/gobiernu-a-informa-staten-empleadonan-publiko-i-sindikatonan-debidamente/"}
+  disponibel: {text: "Pa e vuelo aki lo tin un kantidat di lugá disponibel.", url: "https://gobiernu.cw/nieuw/posibilidat-di-repatriashon-pa-venezolanonan-riba-22-di-mart-2021/"}
+  nesesario: {text: "E no ta nesesario tampoko.", url: "https://gobiernu.cw/nieuw/informashon-i-tepnan-pa-preveni-entre-otro-corona-virus/"}
+  posibel: {text: "Esaki ta keda posibel!", url: "https://gobiernu.cw/nieuw/mas-servisio-digital-awor-por-hasi-petishon-pa-permit-di-evento-online/"}
+  korekto: {text: "Un adrès korekto ta di vital importansia pa diferente motibu.", url: "https://gobiernu.cw/nieuw/rop-ta-informa-e-prosedura-pa-otorga-adres-ofisial/"}
+  serio: {text: "Tin ofertanan serio riba mesa.", url: "https://gobiernu.cw/nieuw/relato-konsulta-ku-prome-minister-rhuggenaath-20-ougustus-2019/"}
+  spesial: {text: "E dietista ta tene kuenta ku klientenan ku mester kome kuminda spesial.", url: "https://gobiernu.cw/nieuw/klientenan-di-sdkk-ta-risibi-kuminda-balansa-tres-biaha-pa-dia/"}
+  konosi: {text: "Esaki ta konosí komo ‘leges’.", url: "https://gobiernu.cw/nieuw/rop-ta-splika-proseso-pa-aplika-pa-un-permit-di-konstrukshon/"}
+  sufisiente: {text: "Pa tantu e siudadano komo gobièrnu no tin sufisiente plaka.", url: "https://gobiernu.cw/nieuw/tur-siudadano-por-hasi-petishon-pa-sanea-debe-di-impuesto/"}
+  responsabel: {text: "A skohe pa e aserkamentu mas responsabel.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-prome-minister-di-korsou/"}
+  orguyo: {text: "Ku orguyo e mandatarionan a tuma tempu pa saka potrèt ku e deportistanan.", url: "https://gobiernu.cw/nieuw/tres-tim-di-beisbol-ta-hana-rekonosimentu-di-gobiernu/"}
+  kurashi: {text: "Kurashi pa tuma desishon, pa pensa i hasi diferente pa logra kambio positivo.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-ana-2019-di-prome-minister-di-korsou/"}
+  pasenshi: {text: "Danki na komunidat pa e pasenshi durante ehekushon di e trabounan.", url: "https://gobiernu.cw/nieuw/retraso-den-trabounan-di-kaya-debi-na-falta-di-asfalt-i-situashon-di-wer/"}
+  speransa: {text: "E bario ta kontentu, pueblo ta kontentu paso tin speransa.", url: "https://gobiernu.cw/nieuw/minister-cooper-ta-invitado-speshal-den-juan-domingo/"}
+  sono: {text: "Bo soño ta konta.", url: "https://gobiernu.cw/nieuw/un-sono-un-vishon-ku-amor-pa-e-futuro-di-nos-korsou/"}
+  konsenshi: {text: "Pa konsenshi históriko i base pa investigashonnan sientífiko.", url: "https://gobiernu.cw/nieuw/awor-korsou-su-archivo-nashonal-ta-posee-47-ana-di-informashon-adishonal/"}
+  karakter: {text: "Tambe a hasi adaptashonnan di karakter mas spesífiko.", url: "https://gobiernu.cw/nieuw/adaptashon-den-maneho-di-standplaats-i-maneho-nobo-pa-vent/"}
+  edukashon: {text: "Servisionan den kuadro di edukashon.", url: "https://gobiernu.cw/nieuw/konseho-di-minister-ta-aproba-guia-strategiko-pa-desaroyo-di-eksportashon-basa-riba-teknologia/"}
+  konosementu: {text: "Kompartí konosementu i eksperensia ta indispensabel den esaki.", url: "https://gobiernu.cw/nieuw/huntu-pa-derechi-di-mucha-den-reino/"}
+  eksperensia: {text: "Úniko eksigensia ta ku tin ku demostrá di tin sufisiente eksperensia.", url: "https://gobiernu.cw/nieuw/porfin-a-lansa-wepsait-di-curacao-film-office/"}
+  oportunidat: {text: "I asina hende por bolbe mira oportunidat ora esakinan presentá.", url: "https://gobiernu.cw/nieuw/mensahe-di-pasku-2019-gobernador-di-korsou/"}
+  posibilidat: {text: "Tin posibilidat di bai abordo.", url: "https://gobiernu.cw/nieuw/velas-latinoamerica-2018/"}
+  responsabilidat: {text: "Esaki ta nos responsabilidat!", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-2026-di-gobernador-di-korsou/"}
+  diferensia: {text: "Boso ta den e posishon pa hasi e diferensia.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-di-gobernador-di-korsou-2023/"}
+  resultado: {text: "Pero potensial riba su mes no ta duna resultado.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-ana-2020-di-prome-minister-di-korsou/"}
+  meta: {text: "E meta ta, pa konstruí prosperidat pa nos pais.", url: "https://gobiernu.cw/nieuw/dirigi-na-konstrui-i-reforsa-pilanan-ekonomiko-nobo-pa-medio-di-nes/"}
+  motibu: {text: "Pa e motibu aki, nos mester ta kreativo.", url: "https://gobiernu.cw/nieuw/minister-cooper-ta-risibi-sekretario-di-estado-sra-van-huffelen-na-meteo/"}
+  situashon: {text: "Nos ta den un situashon kaminda nos mester di otro.", url: "https://gobiernu.cw/nieuw/relato-konsulta-ku-prome-minister-rhuggenaath-6-ougustus-2019/"}
+  kondishon: {text: "Kòrsou a kumpli ku tur kondishon.", url: "https://gobiernu.cw/nieuw/resultado-di-reunion-di-konseho-di-minister-di-reino-riba-djabierne-17-di-desember-2021/"}
+  relashon: {text: "Sigur si ta trata tópikonan ku tin un relashon ku nan.", url: "https://gobiernu.cw/nieuw/plataforma-ivrk-ku-inskripshon-pa-hoben/"}
+  sosiedat: {text: "Sosiedat ta hunga un ròl importante den rekonosé aktividatnan sospechoso.", url: "https://gobiernu.cw/nieuw/acoc-i-partnernan-ta-lansa-kampana-di-konsientisashon-den-kuadro-di-e-transishon-pa-e-florin-karibense-xcg/"}
+  siudadano: {text: "Kada siudadano por tuma akshonnan di prekoushon na kas.", url: "https://gobiernu.cw/nieuw/keda-vigila-pronostikonan-di-tempu/"}
+  derecho: {text: "E ta pará komo símbolo di lucha i derecho di kada individuo.", url: "https://gobiernu.cw/nieuw/tula-formalmente-rehabilita/"}
+  outoridat: {text: "Nan no tin niun outoridat pa otro tipo di aktividat.", url: "https://gobiernu.cw/nieuw/petishon-ofishal-pa-korsou-fungi-komo-sentro-logistiko-hub-a-drenta/"}
+  parlamento: {text: "Tambe Parlamento a risibí kopia di e rapòrt.", url: "https://gobiernu.cw/nieuw/gobiernu-a-informa-staten-empleadonan-publiko-i-sindikatonan-debidamente/"}
+  minister: {text: "Minister ta ofresé su diskulpa pa esaki.", url: "https://gobiernu.cw/nieuw/soaw-lo-aselera-revishon-di-petishonnan-habri/"}
+  elekshon: {text: "Esaki ta pa fasilitá e proseso di elekshon.", url: "https://gobiernu.cw/nieuw/shofurnan-di-bus-i-taksista-por-parker-pornada-den-otrobanda-djasabra/"}
+  ekonomia: {text: "Un di e temanan importante tabata e desaroyo di turismo i ekonomia.", url: "https://gobiernu.cw/nieuw/un-brisa-nobo-na-kas-di-korsou/"}
+  negoshi: {text: "Un negoshi mester a sera su portanan.", url: "https://gobiernu.cw/nieuw/seis-garashi-bishita-durante-kontrolnan-multidisiplinario/"}
+  empresa: {text: "Pues, lo no kobra e kliente pa e registrashon di empresa.", url: "https://gobiernu.cw/nieuw/anunsio-registrashon-di-empresa/"}
+  merkado: {text: "A splika e kriterionan relevante pa e merkado laboral.", url: "https://gobiernu.cw/nieuw/soaw-ta-tuma-paso-importante-ku-maneho-di-subsidio-i-programa-di-eksigensia-nobo/"}
+  turista: {text: "Esakinan por ta studiante, hendenan ku ta kumpra, turista òf otro interesadonan.", url: "https://gobiernu.cw/nieuw/kodigo-qr-pa-rekonose-nos-monumentonan-komo-patrimonio-mundial/"}
+  turismo: {text: "Meskos ta konta pa turismo krusero.", url: "https://gobiernu.cw/nieuw/poko-poko-korsou-su-sektor-turistiko-ta-rekuperando-di-e-efektonan-di-covid-19/"}
+  bibienda: {text: "Un di e nesesidatnan básiko den bida di un hende ta bibienda.", url: "https://gobiernu.cw/nieuw/minister-jesus-leito-ta-firma-akuerdo-ku-dusron-pa-konstrukshon-di-500-kas/"}
+  kontrakt: {text: "Ta p’esei nos no a logra ainda pa sera kontrakt ku eksaminadónan adishonal.", url: "https://gobiernu.cw/nieuw/solushonnan-nesesario-pa-departamentu-di-reibeweis-ainda-den-proseso/"}
+  akuerdo: {text: "Esaki ta parti di e palabrashonnan di e akuerdo.", url: "https://gobiernu.cw/nieuw/korsou-i-merka-ta-firma-akuerdo-pa-restitushon-di-kasi-30-mion-doler/"}
+  proyekto: {text: "Tambe a para ketu na diferente proyekto ku ta importante pa e ministerio.", url: "https://gobiernu.cw/nieuw/traspaso-di-kartera-ministerio-di-maneho-di-gobernashon-planifikashon-i-servisio-publiko/"}
+  desaroyo: {text: "Lesamentu ta importante pa desaroyo di un mucha.", url: "https://gobiernu.cw/nieuw/ban-sigui-stimula-nos-muchanan-pa-lesa/"}
+  naturalesa: {text: "E mesun kos ta konta pa nos naturalesa i medio ambiente.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-2026-di-gobernador-di-korsou/"}
+  medio_ambiente: {text: "Esaki tur pa kuido di nos medio ambiente.", url: "https://gobiernu.cw/nieuw/parti-di-mangrove-ta-riba-tereno-priva/"}
+  salubridat: {text: "Gobièrnu ta usa e sèn pa enseñansa, salubridat, drecha kaya i paga personal.", url: "https://gobiernu.cw/nieuw/tur-siudadano-por-hasi-petishon-pa-sanea-debe-di-impuesto/"}
+  hustisia: {text: "Durante e reunion, nan a trata diverso tema relashoná ku seguridat i hustisia.", url: "https://gobiernu.cw/nieuw/minister-di-hustisia-shalten-hato-ta-bishita-embahada-di-colombia-na-den-haag/"}
+  violensia: {text: "No tin ningun motibu ku ta hustifiká maltrato ni violensia.", url: "https://gobiernu.cw/nieuw/abuzo-di-mucha-riba-medionan-sosial/"}
+  prizon: {text: "Ta trata aki di yunan di klientenan di prizòn.", url: "https://gobiernu.cw/nieuw/yunan-di-klientenan-di-prizon-ta-partisipa-na-proyekto-angel-tree/"}
+  aksidente: {text: "Esaki ta debí na un aksidente ku a tuma lugá na e sitio.", url: "https://gobiernu.cw/nieuw/lusnan-di-trafiko-schottegatweg-west-santo-domingoweg-ta-for-di-servisio/"}
+  peliger: {text: "Bo ta den peliger?", url: "https://gobiernu.cw/nieuw/yamada-na-residentenan-di-korsou-pa-sali-for-di-israel-i-libanon/"}
+  seguridat: {text: "Esaki ta pa garantisá seguridat di un i tur.", url: "https://gobiernu.cw/nieuw/reglanan-pa-konstrukshon-di-stelage-pa-karnaval-2018/"}
+  duda: {text: "Esaki sin duda ta di atmirá.", url: "https://gobiernu.cw/nieuw/enkuentro-entre-minister-cijntje-i-minister-maria-ximena-lombana-di-komersio-industria-i-turismo-di-colombia/"}
+  ofrese: {text: "Un kas ku ta ofresé seguridat i protekshon.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-2025-di-gobernador-di-korsou/"}
+  propone: {text: "Kòrsou ta proponé ku e ta tuma e ròl di presidensia i sekretariado.", url: "https://gobiernu.cw/nieuw/minister-di-hustisia-hato-ta-resalta-puntonan-prinsipal-for-di-jvo/"}
+  eksigi: {text: "Na nivel di komunidat, esaki ta eksigí fe i perseveransia.", url: "https://gobiernu.cw/nieuw/diskurso-di-su-ekselensia-gobernador-sra-lucille-george-wout-na-inougurashon-di-ana-parlamentario-2022-2023/"}
+  permiti: {text: "Esaki ta te kaminda ku e organisashon ta pèrmití.", url: "https://gobiernu.cw/nieuw/organisashonnan-di-vvrp-ta-sera-3-00pm-dia-11-di-desember/"}
+  prohibi: {text: "Esaki ke men ku no por prohibí un manifestashon sin mas.", url: "https://gobiernu.cw/nieuw/derecho-di-manifestashon-i-obligashon-di-gobiernu-den-esaki/"}
+  evita: {text: "Tuma kontakto ku bo dòkter di kas i evitá di sali fo’i kas.", url: "https://gobiernu.cw/nieuw/skolnan-ta-keda-guia-pa-dokter-huntu-ku-tim-di-krisis/"}
+  proteha: {text: "Ta bon pa enfatisá ku e edifisio aki no ta un monumento protehá.", url: "https://gobiernu.cw/nieuw/edifisio-na-skina-di-keukenstraat-i-sommeldijkstraat-8-ta-forma-peliger/"}
+  mehora: {text: "Nos tin un tarea pa mehorá e situashon aktual.", url: "https://gobiernu.cw/nieuw/instalashon-grupo-di-trabou-pa-derechi-di-mucha/"}
+  desaroya: {text: "Un kaminda pa desaroyá nan mes i un kaminda pa progreso.", url: "https://gobiernu.cw/nieuw/apertura-ofishal-entrada-nobo-jjic/"}
+  oumenta: {text: "Nos tur lo tin ku kontribuí pa oumentá produkshon.", url: "https://gobiernu.cw/nieuw/diskurso-di-su-ekselensia-gobernador-sra-lucille-george-wout-den-kuadro-di-apertura-ana-parlamentario-2021-2022/"}
+  kompara: {text: "Hulanda ta wak i kompará esaki ku nos situashon lokal.", url: "https://gobiernu.cw/nieuw/gobiernu-i-sektor-turistiko-huntu-ke-logra-yega-na-re-adaptashon-di-konseho-di-biahe-pa-korsou/"}
+  deskubri: {text: "Den e dékada nobo, turistanan lo sigui deskubrí i keda regresá Kòrsou.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-ana-2020-di-prome-minister-di-korsou/"}
+  partisipa: {text: "Kiko mester hasi pa partisipá?", url: "https://gobiernu.cw/nieuw/siman-di-informashon-tokante-fondonan-oropeo-pa-finansia-proyektonan-di-energia-renobabel/"}
+  organisa: {text: "E planta mes ta bon organisá i bon mantené.", url: "https://gobiernu.cw/nieuw/prome-minister-rhuggenaath-a-topa-ku-sr-klesch-na-korsou-despues-di-hasi-bishita-personal-na-refineria-heide-na-alemania/"}
+  influensia: {text: "E manera di komuniká tambe ta wòrdu di influensiá positivamente.", url: "https://gobiernu.cw/nieuw/hostmanship-tambe-ta-un-bon-instrumento-pa-yega-na-sdkk-normal-nobo/"}
+  kontribui: {text: "Nan tur ta kontribuí.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-dia-di-sakrifisio-patrimonial/"}
+  rekonose: {text: "Nos ta rekonosé ku por tin práktikanan di kontrabanda.", url: "https://gobiernu.cw/nieuw/gobiernu-ta-keda-di-opinion-ku-sera-fronteranan-unilateralmente-no-ta-kuadra-ku-bon-relashon-entre-paisnan-bisina/"}
+  sosode: {text: "Esaki ta sosodé pa medio di diferente aktividat.", url: "https://gobiernu.cw/nieuw/konseho-di-alumno-pa-dividivischool/"}
+  surgi: {text: "Huntu ta traha pa alkansá e retraso ku a surgi.", url: "https://gobiernu.cw/nieuw/uovv-a-kur-7725-vehikulo-den-4-siman/"}
+  depende_di: {text: "E eskoho ei ta dependé di e komportashon di kada un di nos.", url: "https://gobiernu.cw/nieuw/gobiernu-i-sektor-turistiko-huntu-ke-logra-yega-na-re-adaptashon-di-konseho-di-biahe-pa-korsou/"}
+  konsisti_di: {text: "E trabou ta konsistí di drecha kayanan ku ta den mal estado.", url: "https://gobiernu.cw/nieuw/mantenshon-di-kaminda-na-souax-west/"}
+  nifika: {text: "Kiko ta nifiká toleransia?", url: "https://gobiernu.cw/nieuw/siman-di-toleransia-12-16-november-2018/"}
+  konsidera: {text: "Nashonnan Uní ta konsiderá edukashon di ta un derecho humano i responsabilidat públiko.", url: "https://gobiernu.cw/nieuw/gobiernu-a-selebra-dia-internashonal-di-edukashon/"}
+  lamenta: {text: "Ta di lamentá ku tin tantu foko di kandela den mundu.", url: "https://gobiernu.cw/nieuw/diskurso-di-pasku-2024-di-gobernador-di-korsou/"}
+  lo_mi_a: {text: "Tula lo a lucha pa mas partisipashon ekonómiko pa tur hende.", url: "https://gobiernu.cw/nieuw/komemorashon-di-lucha-pa-libertat/"}
+  reduplication: {text: "Ban kore ku koutela i ban poko poko riba kaminda.", url: "https://gobiernu.cw/nieuw/diferente-proyekto-di-infrastruktura-ta-inisia/"}
+  p_e: {text: "Kòrsou mester sigui traha p’e pa un futuro briante.", url: "https://gobiernu.cw/nieuw/honor-na-profesor-dr-rose-mary-allen/"}
+  pa_motibu_di: {text: "Esaki pa motibu di difikultat ku suministro di awa.", url: "https://gobiernu.cw/nieuw/ofisina-di-vvrp-sera-merdia-riba-djaluna-13-di-yanuari/"}
+  den_kuadro_di: {text: "Esei ta sosodé den kuadro di konsulta entre e kuater paisnan.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-dia-di-rei-2020/"}
+  relashona_ku: {text: "Esaki relashoná ku intento di kandela.", url: "https://gobiernu.cw/nieuw/reclassering-lo-ta-sera-awe-23-di-aprel-ku-mayan-24-di-aprel-pa-publiko/"}
+  na_momentu_ku: {text: "E ta keda bálido te na momentu ku e kaduká.", url: "https://gobiernu.cw/nieuw/adaptashon-di-sitanan-pa-bai-traha-sedula/"}
+  di_otro_banda: {text: "Di otro banda mester krea perspektiva i impulso nobo pa e komunidat.", url: "https://gobiernu.cw/nieuw/ministerio-di-eskd-riba-ruta-pa-karga-responsabilidat-pa-maneho-finansiero-balansa/"}
+  dikon: {text: "Dikon e siman di informashon akí ta importante?", url: "https://gobiernu.cw/nieuw/siman-di-informashon-tokante-fondonan-oropeo-pa-finansia-proyektonan-di-energia-renobabel/"}
+  sklabitut: {text: "Es desir un otro perspektiva riba sklabitut for di diferente brel di awe.", url: "https://gobiernu.cw/nieuw/entrega-di-revista-sklabitut-i-awe/"}
+  herensia: {text: "E ta un medio pa garantisá kuido di nos herensia kultural.", url: "https://gobiernu.cw/nieuw/honor-na-nos-kaha-di-orgel/"}
+  identidat: {text: "E korona ta parti di nos identidat kolektivo!", url: "https://gobiernu.cw/nieuw/awe-nos-ta-selebra-35-ana-dia-di-bandera/"}
+  outonomia: {text: "Esei ta e definishon di outonomia.", url: "https://gobiernu.cw/nieuw/spich-di-prome-minister-den-kuadro-di-10-ana-outonomia-di-korsou/"}
+  tula: {text: "Tula tabata un héroe den su akshon i su pensamentu.", url: "https://gobiernu.cw/nieuw/tula-formalmente-rehabilita/"}
+  prosperidat: {text: "Ban kana huntu den direkshon di prosperidat pa un i tur.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-ana-2019-di-prome-minister-di-korsou/"}
+  solidaridat: {text: "E aña akí, nos isla a bolbe mustra generosidat i solidaridat.", url: "https://gobiernu.cw/nieuw/diskurso-di-gobernador-di-korsou-senora-lucille-george-wout-na-okashon-di-selebrashon-di-pasku-25-desember-2021/"}
+  toleransia: {text: "Tambe nos por bisa ku toleransia ta e harmonia den diferensia.", url: "https://gobiernu.cw/nieuw/siman-di-toleransia-12-16-november-2018/"}
+  desigualdat: {text: "Desigualdat i pobresa ta sigui afektá hopi famia.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-2026-di-gobernador-di-korsou/"}
+  medida: {text: "Pa loke ta trata gasolin, e minister ta tuma dos medida temporal.", url: "https://gobiernu.cw/nieuw/medinan-pa-mitiga-preis-di-kombustibel/"}
+  supsidio: {text: "Esaki, pa medio finansiero, mediashon, intervenshon, guia i supsidio pa awa i koriente.", url: "https://gobiernu.cw/nieuw/soaw-i-aqualectra-ta-introdusi-keda-konekta/"}
+  presupuesto: {text: "Kada minister ta responsabel pa su maneho di presupuesto.", url: "https://gobiernu.cw/nieuw/toespraak-van-de-minister-van-financien-tijdens-de-begrotingsbehandeling-op-21-december-2017/"}
+  enfatisa: {text: "Mi ke enfatisá ku nos mester keda firme riba nos meta.", url: "https://gobiernu.cw/nieuw/deklarashon-di-prome-minister-riba-e-ultimo-desaroyonan-entre-korsou-i-ulanda/"}
+  enfrenta: {text: "Esnan ku ta hasi nan mes kulpabel na esaki, lo por enfrentá enkarselashon.", url: "https://gobiernu.cw/nieuw/no-por-ofrese-servisio-di-transporte-di-pasahero-kontra-pago-sin-un-permit-of-eksonerashon/"}
+  fortifika: {text: "Gobièrnu lo fortifiká nos fronteranan tambe, pa evitá tráfiko di hende.", url: "https://gobiernu.cw/nieuw/diskurso-di-su-ekselensia-gobernador-sra-lucille-george-wout-na-inougurashon-di-ana-parlamentario-2022-2023/"}
+  stimula: {text: "Esaki ta stimulá e bon preparashon pa e desaroyo personal.", url: "https://gobiernu.cw/nieuw/ensenansa-sekundario-sbo-vakopleiding-na-nildo-pinto-sbo/"}
+  garantisa: {text: "Esaki pa garantisá bo asiento.", url: "https://gobiernu.cw/nieuw/foro-informativo-tokante-proseso-pa-yega-na-desishon-balansa-relashona-ku-sueldo-minimo/"}
+  implementa: {text: "Pronto lo tuma pasonan pa desaroyá i implementá e akuerdo aki.", url: "https://gobiernu.cw/nieuw/momento-historiko-minister-cooper-ta-firma-akuerdo-ku-curacao-airport-holding-pa-desaroyo-grandi-den-area-di-aeropuerto/"}
+  realisa: {text: "E responsabilidat pa realisá e diferente trayektonan ta keda den nos man.", url: "https://gobiernu.cw/nieuw/deklarashon-di-prome-minister-riba-e-ultimo-desaroyonan-entre-korsou-i-hulanda-3/"}
+  stipula: {text: "E komishon ta hasi esaki basá riba e kriterionan stipulá.", url: "https://gobiernu.cw/nieuw/komunikado-krus-di-merito-2019/"}
+  menshona: {text: "Den kaso di un famia, mester menshoná esaki den e e-mail.", url: "https://gobiernu.cw/nieuw/kambio-den-entrega-di-petishon-pa-un-deklarshon-van-rechtswege-toelating-i-niet-van-toepassing/"}
+  demostra: {text: "E establesimentu aki a demostrá su motibu di eksistensia.", url: "https://gobiernu.cw/nieuw/selebrashon-prome-aniversario-di-loket-di-komunidat/"}
+  refleha: {text: "Un momentu pa nos reflehá riba kiko nos por laga atras.", url: "https://gobiernu.cw/nieuw/diskurso-nashonal-ana-2020-di-prome-minister-di-korsou/"}
+  profundo: {text: "Mester organisá limpiesa profundo i prepará fasilidatnan di higiena den skolnan.", url: "https://gobiernu.cw/nieuw/ku-adaptashonnan-seif-i-responsabel-skolnan-por-kuminsa-poko-poko-pero-sigur/"}
+  relevante: {text: "Bienestar general ta un tópiko masha importante i relevante pa hopi tempu kaba.", url: "https://gobiernu.cw/nieuw/siman-di-kultura-2021-konope-halse-i-traspase/"}
+  sostenibel: {text: "Un aña kaminda nos ta invertí huntu den edukashon, empresanan, i energia sostenibel.", url: "https://gobiernu.cw/nieuw/diskurso-di-ana-nobo-2026-di-gobernador-di-korsou/"}
+  amplio: {text: "Pa motibu ei, un estudio di naturalesa amplio a tuma lugá.", url: "https://gobiernu.cw/nieuw/minister-cooper-i-reliant-realty-ta-firma-un-akuerdo-pa-desaroyo-sostenibel-i-e-ampliashon-di-coral-estate/"}
+  estrecho: {text: "E proseso di transformashon ta tuma lugá den estrecho koperashon ku profeshonalnan konserní.", url: "https://gobiernu.cw/nieuw/loket-pa-hoben/"}
+  eksitoso: {text: "E mandatario a deseá un i tur un marcha eksitoso den trankilidat.", url: "https://gobiernu.cw/nieuw/marcha-di-seu-2019/"}

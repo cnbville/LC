@@ -31,7 +31,7 @@ class Placement:
         level = self.current_level(learner)
         seen = {h["item"] for h in learner.placement_state["history"]}
         candidates = [i for i in self.pack.items_by_difficulty() if i.id not in seen]
-        candidates.sort(key=lambda i: (abs(i.difficulty - level), i.difficulty, i.id))
+        candidates.sort(key=lambda i: (abs(i.difficulty - level), i.difficulty))
         return candidates[0].id
 
     def update(self, learner: Learner, item_id: str, success: bool) -> bool:

@@ -1,0 +1,38 @@
+# Word classes the source lists don't give, filled in by hand. build_dictionary.py puts them where a word has none.
+# class: words
+
+preposition: di na den riba for sin entre dor tras apesar atraves asta hasta debí enkuanto en
+preposition, conjunction: ku komo
+conjunction: i òf o ma pero pasobra ounke aunke sea si
+article: un
+article, pronoun: e
+pronoun: mi bo nos boso nan el su ami abo esaki esei esun loke lokual algu dje tal mesun mésun kualkier hinter
+pronoun, question word: ken kende kua kual
+question word: kiko unda kuantu dikon
+tense marker: a lo
+number: unu dos tres kuater sinku seis shete ocho nuebe dies diesun diesdos diestres dieskuater diesinku dieseis diesocho binti trinta kuarenta sinkuenta sesenta setenta ochenta shen shent'i mil
+interjection: sí despensa
+
+adverb: pues pesei p'esei sinembargo alabes unabes diripiente siguramente aworaki aworakí ahinda aun denter p'ariba djawe asin'aki manisé
+adverb: mundialmente aktivamente primeramente klaramente speshalmente públikamente konkretamente finansieramente porfin alkontrario esta p'asina
+
+verb: komprondé enkontrá protehá pèrmití huzga peresé regosihá uza stablesé paresé eksplorá salbaguardiá devorá repentí kordiná ubiká reprendé
+verb: raportá monitoriá sirkumsidá urgi vense engrandesé mitigá akompañá invoká negoshá empoderá briya pastoriá aboresé transgresá ungi ekstendí
+verb: dirihí koperá sometí akseptá testifiká reafirmá desonrá gradesí hospedá
+noun, verb: bishita
+
+adjective: haltu shushi sostenibel urbano malbado impuru oropeo kompletu speshal espesial sibernétiko ofishal optimal umiyá resiliente renobabel pèrvèrso
+adjective: inklusivo hanchu seif indokumentá inovativo skèrpi insirkumsidá multidisiplinario maraviyoso serkano ardiente meritorio válido petrolero
+adjective: resistente sabi umilde intangibel tangibel geopolítiko prestigioso soshal klimátiko alimentario inspirativo interministerial mudo sobresalí
+adjective: primario motorisá ungí onrá bendishoná skohí
+adjective, noun: stranhero merikano egipsio residente
+
+noun: momentu koperashon seshon potrèt departamentu inikidat wèpsait pandemia esklabu kodo bèrguensa santuario bibienda uzo sabat zonidu konferensha
+noun: prosedura higiena link info lino renobashon nòrt pilar asunto onor onra ekspiashon guardia kordinashon stènt suidadano holó sumosaserdote
+noun: kombustibel parha bendishon haltura stakeholder email app ekspertisio superfisio usuario foto landspakket transgreshon abominashon hanchura airu
+noun: importansha leges parábola skarlata eskriba resort efòd medioambiente púrpura diversidat filo tempestat motosaikel seyo stap statuto
+noun: inventarisashon kerubin notifikashon resiliensia sekretariado sirbiente prezo rehabilitashon rektitut sostenibilidat embargo presidènt restitushon
+noun: blòk huramentashon tino filisteo hòspital finansas kordinadó suidat distansha mayordomo ouditoria simposio tsunami operador binida redenshon
+noun: bankete konsiensia orador potenshal datos konbenio koperativa lamentashon paz suegro webinar konektividat konsekuensha zelo pasaporte
+noun: profeshonalismo rekonosimentu harmonia neishi túnika kolaborador suèldo diesmo distrikto eksperiensia sèpter bebida formulashon kondenashon
+noun: martiu panel repentimentu alfarero database evenemento hecho hermandat homenahe instansha kriul minimarket moratorio horeka beibi legria mayornan

@@ -1,7 +1,7 @@
 # Language pack: Papiamentu as written on Curaçao (phonemic spelling, 1976/1983).
 # Everything specific to the language lives here; the engine never hard-codes it.
-# NOTE: written by Claude. Every Papiamentu form below should be spot-checked by a
-# native speaker from Curaçao before it is trusted as a template.
+# The course was checked against official and real Curaçao sources, see SOURCES.md. No native
+# speaker has reviewed it yet.
 code: pap-CW
 name: Papiamentu (Kòrsou)
 needs_native_check: true
@@ -51,6 +51,24 @@ aruban_to_curacao:
   hey: hei
   awo: awor
   mucha homber: mucha hòmber
+# Words that do turn up in real Curaçao text, in names, quotes and set phrases, but where a learner means the
+# everyday word. Used only for what the learner writes.
+learner_slips:
+  papiamento: Papiamentu
+  familia: famia
+  familianan: famianan
+  todo: tur
+  dentro: den
+  paz: pas
+  dolor: doló
+  toma: tuma
+  walk: kana
+  ahinda: ainda
+  espesial: spesial
+  mihor: mihó
+  konosido: konosí
+  mucho: hopi
+  hecho: hasí
 # Regex patterns that almost never appear in Curaçao spelling.
 suspicious_patterns:
   - pattern: '\bc(?=[aou])'

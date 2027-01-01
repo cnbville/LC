@@ -1,0 +1,1713 @@
+# Short everyday sentences for the lessons, graded by level (1 = first day, 10 = near native).
+# Written by Claude on 24 December 2026, in Curaçao spelling. Every word was checked against
+# official_words.txt and attested_words.txt, but NO native speaker has read these yet: they are a
+# starting point, not a reference. Fix a line in place; the app picks the change up on restart.
+# Second check (24 December 2026): every line was read again against about a million words of real
+# Curaçao text and a phrase list written by Curaçao locals; 50 lines were corrected (see SOURCES.md).
+# Format: one sentence per line, "Papiamentu | English". A "## level N" line starts a level.
+# Tante Mira, Shon Rudy, Djuna and Mener Eduard are the course's recurring characters (pack.yaml).
+## level 1
+Bon dia! | Good morning!
+Bon dia, mama. | Good morning, Mum.
+Bon dia, tata. | Good morning, Dad.
+Bon dia, Tante Mira! | Good morning, Tante Mira!
+Bon tardi, Shon Rudy. | Good afternoon, Shon Rudy.
+Bon nochi, mama. | Good night, Mum.
+Bon nochi, dushi. | Good night, darling.
+Kon ta bai? | How's it going?
+Bon dia, kon ta bai? | Good morning, how are you?
+Mi ta bon, danki. | I'm fine, thanks.
+Mi ta bon. I bo? | I'm fine. And you?
+Mi ta hopi bon. | I'm very well.
+Danki! | Thanks!
+Masha danki! | Thank you very much!
+Masha danki, Djuna. | Thank you very much, Djuna.
+Di nada. | You're welcome.
+Danki, amigu. | Thanks, friend.
+Ayó, mama! | Bye, Mum!
+Ayó, amigu. | Bye, friend.
+Bon bini! | Welcome!
+Bon bini na kas. | Welcome home.
+Bon bini, amigu. | Welcome, friend.
+Mi nòmber ta Djuna. | My name is Djuna.
+Mi nòmber ta Eduard. | My name is Eduard.
+Mi nòmber ta Mira. | My name is Mira.
+Mi ta Rudy. | I'm Rudy.
+Bo ta Djuna? | Are you Djuna?
+Sí, mi ta Djuna. | Yes, I'm Djuna.
+Nò, mi ta Mira. | No, I'm Mira.
+Bo ta mi amigu. | You are my friend.
+Mi ta bo amigu. | I am your friend.
+E ta mi amigu. | He is my friend.
+E ta mi mama. | She is my mum.
+E ta mi tata. | He is my dad.
+Mi mama ta dushi. | My mum is lovely.
+Bo ta dushi. | You are sweet.
+E kas ta grandi. | The house is big.
+E kas ta chikí. | The house is small.
+Mi kas ta chikí. | My house is small.
+Bo kas ta grandi. | Your house is big.
+E kachó ta chikí. | The dog is small.
+E kachó ta grandi. | The dog is big.
+Mi tin un kachó. | I have a dog.
+Un kachó grandi. | A big dog.
+Un kas chikí. | A small house.
+E laman ta grandi. | The sea is big.
+E laman ta dushi. | The sea is lovely.
+E solo ta kayente. | The sun is hot.
+Un bon dia. | A good day.
+E kòfi ta dushi. | The coffee is tasty.
+E pan ta dushi. | The bread is tasty.
+Mi ke kòfi. | I want coffee.
+Mi ke kòfi, por fabor. | I'd like coffee, please.
+Mi ke awa, por fabor. | I'd like water, please.
+Mi ke pan. | I want bread.
+Bo ke kòfi? | Do you want coffee?
+Bo ke awa? | Do you want water?
+Sí, por fabor. | Yes, please.
+Nò, danki. | No, thanks.
+Mi ke un kòfi. | I want a coffee.
+Un kòfi, por fabor. | A coffee, please.
+Un pan, por fabor. | A bread roll, please.
+Mi ta bebe kòfi. | I'm drinking coffee.
+Mi ta bebe awa. | I'm drinking water.
+Mama ta bebe kòfi. | Mum is drinking coffee.
+Tata ta bebe awa. | Dad is drinking water.
+E ta bebe kòfi. | She's drinking coffee.
+Bo ta bebe kòfi? | Are you drinking coffee?
+Mi ta kome pan. | I'm eating bread.
+E ta kome pan. | He's eating bread.
+E kachó ta kome. | The dog is eating.
+E kachó ta bebe awa. | The dog is drinking water.
+Mi ke kome. | I want to eat.
+Mi ke bebe awa. | I want to drink water.
+Bo ke kome? | Do you want to eat?
+Mi ta traha awe. | I'm working today.
+Tata ta traha awe. | Dad is working today.
+Mama ta traha. | Mum is working.
+E ta traha hopi. | He works a lot.
+Bo ta traha awe? | Are you working today?
+Mi ta bai. | I'm going.
+Mi ta bai kas. | I'm going home.
+Mi ta bai laman. | I'm going to the sea.
+Mi ta bai laman awe. | I'm going to the sea today.
+Bo ta bai kas? | Are you going home?
+E ta bai kas. | She's going home.
+Mama ta bai kas. | Mum is going home.
+Mi ke bai laman. | I want to go to the sea.
+Mi ke bai kas. | I want to go home.
+Awe mi ta bai laman. | Today I'm going to the sea.
+Awe e solo ta fuerte. | Today the sun is strong.
+E hende ei ta bon. | That person is good.
+Hopi hende ta bai laman. | A lot of people go to the sea.
+Hopi hende ta traha awe. | A lot of people are working today.
+Mi tin hopi amigu. | I have a lot of friends.
+Mi amigu ta traha hopi. | My friend works a lot.
+E kas ta hopi grandi. | The house is very big.
+E kachó ta hopi chikí. | The dog is very small.
+E kòfi ta hopi dushi. | The coffee is really tasty.
+Bon dia, mi ta Djuna. | Good morning, I'm Djuna.
+Bon tardi, kon ta bai? | Good afternoon, how are you?
+Danki, mi ta bon. | Thanks, I'm fine.
+Mi ta bon, masha danki. | I'm fine, thank you very much.
+Ayó, bon nochi! | Bye, good night!
+Bon nochi, Tante Mira. | Good night, Tante Mira.
+Bon bini na mi kas. | Welcome to my house.
+E ta un kas grandi. | It's a big house.
+E ta un bon hende. | He's a good person.
+Bo ta un bon amigu. | You're a good friend.
+Mi tata ta un bon hende. | My dad is a good person.
+E dia tabata dushi. | The day was lovely.
+Awe ta un bon dia. | Today is a good day.
+Awe ta un dia dushi. | Today is a lovely day.
+Shon Rudy ta traha awe. | Shon Rudy is working today.
+Djuna ta bai laman. | Djuna is going to the sea.
+Mener Eduard ta bebe kòfi. | Mener Eduard is drinking coffee.
+Tante Mira ta kome pan. | Tante Mira is eating bread.
+Mi ke kòfi i pan. | I want coffee and bread.
+E kachó ta bai kas. | The dog is going home.
+## level 2
+Ayera mi a bai playa. | Yesterday I went to the beach.
+Ayera mi a traha hopi. | Yesterday I worked a lot.
+Ayera nos a kome piská. | Yesterday we ate fish.
+Mi a kome kaba. | I've already eaten.
+Mi a kome aros ku galiña. | I ate rice with chicken.
+Mi a bebe un serbes. | I drank a beer.
+El a bai kas. | She went home.
+E mucha a drumi. | The child fell asleep.
+Mama a bini ayera. | Mum came yesterday.
+Mi ruman a bini ayera. | My brother came yesterday.
+Nos a bai playa ku famia. | We went to the beach with family.
+Nan a kome hopi. | They ate a lot.
+Bo a kome? | Have you eaten?
+Bo a drumi bon? | Did you sleep well?
+Sí, mi a drumi bon. | Yes, I slept well.
+Ayera mi a mira bo ruman. | Yesterday I saw your sister.
+Mi a wak e laman. | I looked at the sea.
+Mañan mi ta bai playa. | Tomorrow I'm going to the beach.
+Mañan lo mi bai playa. | Tomorrow I'll go to the beach.
+Lo mi bini mañan. | I'll come tomorrow.
+Nos lo kome piská mañan. | We'll eat fish tomorrow.
+Lo e bini ku su yu. | She'll come with her child.
+Nan lo bini mañan. | They'll come tomorrow.
+Lo bo bini? | Will you come?
+Sí, lo mi bini. | Yes, I'll come.
+Mañan lo mi traha. | Tomorrow I'll work.
+Mi no ta traha awe. | I'm not working today.
+Mi no ke kòfi. | I don't want coffee.
+Mi no ke kome. | I don't want to eat.
+Mi no a kome ayera. | I didn't eat yesterday.
+E no a bini. | He didn't come.
+Mama no a drumi. | Mum didn't sleep.
+Mi no tin sèn. | I don't have money.
+Nos no tin awa. | We don't have water.
+Lo mi no bai mañan. | I won't go tomorrow.
+E kòfi no ta kayente. | The coffee isn't hot.
+E serbes no ta friu. | The beer isn't cold.
+Mi tin un ruman. | I have a brother.
+Mi tin dos ruman. | I have two brothers and sisters.
+Mi tin tres yu. | I have three children.
+E tin un kachó. | She has a dog.
+Bo tin sèn? | Do you have money?
+Tin awa? | Is there water?
+Tin piská awe? | Is there fish today?
+Tin kuminda na kas. | There's food at home.
+No tin pan. | There's no bread.
+Kiko bo ke? | What do you want?
+Kiko bo ta bebe? | What are you drinking?
+Kiko bo ta kome? | What are you eating?
+Kiko esaki ta? | What is this?
+Kiko esei ta? | What is that?
+Kiko bo a kome ayera? | What did you eat yesterday?
+Esaki ta mi kas. | This is my house.
+Esaki ta mi mama. | This is my mum.
+Esaki ta mi ruman. | This is my sister.
+Esei ta bo kachó? | Is that your dog?
+Esei ta dushi. | That's lovely.
+Esei ta bon. | That's good.
+Esaki ta nobo. | This is new.
+E kas ta bieu. | The house is old.
+Mi outo ta bieu. | My car is old.
+E hòmber ta bieu. | The man is old.
+E muhé ta bunita. | The woman is beautiful.
+E playa ta bunita. | The beach is beautiful.
+Kòrsou ta bunita. | Curaçao is beautiful.
+E mucha ta chikí. | The child is small.
+E mucha ta drumi. | The child is sleeping.
+E yu ta drumi. | The baby is sleeping.
+Mi ta drumi. | I'm sleeping.
+Mi ke drumi. | I want to sleep.
+Nos ta papia Papiamentu. | We speak Papiamentu.
+Mi ta papia un tiki Papiamentu. | I speak a little Papiamentu.
+Bo ta papia Papiamentu? | Do you speak Papiamentu?
+Nan ta papia hopi. | They talk a lot.
+Mi ta papia ku mi mama. | I'm talking with my mum.
+Mi ta bai ku mi famia. | I'm going with my family.
+Kòfi ku lechi, por fabor. | Coffee with milk, please.
+Aros ku galiña. | Rice with chicken.
+Aros ku piská. | Rice with fish.
+Mi ke karni ku aros. | I want meat with rice.
+Pan ku webu. | Bread with egg.
+Mi ta kome webu. | I'm eating eggs.
+Mi ta bebe lechi. | I'm drinking milk.
+E mucha ta bebe lechi. | The child is drinking milk.
+Mi gusta fruta. | I like fruit.
+Fruta ta bon. | Fruit is good.
+E piská ta dushi. | The fish is tasty.
+E kuminda ta kayente. | The food is hot.
+E kuminda ta friu. | The food is cold.
+E awa ta friu. | The water is cold.
+Un serbes friu, por fabor. | A cold beer, please.
+Mi ke un serbes. | I'd like a beer.
+Dos serbes, por fabor. | Two beers, please.
+Tres kòfi, por fabor. | Three coffees, please.
+E solo ta kayente. | The sun is hot.
+Awe ta hasi kalor. | It's hot today.
+Mi ta na kas. | I'm at home.
+Mama ta na kas. | Mum is at home.
+Nos ta na playa. | We're at the beach.
+Nan ta na laman. | They're at the sea.
+Bo ta na kas? | Are you at home?
+E kas di mi mama. | My mum's house.
+E kachó di mi ruman. | My sister's dog.
+E outo di mi tata. | My dad's car.
+Mi famia ta grandi. | My family is big.
+Mi famia ta di Kòrsou. | My family is from Curaçao.
+Nos ta bai playa. | We're going to the beach.
+Nos ta kome na kas. | We eat at home.
+Nos tin un kachó. | We have a dog.
+Nan tin dos yu. | They have two children.
+Nan ta mi famia. | They are my family.
+Nan kas ta grandi. | Their house is big.
+Nos kas ta chikí. | Our house is small.
+Mira! | Look!
+Mira e laman! | Look at the sea!
+Mira e kachó! | Look at the dog!
+Mi ta mira e solo. | I see the sun.
+Wak e mucha. | Watch the child.
+Mi ta wak e laman. | I'm looking at the sea.
+Nos ta wak e playa. | We're looking at the beach.
+Bini! | Come!
+Bini aki! | Come here!
+Bini, nos ta kome. | Come, we're eating.
+Mi amigu ta bini. | My friend is coming.
+Djuna ta bini ku su ruman. | Djuna is coming with her brother.
+Ken ta bini? | Who's coming?
+Ayó, te mañan! | Bye, see you tomorrow!
+Te mañan, amigu. | See you tomorrow, friend.
+Te aworó! | See you later!
+Ayó, te aworó. | Bye, see you later.
+Te otro biaha! | Until next time!
+Ayó, te otro biaha. | Bye, until next time.
+Un, dos, tres! | One, two, three!
+Mi tin kuater ruman. | I have four brothers and sisters.
+Mi tin sinku amigu. | I have five friends.
+Seis webu, por fabor. | Six eggs, please.
+E tin shete aña. | She's seven years old.
+Ocho piská. | Eight fish.
+Nuebe galiña. | Nine chickens.
+Dies hende a bini. | Ten people came.
+Mi no tin hopi sèn. | I don't have a lot of money.
+E hòmber tin hopi sèn. | The man has a lot of money.
+E muhé tin un yu. | The woman has a child.
+E hòmber i e muhé ta papia. | The man and the woman are talking.
+Mi mama i mi tata ta bini. | My mum and my dad are coming.
+Mi ruman ta bunita. | My sister is pretty.
+Mi tin un outo nobo. | I have a new car.
+Esaki ta un kas nobo. | This is a new house.
+Mi tata ta hopi bieu. | My dad is very old.
+Shon Rudy ta bende piská. | Shon Rudy sells fish.
+Tante Mira ta papia hopi. | Tante Mira talks a lot.
+Djuna ta drumi te lat. | Djuna sleeps until late.
+Mener Eduard tin un outo bieu. | Mener Eduard has an old car.
+Kiko bo a hasi ayera? | What did you do yesterday?
+Mi a papia ku Tante Mira. | I talked with Tante Mira.
+Nos a wak e solo. | We watched the sun.
+Nos lo bai playa mañan. | We'll go to the beach tomorrow.
+Mi no ta drumi ainda. | I'm not asleep yet.
+Mi tin un ruman hòmber i un ruman muhé. | I have a brother and a sister.
+Bo tin yu? | Do you have children?
+E ta hopi bon. | It's very good.
+E kuminda ta dushi. | The food is delicious.
+E ta mi ruman. | He's my brother.
+Mi mama ta di Kòrsou. | My mother is from Curaçao.
+Bo ke bai playa? | Do you want to go to the beach?
+
+## level 3
+Ki bo nòmber ta? | What's your name?
+Ki bo nòmber ta, dushi? | What's your name, sweetie?
+Kon bo ta yama? | What are you called?
+Mi ta yama Djuna. | I'm called Djuna.
+E ta yama Rudy. | He's called Rudy.
+Kon e kachó ta yama? | What's the dog called?
+Unda bo ta biba? | Where do you live?
+Mi ta biba na Otrobanda. | I live in Otrobanda.
+Mi ta biba serka mi mama. | I live at my mum's.
+Mi ta biba leu. | I live far away.
+Mi ta biba aki. | I live here.
+Nan ta biba aya. | They live there.
+E ta biba na Hulanda. | She lives in the Netherlands.
+Unda bo ta? | Where are you?
+Mi ta aki. | I'm here.
+Unda e tienda ta? | Where is the shop?
+E tienda ta serka. | The shop is close.
+E tienda ta leu. | The shop is far.
+E skol ta serka di mi kas. | The school is near my house.
+Unda mi outo ta? | Where's my car?
+Bo outo ta aya. | Your car is over there.
+Mi ta kana pa skol. | I walk to school.
+Mi ta kana pa trabou. | I walk to work.
+Mi ta bai trabou ku bùs. | I go to work by bus.
+Mi ta bai skol ku bùs. | I go to school by bus.
+E bùs ta bini. | The bus is coming.
+E bùs a yega. | The bus has arrived.
+Ki ora e bùs ta yega? | What time does the bus arrive?
+Ki ora bo ta bai? | What time are you going?
+Ki ora bo ta lanta? | What time do you get up?
+Mi ta lanta trempan. | I get up early.
+Mi a lanta lat awe. | I got up late today.
+Mainta mi ta bebe kòfi. | In the morning I drink coffee.
+Mainta mi ta kana na playa. | In the morning I walk on the beach.
+Mèrdia nos ta kome. | At midday we eat.
+Atardi mi ta bai playa. | In the afternoon I go to the beach.
+Anochi mi ta wak televishon. | In the evening I watch TV.
+Anochi nos ta kome ku famia. | In the evening we eat with family.
+E ta kore lihé. | He runs fast.
+E ta kore outo. | He drives a car.
+Mi tata ta kore bùs. | My dad drives a bus.
+Mi ke kumpra pan. | I want to buy bread.
+Mi a kumpra un outo. | I bought a car.
+Nos ta kumpra fruta na tienda. | We buy fruit at the shop.
+Unda mi por kumpra pan? | Where can I buy bread?
+Shon Rudy ta bende kuminda. | Shon Rudy sells food.
+Nan ta bende fruta riba kaya. | They sell fruit on the street.
+E ta bende piská na stat. | She sells fish in town.
+Duna mi awa, por fabor. | Give me water, please.
+Mi a duna mi mama un regalo. | I gave my mum a present.
+Tuma! | Here, take it!
+Tuma un pan. | Take a bread roll.
+Mi a tuma e bùs. | I took the bus.
+Mi a haña un trabou. | I found a job.
+Mi no por haña mi outo. | I can't find my car.
+Bo a haña bo kachó? | Did you find your dog?
+Kiko bo ta hasi? | What are you doing?
+Kiko bo ta hasi awor? | What are you doing now?
+Kiko bo ta hasi mañan? | What are you doing tomorrow?
+Mi no sa kiko hasi. | I don't know what to do.
+Awor mi ta traha. | Now I'm working.
+Mi ta bai awor. | I'm leaving now.
+Awor nos ta kome. | Now we're eating.
+Ken ta bo amigu? | Who is your friend?
+Ken ta esei? | Who is that?
+Ken a bini? | Who came?
+Ken ke kòfi? | Who wants coffee?
+Pakiko bo ta tristu? | Why are you sad?
+Pakiko bo no a bini? | Why didn't you come?
+Pakiko e no ta papia? | Why isn't he talking?
+Kon bo ta? | How are you?
+Kon bo a bini? | How did you get here?
+Mi sa. | I know.
+Mi no sa. | I don't know.
+Bo sa unda e ta? | Do you know where it is?
+Mi sa papia Papiamentu. | I can speak Papiamentu.
+Mi konosé bo. | I know you.
+Bo konosé mi tata? | Do you know my dad?
+Mi no konosé e hende ei. | I don't know that person.
+Mi por bini mañan. | I can come tomorrow.
+Mi no por bini. | I can't come.
+Bo por bini? | Can you come?
+Mi por papia un tiki. | I can speak a little.
+Mi mester traha awe. | I have to work today.
+Mi mester bai awor. | I have to go now.
+Bo mester drumi. | You need to sleep.
+Nos mester kumpra pan. | We need to buy bread.
+Mi tin hamber. | I'm hungry.
+Mi tin hamber, ban kome! | I'm hungry, let's eat!
+Mi tin set. | I'm thirsty.
+Mi tin set, mi ke awa. | I'm thirsty, I want water.
+Bo tin hamber? | Are you hungry?
+Ban! | Let's go!
+Ban kome. | Let's eat.
+Ban playa! | Let's go to the beach!
+Ban bai kas. | Let's go home.
+Mi gusta e playa. | I like the beach.
+Mi gusta kòfi. | I like coffee.
+Mi no gusta serbes. | I don't like beer.
+Bo gusta piská? | Do you like fish?
+Djuna gusta músika. | Djuna likes music.
+Mi ta stima bo. | I love you.
+Mi ta stima mi famia. | I love my family.
+Mama ta stima su yu. | A mother loves her child.
+Skucha! | Listen!
+Skucha mi. | Listen to me.
+Mi ta skucha músika. | I'm listening to music.
+Mi no ta tende bo. | I can't hear you.
+Bo ta tende mi? | Can you hear me?
+Mi a tende e notisia. | I heard the news.
+Sinta! | Sit down!
+Sinta aki. | Sit here.
+Mi ta sinta riba e stul. | I'm sitting on the chair.
+E kachó ta sinta riba e kama. | The dog is sitting on the bed.
+E buki ta riba e mesa. | The book is on the table.
+E sèn ta den e kas. | The money is in the house.
+E kachó ta den kas. | The dog is in the house.
+Mi a bini for di Hulanda. | I came from the Netherlands.
+E ta bini for di stat. | He's coming from town.
+Mi ta di Kòrsou tambe. | I'm from Curaçao too.
+Mi tambe! | Me too!
+Mi ke kòfi tambe. | I want coffee too.
+E ta bai tambe. | She's going too.
+Bisa mi. | Tell me.
+Kiko bo a bisa? | What did you say?
+El a bisa ku e ta bini. | She said she's coming.
+Bisa bo mama bon dia. | Say good morning to your mum.
+Un siman. | One week.
+E siman aki. | This week.
+Mi ta traha tur siman. | I work every week.
+Un luna. | One month.
+E luna ta bunita. | The moon is beautiful.
+Mi tin dies aña. | I'm ten years old.
+Kuantu aña bo tin? | How old are you?
+Mi a biba aki dos aña. | I lived here for two years.
+E ora aki. | This hour.
+Un ora. | One hour.
+Ora mi tin hamber, mi ta kome. | When I'm hungry, I eat.
+Nos ta bai stat. | We're going into town.
+E stat ta grandi. | The town is big.
+E kaya ta largu. | The street is long.
+Mi kas ta na e kaya aki. | My house is on this street.
+Pa bo. | For you.
+Esaki ta pa bo. | This is for you.
+Mi ta traha pa mi famia. | I work for my family.
+Mi a bini pa mira bo. | I came to see you.
+Boso ta bini? | Are you all coming?
+Boso tin hamber? | Are you all hungry?
+Danki boso! | Thanks, everyone!
+Mi a bai serka mi ruman. | I went to my sister's.
+Mi a yega lat. | I arrived late.
+Ki ora bo a yega? | What time did you arrive?
+Mener Eduard ta kore taksi. | Mener Eduard drives a taxi.
+Shon Rudy ta bende pastechi mainta. | Shon Rudy sells pastechi in the morning.
+Tante Mira ta biba na Otrobanda. | Tante Mira lives in Otrobanda.
+Djuna ta bai skol ku bùs. | Djuna goes to school by bus.
+Tin un tienda serka? | Is there a shop near here?
+Unda bo ta traha? | Where do you work?
+Kiko bo gusta? | What do you like?
+Mi por haña awa? | Can I have some water?
+Unda e playa ta? | Where is the beach?
+Ki ora e bùs ta bini? | When does the bus come?
+Nan ta aki. | They're here.
+Mi ta biba na Kòrsou. | I live in Curaçao.
+Ta sinku or. | It's five o'clock.
+Bo mester kome. | You have to eat.
+Mi mester bai kas. | I have to go home.
+E ta di mi. | It's mine.
+
+## level 4
+El a bai kas. | He went home.
+El a kome kaba. | She's already eaten.
+El a bisa mi ku e ta kansá. | He told me he's tired.
+El a lanta lat. | She got up late.
+El a yama mi ayera. | He called me yesterday.
+Despues nos ta bai playa. | Afterwards we're going to the beach.
+Despues mi ta yama bo. | I'll call you afterwards.
+Mi ta laba mi man. | I'm washing my hands.
+Laba bo man promé ku bo kome. | Wash your hands before you eat.
+Mama ta laba paña. | Mum is washing clothes.
+Unda e baño ta? | Where is the bathroom?
+E baño ta shushi. | The bathroom is dirty.
+E muchanan ta hunga. | The kids are playing.
+E kachónan ta grandi. | The dogs are big.
+Mi amigunan ta bini. | My friends are coming.
+E hendenan ta baila. | The people are dancing.
+E kasnan ta bunita. | The houses are pretty.
+Mi rumannan ta biba na Hulanda. | My brothers and sisters live in the Netherlands.
+Mi tin dos kachó. | I have two dogs.
+Tres mucha ta hunga. | Three kids are playing.
+Kada dia mi ta bebe kòfi. | Every day I drink coffee.
+Kada mainta mi ta kana. | Every morning I go for a walk.
+Kada siman nos ta bai playa. | Every week we go to the beach.
+Mi ta limpia e kas. | I'm cleaning the house.
+Mi mester limpia mi kamber. | I need to clean my room.
+E kas ta limpi awor. | The house is clean now.
+Habri e porta, por fabor. | Open the door, please.
+Sera e porta. | Close the door.
+Sera e bentana, tin bientu. | Close the window, it's windy.
+Habri e bentana, ta hasi kalor. | Open the window, it's hot.
+Mi semper ta bebe kòfi mainta. | I always drink coffee in the morning.
+E semper ta lat. | He's always late.
+Nunka e ta lat. | She's never late.
+Nunka mi a bai Aruba. | I've never been to Aruba.
+Mi ta kushina pa mi famia. | I cook for my family.
+Mama ta kushina den kushina. | Mum is cooking in the kitchen.
+Kiko bo ta kushina awe? | What are you cooking today?
+Su kas ta grandi. | His house is big.
+Su yu ta chikí. | Her child is little.
+Djuna ta wak su telefòn. | Djuna is looking at her phone.
+Mi ta lesa un buki. | I'm reading a book.
+Mi gusta lesa. | I like reading.
+E buki ta riba mesa. | The book is on the table.
+E buki di mi ruman. | My sister's book.
+E outo di Mener Eduard ta bieu. | Mener Eduard's car is old.
+E kachó di bisiña ta grandi. | The neighbour's dog is big.
+Kisas mi ta bini mañan. | Maybe I'll come tomorrow.
+Kisas e ta kansá. | Maybe she's tired.
+Mi ta skirbi un karta. | I'm writing a letter.
+Skirbi bo nòmber aki. | Write your name here.
+Sinta riba e stul. | Sit on the chair.
+Ami ta Djuna. Abo ta ken? | I'm Djuna. Who are you?
+Ami no sa! | I don't know!
+Abo tambe? | You too?
+Ta lat kaba. | It's late already.
+Mi ta siña Papiamentu. | I'm learning Papiamentu.
+Mi ke siña kushina. | I want to learn to cook.
+E dosente ta siña e muchanan. | The teacher teaches the kids.
+Mi ta bai kama. | I'm going to bed.
+E kachó ta drumi riba kama. | The dog is sleeping on the bed.
+Mi ke bai, ma mi no por. | I want to go, but I can't.
+E ta chikí, ma e ta fuerte. | He's small, but he's strong.
+Mi ta lanta trempan. | I get up early.
+Mañan mi mester lanta trempan. | Tomorrow I have to get up early.
+Puntra bo mama. | Ask your mum.
+Mi por puntra bo algu? | Can I ask you something?
+El a puntra mi kon mi ta. | He asked me how I am.
+Kòfi òf te? | Coffee or tea?
+Bo ke piská òf galiña? | Do you want fish or chicken?
+E ta kore lihé. | He runs fast.
+Bini lihé! | Come quickly!
+Papia pokopoko, por fabor. | Speak slowly, please.
+Pokopoko nos ta yega. | Slowly but surely we'll get there.
+Kontestá mi! | Answer me!
+E no a kontestá. | She didn't answer.
+Mi telefòn ta kibrá. | My phone is broken.
+Yama mi riba telefòn. | Call me on the phone.
+Mi no ta bini, pasobra mi ta kansá. | I'm not coming, because I'm tired.
+Mi ta kontentu, pasobra bo a bini. | I'm happy, because you came.
+Bo por yuda mi? | Can you help me?
+Mi ta yuda mi mama. | I'm helping my mum.
+Yuda mi, por fabor! | Help me, please!
+Mi kabes ta hasi mi doló. | My head hurts.
+Mi pia ta hasi mi doló. | My foot hurts.
+Mi barika ta hasi mi doló. | My stomach hurts.
+Mi no sa unda e ta. | I don't know where it is.
+Mi no sa. Puntra Djuna. | I don't know. Ask Djuna.
+Mi ta kansá. | I'm tired.
+Mi ta hopi kansá awe. | I'm very tired today.
+Mi no ta komprondé. | I don't understand.
+Despensa, mi no ta komprondé. | Sorry, I don't understand.
+Mi ta kontentu. | I'm happy.
+E ta tristu. | She's sad.
+Pakiko bo ta tristu? | Why are you sad?
+Kuantu e ta kosta? | How much does it cost?
+Kuantu esaki ta kosta? | How much does this cost?
+Kuantu mucha bo tin? | How many children do you have?
+Kuantu sèn bo tin? | How much money do you have?
+Warda un ratu. | Wait a moment.
+Warda mi! | Wait for me!
+Mi ta warda e bùs. | I'm waiting for the bus.
+Mi wowo ta kansá. | My eyes are tired.
+E tin wowo blou. | She has blue eyes.
+Mi ta malu. | I'm ill.
+E ta malu, e no ta bini. | He's ill, he's not coming.
+Esaki ta malu. | This is bad.
+Mi ta buska mi yabi. | I'm looking for my key.
+Kiko bo ta buska? | What are you looking for?
+Bai buska bo ruman. | Go and fetch your brother.
+Sera bo boka! | Shut your mouth!
+Kua bo ke? | Which one do you want?
+Kua ta bo outo? | Which one is your car?
+E outo ta mahos. | The car is ugly.
+Laga mi! | Leave me alone!
+Laga e kachó drumi. | Let the dog sleep.
+Mi ke algu pa bebe. | I want something to drink.
+Mi tin algu pa bo. | I have something for you.
+Pone e buki riba mesa. | Put the book on the table.
+Unda bo a pone mi telefòn? | Where did you put my phone?
+Nada! | Nothing!
+Mi no a kome nada. | I didn't eat anything.
+Mi no tin nada. | I don't have anything.
+Bo man ta shushi. | Your hands are dirty.
+Mi ta sali awor. | I'm going out now.
+El a sali for di kas. | She left the house.
+Mi mester bai dòkter. | I need to go to the doctor.
+E dòkter ta bini. | The doctor is coming.
+Tur hende ta aki. | Everyone is here.
+Tur dia mi ta traha. | I work every day.
+Drenta! | Come in!
+Drenta, sinta. | Come in, sit down.
+E polis a bini. | The police came.
+Yama polis! | Call the police!
+Mi ke otro kòfi. | I want another coffee.
+Otro dia. | Another day.
+E kachó ta bula. | The dog is jumping.
+E para ta bula. | The bird is flying.
+Mi bisiña ta dushi. | My neighbour is lovely.
+Mi mes a hasi esaki. | I did this myself.
+E mes kos. | The same thing.
+E mata ta bèrdè. | The plant is green.
+E muchanan ta landa den laman. | The kids are swimming in the sea.
+Mi no sa landa. | I can't swim.
+Tin áwaseru. | It's raining.
+Tin hopi áwaseru awe. | There's a lot of rain today.
+Asina! | Like this!
+Hasi asina. | Do it like this.
+E ta baila bunita. | She dances beautifully.
+Ban baila! | Let's dance!
+Tin hopi bientu awe. | It's very windy today.
+Mi ta so. | I'm alone.
+So un kòfi, por fabor. | Just one coffee, please.
+E kachó pretu. | The black dog.
+E kas blanku. | The white house.
+E outo kòrá. | The red car.
+E solo hel. | The yellow sun.
+Mi ta kanta. | I sing.
+Djuna ta kanta hopi bon. | Djuna sings very well.
+Mi tin kalor. | I'm hot.
+Tin hopi kalor awe. | It's very hot today.
+Mi ke mas. | I want more.
+Mas awa, por fabor. | More water, please.
+Ménos suku, por fabor. | Less sugar, please.
+E muchanan ta hunga pafó. | The kids are playing outside.
+Djaluna mi ta bai trabou. | On Monday I go to work.
+Djabièrnè nos ta bai baila. | On Friday we go dancing.
+Djasabra mi no ta traha. | On Saturday I don't work.
+Djadumingu nos ta kome serka wela. | On Sunday we eat at grandma's.
+Mi tin soño. | I'm sleepy.
+E ta hari hopi. | She laughs a lot.
+Ban hari un tiki. | Let's have a laugh.
+E kòfi ta muchu kayente. | The coffee is too hot.
+E ta muchu lat. | It's too late.
+E beibi ta yora. | The baby is crying.
+No yora, dushi. | Don't cry, sweetheart.
+Basta! | Enough!
+Esaki ta basta. | This is enough.
+Mi kamber ta chikí. | My room is small.
+Promé mi ta bebe kòfi. | First I drink coffee.
+Promé laba bo man. | First wash your hands.
+Tante Mira ta den kushina. | Tante Mira is in the kitchen.
+Shon Rudy semper ta hari. | Shon Rudy always laughs.
+Mener Eduard ta kore pokopoko. | Mener Eduard drives slowly.
+Djuna nunka ta lanta trempan. | Djuna never gets up early.
+E ta malu awe. | She's sick today.
+Mi gusta landa. | I like to swim.
+Awe ta djaluna. | Today is Monday.
+Skirbi mi! | Write to me!
+Mi mester di un dòkter. | I need a doctor.
+Mi tin trinta aña. | I'm thirty years old.
+Bo ke baila? | Do you want to dance?
+Mi sa landa. | I can swim.
+Mi ta kontentu di mira bo. | I'm happy to see you.
+
+## level 5
+Mi tabata kansá. | I was tired.
+E tabata na kas. | She was at home.
+Nos tabata na playa. | We were at the beach.
+E fiesta tabata dushi. | The party was great.
+Mi tabata traha ora bo a yama. | I was working when you called.
+Mi tabata biba na Hulanda. | I used to live in the Netherlands.
+Ora mi tabata chikí, mi tabata hunga den kunuku. | When I was little, I used to play in the countryside.
+Mi wela tabata kanta pa nos. | My grandma used to sing for us.
+Nos tabata bai playa tur djadumingu. | We used to go to the beach every Sunday.
+Tabatin hopi hende na e fiesta. | There were a lot of people at the party.
+Tabatin un kachó den kaya. | There was a dog in the street.
+Mi tabatin un pushi. | I used to have a cat.
+Ya mi a kome. | I've already eaten.
+Ya mi a kome kaba. | I've already eaten.
+Ya el a bai kaba. | He's already left.
+Ya nos a yega kaba. | We've already arrived.
+Bo a kaba? | Are you done?
+Mi a kaba ku mi trabou. | I've finished my work.
+E no a bini ainda. | She hasn't come yet.
+Mi ta warda ainda. | I'm still waiting.
+Bo ta traha ainda? | Are you still working?
+Drenta paden, awa ta kai. | Come inside, it's raining.
+E muchanan ta hunga pafó. | The kids are playing outside.
+Hiba e kachó pafó. | Take the dog outside.
+Mi ta hiba mi yu skol. | I'm taking my child to school.
+Tuma bo remedi. | Take your medicine.
+E dòkter a duna mi un remedi. | The doctor gave me some medicine.
+Kita bo sapatu. | Take off your shoes.
+Bisti bo paña, nos ta bai. | Get dressed, we're going.
+Kiko mi mester bisti? | What should I wear?
+Mi a bisti mi sapatu nobo. | I put on my new shoes.
+Mi a haña un regalo. | I got a present.
+Esaki ta un regalo pa bo. | This is a present for you.
+Djuna ta kanta un kantika. | Djuna is singing a song.
+Mi gusta e kantika ei. | I like that song.
+Mi ta skucha músika tur dia. | I listen to music every day.
+E músika ta muchu duru. | The music is too loud.
+Mi a kibra mi telefòn. | I broke my phone.
+E glas a kibra. | The glass broke.
+Shon Rudy por drecha bo outo. | Shon Rudy can fix your car.
+Mi mester drecha mi bisikleta. | I need to fix my bike.
+Kòrta e pan. | Cut the bread.
+Mi a kòrta mi dede. | I cut my finger.
+Mi a traha te anochi. | I worked until night.
+Te ki ora bo ta traha? | Until what time do you work?
+Mi ta biba aki desde aña pasá. | I've lived here since last year.
+Durante e siman mi ta traha. | During the week I work.
+Mener Eduard tin hopi historia. | Mener Eduard has lots of stories.
+Konta mi un historia. | Tell me a story.
+Mi tabata kansá, anto mi a bai drumi. | I was tired, so I went to sleep.
+Anto, kiko a pasa? | So, what happened?
+E tienda ta banda di e skol. | The shop is next to the school.
+Mi ta biba banda di laman. | I live by the sea.
+Mi ta usa mi telefòn hopi. | I use my phone a lot.
+Bo por usa mi outo. | You can use my car.
+Bo a tende e notisia? | Did you hear the news?
+Mi ta spera bo. | I'm waiting for you.
+Mi ta spera ku bo ta bon. | I hope you're well.
+Mi ta spera ku e ta bini. | I hope she comes.
+Splika mi, por fabor. | Explain it to me, please.
+E dosente a splika e palabra. | The teacher explained the word.
+Mi tin un pregunta. | I have a question.
+Mi por hasi un pregunta? | Can I ask a question?
+Ora mi yega kas, lo mi yama bo. | When I get home, I'll call you.
+Ora e ta kansá, e ta drumi. | When he's tired, he sleeps.
+Ora nos tabata chikí, nos tabata landa tur dia. | When we were little, we used to swim every day.
+Si bo tin hamber, kome. | If you're hungry, eat.
+Si tin áwaseru, nos no ta bai. | If it rains, we won't go.
+Si bo ke, nos por bai awor. | If you want, we can go now.
+Mi no ta kere bo. | I don't believe you.
+Bo ta kere? | Do you think so?
+Mi a invitá mi amigunan. | I invited my friends.
+Djuna a invitá mi na su fiesta. | Djuna invited me to her party.
+E no a kontestá mi pregunta. | He didn't answer my question.
+Mi ta traha pa mi yu por bai skol. | I work so my child can go to school.
+Bis'é pa e bini. | Tell him to come.
+Mi a bini pa nos papia. | I came so we could talk.
+Mi ta pensa riba bo. | I'm thinking about you.
+Laga mi pensa. | Let me think.
+Kiko bo ta pensa? | What do you think?
+Mi ta bai bishitá mi wela. | I'm going to visit my grandma.
+Bishitá nos mañan. | Visit us tomorrow.
+Kiko e palabra ei ta nifiká? | What does that word mean?
+Mi no sa e palabra ei. | I don't know that word.
+E ta mas grandi ku mi. | He's bigger than me.
+Mi kas ta mas chikí ku bo kas. | My house is smaller than your house.
+Kòrsou ta mas kayente ku Hulanda. | Curaçao is hotter than the Netherlands.
+Djuna ta mas lihé ku su ruman. | Djuna is faster than her brother.
+Mi ta sinti mi bon. | I feel good.
+Mi ta sinti mi malu. | I feel ill.
+Kon bo ta sinti bo? | How are you feeling?
+Mi a enkontrá Djuna na stat. | I ran into Djuna in town.
+Mi a topa ku mi amigu. | I bumped into my friend.
+Nos ta topa mañan. | We'll meet tomorrow.
+Papiamentu ta un idioma bunita. | Papiamentu is a beautiful language.
+Kuantu idioma bo ta papia? | How many languages do you speak?
+Esaki ta mihó. | This is better.
+Esaki ta e mihó kòfi. | This is the best coffee.
+Mi ta sinti mi mihó awe. | I feel better today.
+Esei ta pió. | That's worse.
+Bo ta kòrda mi? | Do you remember me?
+Mi no ta kòrda su nòmber. | I don't remember her name.
+Kòrda bo yabi! | Remember your key!
+Mi a lubidá mi telefòn. | I forgot my phone.
+No lubidá mi! | Don't forget me!
+No tin problema. | No problem.
+Mi tin un problema. | I have a problem.
+Kua ta e problema? | What's the problem?
+Mi mester laba paña. | I need to wash clothes.
+E paña ta limpi. | The clothes are clean.
+Tin hopi kos pa hasi. | There's a lot to do.
+Kiko ta e kos ei? | What's that thing?
+Esaki ta e kas di mas bunita. | This is the most beautiful house.
+E ta e mucha di mas chikí. | She's the smallest child.
+Purba esaki. | Try this.
+Purba e sòpi, e ta dushi. | Taste the soup, it's tasty.
+Mi a purba, ma mi no por. | I tried, but I can't.
+Mi sapatu ta shushi. | My shoes are dirty.
+Kon e tempu ta? | What's the weather like?
+E tempu ta bunita awe. | The weather is nice today.
+Mi no tin tempu. | I don't have time.
+Yuda mi. | Help me.
+Yama mi mañan. | Call me tomorrow.
+Mi ta stima bo. | I love you.
+Mi a mira nan na playa. | I saw them at the beach.
+Wak nos! | Look at us!
+E kantika ta kuminsá. | The song is starting.
+E skol ta kuminsá djaluna. | School starts on Monday.
+Ban kuminsá. | Let's start.
+Mi wela ta biba na kunuku. | My grandma lives in the countryside.
+E biaha tabata largu. | The trip was long.
+E promé biaha ku mi a bini Kòrsou. | The first time I came to Curaçao.
+Bis'é ku mi ta bini. | Tell her I'm coming.
+Dun'é un tiki awa. | Give him a little water.
+Mi no por hasié. | I can't do it.
+Kumpr'é pa mi. | Buy it for me.
+E muchanan ta subi e seru. | The kids are climbing the hill.
+Bida ta bunita. | Life is beautiful.
+Asina ta bida. | That's life.
+Mi tin un outo, ma mi no ta kore kuné. | I have a car, but I don't drive it.
+Bai kuné. | Go with him.
+Sigui! | Keep going!
+Sigui e kaya aki. | Follow this street.
+Mi ta sigui traha. | I keep working.
+Tin hopi kabritu den mondi. | There are lots of goats in the bush.
+Kòrsou ta un isla chikí den mundu. | Curaçao is a small island in the world.
+Akinan ta mi kas. | Around here is my house.
+Mi outo ta einan. | My car is over there.
+Stòp! | Stop!
+Stòp aki, por fabor. | Stop here, please.
+E kachó ta sinta bou di e palu. | The dog is sitting under the tree.
+Unda bo pais ta? | Where is your country?
+Mi no sa e kaminda. | I don't know the way.
+Esaki ta e kaminda pa playa? | Is this the way to the beach?
+E kaminda ta largu. | The road is long.
+E mucha a bira grandi. | The child has grown big.
+E tempu a bira. | The weather has turned.
+Bira robes. | Turn left.
+Bira drechi na e kaya ei. | Turn right at that street.
+E mata ta krese. | The plant is growing.
+Mi wela tin hopi mata. | My grandma has a lot of plants.
+Esaki ta un bon lugá. | This is a good place.
+Keda aki. | Stay here.
+Mi ta keda na kas awe. | I'm staying home today.
+Mi a keda serka mi ruman. | I stayed at my sister's.
+E flor ta bunita. | The flower is pretty.
+Mi ke kambia mi paña. | I want to change my clothes.
+Bo a kambia hopi. | You've changed a lot.
+Pasa un bon dia! | Have a nice day!
+Danki, bo tambe! | Thanks, you too!
+Mi mester paga. | I need to pay.
+Kuantu mi mester paga? | How much do I have to pay?
+Mi a paga kaba. | I've paid already.
+Tin baka den kunuku. | There are cows in the countryside.
+Ki dia bo ta bini? | Which day are you coming?
+Ki dia nos ta bai? | When are we going?
+E outo ta para dilanti di e kas. | The car is parked in front of the house.
+E kachó ta patras di e porta. | The dog is behind the door.
+Mi ke gana sèn. | I want to earn money.
+Nos a gana! | We won!
+E para ta kanta riba e palu. | The bird is singing in the tree.
+Para aki un ratu. | Stop here a moment.
+Bo por yuda mi? Mi a pèrdè kaminda. | Can you help me? I'm lost.
+Mi a pèrdè mi yabi. | I lost my key.
+Nan a pèrdè e wega. | They lost the game.
+E pushi ta drumi riba kama. | The cat is sleeping on the bed.
+Despensa, unda e baño ta? | Excuse me, where is the bathroom?
+Despensa! | Sorry!
+Baha abou. | Come down.
+E ta biba ariba. | She lives upstairs.
+Mi a manda bo un mensahe. | I sent you a message.
+Manda mi un potrèt. | Send me a photo.
+Mi a risibí bo karta. | I received your letter.
+Trese awa pa mi. | Bring me some water.
+Trese bo amigu. | Bring your friend.
+Mi tin doló di kabes. | I have a headache.
+Mi tin doló di barika. | I have a stomach ache.
+E malesa a pasa. | The illness has passed.
+Tante Mira tabata kushina tur dia. | Tante Mira used to cook every day.
+Mener Eduard a konta mi un historia di Kòrsou. | Mener Eduard told me a story about Curaçao.
+Djuna a lubidá su sapatu na playa. | Djuna forgot her shoes on the beach.
+Shon Rudy tabata traha den haf. | Shon Rudy used to work in the harbour.
+Kon bo dia tabata? | How was your day?
+Mi gusta músika. | I like music.
+Ta hasi doló. | It hurts.
+Mi ke paga. | I want to pay.
+Mi a pèrdè mi telefòn. | I lost my phone.
+Mi no ta kere. | I don't think so.
+
+## level 6
+E hende ku mi a mira ayera ta mi primu. | The person I saw yesterday is my cousin.
+E buki ku bo a duna mi ta hopi bon. | The book you gave me is very good.
+E mucha ku ta kanta ta mi yu. | The child who is singing is my kid.
+E kas ku nos ta biba aden ta bieu. | The house we live in is old.
+Despues ku nos a kome, nos a bai playa. | After we ate, we went to the beach.
+Yama mi despues ku bo yega. | Call me after you arrive.
+No gaña mi! | Don't lie to me!
+El a gaña su mama. | He lied to his mother.
+Esei ta un gaña. | That's a lie.
+Nos ta bai airopuerto mañan trempan. | We're going to the airport early tomorrow.
+Mener Eduard a hiba mi airopuerto. | Mener Eduard took me to the airport.
+Loke bo ta bisa ta bèrdat. | What you're saying is true.
+Hasi loke bo ke. | Do what you want.
+Mi no sa loke mi ke. | I don't know what I want.
+Warda te ora ku mi yega. | Wait until I arrive.
+Mi a keda te ora ku e fiesta a kaba. | I stayed until the party ended.
+E pushi a skonde bou di kama. | The cat hid under the bed.
+Unda bo a skonde e sèn? | Where did you hide the money?
+Yena e baki ku awa. | Fill the bucket with water.
+Esaki ta e kaminda ku mi a nase. | This is the place where I was born.
+Aña pasá mi a bai Hulanda. | Last year I went to the Netherlands.
+Hisa bo man si bo sa. | Raise your hand if you know.
+Pone e buki den e kaha. | Put the book in the box.
+Mi ta komiendo awor. | I'm eating right now.
+Mi ta trahando, yama mi despues. | I'm working, call me later.
+E ta durmiendo ainda. | She's still sleeping.
+Nos tabata papiando ora bo a yega. | We were talking when you arrived.
+Otro siman mi ta bai Aruba. | Next week I'm going to Aruba.
+E mucha a kai. | The child fell down.
+No kai! | Don't fall!
+Mi saku ta pisá. | My bag is heavy.
+Mi a kaba di yega. | I've just arrived.
+El a kaba di sali. | She's just gone out.
+Nos a kaba di kome. | We've just eaten.
+Esei ta un fout. | That's a mistake.
+Mi a hasi un fout. | I made a mistake.
+Subi riba e stul. | Climb on the chair.
+Nos a subi e seru. | We climbed the hill.
+Mi no por haña mi yabi. | I can't find my key.
+El a kuminsá yora. | She started crying.
+Mi a stòp di huma. | I stopped smoking.
+Sigui papia, mi ta skuchando. | Keep talking, I'm listening.
+Papiamentu no ta difísil. | Papiamentu isn't difficult.
+Esaki ta muchu difísil pa mi. | This is too difficult for me.
+Esaki ta fásil. | This is easy.
+Baha e músika, por fabor. | Turn the music down, please.
+Baha for di e outo. | Get out of the car.
+Duna mi e kuchú. | Give me the knife.
+E kos ta asina karu! | The thing is so expensive!
+E ta asina bunita. | She's so beautiful.
+Kohe e bal! | Catch the ball!
+Mi a kohe e bùs di ocho or. | I caught the eight o'clock bus.
+Mi mester di un kuchara. | I need a spoon.
+Esaki ta muchu mas mihó. | This is much better.
+Bo ta hopi mas grandi awor. | You're much bigger now.
+Esaki ta hopi importante. | This is very important.
+Hinka e yabi den e porta. | Put the key in the door.
+Duna mi un fòrki. | Give me a fork.
+Mi ruman ta mes haltu ku mi. | My brother is as tall as me.
+E ta mes bunita ku su mama. | She's as beautiful as her mother.
+Nos ta diferente. | We're different.
+Saka e kuminda for di e kaha. | Take the food out of the box.
+Saka bo man for di bo saku. | Take your hand out of your pocket.
+Pone e tayó riba mesa. | Put the plate on the table.
+Mi no tin ni un sèn. | I don't have a single cent.
+Ni mi mama no sa. | Not even my mum knows.
+Bo kas ta hopi bunita. | Your house is really lovely.
+No tira kos den kaya. | Don't throw things in the street.
+Tira e bal pa mi. | Throw me the ball.
+Un glas di awa, por fabor. | A glass of water, please.
+Mi no tin ningun idea. | I have no idea.
+E kuminda tabata sabroso. | The food was delicious.
+E fiesta tabata sabroso. | The party was great fun.
+E outo a dal un palu. | The car hit a tree.
+Un bòter di awa. | A bottle of water.
+Niun hende no a bini. | Nobody came.
+E sòpi tin un smak dushi. | The soup tastes nice.
+No mishi esei! | Don't touch that!
+Pan ku manteka. | Bread and butter.
+Algun hende a bini. | A few people came.
+E saku ta muchu pisá. | The bag is too heavy.
+El a nenga di bini. | He refused to come.
+Pone un tiki salu. | Add a little salt.
+Vários hende a yama. | Several people called.
+E palu ta hopi haltu. | The tree is very tall.
+Mi ta aseptá. | I accept.
+Mi kòfi sin suku, por fabor. | My coffee without sugar, please.
+Mayoria hende ta papia Papiamentu. | Most people speak Papiamentu.
+E kaminda ta largu. | The road is long.
+Mi a disidí di keda. | I decided to stay.
+Kòrta e siboyo. | Cut the onion.
+Duna mi mitar. | Give me half.
+Mitar di e pan. | Half of the bread.
+Su kabei ta kòrtiku. | Her hair is short.
+Nos a logra! | We did it!
+E kabritunan ta kome yerba. | The goats are eating grass.
+Mi tin tantu trabou! | I have so much work!
+E bùs ta yen. | The bus is full.
+Yena e glas. | Fill the glass.
+Funchi ku stobá ta mi kuminda faborito. | Funchi with stew is my favourite food.
+Kasi mi a kai. | I almost fell.
+Kasi tur hende ta aki. | Almost everyone is here.
+E bòter ta bashí. | The bottle is empty.
+Konta te dies. | Count to ten.
+Konta mi kiko a pasa. | Tell me what happened.
+Tante Mira ta traha stobá di kabritu. | Tante Mira makes goat stew.
+Mi ke djis un kòfi. | I just want a coffee.
+Djis un ratu. | Just a moment.
+E tienda ta habrí. | The shop is open.
+E tienda ta será djadumingu. | The shop is closed on Sunday.
+Mustra mi bo potrèt. | Show me your photo.
+Mustra mi e kaminda. | Show me the way.
+Shon Rudy ta bende pastechi di keshi. | Shon Rudy sells cheese pastechi.
+Sigur! | Sure!
+Bo ta sigur? | Are you sure?
+Skohe un. | Choose one.
+Mi no por skohe. | I can't choose.
+Un yuana ta kore den yerba. | An iguana is running in the grass.
+Podisé e lo bini. | Maybe she'll come.
+E hòmber ta hopi fuerte. | The man is very strong.
+Mi ta preferá te. | I prefer tea.
+E buriku ta para den kaya. | The donkey is standing in the street.
+Bèrdat? | Really?
+Bo ta bini, bèrdat? | You're coming, right?
+E ta suak, e mester kome. | He's weak, he needs to eat.
+Mi ta hür un outo. | I'm renting a car.
+E porko ta grandi. | The pig is big.
+Pues, kiko nos ta hasi? | So, what do we do?
+E famia ta pober. | The family is poor.
+Bo por fia mi bo outo? | Can you lend me your car?
+Mi a fia sèn di mi ruman. | I borrowed money from my brother.
+Tin hopi sangura awe. | There are lots of mosquitoes today.
+No ta mi, sino mi ruman. | Not me, but my brother.
+E ta riku, ma e no ta kontentu. | He's rich, but he isn't happy.
+Bo ta debe mi sinku florin. | You owe me five guilders.
+E kabai ta kore lihé. | The horse runs fast.
+Mi no por biba sin bo. | I can't live without you.
+Mama ta rabiá ku mi. | Mum is angry with me.
+Mi ta spar sèn pa un outo. | I'm saving money for a car.
+Mi orea ta hasi mi doló. | My ear hurts.
+Mi no tin nada kontra bo. | I have nothing against you.
+Mi tin miedu. | I'm scared.
+No tene miedu. | Don't be afraid.
+Benta e kos ei. | Throw that thing away.
+E tin un nanishi grandi. | He has a big nose.
+Entre bo i mi. | Between you and me.
+Bo tin rason. | You're right.
+Mi no tin rason. | I'm wrong.
+Hala e porta. | Pull the door.
+Pusha e porta. | Push the door.
+E mucha ta saka su lenga. | The child is sticking out her tongue.
+Nos a papia tokante bo. | We talked about you.
+Mi djente ta hasi mi doló. | My tooth hurts.
+Segun e notisia, mañan lo tin áwaseru. | According to the news, it will rain tomorrow.
+No ta mi kulpa. | It's not my fault.
+Nan ta kasa otro aña. | They're getting married next year.
+E tin kabei largu. | She has long hair.
+Mi a yega lat dor di e tráfiko. | I arrived late because of the traffic.
+Danki pa bo yudansa. | Thanks for your help.
+Mi a nase na Kòrsou. | I was born in Curaçao.
+Laba bo kara. | Wash your face.
+Na lugá di kòfi, mi ta bebe te. | Instead of coffee, I drink tea.
+Esei ta bo desishon. | That's your decision.
+Su kachó a muri. | His dog died.
+Mi lomba ta hasi mi doló. | My back hurts.
+Nos ta bai huntu. | We're going together.
+Esei ta un bon idea. | That's a good idea.
+Bo a krese! | You've grown!
+Duna mi un brasa. | Give me a hug.
+E outo ta para tras di e kas. | The car is parked behind the house.
+Kiko ta bo opinion? | What's your opinion?
+Mi wela a kria mi. | My grandma raised me.
+Mi kurason ta bati lihé. | My heart is beating fast.
+Nos a kana rònt di e isla. | We walked around the island.
+Esaki ta un kustumber di Kòrsou. | This is a Curaçao custom.
+Kontrolá bo saku. | Check your bag.
+Su kurpa tin hopi sanger. | His body has lots of blood.
+Diripiente e lus a bai. | Suddenly the lights went out.
+Mi tin konfiansa den bo. | I trust you.
+Un barku grandi a yega den haf. | A big ship arrived in the harbour.
+E saku ta di kueru. | The bag is made of leather.
+Bini mesora! | Come right away!
+Rèspèt pa bo mayornan. | Respect for your parents.
+Mi dede ta hasi mi doló. | My finger hurts.
+Aworaki mi ta bini. | I'm coming right now.
+Mi ta komprondé. | I understand.
+Bo ta komprondé mi? | Do you understand me?
+Nos a kana riba e brùg. | We walked over the bridge.
+Laba bo man promé ku bo kome. | Wash your hands before you eat.
+Mi ta primintí bo. | I promise you.
+E avion a yega. | The plane has landed.
+Djuna a skohe un paña bunita pa e fiesta. | Djuna picked a lovely outfit for the party.
+Mener Eduard a kuminsá konta un historia largu. | Mener Eduard started telling a long story.
+Tante Mira ta kushinando funchi. | Tante Mira is cooking funchi.
+Shon Rudy a kaba di habri su snèk. | Shon Rudy has just opened his snack bar.
+Mi ke un glas di awa, por fabor. | I would like a glass of water, please.
+
+## level 7
+E karta ta skirbí na Papiamentu. | The letter is written in Papiamentu.
+E trabou ta hasí kaba. | The work is done.
+Mi telefòn ta pèrdí. | My phone is lost.
+E porta ta habrí. | The door is open.
+E kas a wòrdu bendí. | The house was sold.
+E ladron a wòrdu kohí. | The thief was caught.
+E skol a wòrdu habrí aña pasá. | The school was opened last year.
+E outo a keda kibrá. | The car ended up broken.
+Mi a keda sorprendí. | I was surprised.
+E mucha a keda kansá. | The child got tired.
+Ta awe mi ta bai, no mañan. | It's today that I'm going, not tomorrow.
+Ta Djuna a kanta, no su ruman. | It was Djuna who sang, not her sister.
+Ta pa bo mi a kumpra esaki. | It's for you that I bought this.
+Kore bini! | Come running!
+Kana bai! | Walk away!
+E kachó a kore bai. | The dog ran off.
+Bolbe bisa mi. | Tell me again.
+Mi a bolbe lubidá. | I forgot again.
+Bolbe purba. | Try again.
+Laga mi papia! | Let me speak!
+Laga e mucha drumi. | Let the child sleep.
+Mi mama no ta laga mi sali. | My mum doesn't let me go out.
+Mi no ta huma mas. | I don't smoke any more.
+E no ta biba aki mas. | She doesn't live here any more.
+Mi no ke mas. | I don't want any more.
+El a bai sin bisa nada. | He left without saying anything.
+No sali sin kome. | Don't go out without eating.
+Mi tin ku traha mañan. | I have to work tomorrow.
+Bo tin ku bini. | You have to come.
+Nos tin ku bai awor. | We have to go now.
+Mi ta bai kome. | I'm going to eat.
+Ban bai landa. | Let's go for a swim.
+Mi ta bai drumi awor. | I'm going to sleep now.
+Nan ta yuda otro. | They help each other.
+Nos ta stima otro. | We love each other.
+Nan ta papia ku otro tur dia. | They talk to each other every day.
+E preis ta hustu. | The price is fair.
+Bo a yega hustu na tempu. | You arrived just in time.
+E ta papia manera su tata. | He talks like his father.
+Hasi manera mi. | Do as I do.
+Nos ta meskos. | We're the same.
+Mi hefe ta un bon hende. | My boss is a good person.
+E kliente ke papia ku e hefe. | The customer wants to speak to the boss.
+Nos komunidat ta fuerte. | Our community is strong.
+E kultura di Kòrsou ta riku. | Curaçao's culture is rich.
+Fuera di mi, niun hende no a bini. | Apart from me, nobody came.
+E dosente ta yuda e alumnonan. | The teacher helps the pupils.
+E trahadónan ta kansá. | The workers are tired.
+No por ta! | No way!
+Kiko a pasa? | What happened?
+Kiko ta pasa aki? | What's going on here?
+No wòri, tur kos ta bon. | Don't worry, everything's fine.
+Sigur ku sí! | Of course!
+Pabien ku bo kumpleaño! | Happy birthday!
+Pabien! | Congratulations!
+Pa bo mes! | Help yourself!
+Ta lástima ku bo no por bini. | It's a pity you can't come.
+Kuidou! | Watch out!
+Kuidou ku e kandela. | Careful with the fire.
+Tin un kandela den mondi. | There's a fire in the bush.
+E orkan a pasa leu di Kòrsou. | The hurricane passed far from Curaçao.
+Mira e streanan den shelu. | Look at the stars in the sky.
+E lus no ta sende. | The light isn't on.
+No tin koriente. | There's no electricity.
+E kunukero ta planta den su tera. | The farmer is planting in his land.
+E piskadó a kohe hopi piská. | The fisherman caught a lot of fish.
+E boto ta riba santu. | The boat is on the sand.
+Nos a sinta riba e baranka. | We sat on the rock.
+E kosta di Bándabou ta bunita. | The coast of Bándabou is beautiful.
+Kuantu e ta kosta? E preis ta karu. | How much does it cost? The price is high.
+E paña aki ta barata. | These clothes are cheap.
+Esei ta muchu karu pa mi. | That's too expensive for me.
+Mi mes a hasié. | I did it myself.
+Hasié bo mes. | Do it yourself.
+Mi ta purá. | I'm in a hurry.
+No ta purá. | There's no hurry.
+Mi no a hasi bo nada mal. | I didn't do you any harm.
+Keda trankil. | Stay calm.
+E bario ta trankil. | The neighbourhood is quiet.
+Tene e yabi. | Hold the key.
+Tene bo sèn. | Keep your money.
+Ken ta e hòmber ku bo a papia kuné? | Who's the man you talked to?
+E hende kende su outo a kibra. | The person whose car broke down.
+Keda ketu! | Be quiet!
+E mucha ta ketu awe. | The child is quiet today.
+Mi a manda bo un karta. | I sent you a letter.
+Mi ta sosegá un ratu. | I'm resting a while.
+Mi ta orguyoso di bo. | I'm proud of you.
+Mi a risibí bo mensahe. | I got your message.
+Ken ta bati na porta? | Who's knocking at the door?
+Nunka mi a mira tal kos. | I've never seen such a thing.
+Mi ta nèrvioso. | I'm nervous.
+Mi a lesa e korant awe mainta. | I read the newspaper this morning.
+Mi tata ta skucha radio. | My dad listens to the radio.
+Pasa serka mi mañan. | Drop by my place tomorrow.
+Kiko a pasa ku bo? | What happened to you?
+Bo por bini kualke dia. | You can come any day.
+El a resultá ku e tabata gaña. | It turned out he was lying.
+Tur hende ta kontentu. | Everyone is happy.
+Esaki ta un sorpresa! | This is a surprise!
+Tuma un potrèt di nos. | Take a picture of us.
+Mi a skapa! | I escaped!
+Niun hende no sa. | Nobody knows.
+E legria ta grandi. | The joy is great.
+Karnaval ta e fiesta di mas grandi di Kòrsou. | Carnival is Curaçao's biggest party.
+Mi a hera. | I made a mistake.
+Mi a hera e bùs. | I missed the bus.
+Mi a buska bo tur kaminda. | I looked for you everywhere.
+E beibi ta drumi. | The baby is sleeping.
+Pasku ta dushi. | Christmas is lovely.
+Bon Pasku! | Merry Christmas!
+E hóbennan ta baila. | The young people are dancing.
+Nos a baila tambú. | We danced tambú.
+Djuna gusta tumba. | Djuna likes tumba.
+No keha tantu. | Don't complain so much.
+Tur ora e ta keha. | He complains all the time.
+Respetá bo mayornan. | Respect your parents.
+Tin biaha mi ta bai playa. | Sometimes I go to the beach.
+E hende grandinan ta sinta pafó. | The elders are sitting outside.
+Kuida bo mes. | Take care of yourself.
+Mi tio ta biba na Bándabou. | My uncle lives in Bándabou.
+Mi wela i mi welo ta biba huntu. | My grandma and grandpa live together.
+E muchanan ta hunga un wega. | The kids are playing a game.
+Trata di bini trempan. | Try to come early.
+Mi ta kere ku e ta bini. | I think he's coming.
+Bo ta meresé esaki. | You deserve this.
+Warda un ratu. | Wait a while.
+Imaginá! | Imagine!
+Esaki ta e último kòfi. | This is the last coffee.
+Mi primu ta hunga futbòl. | My cousin plays football.
+Deporte ta bon pa bo. | Sport is good for you.
+Mi tanta ta kasá ku un makamba. | My aunt is married to a Dutchman.
+Duna mi un ehèmpel. | Give me an example.
+Mi ta konfia bo. | I trust you.
+El a resien bini for di Hulanda. | He's just recently come from the Netherlands.
+Su dams ta bunita. | His girlfriend is pretty.
+Mi frei ta bini mañan. | My boyfriend is coming tomorrow.
+Esei ta e regla. | That's the rule.
+Mi ta gradisí bo. | I thank you.
+Tòg mi ta bai. | I'm going anyway.
+Pordoná mi. | Forgive me.
+Bai numa! | Go ahead!
+Mi kolega ta malu awe. | My colleague is ill today.
+E gobièrnu a disidí. | The government has decided.
+Mi ta deseá bo un bon Pasku. | I wish you a merry Christmas.
+Bo a hasié bon mes! | You did it really well!
+E doño di e tienda ta Shon Rudy. | The owner of the shop is Shon Rudy.
+Mi bario ta trankil. | My neighbourhood is quiet.
+Siguiente siman nos lo bai. | We'll go the following week.
+Mener Eduard semper ta bisa: "Pokopoko nos ta yega." | Mener Eduard always says: "Slowly but surely we'll get there."
+Tante Mira a keda kontentu ku e regalo. | Tante Mira was pleased with the present.
+Ta Shon Rudy ta traha e mihó pastechi. | It's Shon Rudy who makes the best pastechi.
+Mi ta dosente. | I'm a teacher.
+Esei ta karu. | That's expensive.
+
+## level 8
+Mañan e ora aki lo mi ta trahando. | Tomorrow at this time I'll be working.
+E lo ta warda bo na airopuerto. | She'll be waiting for you at the airport.
+Si mi tabatin sèn, lo mi kumpra un kas. | If I had money, I'd buy a house.
+Si bo tabata aki, nos lo a bai playa. | If you were here, we'd go to the beach.
+Si e tabata sa, e lo bisa nos. | If he knew, he would tell us.
+Ounke e ta kansá, e ta sigui traha. | Although he's tired, he keeps working.
+Ounke tabatin áwaseru, nos a bai. | Although it was raining, we went.
+Maske bo no ke, bo tin ku bini. | Even if you don't want to, you have to come.
+Maske e ta chikí, e ta hopi fuerte. | Even though she's small, she's very strong.
+Miéntras ku mi ta kushina, bo por laba e tayónan. | While I'm cooking, you can wash the plates.
+Miéntras ku bo ta biba den mi kas, bo ta sigui mi reglanan. | As long as you live in my house, you follow my rules.
+Komo ku e ta malu, e no ta bini. | Since he's ill, he's not coming.
+Komo ku tin áwaseru, nos ta keda na kas. | Since it's raining, we're staying home.
+El a bai sin ku niun hende a mir'é. | He left without anybody seeing him.
+Asina ku mi yega, lo mi yama bo. | As soon as I arrive, I'll call you.
+Asina ku e fiesta a kaba, nos a bai kas. | As soon as the party ended, we went home.
+Kada biaha ku mi bini, bo no ta na kas. | Every time I come, you're not home.
+Kada bes ku mi tende e kantika ei, mi ta kòrda bo. | Every time I hear that song, I remember you.
+Mas bo papia, mas bo ta siña. | The more you speak, the more you learn.
+Mas e tin, mas e ke. | The more he has, the more he wants.
+No solamente e ta bunita, sino tambe e ta inteligente. | Not only is she beautiful, she's also smart.
+E ta papia no solamente Papiamentu, sino tambe Hulandes. | He speaks not only Papiamentu but also Dutch.
+Sea bo bini awe òf mañan, tur kos ta bon. | Whether you come today or tomorrow, it's all fine.
+Ni mi mama ni mi tata no sa. | Neither my mum nor my dad knows.
+Mi no ke ni kòfi ni te. | I want neither coffee nor tea.
+Mi a pone e buki riba dje. | I put the book on it.
+Mi a kumpra esaki p'é. | I bought this for him.
+E fiesta lo tuma lugá djasabra. | The party will take place on Saturday.
+Mi ke tuma parti den e wega. | I want to take part in the game.
+Tuma na kuenta ku tin hopi tráfiko. | Bear in mind that there's a lot of traffic.
+Tene kuenta ku e preis. | Consider the price.
+Pone atenshon! | Pay attention!
+Pone atenshon na loke e ta bisa. | Pay attention to what she's saying.
+Hasi uso di e oportunidat. | Make use of the opportunity.
+Mi a haña sa ku e ta kasá. | I found out that he's married.
+Bo ta kla? | Are you ready?
+Asina ku bo bira kla, nos ta bai. | As soon as you're ready, we'll go.
+Esaki ta un bon oportunidat pa bo. | This is a good opportunity for you.
+Tin hopi violensia den mundu. | There's a lot of violence in the world.
+Tin un posibilidat ku e lo bini. | There's a chance she'll come.
+Esei ta bo responsabilidat. | That's your responsibility.
+E ladron a kai den prizòn. | The thief ended up in prison.
+Kiko ta e diferensia? | What's the difference?
+Tabatin un aksidente riba e brùg. | There was an accident on the bridge.
+E resultado ta bon. | The result is good.
+Mi meta ta pa papia Papiamentu bon. | My goal is to speak Papiamentu well.
+Tin peliger den laman awe. | The sea is dangerous today.
+Seguridat ta importante. | Safety is important.
+Kiko ta e motibu? | What's the reason?
+Mi tin mi duda. | I have my doubts.
+E situashon ta serio. | The situation is serious.
+Esaki ta un sekreto. | This is a secret.
+Bo a konvensé mi. | You've convinced me.
+Mi ta ofresé bo mi yudansa. | I'm offering you my help.
+Nos relashon ta bon. | Our relationship is good.
+E dòkter no ta disponibel awe. | The doctor isn't available today.
+Nos sosiedat ta kambiando. | Our society is changing.
+Mi ta proponé pa nos bai huntu. | I suggest we go together.
+Ta nesesario pa bo bini. | It's necessary for you to come.
+Kada siudadano tin su derecho. | Every citizen has their rights.
+Nan ta eksigí mas salario. | They're demanding higher wages.
+E ta posibel. | It's possible.
+Esei ta imposibel! | That's impossible!
+Mi mama no ta pèrmití mi sali. | My mum doesn't allow me to go out.
+Ta prohibí di huma aki. | Smoking is forbidden here.
+Ta bo deber. | It's your duty.
+Mi ta kansá, pesei mi no ta bini. | I'm tired, that's why I'm not coming.
+E tabata malu, p'esei e no a bini. | She was ill, that's why she didn't come.
+Esei ta korekto. | That's correct.
+Evitá e kaminda ei. | Avoid that road.
+E ta un hende straño. | He's a strange person.
+Mi ta defendé mi famia. | I defend my family.
+Sinembargo, e no a kontestá. | However, he didn't answer.
+Ademas, e ta karu. | Besides, it's expensive.
+Esaki ta un dia spesial. | This is a special day.
+Al kontrario! | On the contrary!
+E minister a papia den parlamento. | The minister spoke in parliament.
+Tin elekshon otro luna. | There are elections next month.
+Mi ke mehorá mi Papiamentu. | I want to improve my Papiamentu.
+E ta un kantante konosí. | She's a well-known singer.
+Apesar di e áwaseru, nos a bai. | Despite the rain, we went.
+Mi tin sufisiente sèn. | I have enough money.
+Mi tata tin su propio negoshi. | My dad has his own business.
+Nos mester protehá naturalesa. | We need to protect nature.
+Na promé lugá, mi ke bisa danki. | In the first place, I want to say thank you.
+Na final, tur kos a bai bon. | In the end, everything went well.
+Finalmente bo a yega! | You've finally arrived!
+Solamente un hende a bini. | Only one person came.
+Hopi turista ta bini Kòrsou. | Lots of tourists come to Curaçao.
+Pasenshi, dushi. | Patience, darling.
+E tin hopi kurashi. | She has a lot of courage.
+Probablemente e lo bini lat. | He'll probably come late.
+Spesialmente pa bo. | Especially for you.
+Realmente? | Really?
+E trabou ta kompletamente kla. | The work is completely done.
+Kiko a sosodé? | What happened?
+Mi tin speransa. | I have hope.
+Nos a yega na un akuerdo. | We reached an agreement.
+Esei ta dependé di e tempu. | That depends on the weather.
+Unabes mi a mira un orkan. | Once I saw a hurricane.
+Mi tin un bon memoria. | I have a good memory.
+Kiko e palabra aki ta nifiká? | What does this word mean?
+Hopi bia mi ta lubidá. | I often forget.
+Den kaso ku tin áwaseru, nos ta keda paden. | In case it rains, we'll stay inside.
+Mi ta di akuerdo ku bo. | I agree with you.
+Mi tin eksperensia den e trabou aki. | I have experience in this job.
+Edukashon ta importante pa nos yunan. | Education is important for our children.
+Salubridat ta e kos di mas importante. | Health is the most important thing.
+Mi ta lamentá loke a pasa. | I regret what happened.
+Mi ta sospechá ku e ta gaña. | I suspect he's lying.
+Tante Mira tin hopi pasenshi ku e muchanan. | Tante Mira has a lot of patience with the kids.
+Mener Eduard ta bisa ku turismo ta importante pa e isla. | Mener Eduard says tourism is important for the island.
+Ounke Djuna ta kansá, e ke bai baila. | Although Djuna is tired, she wants to go dancing.
+## level 9
+Si mi a sa, lo mi a bini. | If I had known, I would have come.
+Lo mi a bai, ma mi tabata malu. | I would have gone, but I was ill.
+Nos lo a gana, si nos tabata hunga mihó. | We would have won if we had played better.
+Ta bini mi ta bini! | I really am coming!
+Ta kome e ta kome, e no ta papia. | He's eating and eating, he doesn't talk.
+Mi n' sa. | I dunno.
+Mi n' por mas! | I can't take any more!
+T'asina e ta. | That's just how it is.
+T'ami a bisa bo! | I'm the one who told you!
+T'esei mi ke. | That's what I want.
+E mucha ta chikí chikí. | The child is really tiny.
+Kana ketu ketu. | Walk very quietly.
+Ku Dios bendishoná bo. | May God bless you.
+Ku bo pasa un bon dia. | May you have a good day.
+Mi a traha esaki p'é. | I made this for him.
+M'a bisa bo kaba! | I told you already!
+M'a lubidá. | I forgot.
+Mi primu ta biba na Hulanda, e ta papia manera un makamba awor. | My cousin lives in the Netherlands, he talks like a Dutchman now.
+Bo ta loko? | Are you crazy?
+No hasi kèns! | Don't be silly!
+Nos a bishitá un lanthùis na Bándabou. | We visited a plantation house in Bándabou.
+Punda i Otrobanda ta e dos bandanan di stat. | Punda and Otrobanda are the two sides of town.
+No frega mi! | Don't pester me!
+Kiko ta e beheit aki? | What's all this fuss?
+Tante Mira gusta bochincha. | Tante Mira likes gossip.
+Mi no ke tende redu. | I don't want to hear gossip.
+Den nos hòfi tin mango. | There are mangoes in our orchard.
+Un trupial ta kanta riba e watapana. | A trupial is singing in the divi-divi tree.
+E chuchubi ta kanta mainta trempan. | The mockingbird sings early in the morning.
+Tula tabata un hefe di e lucha pa libertat. | Tula was a leader of the fight for freedom.
+Mi wela ta traha sòpi di kadushi. | My grandma makes cactus soup.
+Nos tin un trankera di kadushi rònt di kas. | We have a cactus fence around the house.
+Seú ta e fiesta di kosecha. | Seú is the harvest festival.
+Mi tio ta toka wiri. | My uncle plays the wiri.
+Hopi hende ta kere den brua. | Lots of people believe in folk magic.
+Konta mi un kuenta di Nanzi. | Tell me a Nanzi story.
+Kompa Nanzi semper ta gaña Shon Arei. | Kompa Nanzi always tricks the King.
+Esei ta un kuenta di Nanzi! | That's a tall tale!
+Esta dushi! | How lovely!
+Esta dushi ku bo a bini! | How nice that you came!
+Ata bo kòfi. | Here's your coffee.
+Ata e! | There he is!
+Dikon bo no a bini? | Why didn't you come?
+E mucha hòmber ta hunga futbòl. | The boy is playing football.
+E mucha muhé ta lesa un buki. | The girl is reading a book.
+Mi ta yu di Kòrsou. | I'm a child of Curaçao.
+Nos antepasadonan a lucha pa nos. | Our ancestors fought for us.
+E isla ta orguyoso di su herensia. | The island is proud of its heritage.
+Nos identidat ta den nos idioma. | Our identity is in our language.
+Papiamentu tin su orígen den hopi idioma. | Papiamentu has its origin in many languages.
+Sklabitut a kaba na 1863. | Slavery ended in 1863.
+E bishita tabata inolvidabel. | The visit was unforgettable.
+Mi a menshoná bo nòmber. | I mentioned your name.
+Den kuadro di e proyekto, nos a planta palu. | As part of the project, we planted trees.
+Di otro banda, e ta karu. | On the other hand, it's expensive.
+Na momentu ku mi a yega, nan a sali. | At the moment I arrived, they left.
+Pa motibu di e áwaseru, nos a keda na kas. | Because of the rain, we stayed home.
+Pobresa i desempleo ta problema grandi. | Poverty and unemployment are big problems.
+E proyekto tabata eksitoso. | The project was successful.
+E gobièrnu a realisá su plan. | The government carried out its plan.
+E situashon ta kompliká. | The situation is complicated.
+Nan ta amigu íntimo. | They're close friends.
+Djuna ta mi amiga íntimo. | Djuna is my close friend.
+Shon Rudy ta konta un kuenta di Nanzi na su klientenan. | Shon Rudy tells his customers a Nanzi story.
+Mener Eduard sa tur historia di Bándabou. | Mener Eduard knows every story of Bándabou.
+## level 10
+Den un fregá di wowo e outo a bai. | In the blink of an eye the car was gone.
+Mi ta kla den un fregá di wowo. | I'll be ready in the blink of an eye.
+Resa bo mes rosario, Tante Mira! | Mind your own business, Tante Mira!
+Mi wela semper ta bisa: pasenshi ta gana gloria. | My grandma always says: patience pays off.
+Warda un tiki, pasenshi ta gana gloria. | Wait a bit, patience pays off.
+Karné ta kana kabes abou, ma e sa kuant'or tin. | The quiet one knows exactly what's going on.
+Kana frenta ariba, bo no a hasi nada malu. | Hold your head high, you didn't do anything wrong.
+Bo no por planta ku su awa, e semper ta lat. | You can't count on him, he's always late.
+No laga pa mañan loke bo por hasi awe. | Don't put off until tomorrow what you can do today.
+Esun ku para bou di palu mester wanta kaka di para. | If you take someone's shelter, you put up with their ways.
+No pèrdè kabes, tur kos lo bai bon. | Don't lose your head, everything will be fine.
+E ladron a kai den prizòn: kada porko tin su djasabra. | The thief ended up in prison: everyone gets what's coming to them.
+Nos no tin hopi, ma galiña ta laba ku e awa ku e tin. | We don't have much, but you make do with what you have.
+Mi ta drumi trankil: un konsenshi limpi ta e mihó kusinchi. | I sleep peacefully: a clear conscience is the best pillow.
+Ban dal un bòltu na playa. | Let's go for a stroll on the beach.
+Mener Eduard ta dal un bòltu ku su taksi tur atardi. | Mener Eduard goes for a drive in his taxi every afternoon.
+Pokopoko, sòpi purá ta sali salu. | Slowly, haste makes waste.
+Bo mester tuma un chèns: pushi ku hanskun no por kohe raton. | You have to take a chance: if you're too careful you won't get anything.
+Un problema chikí por bira grandi: rama di palu mes sa tumba wea. | A small problem can become big: small causes can have big effects.
+Bo a gana e loteria? Bai gaña baka! | You won the lottery? Pull the other one!
+Basta, muchu amèn ta daña misa. | Enough, too much of a good thing spoils it.
+E kuminda ta simpel, ma pa un bon hamber no tin pan duru. | The food is simple, but when you're hungry everything tastes good.
+Bo lo sinti bo mihó, yoradó no sa yora largu. | You'll feel better, grief doesn't last forever.
+E ta papia hopi, ma hopi skuma, poko chukulati. | He talks a lot, but it's all talk and nothing behind it.
+Yuda bo bisiña: un man ta laba otro, tur dos ta bira limpi. | Help your neighbour: one hand washes the other, and both get clean.
+Bo ke e trabou, ma bo no ke traha? Bo no por kome karni, nenga wesu. | You want the job but don't want to work? You can't take the good without the bad.
+Nos a skapa di e kandela, ma nos a sali fo'i panchi, kai den kandela. | We escaped one problem only to fall into a worse one.
+Bo a primintí, i primintí ta debe. | You promised, and a promise is a debt.
+Bo a kuminsá, sigui: kanadó no sa yora kaminda. | You've started, keep going: a traveller doesn't complain about the road.
+E mucha ei tin kara di angel, kurason di diabel. | That kid looks innocent but isn't.
+Hasié awor: awe ta awe, mañan ta podisé. | Do it now: today is today, tomorrow is maybe.
+Den tempu di guera no tin misa: nos mester hasi loke nos por. | In hard times the usual rules don't apply: we have to do what we can.
+## level 5
+E kachó ta drumi meimei di e dos stulnan. | The dog is sleeping between the two chairs.
+Meimei di e kaya tin un buriku. | In the middle of the street there's a donkey.
+## level 6
+Djuna ta mes haltu ku su tata. | Djuna is as tall as her dad.
+## level 7
+Hopi katibu a lucha pa nan libertat. | Many slaves fought for their freedom.
+Antó? Kiko bo ta warda? | So? What are you waiting for?
+Awa di laman ta salu. | Sea water is salty.
+E no a hasi mal na niun hende. | He didn't do anyone harm.
+Mi frei ta hopi yalurs. | My boyfriend is very jealous.
+E trahadónan a protestá dilanti di gobièrnu. | The workers protested in front of the government.
+Mi ta kumpra tur loke bo ke. | I'll buy everything you want.
+Rèspèt e hende grandinan. | Respect the elders.
+Nos a bai na un baile di Pasku. | We went to a Christmas ball.
+E mucha tin hopi wega. | The child has lots of toys.
+Kiko bo ta pretendé di hasi? | What do you intend to do?
+E lei ta konta pa tur hende. | The law applies to everyone.
+## level 8
+Bo a bai laga bo yabi na kas? | Did you go and leave your key at home?
+E kas ta den un bon kondishon. | The house is in good condition.
+E outoridatnan a sera e kaminda. | The authorities closed the road.
+E ekonomia di Kòrsou ta krese. | Curaçao's economy is growing.
+Nos ke desaroyá e bario. | We want to develop the neighbourhood.
+E preis di kuminda a oumentá. | The price of food has gone up.
+Ken ta responsabel pa esaki? | Who is responsible for this?
+Mi ta traha pa un empresa grandi. | I work for a big company.
+No kompará bo mes ku otro hende. | Don't compare yourself with other people.
+Mi ta sinti orguyo di mi isla. | I feel proud of my island.
+Djasabra mainta nos ta bai merkado. | On Saturday morning we go to the market.
+Nan a deskubrí un kueba nobo. | They discovered a new cave.
+E muchanan tin hopi entusiasmo. | The kids are very enthusiastic.
+Tur hende por partisipá. | Everyone can take part.
+Ken a organisá e fiesta? | Who organised the party?
+E ta prinsipalmente un piskadó. | He's mainly a fisherman.
+Bibienda ta karu na Kòrsou. | Housing is expensive in Curaçao.
+Su amigunan ta influensiá e hopi. | Her friends influence her a lot.
+Mi a sinti bèrgwensa. | I felt ashamed.
+Tur hende mester kontribuí. | Everyone has to contribute.
+Envidia ta un mal kos. | Envy is a bad thing.
+Nos ta paga hopi belasting. | We pay a lot of tax.
+Mi no a rekonosé bo! | I didn't recognise you!
+Su rabia a pasa. | His anger has passed.
+Bo tin seguro pa bo outo? | Do you have insurance for your car?
+Mi a firma e kontrakt. | I signed the contract.
+Un problema nobo a surgi. | A new problem came up.
+Aktualmente mi ta biba na Punda. | Currently I live in Punda.
+E kuminda ta konsistí di aros, piská i salada. | The meal consists of rice, fish and salad.
+Tanten ku bo ta aki, bo ta sigur. | As long as you're here, you're safe.
+E desaroyo di e isla ta importante. | The development of the island is important.
+Esaki ta e delaster biaha. | This is the very last time.
+E tin un bon karakter. | She has a good character.
+Nos ta konsiderá di muda. | We're considering moving.
+Nos mester protehá e medio ambiente. | We need to protect the environment.
+Konosementu ta poder. | Knowledge is power.
+Nos ta buska hustisia. | We're looking for justice.
+## level 9
+Kòrsou tin outonomia den Reino. | Curaçao has autonomy within the Kingdom.
+Deporte ta fortifiká bo kurpa. | Sport strengthens your body.
+Mi mayornan semper a stimulá mi pa siña. | My parents always encouraged me to learn.
+Mi no por garantisá esei. | I can't guarantee that.
+E gobièrnu lo implementá e plan otro aña. | The government will implement the plan next year.
+E kontrakt ta stipulá ku mi mester traha djasabra. | The contract states that I have to work on Saturdays.
+E alumnonan a demostrá loke nan a siña. | The pupils showed what they had learned.
+E pueblo ta papia di soberania. | The people talk about sovereignty.
+E kantika ta reflehá nos kultura. | The song reflects our culture.
+Nos ta deseá bo salú i prosperidat. | We wish you health and prosperity.
+En konekshon ku e orkan, skol ta será. | In connection with the hurricane, schools are closed.
+Solidaridat ta importante den tempu difísil. | Solidarity is important in hard times.
+E laman ta profundo aki. | The sea is deep here.
+E problema ta relashoná ku e tráfiko. | The problem is related to the traffic.
+Toleransia ta yuda nos biba huntu. | Tolerance helps us live together.
+Esei no ta relevante. | That's not relevant.
+Desigualdat ta un problema grandi. | Inequality is a big problem.
+Nos mester traha di un manera sostenibel. | We need to work in a sustainable way.
+E kaya ta amplio. | The street is wide.
+E gobièrnu a tuma un medida nobo. | The government took a new measure.
+E kaminda ta estrecho. | The road is narrow.
+E famia ta risibí un supsidio. | The family receives a subsidy.
+E presupuesto pa e proyekto ta chikí. | The budget for the project is small.
+E minister a enfatisá ku edukashon ta importante. | The minister emphasised that education is important.
+Nos mester enfrentá e problema. | We have to face the problem.
+
+## level 6
+E kamber ta limpi i nechi. | The room is clean and neat.
+
+## level 7
+E weganan ta den e kaha. | The toys are in the box.
+
+## level 5
+Mi no a haña kontesta. | I didn't get an answer.
+
+# For the grammar steps in their new places, and the nine added on 25 December 2026.
+## level 1
+Djuna ta bon. | Djuna is well.
+Tante Mira ta bon. | Tante Mira is well.
+E kòfi ta bon. | The coffee is good.
+E mama ta bebe kòfi. | The mum is drinking coffee.
+E tata ta kome. | The dad is eating.
+E kas ta dushi. | The house is lovely.
+Mi ke un pan chikí. | I want a small bread roll.
+Mi ta bebe un kòfi chikí. | I'm having a small coffee.
+E ta un kas chikí. | It's a small house.
+E ta un kòfi dushi. | It's a tasty coffee.
+## level 2
+Mi a bebe un kòfi. | I had a coffee.
+Nos a bai laman. | We went to the sea.
+Mi tata a traha awe. | My dad worked today.
+Djuna a kome e pan. | Djuna ate the bread.
+Bo a kome awe? | Have you eaten today?
+E kachó a bebe e awa. | The dog drank the water.
+Mi mama a bai kas. | My mum went home.
+E kas aki ta grandi. | This house is big.
+E kas ei ta chikí. | That house is small.
+E kachó aki ta dushi. | This dog is sweet.
+E kachó ei ta grandi. | That dog is big.
+E kòfi aki ta bon. | This coffee is good.
+Mi ke e pan ei. | I want that bread.
+E hende ei ta mi amigu. | That person is my friend.
+E awa aki ta bon? | Is this water good?
+Mi no ke e kòfi ei. | I don't want that coffee.
+E kas grandi aki ta di mi tata. | This big house is my dad's.
+E kas ei ta di Tante Mira. | That house is Tante Mira's.
+E kachó chikí ei ta di Djuna. | That little dog is Djuna's.
+Mi mama a traha e pan aki. | My mum made this bread.
+Mi ta papia ku e hende aki. | I'm talking to this person.
+Kome bo pan. | Eat your bread.
+No kome e piská ei. | Don't eat that fish.
+Bebe hopi awa. | Drink a lot of water.
+No bebe e awa ei. | Don't drink that water.
+No papia ku nan. | Don't talk to them.
+Papia ku bo mama. | Talk to your mum.
+No bai playa awe. | Don't go to the beach today.
+Por fabor, bini mañan. | Please come tomorrow.
+Bai kas, mucha! | Go home, child!
+E frutanan ta dushi. | The fruits are tasty.
+E webunan ta chikí. | The eggs are small.
+E muhénan ta papia. | The women are talking.
+E hòmbernan ta traha. | The men are working.
+E galiñanan ta kome. | The chickens are eating.
+Mi yunan ta na kas. | My children are at home.
+E kasnan ta nobo. | The houses are new.
+E playanan ta bunita. | The beaches are beautiful.
+E kachónan ta drumi. | The dogs are sleeping.
+E kasnan aki ta bieu. | These houses are old.
+Mi no konosé e hendenan ei. | I don't know those people.
+E muchanan aki ta di mi ruman. | These children are my brother's.
+## level 3
+Nos ta biba den un kas chikí. | We live in a small house.
+El a bai serka Tante Mira. | He went to Tante Mira's place.
+El a drumi serka nos. | She slept at our place.
+El a kome e fruta. | He ate the fruit.
+El a mira mi mama. | She saw my mum.
+El a bebe tur e lechi. | He drank all the milk.
+Mi ta bai kumpra pan. | I'm going to buy bread.
+Mi mama ta bai kumpra webu. | My mum is going to buy eggs.
+Nos ta bai kome piská. | We're going to eat fish.
+Nan ta bai kumpra un outo. | They're going to buy a car.
+Bo ta bai traha awe? | Are you going to work today?
+Nos ta bai wak e kas. | We're going to look at the house.
+Mi ta bai papia ku mi tata. | I'm going to talk to my dad.
+E ta bai biba den stat. | She's going to live in town.
+Mi ta lanta seis or di mainta. | I get up at six in the morning.
+E bùs ta yega shete or. | The bus arrives at seven o'clock.
+E ta bini kuater or di atardi. | He's coming at four in the afternoon.
+Nos ta kome ocho or di anochi. | We eat at eight in the evening.
+E tienda ta habri nuebe or di mainta. | The shop opens at nine in the morning.
+Mi ta bai skol ocho or di mainta. | I go to school at eight in the morning.
+Ayera mi a yega kas dies or di anochi. | Yesterday I got home at ten at night.
+Kuant'or tin? Tres or. | What time is it? Three o'clock.
+Mi ta drumi diesun or di anochi. | I go to bed at eleven at night.
+Nos ta bai playa dos or di atardi. | We're going to the beach at two in the afternoon.
+Ta sinku or di mainta. | It's five in the morning.
+Mi no konosé e kaya aki. | I don't know this street.
+Bo konosé Shon Rudy? | Do you know Shon Rudy?
+Nan konosé mi mama. | They know my mum.
+Mi sa unda bo ta biba. | I know where you live.
+E no por bini awe. | He can't come today.
+Mi no sa kon e yama. | I don't know what his name is.
+Bo mester drumi awor. | You must sleep now.
+## level 4
+E outo di mi tata ta nobo. | My dad's car is new.
+E kachó di Djuna ta chikí. | Djuna's dog is small.
+E kas di mi ruman ta leu. | My brother's house is far away.
+E tienda di Shon Rudy ta serka. | Shon Rudy's shop is close by.
+E bentana di e baño ta chikí. | The bathroom window is small.
+E nòmber di e mucha ta Djuna. | The child's name is Djuna.
+Esaki ta e mesa di mi mama. | This is my mum's table.
+Mi ke kumpr'é. | I want to buy it.
+Puntr'é kuantu e ta kosta. | Ask him how much it costs.
+Mi ta busk'é, ma mi no ta mir'é. | I'm looking for it, but I don't see it.
+Kom'é, e ta dushi. | Eat it, it's tasty.
+E kas ta asina grandi! | The house is so big!
+E awa ta asina friu! | The water is so cold!
+Pakiko bo ta asina tristu? | Why are you so sad?
+Pakiko e mucha ta asina ketu? | Why is the child so quiet?
+## level 5
+Mi sa ku bo ta kansá. | I know you're tired.
+Mi sa ku e ta stima bo. | I know she loves you.
+E ta bisa ku e ta malu. | He says he's ill.
+Nan ta bisa ku e playa ta bunita. | They say the beach is beautiful.
+Mi ta kere ku awa ta bai kai. | I think it's going to rain.
+Bo ta kere ku e ta na kas? | Do you think she's at home?
+Mi ta spera ku nan por bini. | I hope they can come.
+Mi ta spera ku bo tin un bon biahe. | I hope you have a good trip.
+Mi mama ta bisa ku mi mester kome mas. | My mum says I have to eat more.
+E no sa ku nos ta aki. | He doesn't know that we're here.
+Mi a tende ku bo tin un trabou nobo. | I heard that you have a new job.
+Bo a mira ku e porta ta habrí? | Did you see that the door is open?
+Mi ta kontentu ku bo a bini. | I'm happy that you came.
+Mi ta sigur ku e ta bon. | I'm sure that he's all right.
+E ta e kas di mas grandi. | It's the biggest house.
+Esaki ta e playa di mas bunita. | This is the most beautiful beach.
+Kua ta e palu di mas bieu? | Which is the oldest tree?
+Esei tabata e regalo di mas bunita. | That was the most beautiful present.
+Kua ta e kaya di mas largu? | Which is the longest street?
+## level 7
+E buki a wòrdu skirbí na Papiamentu. | The book was written in Papiamentu.
+E kuminda a wòrdu kushiná ayera. | The food was cooked yesterday.
+E porta a wòrdu drechá. | The door was repaired.
+E mucha a wòrdu invitá pa un fiesta. | The child was invited to a party.
+Nos a keda invitá pa e fiesta. | We were invited to the party.
+Su karta a keda publiká den korant. | Her letter was published in the newspaper.
+E trabou a keda hasí. | The work got done.
+E kas a keda bendí. | The house ended up sold.
+E fiesta a keda organisá pa e bario. | The party was organised by the neighbourhood.
+E ta bailando ku su wela. | She's dancing with her grandmother.
+Nan ta komiendo den kura. | They're eating in the yard.
+E hungadónan ta kansá. | The players are tired.
+Mi welo tabata un piskadó. | My grandfather was a fisherman.
+E ta un bon hungadó. | He's a good player.
+E bendedó no ke baha e preis. | The seller doesn't want to lower the price.
+Un bon trahadó ta yega trempan. | A good worker arrives early.
+E koredónan a yega na playa. | The runners have reached the beach.
+Mi primu ta un hungadó di futbòl. | My cousin is a football player.
+Ken ta e doño, i ken ta e kumpradó? | Who is the owner, and who is the buyer?
+## level 8
+Normalmente mi ta lanta trempan. | Normally I get up early.
+E glas ta kompletamente bashí. | The glass is completely empty.
+Normalmente e ta un hende trankil. | He's normally a calm person.
+Bo por bai direktamente na e kas. | You can go directly to the house.
+Personalmente mi ta preferá kòfi. | Personally I prefer coffee.
+E ta gusta baile, spesialmente tumba. | She likes dancing, especially tumba.
+Ku bo wela bira bon lihé. | May your grandmother get well soon.
+Ku bo soñonan bira realidat. | May your dreams come true.
+Ku Dios bendishoná bo kas. | May God bless your house.
+## level 10
+Esun ku ta kanta ta mi ruman. | The one who's singing is my brother.
+Esnan ku ke bai por bai. | Those who want to go can go.
+Esun ku yega promé ta skohe. | The one who arrives first chooses.
+Esun ku ta huma ta paga karu. | The one who smokes pays dearly.
+Esnan ku no por bini mester yama. | Those who can't come must call.
+Esun ku tin duda mester puntra. | Whoever has doubts must ask.
+Esnan ku ta traha duru ta kansá. | Those who work hard are tired.
+Mi ta gusta esun kòrá. | I like the red one.
+Esun ku no ke skucha mester sinti. | Whoever won't listen must feel it.
+Ta bo ta esun ku a yama mi? | Are you the one who called me?
+Esnan ku ta biba akinan konosé otro. | The people who live around here know each other.
+Mi wela ta esun ku ta kushina. | My grandmother is the one who cooks.
+Esnan ku a bini a keda te lat. | Those who came stayed until late.
+Esun ku ta papia hopi no ta hasi hopi. | The one who talks a lot doesn't do a lot.
+Landa ta bon pa bo kurpa. | Swimming is good for your body.
+Huma ta malu pa bo salú. | Smoking is bad for your health.
+Siña un idioma ta tuma tempu. | Learning a language takes time.
+Traha huntu ta mihó. | Working together is better.
+Biba akinan no ta barata. | Living around here isn't cheap.
+Lesa ta un bon kustumber. | Reading is a good habit.
+Keda ketu no ta fásil. | Keeping quiet isn't easy.
+Pordoná no ta fásil. | Forgiving isn't easy.
+Kanta ta hasi mi kontentu. | Singing makes me happy.
+Bisa ta fásil, hasi ta difísil. | Saying is easy, doing is hard.
+Kome trempan ta bon. | Eating early is good.
+Drumi bon ta importante. | Sleeping well is important.
+Spar sèn no ta fásil. | Saving money isn't easy.
+Papia ku otro ta yuda. | Talking to each other helps.
+Baila tumba ta dushi. | Dancing tumba is lovely.
