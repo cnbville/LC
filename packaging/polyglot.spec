@@ -10,6 +10,8 @@ datas = [
     (os.path.join(ROOT, "polyglot", "web"), "polyglot/web"),
     (os.path.join(ROOT, "polyglot", "language_packs"), "polyglot/language_packs"),
 ]
+if os.path.exists(os.path.join(SPECPATH, "build.json")):  # written by the workflow; the updater reads it
+    datas.append((os.path.join(SPECPATH, "build.json"), "polyglot"))
 binaries = []
 hiddenimports = collect_submodules("uvicorn") + collect_submodules("polyglot") + ["webview"]
 for pkg in ("anthropic",):

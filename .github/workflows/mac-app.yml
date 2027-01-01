@@ -55,11 +55,13 @@ jobs:
           sparse-checkout: |
             packaging
             polyglot/desktop.py
+            polyglot/updater.py
 
       - name: Use current packaging
         run: |
           rm -rf packaging && cp -R .ci/packaging packaging
           [ -f polyglot/desktop.py ] || cp .ci/polyglot/desktop.py polyglot/desktop.py
+          [ -f polyglot/updater.py ] || cp .ci/polyglot/updater.py polyglot/updater.py
           echo "SHORT_SHA=$(git rev-parse --short HEAD)" >> "$GITHUB_ENV"
 
       - uses: actions/setup-python@v5
@@ -80,6 +82,12 @@ jobs:
             d=$((s*2)); sips -z $d $d packaging/icon-1024.png --out icon.iconset/icon_${s}x${s}@2x.png >/dev/null
           done
           iconutil -c icns icon.iconset -o packaging/icon.icns
+
+      # The app's own build number: the updater (polyglot/updater.py) compares it with latest.json.
+      - name: Build number
+        run: |
+          printf '{"build": %s, "sha": "%s"}\n' "${{ github.run_number }}" "$SHORT_SHA" > packaging/build.json
+          cat packaging/build.json
 
       - name: Build the app
         env:
@@ -107,6 +115,10 @@ jobs:
           hdiutil detach "$mnt"
           du -h Interactive-Polyglot.dmg
 
+      # The updater in a real Mac: update an installed copy from this .dmg, then check it still starts.
+      - name: Update test
+        run: python packaging/update_test.py Interactive-Polyglot.dmg "dist/Interactive Polyglot.app"
+
       - uses: actions/upload-artifact@v4
         with:
           name: Interactive-Polyglot-dmg
@@ -126,6 +138,13 @@ jobs:
           1. Open Interactive-Polyglot.dmg and drag Interactive Polyglot onto Applications. Then eject the disk image and delete the .dmg.
           2. First open only: double-click the app, click Done, then go to System Settings > Privacy & Security and click Open Anyway. The app is not notarized with an Apple developer ID, so macOS asks once.
 
-          Your learner data stays in ~/Library/Application Support/Interactive Polyglot and is kept when you replace the app."
+          After that the app updates itself: when a newer build is out it downloads it in the background and puts it in when you close the app (or click Restart now).
+
+          Your learner data stays in ~/Library/Application Support/Interactive Polyglot and is kept when the app is replaced."
+          # latest.json tells installed apps there is a newer build (polyglot/updater.py).
+          dmg_url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/Interactive-Polyglot.dmg"
+          printf '{"build": %s, "sha": "%s", "dmg": "%s", "sha256": "%s"}\n' "${{ github.run_number }}" "$SHORT_SHA" "$dmg_url" \
+            "$(shasum -a 256 Interactive-Polyglot.dmg | cut -d' ' -f1)" > latest.json
+          cat latest.json
           gh release delete "$tag" --yes --cleanup-tag || true
-          gh release create "$tag" Interactive-Polyglot.dmg --title "$title" --notes "$notes" --target "$GITHUB_SHA" $flag
+          gh release create "$tag" Interactive-Polyglot.dmg latest.json --title "$title" --notes "$notes" --target "$GITHUB_SHA" $flag
