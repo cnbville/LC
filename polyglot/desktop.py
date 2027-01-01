@@ -3,6 +3,8 @@ native window. Learner data lives in ~/Library/Application Support/Interactive P
 
     python -m polyglot.desktop            # open the app window
     python -m polyglot.desktop --selftest # start, check the server answers, exit (used by CI)
+
+The packed app updates itself from GitHub's "mac-latest" release, see updater.py.
 """
 
 from __future__ import annotations
@@ -71,12 +73,26 @@ def free_port() -> int:
         return s.getsockname()[1]
 
 
-def start_server(port: int) -> threading.Thread:
+def start_server(port: int, updater=None, on_restart=None) -> threading.Thread:
     import uvicorn
 
     from polyglot.api import create_app  # imported after the environment is set
 
-    config = uvicorn.Config(create_app(), host="127.0.0.1", port=port, log_level="warning")
+    app = create_app()
+    if updater is not None:
+        # The page asks here whether a new version is ready (updater.py) and can restart into it.
+        @app.get("/api/app-update")
+        def app_update() -> dict:
+            return updater.status()
+
+        @app.post("/api/app-update/restart")
+        def app_update_restart() -> dict:
+            ok = updater.state == "ready"
+            if ok and on_restart:
+                threading.Timer(0.3, on_restart).start()  # let this answer reach the page first
+            return {"restarting": ok}
+
+    config = uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning")
     server = uvicorn.Server(config)
     t = threading.Thread(target=server.run, daemon=True)
     t.start()
@@ -139,9 +155,24 @@ def main(argv: list[str] | None = None) -> int:
     if args.selftest:
         os.environ.setdefault("POLYGLOT_LLM_PROVIDER", "scripted")
 
+    from polyglot.updater import Updater
+
+    updater = Updater(data_dir())
+    restart = threading.Event()
+
+    def restart_now() -> None:
+        restart.set()
+        try:
+            import webview
+
+            for w in list(webview.windows):
+                w.destroy()
+        except Exception as e:  # noqa: BLE001 - no window library: nothing to close
+            print(f"could not close the window: {e}", file=sys.stderr)
+
     port = free_port()
     url = f"http://127.0.0.1:{port}"
-    start_server(port)
+    start_server(port, updater, restart_now)
     if not wait_until_up(url, token):
         print("server did not start", file=sys.stderr)
         return 1
@@ -167,7 +198,10 @@ def main(argv: list[str] | None = None) -> int:
         APP_NAME, f"{url}/?token={token}&window=1", width=1360, height=880, min_size=(980, 640), background_color="#07080b",
         text_select=True,  # otherwise no sentence can be copied
     )
+    updater.start()
     webview.start()
+    # A new version that finished downloading goes in now: at once if asked, otherwise at quit.
+    updater.apply(relaunch=restart.is_set())
     return 0
 
 

@@ -8,3 +8,4 @@ packaging/icon.icns
 build/
 dist/
 icon.iconset/
+packaging/build.json

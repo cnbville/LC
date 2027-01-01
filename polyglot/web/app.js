@@ -809,3 +809,25 @@ $("#d-form").onsubmit = async (e) => {
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js");
 api("/api/health").then((h) => ($("#lang").textContent = h.provider === "scripted" ? "Papiamentu · demo" : "Papiamentu")).catch(() => {});
 // The app starts in write.js, the last file to load.
+
+// ------------------------------------------------------------------ app updates (Mac app only, see updater.py)
+async function checkAppUpdate() {
+  const u = await api("/api/app-update").catch(() => null);
+  if (!u || u.state === "off") return;
+  const box = $("#app-update");
+  if (u.state === "ready" || u.state === "manual") {
+    box.hidden = false;
+    $("#app-update-text").textContent = u.state === "ready" ? "A new version is ready. It goes in when you close the app." : "A new version is out.";
+    $("#app-update-go").textContent = u.state === "ready" ? "Restart now" : "Download";
+    $("#app-update-go").onclick = async () => {
+      if (u.state === "manual") return window.open(u.page, "_blank");
+      $("#app-update-go").disabled = true;
+      $("#app-update-text").textContent = "Restarting…";
+      await api("/api/app-update/restart", { method: "POST" }).catch(() => {});
+    };
+    return;
+  }
+  setTimeout(checkAppUpdate, u.state === "downloading" ? 15000 : 5 * 60000);
+}
+$("#app-update-later").onclick = () => ($("#app-update").hidden = true);
+if (inWindow) setTimeout(checkAppUpdate, 12000);
