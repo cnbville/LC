@@ -677,7 +677,7 @@ $("#t-skip").onclick = nextTask;
 
 function showResult(r) {
   practice.result = r;
-  if (r.success) $$("#t-hints .hint.miss").forEach((old) => old.remove());  // an earlier "not quite" is no longer true
+  if (r.success || r.mistake) $$("#t-hints .hint.miss").forEach((old) => old.remove());  // an earlier "not quite" is no longer true
   practice.stats.done += 1; if (r.success) practice.stats.right += 1;
   $("#o-done").textContent = practice.stats.done;
   $("#o-right").textContent = Math.round((100 * practice.stats.right) / practice.stats.done) + "%";

@@ -12,6 +12,7 @@ from difflib import SequenceMatcher
 from typing import Callable
 
 Gloss = Callable[[str], str]
+ORDER_RULE = re.compile(r"\b(comes?|goes?|go|stays?)\b.{0,12}\b(after|before|first|last|end|front)\b", re.I)
 
 
 def _q(w: str) -> str:
@@ -23,7 +24,9 @@ def _list(ws: list[str]) -> str:
     return ws[0] if len(ws) == 1 else ", ".join(ws[:-1]) + " and " + ws[-1]
 
 
-def _with_gloss(w: str, gloss: Gloss | None) -> str:
+def _with_gloss(w: str, gloss: Gloss | None, why: dict[str, str] | None = None) -> str:
+    if why and w in why:  # a rule of the sentence explains it better than a dictionary word would
+        return _q(w)
     g = short_gloss(gloss(w)) if gloss else ""
     return f"{_q(w)} ({g})" if g else _q(w)
 
@@ -65,11 +68,25 @@ def best_goal(got: list[str], goals: list[list[str]]) -> list[str]:
     return max(goals, key=lambda g: (SequenceMatcher(None, got, g, autojunk=False).ratio(), -abs(len(g) - len(got))))
 
 
-def tile_mistake(got: list[str], goals: list[list[str]], *, final: bool, gloss: Gloss | None = None) -> dict:
-    """What is wrong with a line of tiles. `goals`: every right order, the usual one first.
+def tile_mistake(got: list[str], goals: list[list[str]], *, final: bool, gloss: Gloss | None = None,
+                 why: dict[str, str] | None = None) -> dict:
+    """What is wrong with a line of tiles. `goals`: every right order, the usual one first. `why`: for a word, what it
+    does in this sentence (a rule it is part of); said after the last try in place of a bare dictionary meaning.
 
     Returns {"text": the remark, "words": the words it is about}. `final`: the answer is shown next, so say it plainly.
     """
+    order_slip = bool(got) and sorted(w.lower() for w in got) in [sorted(w.lower() for w in g) for g in goals]
+    # A word left out needs what it means here; a rule about word order only helps when the order was the slip.
+    why = {w: n for w, n in (why or {}).items() if order_slip or not ORDER_RULE.search(n)}
+    out = _tile_mistake(got, goals, final=final, gloss=gloss, why=why)
+    if final and why:
+        notes = list(dict.fromkeys(why[w] for w in out["words"] if w in why))
+        if notes:
+            out["text"] += " " + " ".join(n if n.endswith(".") else n + "." for n in notes)
+    return out
+
+
+def _tile_mistake(got: list[str], goals: list[list[str]], *, final: bool, gloss: Gloss | None, why: dict[str, str] | None) -> dict:
     got = [w.lower() for w in got]
     goal = best_goal(got, [[w.lower() for w in g] for g in goals])
     missing = list((Counter(goal) - Counter(got)).elements())
@@ -105,7 +122,7 @@ def tile_mistake(got: list[str], goals: list[list[str]], *, final: bool, gloss: 
     # Words that aren't in the sentence: those are the learner's, so name them.
     if extra:
         if final:
-            glossed = [_with_gloss(w, gloss) for w in extra]
+            glossed = [_with_gloss(w, gloss, why) for w in extra]
             one = len(extra) == 1
             parts.append(f"{glossed[0] if one else ', '.join(glossed[:-1]) + ' and ' + glossed[-1]} {'is' if one else 'are'} not in this sentence.")
         else:
@@ -116,7 +133,7 @@ def tile_mistake(got: list[str], goals: list[list[str]], *, final: bool, gloss: 
         if final and len(missing) > 2:
             parts.append(f"{len(missing)} words are missing.")
         elif final:
-            parts.append(f"You left out {', '.join(_with_gloss(w, gloss) for w in missing[:-1]) + ' and ' if len(missing) > 1 else ''}{_with_gloss(missing[-1], gloss)}.")
+            parts.append(f"You left out {', '.join(_with_gloss(w, gloss, why) for w in missing[:-1]) + ' and ' if len(missing) > 1 else ''}{_with_gloss(missing[-1], gloss, why)}.")
         else:
             kept = [w for w in got if w not in extra]
             if kept == goal[:len(kept)] and not extra:

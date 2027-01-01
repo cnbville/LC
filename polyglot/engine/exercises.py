@@ -17,6 +17,7 @@ Choosing from options counts for less than writing or typing, as everywhere in t
 from __future__ import annotations
 
 import random
+import re
 
 from sqlalchemy.orm import Session
 
@@ -445,12 +446,18 @@ class Exercises(PatternTasks, OfflinePractice):
             if not right:
                 goals = [sc["order"], *(sc.get("orders") or [])]
                 last = sc["tries"] >= sc.get("max_tries", 2)
-                miss = tile_mistake(order or [], goals, final=last, gloss=self.d.lookup_brief)
+                pap = sc.get("target") if k == "transform" else sc.get("pap")
+                why = self._why_here(pap, sc.get("en") or "", [w.lower() for w in sc["order"]]) if last and pap else None
+                miss = tile_mistake(order or [], goals, final=last, gloss=self.d.lookup_brief, why=why)
                 if not last:
                     self.db.flush()
                     return {"done": False, "verdict": "not_yet", "tries": sc["tries"], "text": miss["text"], "words": miss["words"]}
                 out = self._reveal(learner, ep, sc, credit=0.0, success=False, verdict="wrong")
                 out["mistake"] = miss["text"]
+                if miss["words"]:  # the side panel shows the word that went wrong, not the one that went right
+                    out["entry"] = self.d.lookup(miss["words"][0]) or out.get("entry")
+                if out.get("note") and out["note"] in miss["text"]:
+                    out["note"] = None
                 # The pattern's rule only helps when the slip was in the pattern's own words.
                 keys = {sc["order"][i].lower() for i in sc.get("keys", []) if i < len(sc["order"])} if k == "build" else set()
                 if sc.get("pattern") and k == "build" and not keys & set(miss["words"]):
@@ -467,6 +474,33 @@ class Exercises(PatternTasks, OfflinePractice):
         out["chosen"] = option
         out["mistake"] = self._choice_mistake(sc, option or "")
         return out
+
+    def _why_words(self, pap: str, words: list[str]) -> dict[str, str]:
+        """For the words of a sentence, what a rule says they do there: aki in "e kas grandi aki" makes it "this"."""
+        s = Sentence(id=f"why:{pap}", pap=pap, en="", source="course", words=words_of(pap))
+        out: dict[str, str] = {}
+        try:
+            for pid in self.patterns.specs:
+                note = self.patterns.note(pid)
+                if not note:
+                    continue
+                m = self.patterns.find(pid, s)
+                for i in (m.keys if m else []):
+                    out.setdefault(s.words[i].lower(), note)
+        finally:
+            self.patterns._orig.pop(s.id, None)
+        return {w: n for w, n in out.items() if w in words}
+
+    def _why_here(self, pap: str, en: str, words: list[str]) -> dict[str, str]:
+        """The rules worth saying for words of this sentence. A word whose dictionary meaning is in the English
+        ("mi" = my in "my dad") needs no rule; one whose meaning isn't ("aki" = here, in "this big house") does."""
+        from .mistake import short_gloss
+
+        said = set(re.findall(r"[a-z]+", en.lower().replace("n't", " not")))
+        def shown(w: str) -> bool:
+            parts = [x.strip() for x in re.split(r"[,;/]", short_gloss(self.d.lookup_brief(w)).lower())]
+            return any(x and all(y in said for y in x.split()) for x in parts)
+        return {w: n for w, n in self._why_words(pap, words).items() if not en or not shown(w)}
 
     def _choice_mistake(self, sc: dict, chosen: str) -> str:
         """Why the picked option isn't it, said about the pick itself."""
