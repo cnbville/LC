@@ -109,9 +109,10 @@ function checkMissed(box, s) {
 
 function jumpDone(box, s) {
   const u = s.unit, went = `${s.right} of ${s.total} right.`;
-  const list = (ns) => (ns.length === 1 ? `Unit ${ns[0]} is` : `Units ${ns[0]} to ${ns[ns.length - 1]} are`) + " skipped.";
+  const span = (ns) => (ns[ns.length - 1] - ns[0] === ns.length - 1 ? `${ns[0]} to ${ns[ns.length - 1]}` : `${ns.slice(0, -1).join(", ")} and ${ns[ns.length - 1]}`);
+  const list = (ns) => (ns.length === 1 ? `Unit ${ns[0]} is` : `Units ${span(ns)} are`) + " skipped.";
   if (u) box.append(endHero(String(u.no), s.passed ? "You skipped ahead" : "Part of the way", `You're in unit ${u.no} now`,
-    s.passed ? `${went} ${list(u.skipped)} Their words come back a few at a time, to check that they're really there.` : `${went} 12 takes you all the way. The first part went well, so ${list(u.skipped).replace("Unit", "unit")}`));
+    s.passed ? `${went} ${list(u.skipped)} Their words come back a few at a time, to check that they're really there.` : `${went} ${Math.ceil(s.total * PASS_SHARE)} takes you all the way. The first part went well, so ${list(u.skipped).replace("Unit", "unit")}`));
   else box.append(endHero(`${s.right}/${s.total}`, "Skip ahead", "Not yet", `${Math.ceil(s.total * PASS_SHARE)} right skips ahead. You go on where you were.`));
   if (s.missed.length) box.append(el("h2", "sum-h", u ? "Worth a look on the way" : "These you didn't know yet"), itemList(s.missed, false));
 }
