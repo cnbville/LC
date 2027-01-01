@@ -26,7 +26,7 @@ from .patterns import Match
 
 BUILD_MAX = 9  # words; longer sentences are too fiddly to put in order
 MARKERS = ["ta", "a", "lo", "no", "tabata", "e"]
-NO_GAP = {"n_contraction", "t_contraction", "reduplication"}  # the rest of the sentence would give the word away
+NO_GAP = {"n_contraction", "t_contraction", "ma_ba", "pk_contraction", "i_short", "reduplication"}  # the rest of the sentence would give the word away
 KINDS = {
     "intro": ["notice", "judge", "pfill", "build"],
     "use": ["transform", "judge", "build", "pfill"],

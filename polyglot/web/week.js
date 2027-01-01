@@ -90,7 +90,7 @@ function weekDid(w) {
   }));
   part("The story", w.scenes.map((s) => {
     const li = el("li"), b = el("button", "wk-item"); b.type = "button"; const t = el("span", "", s.title); t.lang = "pap";
-    b.append(t, el("small", "", `Scene ${s.chapter}: ${s.title_en}`)); b.onclick = () => startNode(s.node); li.append(b); return li;
+    b.append(t, el("small", "", `${s.label}: ${s.title_en}`)); b.onclick = () => startNode(s.node); li.append(b); return li;
   }));
   part("Read", w.reads.map((s) => {
     const li = el("li"), b = el("button", "wk-item"); b.type = "button"; const t = el("span", "", s.title); t.lang = "pap";

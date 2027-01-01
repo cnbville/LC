@@ -84,7 +84,7 @@ def test_mi_gusta_and_mi_ta_gusta_are_both_right():
 
 def test_a_miss_says_what_is_off_and_then_shows_the_sentence(tmp_path):
     p, lr, known = lesson(tmp_path)
-    ep = say(p, lr, known, "mester", 2)
+    ep = next(e for e in (say(p, lr, known, "mester", 2) for _ in range(20)) if "mester di" not in e.scene["pap"])  # mester + verb
     out = p.ex.answer(lr, ep, answer=ep.scene["pap"].replace("mester", "mester ta"))
     assert not out["done"] and "mester" in out["text"] and any(t.get("slip") for t in out["tokens"])  # the reason, not just "wrong"
     assert p.ex.answer(lr, ep, answer=ep.scene["pap"])["success"]

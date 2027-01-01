@@ -5,8 +5,9 @@
 // from elsewhere doesn't make a unit look begun. Units are numbered through the whole course.
 
 const pathState = { data: null, who: null, section: null, opened: new Set() };
-const STEP_NAME = { lesson: (n) => `Lesson ${n.id.split(".l")[1]}`, grammar: (n) => n.title, story: (n) => n.title.replace(/^Story: /, ""), check: () => "Unit check" };
-const STEP_ICON = { lesson: (n) => n.id.split(".l")[1], grammar: () => "Aa", story: () => "“”", check: () => "★" };
+const STEP_NAME = { lesson: (n) => `Lesson ${n.id.split(".l")[1]}`, grammar: (n) => n.title, story: (n) => n.title.replace(/^(Story|Chat): /, ""), check: () => "Unit check" };
+const STEP_ICON = { lesson: (n) => n.id.split(".l")[1], grammar: () => "Aa", story: (n) => (isChat(n) ? "···" : "“”"), check: () => "★" };
+const isChat = (n) => n.title.startsWith("Chat: ");  // messages on the phone, where the other units have a scene of the story
 const many = (n, one, more = one + "s") => `${n} ${n === 1 ? one : more}`;
 const ruleName = (n) => n.title.replace(/^How it works: /, "");
 
@@ -96,7 +97,7 @@ function openJumpPicker() {
   openSheet();
 }
 
-const GO = { lesson: (n) => `Start ${STEP_NAME.lesson(n).toLowerCase()}`, grammar: () => "Work out the rule", story: () => "Open the scene", check: (n) => (n.score ? "Take the check again" : "Take the unit check") };
+const GO = { lesson: (n) => `Start ${STEP_NAME.lesson(n).toLowerCase()}`, grammar: () => "Work out the rule", story: (n) => (isChat(n) ? "Open the chat" : "Open the scene"), check: (n) => (n.score ? "Take the check again" : "Take the unit check") };
 
 function hereCard(d, cur) {
   const { s, u, n } = cur, at = u.nodes.indexOf(n) + 1, box = el("section", "here-card"); box.setAttribute("aria-label", "Where you are");
@@ -109,7 +110,7 @@ function hereCard(d, cur) {
   const mine = d.open_run?.node === n.id, half = d.open_run && !mine ? d.open_run : null;
   const go = el("div", "here-go"), b = el("button", "st-btn primary"); b.id = "pa-go"; b.type = "button";
   b.append(mine ? `Go on with ${n.kind === "grammar" ? "the rule" : STEP_NAME[n.kind](n).toLowerCase()}` : GO[n.kind](n), el("kbd", "", " ↵"));
-  if (n.kind === "story" && mine) b.firstChild.textContent = "Go on with the scene";
+  if (n.kind === "story" && mine) b.firstChild.textContent = isChat(n) ? "Go on with the chat" : "Go on with the scene";
   b.onclick = () => (mine ? resumeRun(d.open_run.id) : startNode(n.id));
   const say = el("p", "here-say"); say.append(el("b", "", `Step ${at} of ${u.nodes.length}`), ` ${n.kind === "grammar" ? ruleName(n) : STEP_NAME[n.kind](n)}`);
   if (mine) say.append(el("small", "", `You stopped at question ${Math.min(d.open_run.pos + 1, d.open_run.total)} of ${d.open_run.total}.`));
@@ -179,6 +180,7 @@ function stepSub(u, n) {
   else if (n.kind === "lesson" && n.items.length) { s.lang = "pap"; s.textContent = n.items.map((i) => i.form).join(" · "); }
   else s.textContent = n.kind === "lesson" ? `${many(n.size, "new word")} to work out`
     : n.kind === "grammar" ? (n.state === "done" ? "A rule you've worked out" : "Work the rule out from examples, then use it")
+    : n.kind === "story" && isChat(n) ? (n.state === "done" ? "You've had this chat" : "Messages on your phone, written the way people text. You can skip it")
     : n.kind === "story" ? (n.state === "done" ? "You've read this scene" : "A scene with this unit's words. You can skip it")
     : n.kept ? `You had ${n.kept} right today, and those count. Only the ${n.score.total - n.kept} that slipped ${n.score.total - n.kept === 1 ? "is" : "are"} asked again`
     : n.score && n.state !== "done" ? `Best so far ${n.score.right} of ${n.score.total}. ${Math.ceil(n.size * 0.8)} of ${n.size} finishes the unit`
@@ -275,9 +277,9 @@ function renderMore(d) {
     b.append(el("span", "st-label", label), t, el("small", "", sub)); b.onclick = go; li.append(b); ul.append(li);
   };
   const s = d.story;
-  if (s?.next?.open && d.current !== s.next.node) row("Story", s.next.title_en, `Scene ${s.next.chapter} is waiting for you`, () => startNode(s.next.node));
-  if (s?.say) row("Story", `Say the lines of scene ${s.say.chapter}`, "You've read it. Now you speak", () => startNode(s.say.node));
-  if (s?.read) row("Story", "Read it back from the start", `${s.read} of ${s.total} scenes so far`, () => openChapter(d.sections[0].units[0].id));
+  if (s?.next?.open && d.current !== s.next.node) row("Story", s.next.title_en, `${s.next.label} is waiting for you`, () => startNode(s.next.node));
+  if (s?.say) row("Story", `Say the lines of ${s.say.label.toLowerCase()}`, "You've read it. Now you speak", () => startNode(s.say.node));
+  if (s?.read) row("Story", "Read it back from the start", `${s.read} of ${s.total} scenes and chats so far`, () => openChapter(d.sections[0].units[0].id));
   const w = d.writing;
   row("Write", w.ask || OWN_CHOICE.ask, w.en || OWN_CHOICE.en, () => show("writing"), true);
   if (d.read) row("Read", d.read.title, `A real text: ${d.read.en}. You've met ${pct(d.read.share)} of its words`, () => openReading(d.read.id), true);

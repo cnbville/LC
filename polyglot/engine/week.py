@@ -224,7 +224,7 @@ class Week:
         for r in s["runs"]:
             if r.kind == "story" and r.node_id in self.path.course.nodes:
                 sc = story.scene(self.path.course.nodes[r.node_id].unit)
-                out[r.node_id] = {"node": r.node_id, "chapter": story.number(sc.unit), "title": sc.title, "title_en": sc.title_en}
+                out[r.node_id] = {"node": r.node_id, "label": story.label(sc.unit), "title": sc.title, "title_en": sc.title_en}
         return list(out.values())
 
     def _reads(self, s: dict) -> list[dict]:

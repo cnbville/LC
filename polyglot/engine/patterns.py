@@ -119,8 +119,8 @@ class PatternBank:
         if k == "P":
             if len(w) < 4 or w[-1] not in "áéíó":
                 return False
-            if w in self._verbs:  # kushiná, kontestá: the plain verb already ends that way
-                return False
+            if w in self._verbs:  # kushiná, kontestá: the plain verb already ends that way, so only what stands before it tells
+                return prev in ("wòrdu", "ser")
             return any(b in self._verbs for b in ([w[:-1] + _bare(w[-1])] + ([w[:-1] + e for e in "éèe"] if w[-1] == "í" else [])))
         if k == "S":
             return w in SUBJECTS or (orig[:1].isupper() and w not in self.d.entries)
@@ -227,6 +227,8 @@ class PatternBank:
                 m = Match(m.start + a, m.end + a, [k + a for k in m.keys])
                 if leave & set(s.words[m.start:m.end]) or m.start > 0 and s.words[m.start - 1] in not_after:
                     continue
+                if meta.get("comma_before_key") and m.keys[0] - 1 not in commas:
+                    continue
                 if meta.get("commas") is False and any(m.start <= i < m.end - 1 for i in commas):
                     continue
                 return m
@@ -254,6 +256,8 @@ class PatternBank:
                 if exclude & set(s.words[m.start:m.end]):
                     continue
                 if meta.get("comma_after_key") is False and m.keys[0] in commas:
+                    continue
+                if meta.get("comma_before_key") and m.keys[0] - 1 not in commas:  # "..., no ta asina?", not "E no ta asina."
                     continue
                 if meta.get("commas") is False and any(m.start <= i < m.end - 1 for i in commas):
                     continue

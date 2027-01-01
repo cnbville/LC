@@ -198,7 +198,7 @@ async function openPattern(id) {
     rest.append(ul);
   };
   list("In use", c.examples, (r) => r.en);
-  list("In the story", c.story, (r) => `${r.en} (${r.who ? r.who + ", " : ""}scene ${r.chapter})`);
+  list("In the story", c.story, (r) => `${r.en} (${r.who ? r.who + ", " : ""}${r.label.toLowerCase()})`);
   sheet.append(rest);
 
   const row = el("div", "st-actions gc-go");

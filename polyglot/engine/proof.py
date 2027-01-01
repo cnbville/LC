@@ -73,6 +73,8 @@ class Proof:
         fixed, accents, unknown = text, [], []
         for i, w in enumerate(origs):
             lw = w.lower()
+            if lw in self.d.everyday.short:  # m'a, awo, pami: how people say it, and no mistake
+                continue
             rather = self.pack.learner_slips.get(lw)
             if rather:
                 unknown.append({"word": w, "suggest": [rather], "name": False,

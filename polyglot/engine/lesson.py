@@ -260,9 +260,9 @@ class Path:
         old = {r.node_id for r in played if r.day < today()} - said
         say = next(((n, s) for n, s in nodes if n in old), None)
         return {"title": story.title, "title_en": story.title_en, "total": len(nodes), "read": sum(1 for n, _ in nodes if n in finished),
-                "next": {"node": nxt[0], "chapter": story.number(nxt[1].unit), "title": nxt[1].title, "title_en": nxt[1].title_en,
+                "next": {"node": nxt[0], "label": story.label(nxt[1].unit), "title": nxt[1].title, "title_en": nxt[1].title_en,
                          "open": at[nxt[0]] <= cur_idx} if nxt else None,
-                "said": len(said), "say": {"node": f"say:{say[0]}", "chapter": story.number(say[1].unit), "title_en": say[1].title_en} if say else None}
+                "said": len(said), "say": {"node": f"say:{say[0]}", "label": story.label(say[1].unit), "title_en": say[1].title_en} if say else None}
 
     def _item_brief(self, item_id: str, lis: dict) -> dict:
         it = self.pack.items[item_id]
@@ -933,8 +933,7 @@ class Path:
         if run.kind == "story":
             scene, met = self._scene(run), self._met(learner, run.node_id)
             story = self.play.story
-            more = {"title": scene.title, "title_en": scene.title_en, "story": story.title, "chapter": story.number(scene.unit),
-                    "chapters": len(story.scenes), "memory": _from_memory(run), "transcript": self.play.transcript(scene, met, run.results),
+            more = {"title": scene.title, "title_en": scene.title_en, "story": story.title, "label": story.label(scene.unit), "chat": scene.chat, "memory": _from_memory(run), "transcript": self.play.transcript(scene, met, run.results),
                     "words": self.play.fresh_words(scene, met)}
         if run.kind == "chain":
             start = self.lab.say(self.lab.spec(run.queue[0]["from"])) if run.queue else None

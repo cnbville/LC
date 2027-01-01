@@ -1,6 +1,8 @@
 # Words that are not in the official list but that Curaçao writers use again and again (government news, the Èxtra
 # newspaper, translated sentences, the 1997 Bible). Counted by Claude on 2026-12-24. Used only so the spelling
 # check does not flag normal words; where the two lists disagree, the official one wins.
+# The short forms and chat words of the units "How people say it" and "Street talk" (awo, mane, pami, swa ...) were
+# added on 2027-01-01: they're common in Curaçao songs and blogs (everyday_usage.yaml).
 a
 abase
 abominashon
@@ -82,6 +84,8 @@ atkerí
 atraves
 aun
 averahe
+awo
+awoki
 aworaki
 aworakí
 azar
@@ -155,6 +159,7 @@ bèrguensa
 bòlter
 bùig
 chakál
+chill
 database
 datos
 debolbí
@@ -207,8 +212,8 @@ digitalmente
 dignamente
 dikon
 direpiente
-diripiente
 dirihí
+diripiente
 disernimentu
 diserní
 disertashon
@@ -225,6 +230,7 @@ dun'é
 dunabo
 dunami
 duresa
+dus
 dwal
 dósis
 e
@@ -441,6 +447,7 @@ kaptur'é
 kargu'é
 ked'atras
 keintura
+kemen
 ker'é
 kereteonan
 kerubin
@@ -454,6 +461,7 @@ klaramente
 klek
 klimátiko
 knopwèrk
+ko
 ko'i
 koatitanan
 kodo
@@ -518,8 +526,11 @@ kuarent'i
 kue
 kuidadosamente
 kulinario
+kumbai
+kumi
 kumpr'é
 kun'é
+kunos
 kur'é
 kusita
 kòrt'é
@@ -565,6 +576,7 @@ malbadonan
 mand'é
 mandabo
 mandami
+mane
 manteneshon
 mar'é
 maraviyanan
@@ -588,6 +600,7 @@ mesun
 middenberm
 mihor
 miko
+min
 minimarket
 minimarketnan
 mir'é
@@ -657,6 +670,7 @@ odiami
 ofer
 ofres'é
 ofresí
+oké
 onesto
 onor
 onorabel
@@ -684,8 +698,10 @@ p'aya
 p'e
 p'esei
 p'é
+pabo
 pagu'é
 pal'i
+pami
 pandemia
 panel
 panòrt
@@ -994,6 +1010,7 @@ sup
 superfisio
 sut'é
 suèldo
+swa
 swafel
 swak
 swipe

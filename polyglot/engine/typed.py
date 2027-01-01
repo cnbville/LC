@@ -15,6 +15,8 @@ from ..dictionary import TOKEN, WORDLIKE
 ONE = 100  # a word too many or too few; a wrong word costs a trace more than that
 # same(typed words, i, model words, j): None if word i is not word j, else what to say about it ("" for nothing).
 Same = Callable[[list[str], int, list[str], int], str | None]
+# full(words): the same line with its short forms written out (m'a: mi a), and which word each one comes from.
+Full = Callable[[list[str]], tuple[list[str], list[int]]]
 
 
 @dataclass(slots=True)
@@ -26,6 +28,8 @@ class Held:
     odd: list[str] = field(default_factory=list)  # per typed word: "" fits, "other" another word belongs here, "extra" none does
     missing: list[str] = field(default_factory=list)  # words of the model that nothing stands for
     notes: list[str] = field(default_factory=list)
+    back: list[int] = field(default_factory=list)  # with short forms written out: which typed word each word comes from
+    model: list[str] = field(default_factory=list)  # the model sentence as the course has it
 
     @property
     def off(self) -> int:
@@ -47,11 +51,12 @@ class Held:
 
     def marked(self, text: str) -> list[dict]:
         """The typed line as tokens, with the words that don't fit flagged."""
+        odd = {self.back[i] if self.back else i for i, x in enumerate(self.odd) if x}
         out, n = [], -1
         for t in TOKEN.findall(text):
             word = bool(WORDLIKE.match(t))
             n += word
-            out.append({"t": t, **({"slip": True} if word and n < len(self.odd) and self.odd[n] else {})})
+            out.append({"t": t, **({"slip": True} if word and n in odd else {})})
         return out
 
 
@@ -83,6 +88,24 @@ def hold(typed: list[str], goal: list[str], same: Same) -> Held:
     return out
 
 
-def closest(typed: list[str], goals: list[list[str]], same: Same) -> Held:
-    """Held against every way of saying it; the first one wins a tie, and that is the bank's own sentence."""
-    return min((hold(typed, [w.lower() for w in g], same) for g in goals), key=lambda h: h.off)
+def closest(typed: list[str], goals: list[list[str]], same: Same, full: Full | None = None) -> Held:
+    """Held against every way of saying it; the first one wins a tie, and that is the bank's own sentence. What isn't
+    right as it stands is held once more with every short form written out on both sides: m'a is mi a."""
+    def best(mine: list[str], write: Callable[[list[str]], list[str]]) -> Held:
+        found = []
+        for g in goals:
+            model = [w.lower() for w in g]
+            h = hold(mine, write(model), same)
+            h.model = model
+            found.append(h)
+        return min(found, key=lambda h: h.off)
+
+    got = best(typed, lambda g: g)
+    if got.right or full is None:
+        return got
+    words, back = full(typed)
+    wide = best(words, lambda g: full(g)[0])
+    if wide.off < got.off:
+        wide.back = back
+        return wide
+    return got

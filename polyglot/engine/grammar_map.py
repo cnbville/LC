@@ -99,5 +99,5 @@ class GrammarMap:
                 m = self.ex.patterns.find(pattern, s)
                 if m:
                     out.append({"who": st.who, "tokens": self.ex._marked({"pap": st.pap, "keys": m.keys, "span": [m.start, m.end]}), "en": st.en,
-                                "scene": sc.title, "chapter": play.story.number(sc.unit)})
+                                "scene": sc.title, "label": play.story.label(sc.unit)})
         return out

@@ -135,7 +135,7 @@ def load_course(pack_name: str) -> Course:
             if n < len(chunks):
                 u.nodes.append(Node(f"{u.id}.l{n + 1}", "lesson", u.id, n + 1, chunks[n], f"Lesson {n + 1}"))
         if u.id in scenes:
-            u.nodes.append(Node(f"{u.id}.story", "story", u.id, 0, [], "Story: " + scenes[u.id].title_en))
+            u.nodes.append(Node(f"{u.id}.story", "story", u.id, 0, [], ("Chat: " if scenes[u.id].chat else "Story: ") + scenes[u.id].title_en))
         if u.teachable:
             u.nodes.append(Node(f"{u.id}.check", "check", u.id, 0, list(u.teachable), "Unit check"))
     for s in sections:

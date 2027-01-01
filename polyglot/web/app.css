@@ -503,6 +503,11 @@ kbd { font: inherit; font-size: 12px; opacity: .55; margin-left: 2px; }
 .sc-bubble { max-width: min(40rem, 100%); padding: 14px 20px 12px; border-radius: 6px 24px 24px 24px; background: var(--fill-1); box-shadow: inset 0 0 0 1px var(--hair); }
 .sc-line.mine .sc-bubble { background: color-mix(in oklab, var(--accent) 72%, #fff 4%); box-shadow: none; border-radius: 24px 6px 24px 24px; }
 .sc-line.told .sc-bubble { background: none; box-shadow: none; padding: 2px 0 2px 20px; border-left: 4px solid var(--accent-2); border-radius: 0; }
+/* A chat on the phone, with the same people. */
+.scene.chat .sc-bubble { border-radius: 24px 24px 24px 6px; background: color-mix(in oklab, var(--good) 14%, var(--fill-1)); }
+.scene.chat .sc-line.mine .sc-bubble { border-radius: 24px 24px 6px 24px; background: color-mix(in oklab, var(--accent) 72%, #fff 4%); }
+.scene.chat .sc-line { align-items: flex-end; }
+.scene.chat .sc-note { font-size: 17px; }
 .sc-who { display: block; font-size: 13px; color: var(--fg2); margin-bottom: 2px; }
 .sc-bubble .sentence { margin: 0; font-size: clamp(22px, 1.9vw, 30px); line-height: 1.35; font-weight: 700; }
 .sc-en { margin: 6px 0 0; font-size: 17px; color: var(--fg2); }
