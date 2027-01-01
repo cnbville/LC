@@ -29,7 +29,7 @@ from pathlib import Path
 
 LATEST_URL = "https://github.com/cnbville/lc/releases/download/mac-latest/latest.json"
 RELEASE_PAGE = "https://github.com/cnbville/lc/releases/tag/mac-latest"
-CHECK_EVERY = 6 * 3600  # seconds, while the app stays open
+CHECK_EVERY = 30 * 60  # seconds, while the app stays open: some people never close it, and would stay on an old version
 FIRST_CHECK_AFTER = 8  # seconds after launch, so starting up stays quick
 
 
