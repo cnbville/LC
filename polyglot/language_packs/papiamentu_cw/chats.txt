@@ -175,7 +175,7 @@ Djuna: Bo ta drumi? | Are you asleep?
 > Nò, mi ta lesa. | No, I'm reading.
 x Sí, mi ta drumi. | Yes, I'm asleep. | Then who is typing this?
 x Nò, mi ta na Punda. | No, I'm in Punda. | She can hear your chair.
-Djuna: Mi no ta komprondé mi hùiswèrk. I e ta pa mañan! | I don't understand my homework. And it's for tomorrow!
+Djuna: Mi'n ta komprondé mi hùiswèrk. I e ta pa mañan! | I don't understand my homework. And it's for tomorrow!
 ~ hùiswèrk = homework / light / bedroom
 Djuna: E yùfrou a dun'é dos siman pasá. | The teacher gave it two weeks ago.
 ? How long has she had? = Two weeks / One evening / Two days
@@ -187,7 +187,7 @@ x Setentiocho. | Seventy-eight. | Those are the right numbers, but side by side.
 Djuna: Asina bieu bo ta?? | You're that old??
 + Enough. Send her to bed: "Go to sleep, tomorrow you have school." | Bai drumi, mañan bo tin skol.
 @ The light goes out. Then your phone lights up once more.
-Djuna: Ma mi a haña un nuebe pa Papiamentu awe! | But I got a nine for Papiamentu today!
+Djuna: Ma m'a haña un nuebe pa Papiamentu awe! | But I got a nine for Papiamentu today!
 ? What is she telling you? = She got a good mark / She has nine books / She has school at nine
 > Hopi bon, Djuna! | Very good, Djuna!
 x Lástima! | What a pity! | A nine out of ten is no pity.
@@ -213,15 +213,15 @@ Djuna: I e brel aki? | And these glasses?
 @ Then a message from another number.
 Tante Mira: Djuna. Di ken e tas maron ta? | Djuna. Whose is the brown bag?
 ? Why is she asking? = She knows very well: it's her own / She wants to buy it / She has found it in the street
-Djuna: Bo a bisa Tante??? | Did you tell auntie???
+Djuna: B'a bisa Tante??? | Did you tell auntie???
 > Ami no! | Not me!
 x Ta di mi. | It's mine. | That's the glasses.
 x Ki koló? | What colour? | Brown. That isn't her problem now.
 
 # s5u11 | Dies biaha | Ten times
 @ The road back from Nelis's house. At the first village your phone wakes up. Ten missed calls, all from Boi.
-Boi: Mi a yama bo dies biaha! | I've called you ten times!
-Boi: Pakiko bo no ta kontestá?? | Why don't you answer??
+Boi: M'a yama bo dies biaha! | I've called you ten times!
+Boi: Pakiko bo'n ta kontestá?? | Why don't you answer??
 ! Tell him why you couldn't. | por a | Mi no por a yama, no tabatin internet. | I couldn't call, there was no internet.
 Boi: Kiko a pasa? Mama ta bon? | What's happened? Is mum all right?
 > Sí, e ta bon. Nos ta bai kas. | Yes, she's fine. We're going home.
@@ -245,14 +245,14 @@ Tante Mira: Ken otro? I e bateria ta bai kaba. | Who else? And the battery is ru
 Boi: Mi ke kushina e stobá di mama. Kon mi ta hasié? | I want to cook mum's stew. How do I do it?
 @ Tante Mira looks up from her newspaper. "Write this down," she says.
 + Type what she says: "Before cooking, wash the meat." | Promé ku kushina, laba e karni. | Laba e karni promé ku kushina.
-Boi: Ya mi a laba e karni. I awor? | I've washed the meat. And now?
+Boi: Ya m'a laba e karni. I awo? | I've washed the meat. And now?
 ! Tell him to fry something: onion, garlic, tomato ... | hasa | Awor hasa e siboyo i e konofló. | Now fry the onion and the garlic.
 @ Two minutes later you get a photo. Most of it is smoke.
 Boi: Ta normal ku e siboyo ta pretu? | Is it normal for the onion to be black?
 > Nò! Kita e wea for di e stof! | No! Take the pan off the stove!
 x Sí, asina ta mas dushi. | Yes, it's tastier like that. | Look at the photo again.
 x E siboyo ta blanku. | The onion is white. | It was, ten minutes ago.
-Boi: Mi a hasa e siboyo promé ku mi basha e zeta... | I fried the onion before I poured in the oil...
+Boi: M'a hasa e siboyo promé ku mi basha e zeta... | I fried the onion before I poured in the oil...
 ~ zeta = oil / salt / water
 ? What did he do wrong? = The oil came too late / There was too much oil / He forgot the onion
 @ Tante Mira reads it over your shoulder. She puts down her newspaper. She takes the phone.
@@ -278,7 +278,7 @@ Boi: I kon mi ta kore outo? | And how I drive?
 > Bisa: mi ta kore pokopoko. | Say: I drive slowly.
 x Bisa: mi ta kore duru. | Say: I drive fast. | True. But not tomorrow.
 x Bisa: mi ta drumi bon. | Say: I sleep well. | Not behind the wheel.
-Boi: Mi a puntra Mener Eduard tambe. E a bisa: “Papia hopi!” | I've asked Mener Eduard too. He said: "Talk a lot!"
+Boi: M'a puntra Mener Eduard tambe. E a bisa: “Papia hopi!” | I've asked Mener Eduard too. He said: "Talk a lot!"
 ? What does Mener Eduard do for a living? = He's a taxi driver / He's a teacher / He's a mechanic
 + Save what you can: "No, listen well." | Nò, skucha bon.
 @ The next day, at ten past eleven:

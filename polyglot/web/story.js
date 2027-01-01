@@ -133,7 +133,7 @@ function saidNode(s, d) {
   }
   const n = bubble(s.who || "", d.said.tokens, d.said.en, !s.who || s.who === "You");
   if (d.example) {
-    const x = el("div", "sc-example"); x.append(el("span", "st-label", s.kind === "say" ? "In the story" : "One way to say it"), sceneTokens(d.example.tokens, "sentence small-s"), el("small", "", d.example.en));
+    const x = el("div", "sc-example"); x.append(el("span", "st-label", s.kind === "say" ? (scene.data.chat ? "In the chat" : "In the story") : "One way to say it"), sceneTokens(d.example.tokens, "sentence small-s"), el("small", "", d.example.en));
     n.append(x);
   }
   if (d.text) n.append(el("p", "sc-mark", d.text));
@@ -268,7 +268,7 @@ function finishAct(r) {
 
 function showSceneEnd() {
   const box = $("#sc-act"); box.className = "scene-act end"; box.innerHTML = "";
-  const b = el("button", "st-btn primary", "Close the scene "); b.append(el("kbd", "", "↵")); b.id = "sc-go"; b.onclick = closeScene;
+  const b = el("button", "st-btn primary", scene.data.chat ? "Close the chat " : "Close the scene "); b.append(el("kbd", "", "↵")); b.id = "sc-go"; b.onclick = closeScene;
   box.append(b);
   b.focus({ preventScroll: true });
 }

@@ -5,6 +5,7 @@
 # short   form: full form | what it means. Words that follow a rule don't have to be here: p'otro is pa otro, and
 #         kamin'i is found by the rule for 'i when the word before it is in the dictionary (see polyglot/everyday.py).
 # only_before   these are words of their own too; they're the short form only in front of one of these words
+# in_print      short forms that newspapers write as well, so nothing is said about them in a text of the learner's own
 # loose_ta      verbs that are said with and without ta: mi ta gusta, mi gusta
 # ways    the part "How people really say it" on the Grammar page. counts: points of everyday_usage.yaml, added up.
 #         pairs: in full | short | English (own sentences). learn: the grammar step that practises it.
@@ -84,6 +85,7 @@ short:
 
 only_before:
   ki: mi bo e el nan nos boso ta a lo tabata tin tabatin m'a b'a mi'n bo'n
+in_print: p'esei p'asina p'e n'e t'ei ko'i ka'i ser'i nort'i pal'i weg'i bich'i fòrn'i asin'aki bin kemen
 loose_ta: gusta stima sinti kere kòrda kosta meresé
 
 ways:

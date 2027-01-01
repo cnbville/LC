@@ -370,7 +370,7 @@ class Lint:
 
     def _fish(self, ws, i, w, nxt, two, prev, add):
         if w.t == "piska" and prev and prev.t in ("kome", "kumpra", "bende", "kushina", "hasa", "un", "hopi", "ku"):
-            add(i, i + 1, "piská", "The fish is piská, with an accent. piska is what the fisherman does.", "accent")
+            add(i, i + 1, "piská", "The fish is piská, with an accent. piska is what the fisherman does.", "accent_word")
 
     # ------------------------------------------------------------------ the sentence as a whole
     def _no_marker(self, ws, add):

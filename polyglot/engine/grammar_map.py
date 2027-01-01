@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from ..db import Learner, LearnerItem, utcnow
 from ..dictionary import Sentence, words_of
+from ..everyday import ways
 from .grammar import load_find, load_groups
 from .lesson import Path
 
@@ -21,6 +22,7 @@ class GrammarMap:
         self.path = path
         self.ex = path.ex
         self.pack = path.pack
+        self.pack_name = pack_name
         self.groups = load_groups(pack_name)
         self.find = load_find(pack_name)
         self.node_of = path.course.grammar_node  # where the course teaches each pattern: its "How it works" lesson
@@ -48,7 +50,16 @@ class GrammarMap:
             groups.append({"id": gid, "title": title, "patterns": rows, "solid": sum(r["state"] == "solid" for r in rows)})
         met = [p for p in self.ex.grammar if p in lis]
         return {"groups": groups, "total": len(self.ex.grammar), "met": len(met), "solid": sum(g["solid"] for g in groups), "due": len(due),
-                "next": self._next(learner, lis)}
+                "next": self._next(learner, lis), "everyday": self._everyday()}
+
+    def _everyday(self) -> list[dict]:
+        """How people really say it: each way with the unit that practises it."""
+        c, out = self.path.course, []
+        for w in ways(self.pack_name):
+            learn = w.pop("learn")
+            at = c.units.get(c.nodes[self.node_of[learn]].unit if learn in self.node_of else learn)
+            out.append({**w, "pattern": learn if learn in self.ex.grammar else "", "unit": {"id": at.id, "no": at.no, "title": at.title} if at else None})
+        return out
 
     def _next(self, learner: Learner, lis: dict) -> str | None:
         """The first pattern of the course that hasn't been met."""

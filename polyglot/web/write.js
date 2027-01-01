@@ -127,6 +127,18 @@ function drawRead(r) {
     : r.clean ? `Nothing found in ${r.clean === 1 ? "this sentence" : `these ${r.clean} sentences`}. The check knows spelling and common slips, not what you meant to say.` : "Finish the sentence and it gets read over.";
   $("#wr-allaccents").hidden = accents.length < 2; $("#wr-allaccents").textContent = `Put in all ${accents.length} accents`;
   list.innerHTML = ""; notes.forEach((n, i) => list.append(noteRow(n, i)));
+  drawShort(r?.short || []);
+}
+
+// Short forms, m'a for mi a: no mistakes, so they stand apart from what there is to look at.
+function drawShort(rows) {
+  const box = $("#wr-short"); box.innerHTML = ""; box.hidden = !rows.length;
+  if (!rows.length) return;
+  const p = el("p"); p.append(el("b", "", "The way people say it: "));
+  rows.forEach((x, i) => { const s = el("span", "", `${i ? ", " : ""}${x.said} (${x.full})`); s.lang = "pap"; p.append(s); });
+  p.append(". Fine in a message. In a letter you'd write it in full.");
+  const b = el("button", "st-btn glass small", "Write it in full"); b.type = "button"; b.onclick = () => swap(rows.flatMap((x) => x.at.map(([a, z]) => [a, z, x.full])));
+  box.append(p, b);
 }
 
 function noteRow(n, i) {

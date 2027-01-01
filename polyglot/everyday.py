@@ -27,6 +27,7 @@ class Everyday:
     short: dict[str, tuple[list[str], str]] = field(default_factory=dict)  # "m'a" -> (["mi", "a"], "I (did)")
     only_before: dict[str, set[str]] = field(default_factory=dict)
     loose_ta: set[str] = field(default_factory=set)
+    in_print: set[str] = field(default_factory=set)
     ways: list[dict] = field(default_factory=list)
     known: Callable[[str], int] = lambda w: 0  # how often a word turns up in real text, 0 for no word at all
 
@@ -147,7 +148,7 @@ def read_everyday(pack_name: str) -> Everyday:
         whole, _, en = str(line).partition(" | ")
         short[str(w)] = (whole.split(), en.strip())
     return Everyday(short, {w: set(str(x).split()) for w, x in raw.get("only_before", {}).items()},
-                    set(raw.get("loose_ta", "").split()), raw.get("ways", []))
+                    set(raw.get("loose_ta", "").split()), set(raw.get("in_print", "").split()), raw.get("ways", []))
 
 
 def ways(pack_name: str) -> list[dict]:

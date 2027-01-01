@@ -61,6 +61,7 @@ NUDGE: dict[str, tuple[str, str]] = {
     "between": ("Something is standing between two verbs that belong together.", "bai_verb"),
     "object": ("Where does the person go that it's done to?", "object_after_verb"),
     "accent": ("Look at the last letter: is this the doing, or how something is?", "participle"),
+    "accent_word": ("With an accent it's another word. Which of the two do you mean?", ""),
     "ku": ("This word asks a question. Here you need the one that joins.", "relative_ku"),
     "hopi_mas": ("The order of these two.", "hopi_mas"),
     "ndo": ("-ndo can't do it alone.", "gerund_ndo"),
@@ -401,10 +402,23 @@ class Desk:
                          pattern=pattern if pattern in self.ex.grammar else "")
             if rep.clean and not typing:
                 clean.append(rep.fixed)
+        # m'a and awo are no mistakes, but in a letter they'd be written out: said apart from the notes.
+        every, short = self.ex.d.everyday, {}
+        for k, p in enumerate(ps):
+            if not done and k == len(ps) - 1 and not p.ended:
+                continue  # still being typed
+            toks = [m for m in TOKEN.finditer(p.text) if WORDLIKE.match(m.group(0))]
+            words = words_of(p.text)
+            for i, m in enumerate(toks):
+                whole = ["no"] if words[i] == "n" else every.parts(words[i], words[i + 1] if i + 1 < len(words) else "")
+                if whole and words[i] not in every.in_print and words[i] not in names:
+                    end = m.end() + (words[i] == "n")  # the apostrophe of n' goes with it
+                    row = short.setdefault(words[i], {"said": "n'" if words[i] == "n" else words[i], "full": " ".join(whole), "at": []})
+                    row["at"].append([p.at[m.start()], p.at[end - 1] + 1])
         rows = sorted(notes.values(), key=lambda n: n["at"][0])
         used, items = self.used(clean)
         n_words = sum(len(words_of(p.text)) for p in ps)
-        return {"notes": rows, "sentences": len(ps), "clean": len(clean), "words": n_words,
+        return {"notes": rows, "short": list(short.values()), "sentences": len(ps), "clean": len(clean), "words": n_words,
                 "used": [{**self._pattern(i), "times": n} for i, n in used.items() if i in self.ex.grammar],
                 "items": len(items), "try": self._try(learner, prompt, used)}
 
@@ -417,9 +431,15 @@ class Desk:
             s = Sentence(id=f"desk:{n}", pap=text, en="", source="learner", words=words_of(text))
             for cache in (bank._orig, pool._orig, pool._phrases):
                 cache.pop(s.id, None)
+            whole = self.ex.d.everyday.text(text)[0]  # the a of the past is in "M'a kome" too
+            also = Sentence(id=f"desk:{n}:full", pap=whole, en="", source="learner", words=words_of(whole)) if whole != text else None
             for i in bank.specs:
-                if i in self.pack.items and bank.find_own(i, s):
+                if (bank.meta.get(i) or {}).get("only_asked"):
+                    continue  # "nan" is people in general or just they: only the one who wrote it knows
+                if i in self.pack.items and (bank.find_own(i, s) or also and bank.find_own(i, also)):
                     found[i] = found.get(i, 0) + 1
+            if also:
+                bank._orig.pop(also.id, None)
             has = set(s.words) | {w[:-3] for w in s.words if w.endswith("nan")}
             for it in self.pack.items.values():
                 if it.kind == "pattern" or it.id in items:
