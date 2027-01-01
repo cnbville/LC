@@ -703,7 +703,7 @@ function showLessonResult(r, body) {
   const sent = $("#ls-sentence"); sent.innerHTML = ""; sent.hidden = x.type === "notice";
   (x.type === "write" && r.yours_tokens ? r.yours_tokens : r.full?.tokens || []).forEach((t) => sent.append(lessonToken(t)));
   if (x.type === "say" || (x.type === "write" && ok)) $("#ls-hints").innerHTML = "";
-  if (ok) $$("#ls-hints .hint.miss").forEach((old) => old.remove());  // a "not quite" from an earlier try is no longer true
+  if (ok || r.mistake) $$("#ls-hints .hint.miss").forEach((old) => old.remove());  // a remark on an earlier try no longer fits what's on screen
   if (x.type === "say" && r.yours_tokens && body.answer) {
     const h = el("div", "hint miss"), p = el("p", "sentence small-s"); p.lang = "pap";
     r.yours_tokens.forEach((t) => p.append(lessonToken(t))); h.append(el("p", "", "You wrote:"), p); $("#ls-hints").append(h);

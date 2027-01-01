@@ -95,3 +95,17 @@ def test_other_english_shapes_of_the_meaning_count(tmp_path):
     assert ex._meaning_matches(item("bunita"), "bunita", "prettier")
     assert not ex._meaning_matches(item("chikí"), "chikí", "bigger")
     assert not ex._meaning_matches(item("kore"), "kore", "runner")
+
+
+def test_a_missed_word_is_explained_by_what_it_does_in_the_sentence(tmp_path):
+    """E kas grandi aki: leaving out aki loses "this". Its dictionary meaning ("here") isn't in the English, so the
+    rule says what it does instead. A word whose meaning is in the English keeps its plain meaning."""
+    db, learner, p = path(tmp_path)
+    ex = p.ex
+    pap, en = "E kas grandi aki ta di mi tata.", "This big house is my dad's."
+    goal = ex._plain_words(pap)
+    why = ex._why_here(pap, en, [w.lower() for w in goal])
+    text = lambda drop: tile_mistake([w for w in goal if w != drop], [goal], final=True, gloss=ex.d.lookup_brief, why=why)["text"]
+    assert "this" in text("aki") and "(here)" not in text("aki")
+    assert text("mi") == "You left out “mi” (I, me, my)."
+    assert text("grandi") == "You left out “grandi” (big)."  # a rule about order doesn't explain a missing word
