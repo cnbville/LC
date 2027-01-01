@@ -82,3 +82,16 @@ def test_a_lesson_build_with_a_word_left_out(tmp_path):
         if seen >= 3:
             break
     assert seen >= 3
+
+
+def test_other_english_shapes_of_the_meaning_count(tmp_path):
+    """Kòrsou ta mas chikí ku Hulanda: "smaller" shows chikí is understood. No "runner" for kore, though."""
+    db, learner, p = path(tmp_path)
+    ex = p.ex
+    item = lambda form: next(i for i in ex.pack.items.values() if form in ex._forms(i))
+    assert ex._meaning_matches(item("chikí"), "chikí", "smaller")
+    assert ex._meaning_matches(item("chikí"), "chikí", "the smallest")
+    assert ex._meaning_matches(item("grandi"), "grandi", "bigger")
+    assert ex._meaning_matches(item("bunita"), "bunita", "prettier")
+    assert not ex._meaning_matches(item("chikí"), "chikí", "bigger")
+    assert not ex._meaning_matches(item("kore"), "kore", "runner")

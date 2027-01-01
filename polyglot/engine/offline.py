@@ -50,6 +50,26 @@ def _content_words(text: str) -> frozenset[str]:
     return frozenset(_stem(w) for w in re.findall(r"[a-zà-ÿ]+", text.lower()) if w not in _STOP)
 
 
+@lru_cache(maxsize=8192)
+def _en_forms(w: str, describing: bool = False) -> frozenset[str]:
+    """Other English shapes of a gloss word: smaller and smallest for small, bigger for big, happier for happy,
+    houses, running, worked. "Kòrsou ta mas chikí": the learner who writes "smaller" has understood chikí."""
+    from .. import english
+
+    out = {w, english.plural(w), english.doing(w), english.past(w), english.done(w), english.does(w)}
+    if describing and len(w) >= 2 and w.isalpha():  # only words that describe: no "runner" for run
+        stems = [w]
+        if w.endswith("e"):
+            stems.append(w[:-1])
+        if w.endswith("y") and len(w) > 2 and w[-2] not in "aeiou":
+            stems.append(w[:-1] + "i")
+        if len(w) >= 3 and w[-1] not in "aeiouwxy" and w[-2] in "aeiou" and w[-3] not in "aeiou":
+            stems.append(w + w[-1])  # big -> bigg-er
+        for st in stems:
+            out |= {st + "er", st + "est", st + "ly"}
+    return frozenset(x.lower() for x in out if x)
+
+
 @dataclass(frozen=True)
 class Shown:
     """The sentences a learner has met, with how long ago each one was (0 = in the last exercise)."""
@@ -484,6 +504,13 @@ class OfflinePractice:
             return True
         words = set(re.findall(r"[a-z']+", answer.lower()))
         if any(p in words for p in parts if " " not in p) and len(words) <= 3:
+            return True
+        # Another shape of the same word: "smaller" for small, "houses" for house, "running" for run.
+        entry = self.d.entries.get(form)
+        describing = bool(entry and ("adjective" in entry.pos or "adverb" in entry.pos))
+        senses = parts | {x.strip() for g in (entry.en if entry else []) for x in re.split(r"[,;/]", re.sub(r"\(.*?\)", "", g.lower()))}
+        shapes = {f for p in senses if " " not in p and p.isalpha() for f in _en_forms(p, describing)}
+        if words & shapes and len(words) <= 3:
             return True
         want = set(_content_words(gloss))
         e = self.d.entries.get(form)
