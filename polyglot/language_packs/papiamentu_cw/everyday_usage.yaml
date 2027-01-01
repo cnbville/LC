@@ -1,0 +1,1008 @@
+# Everyday Papiamentu compared with the forms the course teaches (1 January 2027).
+# For each point: 'standard' = how often the form the course teaches was found, 'everyday' = how often the
+# everyday variant was found, per source. Points without a standard form give 'per_10k' (uses per 10,000 words).
+# Counts only: no song, poem or article text is stored. How it was made: SOURCES.md, 'Everyday usage'.
+sources:
+  news: {words: 3918941, what: "Curaçao news sites (gobiernu.cw, extra.cw, vigilantekorsou.news and 60 more), 2015-2024 web crawl"}
+  wiki: {words: 341448, what: "pap.wikipedia.org pages in Curaçao spelling"}
+  web: {words: 3934373, what: "other Curaçao-spelling web pages (shops, clubs, churches, schools)"}
+  blogs: {words: 701282, what: "25+ Curaçao blogs (wordpress, blogspot)"}
+  quotes: {words: 261775, what: "words of people quoted in Curaçao news (inside quotation marks)"}
+  songs: {words: 82936, what: "306 songs in Curaçao spelling: 179 from genius.com, 127 more from lyricstranslate.com (mostly 2015-2025, rap and urban music, plus Izaline Calister, Oswin Chin Behilia, Elis Juliana)"}
+  poems: {words: 4308, what: "Papiamentu poems in Watapana (1968-1971) and Pierre Lauffer, via dbnl.org (older spelling)"}
+  phrases: {words: 1016, what: "445 everyday phrases by Curaçao locals (github.com/GoldMineY-hub/DushiPapiamentu)"}
+  news_aw: {words: 3933812, what: "Aruban news sites, for comparison"}
+  songs_aw: {words: 21082, what: "79 songs in Aruban spelling, for comparison"}
+points:
+  mi_a:
+    group: "Contractions"
+    what: "I + past: mi a / m'a"
+    standard_pattern: "mi a"
+    everyday_pattern: "m'a|ma'"
+    counts:
+      news: {standard: 984, everyday: 133, everyday_pct: 12}
+      wiki: {standard: 141, everyday: 4, everyday_pct: 3}
+      web: {standard: 2333, everyday: 331, everyday_pct: 12}
+      blogs: {standard: 387, everyday: 67, everyday_pct: 15}
+      quotes: {standard: 890, everyday: 149, everyday_pct: 14}
+      songs: {standard: 41, everyday: 228, everyday_pct: 85}
+      poems: {standard: 6, everyday: 11, everyday_pct: 65}
+      phrases: {standard: 2, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 997, everyday: 23, everyday_pct: 2}
+      songs_aw: {standard: 24, everyday: 113, everyday_pct: 82}
+  mi_ta:
+    group: "Contractions"
+    what: "I + ta: mi ta / m'ta / mta"
+    standard_pattern: "mi ta"
+    everyday_pattern: "m'ta|mta|mi'ta|m' ta"
+    counts:
+      news: {standard: 1707, everyday: 0, everyday_pct: 0}
+      wiki: {standard: 103, everyday: 0, everyday_pct: 0}
+      web: {standard: 3918, everyday: 0, everyday_pct: 0}
+      blogs: {standard: 547, everyday: 0, everyday_pct: 0}
+      quotes: {standard: 1639, everyday: 1, everyday_pct: 0}
+      songs: {standard: 1044, everyday: 0, everyday_pct: 0}
+      poems: {standard: 31, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 19, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 1550, everyday: 5, everyday_pct: 0}
+      songs_aw: {standard: 179, everyday: 0, everyday_pct: 0}
+  mi_no:
+    group: "Contractions"
+    what: "I + not: mi no / mi'n / m'n / mi n'"
+    standard_pattern: "mi no"
+    everyday_pattern: "mi'n|m'n|mi n'|mi ñ"
+    counts:
+      news: {standard: 565, everyday: 2, everyday_pct: 0}
+      wiki: {standard: 47, everyday: 2, everyday_pct: 4}
+      web: {standard: 1125, everyday: 37, everyday_pct: 3}
+      blogs: {standard: 228, everyday: 13, everyday_pct: 5}
+      quotes: {standard: 782, everyday: 8, everyday_pct: 1}
+      songs: {standard: 184, everyday: 238, everyday_pct: 56}
+      poems: {standard: 4, everyday: 1, everyday_pct: 20}
+      phrases: {standard: 2, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 463, everyday: 90, everyday_pct: 16}
+      songs_aw: {standard: 58, everyday: 92, everyday_pct: 61}
+  bo_no:
+    group: "Contractions"
+    what: "you + not: bo no / bo'n / bo n'"
+    standard_pattern: "bo no"
+    everyday_pattern: "bo'n|bo n'|b'n"
+    counts:
+      news: {standard: 818, everyday: 5, everyday_pct: 1}
+      wiki: {standard: 39, everyday: 6, everyday_pct: 13}
+      web: {standard: 2378, everyday: 37, everyday_pct: 2}
+      blogs: {standard: 211, everyday: 26, everyday_pct: 11}
+      quotes: {standard: 344, everyday: 3, everyday_pct: 1}
+      songs: {standard: 168, everyday: 222, everyday_pct: 57}
+      poems: {standard: 1, everyday: 1, everyday_pct: 50}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 499, everyday: 0, everyday_pct: 0}
+      songs_aw: {standard: 53, everyday: 37, everyday_pct: 41}
+  bo_a:
+    group: "Contractions"
+    what: "you + past: bo a / b'a"
+    standard_pattern: "bo a"
+    everyday_pattern: "b'a"
+    counts:
+      news: {standard: 383, everyday: 21, everyday_pct: 5}
+      wiki: {standard: 78, everyday: 1, everyday_pct: 1}
+      web: {standard: 1530, everyday: 115, everyday_pct: 7}
+      blogs: {standard: 95, everyday: 30, everyday_pct: 24}
+      quotes: {standard: 76, everyday: 9, everyday_pct: 11}
+      songs: {standard: 35, everyday: 95, everyday_pct: 73}
+      poems: {standard: 2, everyday: 4, everyday_pct: 67}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 265, everyday: 14, everyday_pct: 5}
+      songs_aw: {standard: 21, everyday: 46, everyday_pct: 69}
+  e_a:
+    group: "Contractions"
+    what: "he/she + past: el a / e a / l'a"
+    standard_pattern: "el a"
+    everyday_pattern: "e a|l'a"
+    counts:
+      news: {standard: 4284, everyday: 98, everyday_pct: 2}
+      wiki: {standard: 1221, everyday: 22, everyday_pct: 2}
+      web: {standard: 3301, everyday: 251, everyday_pct: 7}
+      blogs: {standard: 141, everyday: 200, everyday_pct: 59}
+      quotes: {standard: 213, everyday: 6, everyday_pct: 3}
+      songs: {standard: 2, everyday: 0, everyday_pct: 0}
+      poems: {standard: 0, everyday: 0, everyday_pct: null}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 6995, everyday: 170, everyday_pct: 2}
+      songs_aw: {standard: 1, everyday: 1, everyday_pct: 50}
+  nan_a:
+    group: "Contractions"
+    what: "they + past: nan a / n'a"
+    standard_pattern: "nan a"
+    everyday_pattern: "n'a"
+    counts:
+      news: {standard: 2901, everyday: 0, everyday_pct: 0}
+      wiki: {standard: 422, everyday: 0, everyday_pct: 0}
+      web: {standard: 2401, everyday: 2, everyday_pct: 0}
+      blogs: {standard: 436, everyday: 0, everyday_pct: 0}
+      quotes: {standard: 196, everyday: 0, everyday_pct: 0}
+      songs: {standard: 56, everyday: 0, everyday_pct: 0}
+      poems: {standard: 13, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 4082, everyday: 0, everyday_pct: 0}
+      songs_aw: {standard: 10, everyday: 0, everyday_pct: 0}
+  di_elide:
+    group: "Contractions"
+    what: "'of' swallowed: X di Y -> X'i Y (bient'i, fo'i, sodó'i)"
+    standard_pattern: "for di|bientu di|dia di|kas di|yu di"
+    everyday_pattern: "fo'i|bient'i|di'i|dia'i|kas'i|yu'i|[\\p{L}]+'i"
+    counts:
+      news: {standard: 10316, everyday: 632, everyday_pct: 6}
+      wiki: {standard: 1241, everyday: 133, everyday_pct: 10}
+      web: {standard: 9494, everyday: 1025, everyday_pct: 10}
+      blogs: {standard: 1827, everyday: 292, everyday_pct: 14}
+      quotes: {standard: 627, everyday: 68, everyday_pct: 10}
+      songs: {standard: 42, everyday: 349, everyday_pct: 89}
+      poems: {standard: 3, everyday: 55, everyday_pct: 95}
+      phrases: {standard: 2, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 7121, everyday: 241, everyday_pct: 3}
+      songs_aw: {standard: 9, everyday: 114, everyday_pct: 93}
+  pa_e:
+    group: "Contractions"
+    what: "for it/him: pa e / p'é / p'e"
+    standard_pattern: "pa e"
+    everyday_pattern: "p'é|p'e"
+    counts:
+      news: {standard: 9355, everyday: 340, everyday_pct: 4}
+      wiki: {standard: 632, everyday: 73, everyday_pct: 10}
+      web: {standard: 8603, everyday: 507, everyday_pct: 6}
+      blogs: {standard: 1140, everyday: 120, everyday_pct: 10}
+      quotes: {standard: 581, everyday: 63, everyday_pct: 10}
+      songs: {standard: 19, everyday: 51, everyday_pct: 73}
+      poems: {standard: 2, everyday: 1, everyday_pct: 33}
+      phrases: {standard: 1, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 9089, everyday: 1127, everyday_pct: 11}
+      songs_aw: {standard: 6, everyday: 23, everyday_pct: 79}
+  ta_e:
+    group: "Contractions"
+    what: "is the: ta e / t'e"
+    standard_pattern: "ta e"
+    everyday_pattern: "t'e|t'é"
+    counts:
+      news: {standard: 3859, everyday: 47, everyday_pct: 1}
+      wiki: {standard: 672, everyday: 7, everyday_pct: 1}
+      web: {standard: 4898, everyday: 92, everyday_pct: 2}
+      blogs: {standard: 809, everyday: 37, everyday_pct: 4}
+      quotes: {standard: 399, everyday: 10, everyday_pct: 2}
+      songs: {standard: 41, everyday: 28, everyday_pct: 41}
+      poems: {standard: 1, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 4595, everyday: 342, everyday_pct: 7}
+      songs_aw: {standard: 9, everyday: 19, everyday_pct: 68}
+  glued_e:
+    group: "Contractions"
+    what: "verb + e glued: hasi e / hasié / hasi'é"
+    standard_pattern: "hasi e|bisa e|kuné|hasié|bis'é"
+    everyday_pattern: "hasi'e|hasi'é|bisa'é|bis'e|ku'e|kun'e"
+    counts:
+      news: {standard: 2616, everyday: 29, everyday_pct: 1}
+      wiki: {standard: 278, everyday: 10, everyday_pct: 3}
+      web: {standard: 2598, everyday: 156, everyday_pct: 6}
+      blogs: {standard: 268, everyday: 16, everyday_pct: 6}
+      quotes: {standard: 397, everyday: 14, everyday_pct: 3}
+      songs: {standard: 14, everyday: 16, everyday_pct: 53}
+      poems: {standard: 1, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 289, everyday: 119, everyday_pct: 29}
+      songs_aw: {standard: 0, everyday: 6, everyday_pct: 100}
+  any_apos:
+    group: "Contractions"
+    what: "any word with an apostrophe (all elisions)"
+    standard_pattern: "ta|di|mi|no"
+    everyday_pattern: "[\\p{L}]+'[\\p{L}]*|'[\\p{L}]+"
+    counts:
+      news: {standard: 427976, everyday: 20590, everyday_pct: 5}
+      wiki: {standard: 38267, everyday: 1404, everyday_pct: 4}
+      web: {standard: 456658, everyday: 20407, everyday_pct: 4}
+      blogs: {standard: 75675, everyday: 3594, everyday_pct: 5}
+      quotes: {standard: 38735, everyday: 1671, everyday_pct: 4}
+      songs: {standard: 13946, everyday: 2494, everyday_pct: 15}
+      poems: {standard: 656, everyday: 171, everyday_pct: 21}
+      phrases: {standard: 146, everyday: 2, everyday_pct: 1}
+      news_aw: {standard: 412921, everyday: 18946, everyday_pct: 4}
+      songs_aw: {standard: 3166, everyday: 962, everyday_pct: 23}
+  tabata:
+    group: "Tense"
+    what: "was/used to: tabata / tawata / tab'a / tbt"
+    standard_pattern: "tabata"
+    everyday_pattern: "tawata|tab'a|taba"
+    counts:
+      news: {standard: 13793, everyday: 23, everyday_pct: 0}
+      wiki: {standard: 3204, everyday: 5, everyday_pct: 0}
+      web: {standard: 13040, everyday: 14, everyday_pct: 0}
+      blogs: {standard: 2813, everyday: 2, everyday_pct: 0}
+      quotes: {standard: 1400, everyday: 0, everyday_pct: 0}
+      songs: {standard: 62, everyday: 0, everyday_pct: 0}
+      poems: {standard: 0, everyday: 0, everyday_pct: null}
+      phrases: {standard: 1, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 15946, everyday: 1386, everyday_pct: 8}
+      songs_aw: {standard: 7, everyday: 21, everyday_pct: 75}
+  tabatin:
+    group: "Tense"
+    what: "had: tabatin / tabata tin"
+    standard_pattern: "tabatin"
+    everyday_pattern: "tabata tin"
+    counts:
+      news: {standard: 3597, everyday: 546, everyday_pct: 13}
+      wiki: {standard: 427, everyday: 135, everyday_pct: 24}
+      web: {standard: 2541, everyday: 484, everyday_pct: 16}
+      blogs: {standard: 376, everyday: 64, everyday_pct: 15}
+      quotes: {standard: 374, everyday: 16, everyday_pct: 4}
+      songs: {standard: 5, everyday: 0, everyday_pct: 0}
+      poems: {standard: 1, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 2421, everyday: 1518, everyday_pct: 39}
+      songs_aw: {standard: 0, everyday: 1, everyday_pct: 100}
+  ta_bai:
+    group: "Tense"
+    what: "going to: ta bai + verb (near future)"
+    standard_pattern: "lo mi|lo bo|nos lo|nan lo|e lo"
+    everyday_pattern: "ta bai (?:hasi|kome|bisa|mira|bini|duna|traha|bende|kumpra|tuma|buska|sali|kanta|papia|dal|mata|hiba|trese|pone|laga|keda|drumi|kana|kore|wanta|tende|yuda|bai)"
+    counts:
+      news: {standard: 2304, everyday: 564, everyday_pct: 20}
+      wiki: {standard: 283, everyday: 12, everyday_pct: 4}
+      web: {standard: 3302, everyday: 426, everyday_pct: 11}
+      blogs: {standard: 445, everyday: 65, everyday_pct: 13}
+      quotes: {standard: 675, everyday: 108, everyday_pct: 14}
+      songs: {standard: 157, everyday: 9, everyday_pct: 5}
+      poems: {standard: 8, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 3141, everyday: 18, everyday_pct: 1}
+      songs_aw: {standard: 26, everyday: 0, everyday_pct: 0}
+  sa_hab:
+    group: "Tense"
+    what: "habitual 'usually': sa + verb"
+    standard_pattern: "ta (?:bai|bini|kome|hasi|bisa|kanta|papia|drumi|traha)"
+    everyday_pattern: "sa (?:bai|bini|bin|kome|hasi|bisa|kanta|papia|drumi|traha|bebe|sali|mira|pasa|yora|hari|keda|duna|tira|dal|kore|kana|hiba|bende|kumpra|tende|tuma|lanta)"
+    counts:
+      news: {standard: 10248, everyday: 58, everyday_pct: 1}
+      wiki: {standard: 430, everyday: 10, everyday_pct: 2}
+      web: {standard: 10561, everyday: 128, everyday_pct: 1}
+      blogs: {standard: 1501, everyday: 19, everyday_pct: 1}
+      quotes: {standard: 1468, everyday: 12, everyday_pct: 1}
+      songs: {standard: 346, everyday: 3, everyday_pct: 1}
+      poems: {standard: 18, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 14, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 3918, everyday: 37, everyday_pct: 1}
+      songs_aw: {standard: 33, everyday: 0, everyday_pct: 0}
+  kaba:
+    group: "Tense"
+    what: "completive kaba ('already done') at clause end"
+    standard_pattern: "a (?:kaba)"
+    everyday_pattern: "(?:kome|hasi|bai|bini|traha|bebe|kumpra|paga|bisa|mira|drumi|lanta|yega|sali|tende|lesa|skirbi) kaba"
+    counts:
+      news: {standard: 471, everyday: 53, everyday_pct: 10}
+      wiki: {standard: 61, everyday: 3, everyday_pct: 5}
+      web: {standard: 380, everyday: 61, everyday_pct: 14}
+      blogs: {standard: 84, everyday: 13, everyday_pct: 13}
+      quotes: {standard: 53, everyday: 15, everyday_pct: 22}
+      songs: {standard: 6, everyday: 0, everyday_pct: 0}
+      poems: {standard: 0, everyday: 0, everyday_pct: null}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 0, everyday: 0, everyday_pct: null}
+      songs_aw: {standard: 0, everyday: 0, everyday_pct: null}
+  ban:
+    group: "Tense"
+    what: "let's: ban + verb"
+    standard_pattern: "nos ta bai"
+    everyday_pattern: "ban (?:bai|baila|bebe|kome|hasi|sali|kanta|mira|papia|hunga|gosa|pasa|keda|kore|traha|ora|resa|uni|lucha|stima|bula|kana|fiesta|party)"
+    counts:
+      news: {standard: 201, everyday: 82, everyday_pct: 29}
+      wiki: {standard: 2, everyday: 1, everyday_pct: 33}
+      web: {standard: 213, everyday: 66, everyday_pct: 24}
+      blogs: {standard: 34, everyday: 29, everyday_pct: 46}
+      quotes: {standard: 124, everyday: 6, everyday_pct: 5}
+      songs: {standard: 47, everyday: 7, everyday_pct: 13}
+      poems: {standard: 0, everyday: 0, everyday_pct: null}
+      phrases: {standard: 0, everyday: 1, everyday_pct: 100}
+      news_aw: {standard: 14, everyday: 38, everyday_pct: 73}
+      songs_aw: {standard: 0, everyday: 3, everyday_pct: 100}
+  ta_drop_stima:
+    group: "Dropping ta"
+    what: "love: mi ta stima bo / mi stima bo"
+    standard_pattern: "(?:mi|bo|e|nos|nan) ta stima"
+    everyday_pattern: "(?:mi|bo|e|nos|nan) stima"
+    counts:
+      news: {standard: 29, everyday: 20, everyday_pct: 41}
+      wiki: {standard: 3, everyday: 0, everyday_pct: 0}
+      web: {standard: 73, everyday: 59, everyday_pct: 45}
+      blogs: {standard: 17, everyday: 10, everyday_pct: 37}
+      quotes: {standard: 19, everyday: 7, everyday_pct: 27}
+      songs: {standard: 18, everyday: 46, everyday_pct: 72}
+      poems: {standard: 0, everyday: 0, everyday_pct: null}
+      phrases: {standard: 1, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 57, everyday: 16, everyday_pct: 22}
+      songs_aw: {standard: 4, everyday: 19, everyday_pct: 83}
+  ta_drop_gusta:
+    group: "Dropping ta"
+    what: "like: ta gusta / gusta"
+    standard_pattern: "(?:mi|bo|e|nos|nan) ta gusta"
+    everyday_pattern: "(?:mi|bo|e|nos|nan) gusta"
+    counts:
+      news: {standard: 47, everyday: 53, everyday_pct: 53}
+      wiki: {standard: 2, everyday: 3, everyday_pct: 60}
+      web: {standard: 133, everyday: 157, everyday_pct: 54}
+      blogs: {standard: 4, everyday: 18, everyday_pct: 82}
+      quotes: {standard: 9, everyday: 26, everyday_pct: 74}
+      songs: {standard: 11, everyday: 26, everyday_pct: 70}
+      poems: {standard: 0, everyday: 0, everyday_pct: null}
+      phrases: {standard: 1, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 53, everyday: 31, everyday_pct: 37}
+      songs_aw: {standard: 2, everyday: 9, everyday_pct: 82}
+  ta_drop_kere:
+    group: "Dropping ta"
+    what: "believe: ta kere / kere"
+    standard_pattern: "(?:mi|bo|e|nos|nan) ta kere"
+    everyday_pattern: "(?:mi|bo|e|nos|nan) kere"
+    counts:
+      news: {standard: 241, everyday: 11, everyday_pct: 4}
+      wiki: {standard: 9, everyday: 0, everyday_pct: 0}
+      web: {standard: 459, everyday: 26, everyday_pct: 5}
+      blogs: {standard: 69, everyday: 31, everyday_pct: 31}
+      quotes: {standard: 169, everyday: 4, everyday_pct: 2}
+      songs: {standard: 18, everyday: 18, everyday_pct: 50}
+      poems: {standard: 0, everyday: 1, everyday_pct: 100}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 406, everyday: 20, everyday_pct: 5}
+      songs_aw: {standard: 11, everyday: 2, everyday_pct: 15}
+  ta_drop_sinti:
+    group: "Dropping ta"
+    what: "feel: ta sinti / sinti"
+    standard_pattern: "(?:mi|bo|e|nos|nan) ta sinti"
+    everyday_pattern: "(?:mi|bo|e|nos|nan) sinti"
+    counts:
+      news: {standard: 134, everyday: 23, everyday_pct: 15}
+      wiki: {standard: 8, everyday: 1, everyday_pct: 11}
+      web: {standard: 327, everyday: 83, everyday_pct: 20}
+      blogs: {standard: 23, everyday: 7, everyday_pct: 23}
+      quotes: {standard: 89, everyday: 4, everyday_pct: 4}
+      songs: {standard: 43, everyday: 2, everyday_pct: 4}
+      poems: {standard: 1, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 2, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 172, everyday: 33, everyday_pct: 16}
+      songs_aw: {standard: 5, everyday: 8, everyday_pct: 62}
+  ta_drop_mester:
+    group: "Dropping ta"
+    what: "need: mester / ta mester"
+    standard_pattern: "(?:mi|bo|e|nos|nan) mester"
+    everyday_pattern: "(?:mi|bo|e|nos|nan) ta mester"
+    counts:
+      news: {standard: 1930, everyday: 0, everyday_pct: 0}
+      wiki: {standard: 73, everyday: 0, everyday_pct: 0}
+      web: {standard: 3383, everyday: 0, everyday_pct: 0}
+      blogs: {standard: 493, everyday: 0, everyday_pct: 0}
+      quotes: {standard: 885, everyday: 1, everyday_pct: 0}
+      songs: {standard: 53, everyday: 1, everyday_pct: 2}
+      poems: {standard: 0, everyday: 0, everyday_pct: null}
+      phrases: {standard: 1, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 1894, everyday: 1, everyday_pct: 0}
+      songs_aw: {standard: 20, everyday: 0, everyday_pct: 0}
+  ta_drop_ke:
+    group: "Dropping ta"
+    what: "want: ke / ta ke / kier"
+    standard_pattern: "(?:mi|bo|e|nos|nan) ke"
+    everyday_pattern: "(?:mi|bo|e|nos|nan) ta ke"
+    counts:
+      news: {standard: 1395, everyday: 4, everyday_pct: 0}
+      wiki: {standard: 8, everyday: 0, everyday_pct: 0}
+      web: {standard: 2482, everyday: 4, everyday_pct: 0}
+      blogs: {standard: 340, everyday: 0, everyday_pct: 0}
+      quotes: {standard: 558, everyday: 0, everyday_pct: 0}
+      songs: {standard: 823, everyday: 2, everyday_pct: 0}
+      poems: {standard: 4, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 4, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 14, everyday: 4, everyday_pct: 22}
+      songs_aw: {standard: 68, everyday: 0, everyday_pct: 0}
+  kier:
+    group: "Curaçao vs Aruba"
+    what: "want: ke (Curaçao) / kier (Aruba)"
+    standard_pattern: "ke"
+    everyday_pattern: "kier(?! ?me[e]?n)"
+    counts:
+      news: {standard: 3981, everyday: 1116, everyday_pct: 22}
+      wiki: {standard: 68, everyday: 51, everyday_pct: 43}
+      web: {standard: 4805, everyday: 1120, everyday_pct: 19}
+      blogs: {standard: 858, everyday: 228, everyday_pct: 21}
+      quotes: {standard: 1067, everyday: 73, everyday_pct: 6}
+      songs: {standard: 1363, everyday: 8, everyday_pct: 1}
+      poems: {standard: 10, everyday: 11, everyday_pct: 52}
+      phrases: {standard: 4, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 98, everyday: 5025, everyday_pct: 98}
+      songs_aw: {standard: 109, everyday: 204, everyday_pct: 65}
+  ku_cu:
+    group: "Curaçao vs Aruba"
+    what: "with/that: ku (Curaçao) / cu (Aruba)"
+    standard_pattern: "ku"
+    everyday_pattern: "cu"
+    counts:
+      news: {standard: 133082, everyday: 368, everyday_pct: 0}
+      wiki: {standard: 8306, everyday: 113, everyday_pct: 1}
+      web: {standard: 120445, everyday: 274, everyday_pct: 0}
+      blogs: {standard: 23978, everyday: 24, everyday_pct: 0}
+      quotes: {standard: 10017, everyday: 38, everyday_pct: 0}
+      songs: {standard: 2310, everyday: 1, everyday_pct: 0}
+      poems: {standard: 167, everyday: 12, everyday_pct: 7}
+      phrases: {standard: 11, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 250, everyday: 149459, everyday_pct: 100}
+      songs_aw: {standard: 7, everyday: 678, everyday_pct: 99}
+  i_y:
+    group: "Curaçao vs Aruba"
+    what: "and: i (Curaçao) / y (Aruba)"
+    standard_pattern: "i"
+    everyday_pattern: "y"
+    counts:
+      news: {standard: 89388, everyday: 1126, everyday_pct: 1}
+      wiki: {standard: 9466, everyday: 447, everyday_pct: 5}
+      web: {standard: 92461, everyday: 2090, everyday_pct: 2}
+      blogs: {standard: 15073, everyday: 523, everyday_pct: 3}
+      quotes: {standard: 6269, everyday: 29, everyday_pct: 0}
+      songs: {standard: 626, everyday: 9, everyday_pct: 1}
+      poems: {standard: 99, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 1, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 4065, everyday: 101587, everyday_pct: 96}
+      songs_aw: {standard: 5, everyday: 129, everyday_pct: 96}
+  riba_ariba:
+    group: "Curaçao vs Aruba"
+    what: "on: riba / ariba"
+    standard_pattern: "riba"
+    everyday_pattern: "ariba"
+    counts:
+      news: {standard: 22759, everyday: 918, everyday_pct: 4}
+      wiki: {standard: 1766, everyday: 92, everyday_pct: 5}
+      web: {standard: 20688, everyday: 883, everyday_pct: 4}
+      blogs: {standard: 3610, everyday: 169, everyday_pct: 4}
+      quotes: {standard: 1183, everyday: 24, everyday_pct: 2}
+      songs: {standard: 618, everyday: 15, everyday_pct: 2}
+      poems: {standard: 31, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 18276, everyday: 2234, everyday_pct: 11}
+      songs_aw: {standard: 102, everyday: 4, everyday_pct: 4}
+  awor_awo:
+    group: "Curaçao vs Aruba"
+    what: "now: awor / awo / aworaki"
+    standard_pattern: "awor"
+    everyday_pattern: "awo|aworaki|aworak"
+    counts:
+      news: {standard: 3270, everyday: 106, everyday_pct: 3}
+      wiki: {standard: 230, everyday: 25, everyday_pct: 10}
+      web: {standard: 2753, everyday: 165, everyday_pct: 6}
+      blogs: {standard: 386, everyday: 76, everyday_pct: 16}
+      quotes: {standard: 525, everyday: 23, everyday_pct: 4}
+      songs: {standard: 53, everyday: 107, everyday_pct: 67}
+      poems: {standard: 7, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 0, everyday: 1, everyday_pct: 100}
+      news_aw: {standard: 3599, everyday: 1231, everyday_pct: 25}
+      songs_aw: {standard: 3, everyday: 75, everyday_pct: 96}
+  bini_bin:
+    group: "Short forms"
+    what: "come: bini / bin"
+    standard_pattern: "bini"
+    everyday_pattern: "bin"
+    counts:
+      news: {standard: 2313, everyday: 3343, everyday_pct: 59}
+      wiki: {standard: 117, everyday: 244, everyday_pct: 68}
+      web: {standard: 2458, everyday: 2849, everyday_pct: 54}
+      blogs: {standard: 192, everyday: 672, everyday_pct: 78}
+      quotes: {standard: 371, everyday: 282, everyday_pct: 43}
+      songs: {standard: 137, everyday: 327, everyday_pct: 70}
+      poems: {standard: 0, everyday: 11, everyday_pct: 100}
+      phrases: {standard: 5, everyday: 2, everyday_pct: 29}
+      news_aw: {standard: 937, everyday: 6039, everyday_pct: 87}
+      songs_aw: {standard: 28, everyday: 240, everyday_pct: 90}
+  kiko_ki:
+    group: "Short forms"
+    what: "what: kiko / ki (ki bo ke?)"
+    standard_pattern: "kiko"
+    everyday_pattern: "ki(?= (?:bo|mi|e|nan|nos|boso|ta|a|lo|kos|dia|ora|hende|tal))"
+    counts:
+      news: {standard: 2259, everyday: 321, everyday_pct: 12}
+      wiki: {standard: 88, everyday: 13, everyday_pct: 13}
+      web: {standard: 3963, everyday: 552, everyday_pct: 12}
+      blogs: {standard: 590, everyday: 105, everyday_pct: 15}
+      quotes: {standard: 413, everyday: 37, everyday_pct: 8}
+      songs: {standard: 88, everyday: 171, everyday_pct: 66}
+      poems: {standard: 3, everyday: 4, everyday_pct: 57}
+      phrases: {standard: 4, everyday: 5, everyday_pct: 56}
+      news_aw: {standard: 261, everyday: 286, everyday_pct: 52}
+      songs_aw: {standard: 0, everyday: 53, everyday_pct: 100}
+  mesora:
+    group: "Short forms"
+    what: "right away: mesora / mes ora"
+    standard_pattern: "mesora"
+    everyday_pattern: "mes ora"
+    counts:
+      news: {standard: 788, everyday: 87, everyday_pct: 10}
+      wiki: {standard: 9, everyday: 3, everyday_pct: 25}
+      web: {standard: 505, everyday: 95, everyday_pct: 16}
+      blogs: {standard: 71, everyday: 10, everyday_pct: 12}
+      quotes: {standard: 40, everyday: 13, everyday_pct: 25}
+      songs: {standard: 6, everyday: 2, everyday_pct: 25}
+      poems: {standard: 0, everyday: 1, everyday_pct: 100}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 1201, everyday: 95, everyday_pct: 7}
+      songs_aw: {standard: 1, everyday: 0, everyday_pct: 0}
+  aki_ei:
+    group: "Short forms"
+    what: "here/there: aki, ei, aya, einan, akinan"
+    standard_pattern: "aki|ei|aya"
+    everyday_pattern: "einan|akinan|ayanan"
+    counts:
+      news: {standard: 23871, everyday: 585, everyday_pct: 2}
+      wiki: {standard: 2278, everyday: 148, everyday_pct: 6}
+      web: {standard: 22854, everyday: 691, everyday_pct: 3}
+      blogs: {standard: 3739, everyday: 114, everyday_pct: 3}
+      quotes: {standard: 2250, everyday: 71, everyday_pct: 3}
+      songs: {standard: 204, everyday: 52, everyday_pct: 20}
+      poems: {standard: 7, everyday: 1, everyday_pct: 12}
+      phrases: {standard: 3, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 25725, everyday: 264, everyday_pct: 1}
+      songs_aw: {standard: 12, everyday: 1, everyday_pct: 8}
+  cleft_ta:
+    group: "Pronouns and focus"
+    what: "focus: 'ta ami...', 'ta pesei', 'ta kiko...'"
+    standard_pattern: "NONE"
+    everyday_pattern: "ta (?:ami|abo|ane|anos|aboso|anan|pesei|kiko|ken|kon|unda|awor|esaki|esei|p'esei)"
+    counts:
+      news: {everyday: 560, per_10k: 1.4}
+      wiki: {everyday: 50, per_10k: 1.5}
+      web: {everyday: 866, per_10k: 2.2}
+      blogs: {everyday: 178, per_10k: 2.5}
+      quotes: {everyday: 182, per_10k: 7.0}
+      songs: {everyday: 155, per_10k: 18.7}
+      poems: {everyday: 1, per_10k: 2.3}
+      phrases: {everyday: 2, per_10k: 19.7}
+      news_aw: {everyday: 292, per_10k: 0.7}
+      songs_aw: {everyday: 14, per_10k: 6.6}
+  mi_mes:
+    group: "Pronouns and focus"
+    what: "-self: mi mes, bo mes"
+    standard_pattern: "NONE"
+    everyday_pattern: "(?:mi|bo|su|nos|nan|boso) mes"
+    counts:
+      news: {everyday: 3627, per_10k: 9.3}
+      wiki: {everyday: 296, per_10k: 8.7}
+      web: {everyday: 5623, per_10k: 14.3}
+      blogs: {everyday: 1246, per_10k: 17.8}
+      quotes: {everyday: 668, per_10k: 25.5}
+      songs: {everyday: 207, per_10k: 25.0}
+      poems: {everyday: 7, per_10k: 16.2}
+      phrases: {everyday: 1, per_10k: 9.8}
+      news_aw: {everyday: 3416, per_10k: 8.7}
+      songs_aw: {everyday: 48, per_10k: 22.8}
+  nunka_mas:
+    group: "Negation"
+    what: "never again: nunka mas / no ... mas"
+    standard_pattern: "NONE"
+    everyday_pattern: "nunka mas|no [\\p{L}]+ mas"
+    counts:
+      news: {everyday: 185, per_10k: 0.5}
+      wiki: {everyday: 8, per_10k: 0.2}
+      web: {everyday: 275, per_10k: 0.7}
+      blogs: {everyday: 71, per_10k: 1.0}
+      quotes: {everyday: 48, per_10k: 1.8}
+      songs: {everyday: 16, per_10k: 1.9}
+      poems: {everyday: 0, per_10k: 0.0}
+      phrases: {everyday: 0, per_10k: 0.0}
+      news_aw: {everyday: 172, per_10k: 0.4}
+      songs_aw: {everyday: 3, per_10k: 1.4}
+  particles:
+    group: "Everyday particles"
+    what: "anto, bon, ai, ya, pues, djis, nèt, tòg/toch, ok, bo sa"
+    standard_pattern: "NONE"
+    everyday_pattern: "anto|bon|ai|ya|pues|djis|nèt|net|tòg|tog|toch|bo sa|bo tende|bo ta mira|wak|wèl|nò\\?"
+    counts:
+      news: {everyday: 12450, per_10k: 31.8}
+      wiki: {everyday: 1745, per_10k: 51.1}
+      web: {everyday: 18250, per_10k: 46.4}
+      blogs: {everyday: 2603, per_10k: 37.1}
+      quotes: {everyday: 1987, per_10k: 75.9}
+      songs: {everyday: 1838, per_10k: 221.6}
+      poems: {everyday: 15, per_10k: 34.8}
+      phrases: {everyday: 27, per_10k: 265.7}
+      news_aw: {everyday: 14028, per_10k: 35.7}
+      songs_aw: {everyday: 419, per_10k: 198.7}
+  masha:
+    group: "Everyday particles"
+    what: "very: hopi / masha (mashá)"
+    standard_pattern: "hopi"
+    everyday_pattern: "masha|mashá"
+    counts:
+      news: {standard: 7270, everyday: 1533, everyday_pct: 17}
+      wiki: {standard: 718, everyday: 119, everyday_pct: 14}
+      web: {standard: 9546, everyday: 2138, everyday_pct: 18}
+      blogs: {standard: 1293, everyday: 200, everyday_pct: 13}
+      quotes: {standard: 1243, everyday: 447, everyday_pct: 26}
+      songs: {standard: 156, everyday: 26, everyday_pct: 14}
+      poems: {standard: 1, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 5, everyday: 8, everyday_pct: 62}
+      news_aw: {standard: 10800, everyday: 1476, everyday_pct: 12}
+      songs_aw: {standard: 35, everyday: 5, everyday_pct: 12}
+  di_berde:
+    group: "Everyday particles"
+    what: "really: di bèrdè / di berde (no accents) / di verdat"
+    standard_pattern: "di bèrdè"
+    everyday_pattern: "di berde|di bèrde|di berdè|di verdat|di berdat"
+    counts:
+      news: {standard: 16, everyday: 12, everyday_pct: 43}
+      wiki: {standard: 0, everyday: 6, everyday_pct: 100}
+      web: {standard: 24, everyday: 37, everyday_pct: 61}
+      blogs: {standard: 4, everyday: 77, everyday_pct: 95}
+      quotes: {standard: 20, everyday: 3, everyday_pct: 13}
+      songs: {standard: 0, everyday: 10, everyday_pct: 100}
+      poems: {standard: 1, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 0, everyday: 3, everyday_pct: 100}
+      songs_aw: {standard: 0, everyday: 0, everyday_pct: null}
+  vocative:
+    group: "Everyday particles"
+    what: "terms of address: mi dushi, mi amor, mi bida, mi yu, mi rei, mi shon"
+    standard_pattern: "NONE"
+    everyday_pattern: "mi dushi|mi amor|mi bida|mi yu|mi rei|mi reina|mi shon|mi kurason|mi mama|brother|bro|mi ruman|mi mannan|mi homber|mi muhé|mi muhe"
+    counts:
+      news: {everyday: 173, per_10k: 0.4}
+      wiki: {everyday: 98, per_10k: 2.9}
+      web: {everyday: 790, per_10k: 2.0}
+      blogs: {everyday: 99, per_10k: 1.4}
+      quotes: {everyday: 190, per_10k: 7.3}
+      songs: {everyday: 318, per_10k: 38.3}
+      poems: {everyday: 8, per_10k: 18.6}
+      phrases: {everyday: 3, per_10k: 29.5}
+      news_aw: {everyday: 129, per_10k: 0.3}
+      songs_aw: {everyday: 46, per_10k: 21.8}
+  nl_words:
+    group: "Mixing languages"
+    what: "Dutch words: maar, dus, echt, toch, gewoon, wel, zo, nou, even, alleen"
+    standard_pattern: "NONE"
+    everyday_pattern: "maar|dus|echt|gewoon|wel|nou|even|alleen|lekker|meid|jongen|eigenlijk"
+    counts:
+      news: {everyday: 1152, per_10k: 2.9}
+      wiki: {everyday: 14, per_10k: 0.4}
+      web: {everyday: 1720, per_10k: 4.4}
+      blogs: {everyday: 318, per_10k: 4.5}
+      quotes: {everyday: 15, per_10k: 0.6}
+      songs: {everyday: 51, per_10k: 6.1}
+      poems: {everyday: 0, per_10k: 0.0}
+      phrases: {everyday: 0, per_10k: 0.0}
+      news_aw: {everyday: 528, per_10k: 1.3}
+      songs_aw: {everyday: 29, per_10k: 13.8}
+  en_words:
+    group: "Mixing languages"
+    what: "English words: baby, yeah, love, girl, man, money, nigga, shit, fuck, cool, party, vibe"
+    standard_pattern: "NONE"
+    everyday_pattern: "baby|yeah|love|girl|man|money|nigga|shit|fuck|cool|party|vibe|bitch|homie|real|crazy|sexy|lady|honey|flow|gang|block|bae|okay|damn"
+    counts:
+      news: {everyday: 2819, per_10k: 7.2}
+      wiki: {everyday: 274, per_10k: 8.0}
+      web: {everyday: 2881, per_10k: 7.3}
+      blogs: {everyday: 632, per_10k: 9.0}
+      quotes: {everyday: 170, per_10k: 6.5}
+      songs: {everyday: 797, per_10k: 96.1}
+      poems: {everyday: 9, per_10k: 20.9}
+      phrases: {everyday: 3, per_10k: 29.5}
+      news_aw: {everyday: 3369, per_10k: 8.6}
+      songs_aw: {everyday: 185, per_10k: 87.8}
+  es_words:
+    group: "Mixing languages"
+    what: "Spanish words: corazón, querida, vida mía, tú, que"
+    standard_pattern: "NONE"
+    everyday_pattern: "corazón|corazon|querida|querido|tú|que|quiero|mami|papi|mamacita|hermano|dinero|chica"
+    counts:
+      news: {everyday: 200, per_10k: 0.5}
+      wiki: {everyday: 7, per_10k: 0.2}
+      web: {everyday: 444, per_10k: 1.1}
+      blogs: {everyday: 95, per_10k: 1.4}
+      quotes: {everyday: 6, per_10k: 0.2}
+      songs: {everyday: 144, per_10k: 17.4}
+      poems: {everyday: 1, per_10k: 2.3}
+      phrases: {everyday: 0, per_10k: 0.0}
+      news_aw: {everyday: 683, per_10k: 1.7}
+      songs_aw: {everyday: 62, per_10k: 29.4}
+  acc_korsou:
+    group: "Accents in spelling"
+    what: "Kòrsou / Korsou"
+    standard_pattern: "kòrsou"
+    everyday_pattern: "korsou|kòrsow|korsow"
+    counts:
+      news: {standard: 15883, everyday: 719, everyday_pct: 4}
+      wiki: {standard: 1152, everyday: 46, everyday_pct: 4}
+      web: {standard: 8217, everyday: 909, everyday_pct: 10}
+      blogs: {standard: 1694, everyday: 932, everyday_pct: 35}
+      quotes: {standard: 637, everyday: 12, everyday_pct: 2}
+      songs: {standard: 27, everyday: 56, everyday_pct: 67}
+      poems: {standard: 0, everyday: 0, everyday_pct: null}
+      phrases: {standard: 5, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 24, everyday: 39, everyday_pct: 62}
+      songs_aw: {standard: 0, everyday: 0, everyday_pct: null}
+  acc_miho:
+    group: "Accents in spelling"
+    what: "mihó / miho / mihor"
+    standard_pattern: "mihó"
+    everyday_pattern: "miho|mihor|mijo"
+    counts:
+      news: {standard: 1971, everyday: 182, everyday_pct: 8}
+      wiki: {standard: 74, everyday: 39, everyday_pct: 35}
+      web: {standard: 2720, everyday: 297, everyday_pct: 10}
+      blogs: {standard: 158, everyday: 134, everyday_pct: 46}
+      quotes: {standard: 300, everyday: 14, everyday_pct: 4}
+      songs: {standard: 24, everyday: 95, everyday_pct: 80}
+      poems: {standard: 0, everyday: 0, everyday_pct: null}
+      phrases: {standard: 1, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 4, everyday: 2239, everyday_pct: 100}
+      songs_aw: {standard: 0, everyday: 34, everyday_pct: 100}
+  acc_muhe:
+    group: "Accents in spelling"
+    what: "muhé / muhe / muher"
+    standard_pattern: "muhé"
+    everyday_pattern: "muhe|muher"
+    counts:
+      news: {standard: 902, everyday: 59, everyday_pct: 6}
+      wiki: {standard: 233, everyday: 17, everyday_pct: 7}
+      web: {standard: 1092, everyday: 129, everyday_pct: 11}
+      blogs: {standard: 230, everyday: 89, everyday_pct: 28}
+      quotes: {standard: 100, everyday: 2, everyday_pct: 2}
+      songs: {standard: 10, everyday: 53, everyday_pct: 84}
+      poems: {standard: 0, everyday: 1, everyday_pct: 100}
+      phrases: {standard: 2, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 0, everyday: 1644, everyday_pct: 100}
+      songs_aw: {standard: 0, everyday: 10, everyday_pct: 100}
+  acc_tambe:
+    group: "Accents in spelling"
+    what: "tambe / també"
+    standard_pattern: "tambe"
+    everyday_pattern: "també|tambien"
+    counts:
+      news: {standard: 14461, everyday: 2, everyday_pct: 0}
+      wiki: {standard: 1004, everyday: 0, everyday_pct: 0}
+      web: {standard: 12996, everyday: 10, everyday_pct: 0}
+      blogs: {standard: 1582, everyday: 0, everyday_pct: 0}
+      quotes: {standard: 1144, everyday: 0, everyday_pct: 0}
+      songs: {standard: 105, everyday: 0, everyday_pct: 0}
+      poems: {standard: 6, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 1, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 14479, everyday: 1, everyday_pct: 0}
+      songs_aw: {standard: 22, everyday: 0, everyday_pct: 0}
+  acc_pasa:
+    group: "Accents in spelling"
+    what: "done-forms: kumprá / kumpra after 'a' or as 'bought' (a kumpra vs kumprá)"
+    standard_pattern: "(?:ta|a|lo) kumpra"
+    everyday_pattern: "kumprá|kumpr'é"
+    counts:
+      news: {standard: 213, everyday: 24, everyday_pct: 10}
+      wiki: {standard: 20, everyday: 7, everyday_pct: 26}
+      web: {standard: 296, everyday: 34, everyday_pct: 10}
+      blogs: {standard: 56, everyday: 11, everyday_pct: 16}
+      quotes: {standard: 21, everyday: 1, everyday_pct: 5}
+      songs: {standard: 0, everyday: 1, everyday_pct: 100}
+      poems: {standard: 0, everyday: 0, everyday_pct: null}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 2, everyday: 0, everyday_pct: 0}
+      songs_aw: {standard: 0, everyday: 0, everyday_pct: null}
+  plural_sep:
+    group: "Plural"
+    what: "plural: muchanan (one word) / mucha nan (split)"
+    standard_pattern: "[\\p{L}]{3,}nan"
+    everyday_pattern: "(?:mucha|hende|kos|kas|yu|homber|muhé|muhe|amigu|ruman|dia|aña|skol|kaya|outo|pais|isla|biaha|palabra|kantika|stul|buki) nan"
+    counts:
+      news: {standard: 93152, everyday: 382, everyday_pct: 0}
+      wiki: {standard: 9635, everyday: 25, everyday_pct: 0}
+      web: {standard: 94512, everyday: 348, everyday_pct: 0}
+      blogs: {standard: 16693, everyday: 79, everyday_pct: 0}
+      quotes: {standard: 5553, everyday: 43, everyday_pct: 1}
+      songs: {standard: 425, everyday: 31, everyday_pct: 7}
+      poems: {standard: 58, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 2, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 94823, everyday: 239, everyday_pct: 0}
+      songs_aw: {standard: 55, everyday: 4, everyday_pct: 7}
+  plural_num:
+    group: "Plural"
+    what: "after a number: dos mucha / dos muchanan"
+    standard_pattern: "(?:dos|tres|kuater|sinku|seis|shete|ocho|nuebe|dies|hopi|algun|tur|varios) [\\p{L}]{3,}(?<!nan)(?= )"
+    everyday_pattern: "(?:dos|tres|kuater|sinku|seis|shete|ocho|nuebe|dies|hopi|algun|tur|varios) [\\p{L}]{3,}nan"
+    counts:
+      news: {standard: 22607, everyday: 2137, everyday_pct: 9}
+      wiki: {standard: 2000, everyday: 270, everyday_pct: 12}
+      web: {standard: 22302, everyday: 1674, everyday_pct: 7}
+      blogs: {standard: 3614, everyday: 324, everyday_pct: 8}
+      quotes: {standard: 2336, everyday: 85, everyday_pct: 4}
+      songs: {standard: 495, everyday: 3, everyday_pct: 1}
+      poems: {standard: 14, everyday: 2, everyday_pct: 12}
+      phrases: {standard: 3, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 25033, everyday: 1889, everyday_pct: 7}
+      songs_aw: {standard: 111, everyday: 1, everyday_pct: 1}
+  t_vowel:
+    group: "Sound-dropping rules"
+    what: "ta before a vowel: ta un / t'un, ta abo / t'abo, ta asina / t'asina"
+    standard_pattern: "ta (?:e|é|un|abo|ami|ane|esei|esaki|esun|asina|einan|ei|aki|aya|awor|otro|ora|ariba|eu|ami)"
+    everyday_pattern: "t'(?:e|é|un|abo|ami|ane|esei|esaki|esun|asina|einan|ei|aki|aya|awor|otro|ora|ariba|eu|ami)"
+    counts:
+      news: {standard: 10177, everyday: 282, everyday_pct: 3}
+      wiki: {standard: 1640, everyday: 29, everyday_pct: 2}
+      web: {standard: 13921, everyday: 551, everyday_pct: 4}
+      blogs: {standard: 2249, everyday: 141, everyday_pct: 6}
+      quotes: {standard: 1364, everyday: 98, everyday_pct: 7}
+      songs: {standard: 205, everyday: 198, everyday_pct: 49}
+      poems: {standard: 20, everyday: 6, everyday_pct: 23}
+      phrases: {standard: 2, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 12049, everyday: 509, everyday_pct: 4}
+      songs_aw: {standard: 32, everyday: 51, everyday_pct: 61}
+  p_vowel:
+    group: "Sound-dropping rules"
+    what: "pa before a vowel: pa un / p'un, pa abo / p'abo, pa esei / p'esei"
+    standard_pattern: "pa (?:e|é|un|abo|ami|ane|esei|esaki|esun|asina|einan|ei|aki|aya|awor|otro|ora|ariba|eu|ami)"
+    everyday_pattern: "p'(?:e|é|un|abo|ami|ane|esei|esaki|esun|asina|einan|ei|aki|aya|awor|otro|ora|ariba|eu|ami)"
+    counts:
+      news: {standard: 15275, everyday: 1510, everyday_pct: 9}
+      wiki: {standard: 881, everyday: 118, everyday_pct: 12}
+      web: {standard: 14125, everyday: 1806, everyday_pct: 11}
+      blogs: {standard: 2115, everyday: 259, everyday_pct: 11}
+      quotes: {standard: 1026, everyday: 340, everyday_pct: 25}
+      songs: {standard: 53, everyday: 138, everyday_pct: 72}
+      poems: {standard: 3, everyday: 1, everyday_pct: 25}
+      phrases: {standard: 2, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 15538, everyday: 1550, everyday_pct: 9}
+      songs_aw: {standard: 11, everyday: 26, everyday_pct: 70}
+  k_vowel:
+    group: "Sound-dropping rules"
+    what: "ku before a vowel: ku e / k'e, ku un / k'un"
+    standard_pattern: "ku (?:e|é|un|abo|ami|ane|esei|esaki|esun|asina|einan|ei|aki|aya|awor|otro|ora|ariba|eu|ami)"
+    everyday_pattern: "k'(?:e|é|un|abo|ami|ane|esei|esaki|esun|asina|einan|ei|aki|aya|awor|otro|ora|ariba|eu|ami)"
+    counts:
+      news: {standard: 30633, everyday: 27, everyday_pct: 0}
+      wiki: {standard: 1801, everyday: 51, everyday_pct: 3}
+      web: {standard: 25626, everyday: 80, everyday_pct: 0}
+      blogs: {standard: 4357, everyday: 9, everyday_pct: 0}
+      quotes: {standard: 2030, everyday: 4, everyday_pct: 0}
+      songs: {standard: 146, everyday: 45, everyday_pct: 24}
+      poems: {standard: 15, everyday: 1, everyday_pct: 6}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 34, everyday: 0, everyday_pct: 0}
+      songs_aw: {standard: 0, everyday: 0, everyday_pct: null}
+  neg_n:
+    group: "Sound-dropping rules"
+    what: "no shrunk to 'n after a word or n' before one (mi'n, bo'n, e'n, n' ta)"
+    standard_pattern: "(?:mi|bo|e|ami|abo|nan|nos|boso|ku) no"
+    everyday_pattern: "(?:mi|bo|e|ami|abo|nan|nos|boso|ku)'n|n'"
+    counts:
+      news: {standard: 6838, everyday: 21, everyday_pct: 0}
+      wiki: {standard: 388, everyday: 20, everyday_pct: 5}
+      web: {standard: 9456, everyday: 127, everyday_pct: 1}
+      blogs: {standard: 2002, everyday: 56, everyday_pct: 3}
+      quotes: {standard: 2236, everyday: 14, everyday_pct: 1}
+      songs: {standard: 546, everyday: 503, everyday_pct: 48}
+      poems: {standard: 6, everyday: 6, everyday_pct: 50}
+      phrases: {standard: 2, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 5126, everyday: 100, everyday_pct: 2}
+      songs_aw: {standard: 151, everyday: 156, everyday_pct: 51}
+  verb_glue:
+    group: "Sound-dropping rules"
+    what: "last vowel of a verb dropped before e/un: rib'e, mir'e, lag'e, yeg'e, gust'un (written form: hasié, bis'é)"
+    standard_pattern: "(?:riba|mira|laga|yega|gusta|duna|bisa|wak|tira|kibra|tene|hiba|yama|yuda|stima|pasa|kana) (?:e|un)"
+    everyday_pattern: "(?:rib|mir|lag|yeg|gust|dun|bis|wak|tir|kibr|ten|hib|yam|yud|stim|pas|kan|bib|nam|bir|bash|strob|salud)'(?:e|é|un)"
+    counts:
+      news: {standard: 12495, everyday: 672, everyday_pct: 5}
+      wiki: {standard: 964, everyday: 173, everyday_pct: 15}
+      web: {standard: 12350, everyday: 992, everyday_pct: 7}
+      blogs: {standard: 2190, everyday: 90, everyday_pct: 4}
+      quotes: {standard: 916, everyday: 107, everyday_pct: 10}
+      songs: {standard: 119, everyday: 143, everyday_pct: 55}
+      poems: {standard: 2, everyday: 2, everyday_pct: 50}
+      phrases: {standard: 4, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 12724, everyday: 674, everyday_pct: 5}
+      songs_aw: {standard: 32, everyday: 116, everyday_pct: 78}
+  short_demo:
+    group: "Sound-dropping rules"
+    what: "esaki, esei, asina, awor aki, kos aki shortened: 'saki, 'sei, 'sina, awo'ki, ko'ki"
+    standard_pattern: "esaki|esei|asina|awor aki|aworaki|kos aki"
+    everyday_pattern: "'saki|'sei|'sey|'sina|awo'ki|awoki|ko'ki|ta'ki"
+    counts:
+      news: {standard: 22909, everyday: 10, everyday_pct: 0}
+      wiki: {standard: 1129, everyday: 1, everyday_pct: 0}
+      web: {standard: 22365, everyday: 23, everyday_pct: 0}
+      blogs: {standard: 2999, everyday: 133, everyday_pct: 4}
+      quotes: {standard: 3197, everyday: 0, everyday_pct: 0}
+      songs: {standard: 243, everyday: 163, everyday_pct: 40}
+      poems: {standard: 6, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 10, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 22055, everyday: 7, everyday_pct: 0}
+      songs_aw: {standard: 88, everyday: 30, everyday_pct: 25}
+  fused_pron:
+    group: "Spelling habits"
+    what: "pa mi / pami, ku bo / kubo, ku mi / kumi written as one word"
+    standard_pattern: "pa mi|pa bo|ku mi|ku bo|pa nos|ku nos"
+    everyday_pattern: "pami|pabo|kumi|kubo|panos|kunos"
+    counts:
+      news: {standard: 7334, everyday: 86, everyday_pct: 1}
+      wiki: {standard: 425, everyday: 0, everyday_pct: 0}
+      web: {standard: 17133, everyday: 335, everyday_pct: 2}
+      blogs: {standard: 2110, everyday: 95, everyday_pct: 4}
+      quotes: {standard: 2812, everyday: 15, everyday_pct: 1}
+      songs: {standard: 1091, everyday: 532, everyday_pct: 33}
+      poems: {standard: 46, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 2, everyday: 1, everyday_pct: 33}
+      news_aw: {standard: 3045, everyday: 77, everyday_pct: 2}
+      songs_aw: {standard: 184, everyday: 32, everyday_pct: 15}
+  min:
+    group: "Spelling habits"
+    what: "mi'n written min (no apostrophe)"
+    standard_pattern: "mi'n|mi no"
+    everyday_pattern: "min"
+    counts:
+      news: {standard: 566, everyday: 33, everyday_pct: 6}
+      wiki: {standard: 47, everyday: 0, everyday_pct: 0}
+      web: {standard: 1141, everyday: 78, everyday_pct: 6}
+      blogs: {standard: 239, everyday: 15, everyday_pct: 6}
+      quotes: {standard: 785, everyday: 1, everyday_pct: 0}
+      songs: {standard: 388, everyday: 193, everyday_pct: 33}
+      poems: {standard: 4, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 2, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 510, everyday: 124, everyday_pct: 20}
+      songs_aw: {standard: 76, everyday: 33, everyday_pct: 30}
+  mane:
+    group: "Short forms"
+    what: "like: manera / mane"
+    standard_pattern: "manera"
+    everyday_pattern: "mane"
+    counts:
+      news: {standard: 6333, everyday: 11, everyday_pct: 0}
+      wiki: {standard: 664, everyday: 3, everyday_pct: 0}
+      web: {standard: 9299, everyday: 94, everyday_pct: 1}
+      blogs: {standard: 1284, everyday: 180, everyday_pct: 12}
+      quotes: {standard: 677, everyday: 2, everyday_pct: 0}
+      songs: {standard: 72, everyday: 193, everyday_pct: 73}
+      poems: {standard: 11, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 0, everyday: 0, everyday_pct: null}
+      news_aw: {standard: 6326, everyday: 61, everyday_pct: 1}
+      songs_aw: {standard: 15, everyday: 58, everyday_pct: 79}
+  ko_kos:
+    group: "Short forms"
+    what: "thing: kos / ko"
+    standard_pattern: "kos"
+    everyday_pattern: "ko"
+    counts:
+      news: {standard: 2533, everyday: 104, everyday_pct: 4}
+      wiki: {standard: 160, everyday: 6, everyday_pct: 4}
+      web: {standard: 3870, everyday: 131, everyday_pct: 3}
+      blogs: {standard: 708, everyday: 29, everyday_pct: 4}
+      quotes: {standard: 721, everyday: 1, everyday_pct: 0}
+      songs: {standard: 407, everyday: 110, everyday_pct: 21}
+      poems: {standard: 4, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 1, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 8, everyday: 13, everyday_pct: 62}
+      songs_aw: {standard: 3, everyday: 0, everyday_pct: 0}
+  po_por:
+    group: "Short forms"
+    what: "can: por / po"
+    standard_pattern: "por"
+    everyday_pattern: "po"
+    counts:
+      news: {standard: 23902, everyday: 12, everyday_pct: 0}
+      wiki: {standard: 1339, everyday: 0, everyday_pct: 0}
+      web: {standard: 32842, everyday: 35, everyday_pct: 0}
+      blogs: {standard: 4151, everyday: 1, everyday_pct: 0}
+      quotes: {standard: 2914, everyday: 0, everyday_pct: 0}
+      songs: {standard: 800, everyday: 30, everyday_pct: 4}
+      poems: {standard: 0, everyday: 0, everyday_pct: null}
+      phrases: {standard: 29, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 25230, everyday: 131, everyday_pct: 1}
+      songs_aw: {standard: 172, everyday: 16, everyday_pct: 9}
+  meste:
+    group: "Short forms"
+    what: "must: mester / meste"
+    standard_pattern: "mester"
+    everyday_pattern: "meste"
+    counts:
+      news: {standard: 11119, everyday: 4, everyday_pct: 0}
+      wiki: {standard: 338, everyday: 0, everyday_pct: 0}
+      web: {standard: 12175, everyday: 11, everyday_pct: 0}
+      blogs: {standard: 2298, everyday: 4, everyday_pct: 0}
+      quotes: {standard: 1741, everyday: 0, everyday_pct: 0}
+      songs: {standard: 170, everyday: 3, everyday_pct: 2}
+      poems: {standard: 4, everyday: 0, everyday_pct: 0}
+      phrases: {standard: 1, everyday: 0, everyday_pct: 0}
+      news_aw: {standard: 11116, everyday: 3, everyday_pct: 0}
+      songs_aw: {standard: 46, everyday: 0, everyday_pct: 0}
