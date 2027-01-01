@@ -102,10 +102,11 @@ class Exercises(PatternTasks, OfflinePractice):
         li = self.profile.get(learner, item_id, create=False)
         if not forced and mode in ("review", "use") and li and li.mastery >= SAY_FROM and self.rng.random() < SAY_SHARE:
             kinds = ["say", *kinds]
-        for k in kinds:
-            ep = self._make_kind(learner, it, k, known, avoid, extra)
-            if ep is not None:
-                return ep
+        for within in (True, False):  # first only with sentences they can follow; if that leaves nothing, with any
+            for k in kinds:
+                ep = self._make_kind(learner, it, k, known, avoid, {**extra, "within": within})
+                if ep is not None:
+                    return ep
         return None
 
     def _make_kind(self, learner, it: Item, k: str, known, avoid, extra) -> Episode | None:
@@ -128,6 +129,8 @@ class Exercises(PatternTasks, OfflinePractice):
                           + (0.4 if len(u.at) > len(words_of(u.form)) else 0))
         uses.sort(key=cost)
         u = uses[0]
+        if extra.get("within") and sum(1 for w in u.s.words if not self._is_known(w, known)) > max(2, len(u.s.words) // 4):
+            return None  # most of it would be new: another kind of exercise has an easier sentence
         s, form = u.s, u.form
         scene: dict = {"form": form, "at": list(u.at)}
         if k == "spot":
@@ -171,6 +174,7 @@ class Exercises(PatternTasks, OfflinePractice):
         target_len = 5 + 1.5 * min(level, 6)
         unknown = sum(1 for w in s.words if not self._is_known(w, known))
         c = unknown / max(1, len(s.words)) + 0.05 * max(0, len(s.words) - target_len)
+        c += 0.5 * max(0, unknown - max(1, round(len(s.words) / 6)))  # one new word can be worked out from the rest, three can't: rather a sentence they've had
         if s.level is not None and s.level > level + 1.5:
             c += 0.3
         if not s.authored:

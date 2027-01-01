@@ -36,7 +36,8 @@ PAST_TIME = {"ayera", "antayera", "anochi"}
 FUTURE_TIME = {"mañan"}
 MARKERS = {"ta", "a", "lo", "tabata", "tabatin"}
 # Places you go to without na (real text: bai skol, bai kas, bai Punda; "bai na skol" never).
-PLACES = {"kas", "skol", "stat", "laman", "playa", "kama", "trabou", "misa", "punda", "otrobanda", "hulanda", "kòrsou"}
+PLACES = {"kas", "skol", "stat", "laman", "playa", "kama", "trabou", "misa", "punda", "otrobanda", "hulanda", "kòrsou", "boneiru", "aruba",
+          "hospital", "banko", "botika", "supermerkado", "tienda", "snèk", "aeropuerto", "universidat", "sine", "parke", "museo", "mondi", "kunuku", "pòmp"}
 # What you have, not what you are: tin hamber. With e and nan, friu can be about a thing, so there it is left alone.
 HAVE = {"hamber": "hungry", "set": "thirsty", "soño": "sleepy", "miedu": "afraid", "rason": "right", "bèrgwensa": "ashamed", "friu": "cold", "kalor": "hot"}
 VERY = {"hopi", "masha", "muchu", "asina", "basta"}

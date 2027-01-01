@@ -118,6 +118,7 @@ def what_is_missing(url: str, token: str) -> list[str]:
     from polyglot.engine.course import load_course
     from polyglot.engine.readings import load_readings
     from polyglot.engine.story import load_story
+    from polyglot.everyday import ways
 
     def get(path: str) -> bytes:
         req = urllib.request.Request(url + path, headers={"X-Access-Token": token})
@@ -131,6 +132,7 @@ def what_is_missing(url: str, token: str) -> list[str]:
         "course": lambda: load_course(settings.language_pack).units,
         "story": lambda: load_story(settings.language_pack).scenes,
         "texts": lambda: load_readings(settings.language_pack),
+        "everyday forms": lambda: ways(settings.language_pack),
     }
     missing = []
     for name, there in checks.items():

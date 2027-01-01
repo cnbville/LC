@@ -342,7 +342,7 @@ def test_words_taught_together_each_have_their_own_meaning(tmp_path):
     db, learner, p = path(tmp_path)
     twelve = p.pack.items["diesun_diesdos"]
     assert twelve.sense("diesdos") == "twelve" and twelve.gloss == "eleven, twelve" and not p.pack.items["mira"].senses
-    known = {w for i in ("un_dos_tres", "diesun_diesdos", "kumpra", "webu", "mi") for w in p._item_words(i)}
+    known = {w for n in p.course.order[:90] for i in p.course.nodes[n].items for w in p._item_words(i)}
     seen = set()
     for _ in range(12):
         ep = p.ex.make(learner, twelve.id, "intro", known, set(), {"kind": "pick"})

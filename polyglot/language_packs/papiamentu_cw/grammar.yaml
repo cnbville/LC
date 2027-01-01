@@ -168,7 +168,7 @@ grammar:
       - ["Say it about the other person.", "Mi nòmber ta Eduard.", "Bo nòmber ta Eduard."]
     own:
       - ["Introduce yourself.", "Bon dia, mi nòmber ta Eduard.", "Good morning, my name is Eduard."]
-      - ["It's evening and you meet somebody new. Say hello and tell them your name.", "Bon nochi, mi nòmber ta Maria.", "Good evening, my name is Maria."]
+      - ["Somebody asks if you're Djuna. Say no, and tell them your name.", "Nò, mi nòmber ta Mira.", "No, my name is Mira."]
   pronouns:
     group: basics
     title: "mi, bo, e: one word for I, me and my"
@@ -185,7 +185,7 @@ grammar:
       - {en: "They're coming.", right: "Nan ta bini.", wrong: ["Nos ta bini.", "Boso ta bini."], why: "nan is they, nos is we, boso is you when there are several of you."}
       - {en: "Help us.", right: "Yuda nos.", wrong: ["Yuda nan.", "Yuda mi."], why: "nos is we, us and our: always the same word."}
     change:
-      - ["Say it about you and a friend together.", "Mi ta kansá.", "Nos ta kansá."]
+      - ["Say it about you and a friend together.", "Mi ta bon.", "Nos ta bon."]
       - ["Say it about several other people.", "E ta bini.", "Nan ta bini."]
     own:
       - ["Say something about two people you know, with nan.", "Nan ta bon.", "They're fine."]
@@ -205,8 +205,8 @@ grammar:
       - {en: "a house", right: "un kas", wrong: ["e kas", "kas un"], why: "un is a, e is the. Both go before the thing."}
       - {en: "It's good.", right: "E ta bon.", wrong: ["Un ta bon.", "Ta e bon."], why: "With no thing after it, e is it, he or she: e ta bon."}
     change:
-      - ["Say \"the dog\" instead of \"a dog\".", "Un kachó ta drumi.", "E kachó ta drumi."]
-      - ["Say \"it\" instead of naming the house.", "E kas ta grandi.", "E ta grandi."]
+      - ["Say \"the friend\" instead of \"a friend\".", "Un amigu ta bini.", "E amigu ta bini."]
+      - ["Say \"it\" instead of naming the coffee.", "E kòfi ta dushi.", "E ta dushi."]
     own:
       - ["Say something about a thing in the room where you are.", "E kòfi ta dushi.", "The coffee is nice."]
       - ["Say something about a house you know.", "E kas ta dushi.", "The house is lovely."]
@@ -228,7 +228,7 @@ grammar:
       - {en: "We have to eat.", right: "Nos mester kome.", wrong: ["Nos ta mester kome.", "Nos mester ta kome."], why: "mester goes straight before the verb, without ta."}
     change:
       - ["Say that you want to.", "Mi ta kome.", "Mi ke kome."]
-      - ["Say that she can.", "E ta baila.", "E por baila."]
+      - ["Say that she can.", "E ta bini.", "E por bini."]
       - ["Say that we have to.", "Nos ta bai.", "Nos mester bai."]
     own:
       - ["What do you want to do today?", "Mi ke bebe un kòfi.", "I want to drink a coffee."]
@@ -259,11 +259,11 @@ grammar:
     mistake: "un grandi kas sounds wrong; say un kas grandi."
     judge:
       - {en: "a big house", right: "un kas grandi", wrong: ["un grandi kas", "kas un grandi"], why: "First the thing, then what it is like: un kas grandi."}
-      - {en: "The red car is mine.", right: "E outo kòrá ta di mi.", wrong: ["E kòrá outo ta di mi.", "Kòrá e outo ta di mi."], why: "First the thing, then what it is like: e outo kòrá."}
+      - {en: "The little dog is eating.", right: "E kachó chikí ta kome.", wrong: ["E chikí kachó ta kome.", "Chikí e kachó ta kome."], why: "First the animal, then what it is like: e kachó chikí."}
       - {en: "a small house", right: "un kas chikí", wrong: ["un chikí kas", "kas un chikí"], why: "First the thing, then what it is like: un kas chikí."}
     change:
-      - ["Add that it's a big one (grandi).", "Mi tin un kas.", "Mi tin un kas grandi."]
-      - ["Say which car: the red one (kòrá).", "E outo ta aya.", "E outo kòrá ta aya."]
+      - ["Add that it's a big one (grandi).", "Mi ke un kas.", "Mi ke un kas grandi."]
+      - ["Say which dog: the small one (chikí).", "E kachó ta kome.", "E kachó chikí ta kome."]
     own:
       - ["Describe something you'd like: what it is and what it's like.", "Mi ke un kas grandi.", "I want a big house."]
       - ["Say what kind of house a friend has: big, small?", "E ta un kas chikí.", "It's a small house."]
@@ -293,7 +293,7 @@ grammar:
     mistake: "No ta after lo for a plain will: lo mi bai, not lo mi ta bai."
     fill: ["ta", "a", "tabata"]
     change:
-      - ["Say that it will happen.", "Nos ta kome piská.", "Nos lo kome piská."]
+      - ["Say that it will happen.", "Nos ta kome pan.", "Nos lo kome pan."]
       - ["Say that it will happen.", "Mi ta traha.", "Lo mi traha."]
       - ["Say that it will happen.", "E ta bini.", "E lo bini."]
     judge:

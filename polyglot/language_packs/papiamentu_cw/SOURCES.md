@@ -186,3 +186,24 @@ not by the artist or site. In songs only the lines that are Papiamentu count, so
 lines don't dilute the rates; borrowed words inside Papiamentu lines do count. The patterns are word matches,
 not a parser, so a few points are rough (`kiko_ki` also counts standard uses such as "ki bo nòmber"). Lyrics are
 typed by fans, so their spelling is the transcriber's. As before, no native speaker has checked this.
+
+`everyday.yaml` is what the app makes of it: each short form with what it stands for, so that a typed answer may
+have either, and the ten "ways" on the Grammar page with examples written for the app. The percentages there are
+worked out from the counts above.
+
+## Twenty more units (1 January 2027)
+
+Fruit, animals, the snack bar, the road, the beach, the doctor, cleaning, school, clothes, the phone, cooking, work,
+love, Karnaval, travel, money and housing, street talk, and three units on how people really say things. Written by
+Claude: 255 words, 27 steps on how a sentence is built, about 1,300 sentences for them, 20 chats (`chats.txt`), and
+about 390 more sentences for the words of the first units, so that the same few don't keep coming back.
+
+- Words: each one is in the official word list or was counted in the real text above; the meaning was read off
+  sentences around it, never guessed from Spanish or Dutch.
+- Sentences and chats: spelling checked against the official list, grammar with the app's own check, and each pair of
+  neighbouring words compared with the real text. Pairs that never occur there were looked at one by one. That also
+  turned up older sentences that were put right: you go to a place without `na` (`bai banko`, `bai botika`).
+- Patterns: each was counted in the real text first (`por a yama` = could call, `mester a bai` = had to go,
+  `a ser matá`, `bin kome`, `no ta asina?`), and every exercise made from it was read.
+
+No native speaker has read any of this either.

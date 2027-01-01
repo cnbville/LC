@@ -442,7 +442,7 @@ items:
   - {id: yuli_ougustus_september, form: "yüli, ougùstùs, sèptèmber", kind: word, gloss: "July, August, September", difficulty: 5, evidence: text}
   - {id: oktober_november_desember, form: "òktober, novèmber, desèmber", kind: word, gloss: "October, November, December", difficulty: 5, evidence: text}
   - {id: fecha, form: "fecha", kind: word, gloss: "date", difficulty: 5, evidence: text}
-  - {id: for, form: "for", kind: word, gloss: "out, from", difficulty: 5, evidence: text}
+  - {id: for, form: "sali for di", kind: chunk, gloss: "leave, get out of", difficulty: 5, evidence: text}
   - {id: korta, form: "kòrta", kind: word, gloss: "cut", difficulty: 5, evidence: text}
   - {id: kantika, form: "kantika", kind: word, gloss: "song", difficulty: 5, evidence: text}
   - {id: ainda, form: "ainda", kind: word, gloss: "still, yet", difficulty: 5, evidence: text}
