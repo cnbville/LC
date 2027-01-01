@@ -59,6 +59,26 @@ def test_no_connection_is_tried_again_later(tmp_path, mac):
     assert u.state == "idle"
 
 
+def test_an_app_that_stays_open_finds_a_new_build_within_the_hour(tmp_path, mac, monkeypatch):
+    slept = []
+
+    def sleep(seconds):
+        slept.append(seconds)
+        if len(slept) == 2:  # it has looked once and found nothing; then a new build comes out
+            feed(tmp_path, 10)
+
+    class Now:  # the thread's work, done at once
+        def __init__(self, target, **_):
+            self.start = target
+
+    monkeypatch.setattr(up.time, "sleep", sleep)
+    monkeypatch.setattr(up.threading, "Thread", Now)
+    monkeypatch.setattr(up.Updater, "_fetch", lambda self, latest: tmp_path)
+    u = up.Updater(tmp_path, app=make_app(tmp_path), current={"build": 9}, latest_url=feed(tmp_path, 9))
+    u.start()
+    assert u.state == "ready" and slept[1] <= 3600
+
+
 def test_an_app_opened_from_the_disk_image_says_download(tmp_path, mac, monkeypatch):
     monkeypatch.setattr(up.Updater, "_can_replace", lambda self: False)
     u = up.Updater(tmp_path, app=make_app(tmp_path), current={"build": 9}, latest_url=feed(tmp_path, 10))
