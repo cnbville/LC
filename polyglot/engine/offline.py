@@ -443,7 +443,9 @@ class OfflinePractice:
         if option is not None:
             right = option in (it.sense(sc["form"]), sc["form"])
             if right:
-                return self._reveal(learner, ep, sc, credit=OPTIONS_CREDIT, success=False, verdict="right_with_options")
+                out = self._reveal(learner, ep, sc, credit=OPTIONS_CREDIT, success=False, verdict="right_with_options")
+                out["correct"] = option  # the pick was right: it is shown as right, not as a miss
+                return out
         elif sc["type"] == "spot":
             key, _ = self.d.resolve(token or "")
             right = (token or "").lower() in sc["form"].split() or self._is_form(token or "", sc["form"]) or (key == sc["form"])
@@ -471,12 +473,14 @@ class OfflinePractice:
         if sc["tries"] >= 3:
             out = self._reveal(learner, ep, sc, credit=0.0, success=False, verdict="wrong")
             if sc["type"] in ("spot", "gap"):
-                out["mistake"] = self._what_you_gave(sc, answer, token)
+                out["mistake"] = self._what_you_gave(sc, answer or option, token)
+            if sc.get("options"):  # the list is on screen: mark the right one in it
+                out["correct"] = sc["form"] if sc["type"] == "gap" else it.sense(sc["form"])
             return out
         ep.scene = sc
         self.db.flush()
         return {"done": False, "verdict": "not_yet", "tries": sc["tries"],
-                "text": " ".join(x for x in (self._what_you_gave(sc, answer, token), {
+                "text": " ".join(x for x in (self._what_you_gave(sc, answer or option, token), {
                     "spot": "Look at where the English word sits in its sentence.",
                     "meaning": "What would make sense in that sentence? A hint can help.",
                     "gap": "Check the English again, or take a hint."}[sc["type"]]) if x) if sc["type"] != "meaning"
