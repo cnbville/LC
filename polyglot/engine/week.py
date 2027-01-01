@@ -175,7 +175,7 @@ class Week:
         scenes = [n.id for n in course.nodes.values() if n.kind == "story"]
         u = course.unit_of(cur) if cur else None
         return {
-            "at": {"section": u.section, "unit": u.index, "title": u.title} if u else None,
+            "at": {"section": u.section, "unit": u.no, "title": u.title} if u else None,
             "lessons": [sum(1 for n in lessons if n in done), len(lessons)],
             "words": [sum(1 for li in usable if pack.items[li.item_id].kind != "pattern"), sum(1 for i in pack.items.values() if i.kind != "pattern")],
             "patterns": [sum(1 for li in usable if li.item_id in self.path.ex.grammar), len(self.path.ex.grammar)],
@@ -211,7 +211,7 @@ class Week:
             if u.id not in touched:
                 continue
             steps = [n.id for n in u.nodes if n.kind != "story"]
-            out.append({"id": u.id, "section": u.section, "index": u.index, "title": u.title, "goal": u.goal,
+            out.append({"id": u.id, "section": u.section, "no": u.no, "title": u.title, "goal": u.goal,
                         "done": sum(1 for n in steps if n in done), "steps": len(steps)})
         for r in s["runs"]:
             if r.kind == "jump" and r.passed and r.node_id[5:] in self.path.course.units:

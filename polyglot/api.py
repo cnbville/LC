@@ -13,6 +13,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import AfterValidator, BaseModel, Field, RootModel
 from sqlalchemy import func, select
 
+from . import repair
 from .adapters.llm import LLM, LLMError, make_llm
 from .config import Settings, settings as default_settings
 from .db import ContentItem, Episode, Learner, LearnerText, LessonRun, StudySession, Turn, make_session_factory, utcnow
@@ -64,6 +65,7 @@ class Drafts(RootModel[dict[Annotated[str, Field(max_length=60)], Annotated[str,
 
 class StartLesson(BaseModel):
     node: str = Field(min_length=1, max_length=60)
+    fresh: bool = False  # from the first question, also when this step was left halfway
 
 
 class LessonAnswer(BaseModel):
@@ -162,6 +164,7 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
 
     threading.Thread(target=lambda: load_course(cfg.language_pack), daemon=True).start()
     SessionLocal = make_session_factory(cfg.database_url)
+    repair.run(SessionLocal, cfg.language_pack)
     state = {"llm": llm}
 
     def get_llm() -> LLM:
@@ -483,8 +486,11 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         s.commit()
         return {"ok": True}
 
-    def practice(s) -> OfflinePractice:
-        return OfflinePractice(s, pack, dictionary(), cfg)
+    def practice(s, lr: Learner) -> OfflinePractice:
+        """Practice follows the course: sentences as hard as where the learner is, and new words from that unit."""
+        o, p = OfflinePractice(s, pack, dictionary(), cfg), course_path(s)
+        o.level, o.coming = p.level(lr), p.coming(lr)
+        return o
 
     def offline_episode(s, task_id: int) -> tuple[Learner, Episode]:
         ep = s.get(Episode, task_id)
@@ -495,28 +501,28 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     @app.post("/api/learners/{learner_id}/practice")
     def practice_next(learner_id: int, kind: str | None = Query(default=None, pattern="^(spot|meaning|gap)$"), s=Depends(db)):
         lr = learner_or_404(s, learner_id)
-        out = practice(s).next_task(lr, kind)
+        out = practice(s, lr).next_task(lr, kind)
         s.commit()
         return out
 
     @app.post("/api/practice/{task_id}/answer")
     def practice_answer(task_id: int, body: OfflineAnswer, s=Depends(db)):
         lr, ep = offline_episode(s, task_id)
-        out = practice(s).answer(lr, ep, answer=body.answer, token=body.token, option=body.option)
+        out = practice(s, lr).answer(lr, ep, answer=body.answer, token=body.token, option=body.option)
         s.commit()
         return out
 
     @app.post("/api/practice/{task_id}/hint")
     def practice_hint(task_id: int, s=Depends(db)):
         lr, ep = offline_episode(s, task_id)
-        out = practice(s).hint(lr, ep)
+        out = practice(s, lr).hint(lr, ep)
         s.commit()
         return out
 
     @app.post("/api/practice/{task_id}/claim")
     def practice_claim(task_id: int, s=Depends(db)):
         lr, ep = offline_episode(s, task_id)
-        out = practice(s).claim(lr, ep)
+        out = practice(s, lr).claim(lr, ep)
         s.commit()
         return out
 
@@ -538,9 +544,6 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
         out = course_path(s).status(lr)
         out["writing"] = desk(s).brief(lr)
         out["read"] = library(s).suggestion(lr)
-        open_run = s.scalars(select(LessonRun).where(LessonRun.learner_id == lr.id, LessonRun.finished_at.is_(None))
-                             .order_by(LessonRun.id.desc())).first()
-        out["open_run"] = open_run.id if open_run and open_run.pos > 0 else None
         s.commit()
         return out
 
@@ -554,18 +557,20 @@ def create_app(cfg: Settings | None = None, llm: LLM | None = None) -> FastAPI:
     def lesson_start(learner_id: int, body: StartLesson, s=Depends(db)):
         lr = learner_or_404(s, learner_id)
         p = course_path(s)
-        beside = body.node in ("refresh", "again", "chain", "patterns", "sentences") or body.node.startswith("jump:")
+        beside = body.node in ("refresh", "again", "chain", "patterns", "sentences") or body.node.startswith(("jump:", "mend:"))
         if body.node.startswith("drill:"):
             beside = body.node[6:] in p.ex.grammar
         if body.node.startswith("say:"):
             beside = body.node[4:] in {f"{c['unit']}.story" for c in library(s).chapters(lr)}  # only a scene that has been read
         if not beside and body.node not in p.course.nodes:
             raise HTTPException(404, "no such lesson")
-        if body.node.startswith("jump:") and body.node[5:] not in p.course.units:
+        if body.node.startswith(("jump:", "mend:")) and body.node[5:] not in p.course.units:
             raise HTTPException(404, "no such unit")
+        if body.node.startswith("mend:") and not p.missed_in_check(lr, body.node[5:]):
+            raise HTTPException(409, "there is nothing left from the last check to practise")
         if body.node == "sentences" and not p.sentence_items(lr):
             raise HTTPException(409, "you need a few more words for this. The lessons on the Learn page bring them.")
-        run = p.start(lr, body.node, Week(p).again(lr) if body.node == "again" else None)
+        run = p.start(lr, body.node, Week(p).again(lr) if body.node == "again" else None, fresh=body.fresh)
         out = p.exercise(lr, run)
         s.commit()
         return out

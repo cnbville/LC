@@ -79,7 +79,7 @@ function setLearner(l) {
 // Where somebody is: in the course, or else what the tutor found. Short for the top bar, and in full.
 function whereabouts(l) {
   const p = l.place;
-  if (p) return p.section ? [`Section ${p.section}`, `Section ${p.section}, unit ${p.unit}: ${p.title}`] : ["Done", "Finished the course"];
+  if (p) return p.unit ? [`Unit ${p.unit}`, `Unit ${p.unit}: ${p.title}, step ${p.step} of ${p.steps}`] : ["Done", "Finished the course"];
   return l.placed ? [`Level ${l.level}`, `Level ${l.level} of 10`] : ["New", "Hasn't started yet"];
 }
 

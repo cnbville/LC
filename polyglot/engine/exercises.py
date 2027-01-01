@@ -37,6 +37,7 @@ from .typed import Held, closest
 
 CHOICE = {"pick", "translate", "fill", "notice", "pfill", "judge"}
 TILES = {"build", "transform"}
+WHOLE = {"build", "say"}  # the learner puts the whole sentence together, so every word in it has been used
 TWO_WORDS = {"ban_lets", "t_contraction", "verb_e_contraction", "imperative", "tin_have"}  # Ban landa! Tin pan?
 WITH_HELP = {"pick", "meaning", "translate", "gap", "fill", "pfill", "notice"}  # untaught words can be tapped for their meaning
 CREDIT = {"spot": 0.6, "gap": 0.9, "pick": 0.35, "translate": 0.35, "fill": 0.5, "build": 0.8, "notice": 0.5, "pfill": 0.6,
@@ -77,7 +78,7 @@ class Exercises(PatternTasks, OfflinePractice):
     def make(self, learner: Learner, item_id: str, mode: str, known: set[str], avoid: set[str], extra: dict | None = None) -> Episode | None:
         """One exercise for an item. mode: intro | use | review | check | retry."""
         it = self.pack.items[item_id]
-        lvl = learner.level or 0
+        lvl = self._level(learner)
         forced = (extra or {}).get("kind")
         if it.kind == "pattern":
             kinds = self._pattern_kinds(mode, forced)
@@ -107,7 +108,7 @@ class Exercises(PatternTasks, OfflinePractice):
         return None
 
     def _make_kind(self, learner, it: Item, k: str, known, avoid, extra) -> Episode | None:
-        lvl = learner.level or 0
+        lvl = self._level(learner)
         if it.kind == "pattern":
             return self._make_pattern(learner, it, k, known, avoid, extra)
         uses = [u for u in self.pool.uses(it.id) if u.s.en and u.s.id not in avoid]
@@ -677,8 +678,23 @@ class Exercises(PatternTasks, OfflinePractice):
         # A second success inside one lesson helps mastery but doesn't push the next check out.
         advance = sc.get("mode") not in ("use", "retry")
         li = self.profile.record(learner, ep.item_id, credit=credit, context=f"lesson:{sc['type']}", rungs=ep.max_rung,
-                                 spacing="short", success=success, advance=advance)
+                                 spacing=self._spacing(learner, ep.item_id), success=success, advance=advance)
+        if success and sc["type"] in WHOLE and ep.max_rung <= 1:
+            self._count_the_rest(learner, ep)
         skill = "writing" if sc["type"] in ("gap", "build", "transform", "write", "say") else "reading"
         self.profile.update_skill(learner, skill, {"used_target_correctly": success, "verdict": "correct" if success else "wrong"})
         self.profile.update_level(learner, self.pack)
         return li
+
+    def _count_the_rest(self, learner: Learner, ep: Episode) -> None:
+        """A whole sentence put together without help says something about every word in it. The ones that were due for a
+        check have had it now: asking for each of them on its own as well would be the same words all over again."""
+        sid, also = ep.scene.get("sentence"), []
+        for li in self.profile.due(learner):
+            it = self.pack.items.get(li.item_id)
+            if it is None or it.kind == "pattern" or it.id == ep.item_id or not li.hint_history or not any(u.s.id == sid for u in self.pool.uses(it.id)):
+                continue
+            self.profile.record(learner, it.id, credit=CREDIT["build"], context="lesson:within", rungs=0, spacing=self._spacing(learner, it.id), success=True, band=False)
+            also.append(it.id)
+        if also:
+            ep.scene = {**ep.scene, "also_counted": also}

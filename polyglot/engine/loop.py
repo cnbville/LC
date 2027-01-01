@@ -35,6 +35,7 @@ log = logging.getLogger(__name__)
 HINT_TOKEN = "[hint]"
 SUCCESS = {"correct", "partial"}
 CHECKS_PER_NEW = 3  # how many due checks replace one new item when checks pile up
+GUESSES_CHECKED = 5  # words the level test takes for known that are asked about in one session
 HISTORY_MESSAGES = 40  # recent API messages kept in context, at least
 HISTORY_STEP = 20  # older ones go this many at a time: the calls in between start the same, so the cache holds
 
@@ -141,8 +142,13 @@ class Tutor:
         return notes
 
     # ------------------------------------------------------------------ planning
+    def _assumed(self, learner: Learner) -> list[str]:
+        """What the level test takes for known and nobody has asked about yet."""
+        met = {li.item_id for li in self.profile.all(learner)}
+        return [i for i in self.placement.assumed_known(learner) if i not in met]
+
     def _known_forms(self, learner: Learner) -> list[str]:
-        ids = {li.item_id for li in self.profile.usable(learner)}
+        ids = {li.item_id for li in self.profile.usable(learner)} | set(self._assumed(learner))
         return [self.pack.items[i].form for i in sorted(ids) if i in self.pack.items]
 
     def _learned_now(self, sess: StudySession) -> list[str]:
@@ -157,6 +163,10 @@ class Tutor:
         one reply and a new item about four, so when checks pile up, new items make room for them."""
         n_new = int(sess.dial_settings.get("items_per_session", "10"))
         due = [li.item_id for li in self.profile.due(learner) if li.item_id in self.pack.items]
+        assumed = self._assumed(learner)
+        # A guess of the level test isn't trusted blindly: a few are asked about each time there is room.
+        room = max(0, min(GUESSES_CHECKED, n_new - len(due), len(assumed)))
+        due += self.rng.sample(assumed, room)
         n_checks = min(len(due), n_new)
         swap = min((len(due) - n_checks) // CHECKS_PER_NEW, n_new - max(1, n_new // 3))
         n_checks += swap * CHECKS_PER_NEW
@@ -164,8 +174,8 @@ class Tutor:
 
         offset = self.profile.difficulty_offset(learner)
         ceiling = max(1, learner.level + 1 + offset)
-        seen = {li.item_id for li in self.profile.all(learner)}
-        ready = {li.item_id for li in self.profile.usable(learner)}
+        seen = {li.item_id for li in self.profile.all(learner)} | set(assumed)
+        ready = {li.item_id for li in self.profile.usable(learner)} | set(assumed)
         new: list[str] = []
         for it in self.pack.items_by_difficulty():
             if len(new) == n_new:
@@ -199,7 +209,7 @@ class Tutor:
             (e.item_id, e.kind)
             for e in self.db.scalars(select(Episode).where(Episode.session_id == sess.id))
         }
-        ready = {li.item_id for li in self.profile.usable(learner)}
+        ready = {li.item_id for li in self.profile.usable(learner)} | set(self._assumed(learner))
         for p in sess.planned_items:
             if (p["item"], p["kind"]) in done:
                 continue
@@ -471,18 +481,9 @@ class Tutor:
 
         if ep.kind == "probe":
             done = self.placement.update(learner, ep.item_id, ok)
-            if ok:
-                li = self.profile.get(learner, ep.item_id)
-                li.mastery = max(li.mastery, 0.6)
-                li.assumed_from_placement = True
+            if ok:  # asked and answered, so it counts like any other right answer
+                self.profile.record(learner, ep.item_id, credit=CREDIT["transfer"], context="placement", rungs=0, spacing=spacing, success=True, band=False)
             self._finish(ep, {"success": ok, "credit": 1.0 if ok else 0.0})
-            if done:
-                for item_id in self.placement.assumed_known(learner):
-                    li = self.profile.get(learner, item_id)
-                    if li.mastery < 0.6:
-                        li.mastery = 0.6
-                        li.assumed_from_placement = True
-                        li.next_due = utcnow() + timedelta(days=1)  # checked soon, not trusted blindly
             return True
 
         if ep.kind == "check":

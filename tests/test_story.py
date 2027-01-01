@@ -50,7 +50,7 @@ def test_every_unit_has_one_scene_in_order():
     assert [s.unit for s in story.scenes] == [u.id for u in c.units_in_order()]
     for u in c.units_in_order():
         kinds = [n.kind for n in u.nodes]
-        assert kinds.count("story") == 1 and kinds.index("story") == len(kinds) - 3  # after the lessons, before the review
+        assert kinds.count("story") == 1 and kinds.index("story") == len(kinds) - 2  # after the lessons, before the check
     assert story.title and all(w in story.cast for s in story.scenes for w in s.speakers)
     for s in story.scenes:
         acts = [x for x in s.steps if x.kind in ACTS]
@@ -134,7 +134,7 @@ def test_a_scene_is_played_and_can_be_picked_up_again(tmp_path):
         assert c.post(f"/api/lessons/{run}/answer", json=fits(scene.steps[i], ex)).json()["done"]
     again = c.get(f"/api/lessons/{run}").json()  # closed and opened again: the first two answers are still there
     assert [x["step"] for x in again["scene"]["results"]] == acts[:2] and again["scene"]["steps"] == r["scene"]["steps"]
-    assert c.get(f"/api/learners/{lid}/path").json()["open_run"] == run
+    assert c.get(f"/api/learners/{lid}/path").json()["open_run"]["id"] == run
     for i in acts[2:]:
         assert c.post(f"/api/lessons/{run}/answer", json=fits(scene.steps[i], ex)).json()["done"]
     s = c.post(f"/api/lessons/{run}/next").json()["summary"]

@@ -32,68 +32,44 @@
     <section id="view-path" class="view path-view" hidden>
       <h1 class="sr-only">Learn</h1>
       <div class="path-grid st-wrap">
-        <nav class="path-rail" aria-label="Sections">
-          <div class="st-label">Course <small id="pa-total"></small></div>
+        <nav class="path-rail" aria-label="The whole course">
+          <div class="st-label">Your course</div>
+          <p class="rail-sum"><b id="pa-units">0</b> <span id="pa-units-of"></span></p>
           <ol class="sec-list" id="pa-sections"></ol>
         </nav>
         <div class="path-main" id="pa-main"></div>
         <aside class="path-side">
-          <div class="st-glass st-panel continue-card">
-            <div class="st-label" id="pa-next-label">Up next</div>
-            <h2 class="next-title" id="pa-next-title"></h2>
-            <p class="st-muted small" id="pa-next-sub"></p>
-            <p class="next-new small" id="pa-next-new" hidden></p>
-            <button class="st-btn primary block" id="pa-go"><svg viewBox="0 0 24 24" width="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span id="pa-go-label">Start</span> <kbd>↵</kbd></button>
-            <button class="st-btn glass block" id="pa-refresh" hidden>↻ <span id="pa-refresh-label"></span></button>
-          </div>
-          <div class="st-glass st-panel guide-card" id="pa-guide">
-            <h2>Grammar in this unit <small id="pa-guide-unit"></small></h2>
-            <ul class="phrases" id="pa-phrases"></ul>
-            <button class="st-btn glass block" id="pa-guide-open" type="button">Open the guidebook</button>
-          </div>
-          <div class="st-glass st-panel">
+          <div class="st-glass st-panel today-card">
             <div class="streak-row">
               <div class="streak"><span class="st-outline" id="pa-streak">0</span><span><b>day streak</b><small id="pa-best"></small></span></div>
               <div class="goal-ring" id="pa-ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="bg"/><circle cx="18" cy="18" r="15.5" class="fg" id="pa-ring-fg"/></svg><b id="pa-xp">0</b></div>
             </div>
             <div class="goal-line"><span id="pa-goal-text"></span><span class="st-chips goal-chips" id="pa-goal"><button data-g="20">Easy</button><button data-g="30">Steady</button><button data-g="50">Serious</button><button data-g="80">Intense</button></span></div>
             <div class="week" id="pa-week"></div>
-            <div class="st-tiles mini"><div><b id="pa-lessons">0</b><small>Lessons</small></div><div><b id="pa-words">0</b><small>Learned</small></div><div><b id="pa-xptotal">0</b><small>Total XP</small></div></div>
+            <div class="st-tiles mini"><div><b id="pa-words">0</b><small id="pa-words-k">Words learned</small></div><div><b id="pa-rules">0</b><small id="pa-rules-k">Rules learned</small></div><div><b id="pa-xptotal">0</b><small>Total XP</small></div></div>
+            <button class="st-btn glass block" id="pa-refresh" type="button" hidden>↻ <span id="pa-refresh-label"></span></button>
           </div>
-          <div class="st-glass st-panel story-card" id="pa-story" hidden>
-            <h2><span id="pa-story-title" lang="pap"></span> <small id="pa-story-count"></small></h2>
-            <p class="st-muted small" id="pa-story-next"></p>
-            <button class="st-btn glass block" id="pa-story-go"></button>
-            <button class="st-btn glass block" id="pa-story-say" type="button" hidden></button>
-            <button class="flag-go" id="pa-story-back" type="button">Read it back from the start</button>
-          </div>
-          <div class="st-glass st-panel read-card" id="pa-read" hidden>
-            <h2>Ready for something real <small id="pa-read-n"></small></h2>
-            <div><p class="write-q" id="pa-read-title" lang="pap"></p><p class="st-muted small" id="pa-read-en"></p></div>
-            <button class="st-btn glass block" id="pa-read-go" type="button">Read it</button>
-          </div>
-          <div class="st-glass st-panel write-card">
-            <h2>Write a little <small id="pa-write-n"></small></h2>
-            <div><p class="write-q" id="pa-write-ask" lang="pap"></p><p class="st-muted small" id="pa-write-en"></p></div>
-            <button class="st-btn glass block" id="pa-write-go" type="button">Write about it</button>
+          <div class="st-glass st-panel more-card">
+            <h2>Beside the course</h2>
+            <ul class="more-list" id="pa-more"></ul>
           </div>
         </aside>
       </div>
-      <div class="node-pop st-glass" id="pa-pop" hidden></div>
     </section>
 
     <!-- A lesson -->
     <section id="view-lesson" class="view st-room lesson-view" hidden>
       <i></i><i></i><i></i>
       <div class="lesson-top st-wrap">
-        <button class="st-icon-btn quit" id="ls-quit" title="Back to the path (Esc)" aria-label="Back to the path">✕</button>
+        <button class="st-icon-btn quit" id="ls-quit" title="Back to the course (Esc)" aria-label="Back to the course">✕</button>
+        <p class="lesson-where"><b id="ls-unit"></b><span id="ls-step"></span></p>
         <div class="lesson-bar"><i id="ls-bar"></i></div>
         <span class="lesson-count" id="ls-count"></span>
       </div>
       <div class="lesson-grid st-wrap">
         <div class="lesson-main">
           <div class="exer" id="ls-ex">
-            <div class="exer-head"><span class="st-pill" id="ls-kind"></span><span class="st-pill gold" id="ls-new" hidden>New</span><span class="st-muted small" id="ls-title"></span></div>
+            <div class="exer-head"><span class="st-pill" id="ls-kind"></span><span class="st-pill gold" id="ls-new" hidden>New</span></div>
             <p class="ex-prompt" id="ls-prompt"></p>
             <p class="ex-use" id="ls-use" hidden></p>
             <div class="look" id="ls-look" hidden></div>
@@ -552,6 +528,8 @@
   <script src="/static/story.js"></script>
   <script src="/static/grammar.js"></script>
   <script src="/static/path.js"></script>
+  <script src="/static/course.js"></script>
+  <script src="/static/finish.js"></script>
   <script src="/static/week.js"></script>
   <script src="/static/read.js"></script>
   <script src="/static/write.js"></script>

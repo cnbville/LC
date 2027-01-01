@@ -1,9 +1,12 @@
 """The course path: sections -> units -> lessons, read from the pack's path.yaml.
 
 Each unit's items are split into short lessons of a few new items each, in teaching order. After
-its lessons a unit has a scene of the story (story.py), a review (everything in the unit, weakest
-first) and a unit check (every item once, no second chances). Items that have no sentence to work from offline stay with the
+its lessons a unit has a scene of the story (story.py) and a unit check (up to ten questions on the unit, no
+second chances). There is no review step: the check came right after it with the same words, so reviews stand in
+the lessons of later days instead. Items that have no sentence to work from offline stay with the
 tutor; the unit lists them so the path can say so.
+
+Units are numbered through the whole course ("unit 9"), so a number says where you are without its section.
 """
 
 from __future__ import annotations
@@ -22,10 +25,10 @@ LESSON_SIZE = 4  # new items per lesson
 
 @dataclass
 class Node:
-    id: str  # "s1u2.l3", "s1u2.g1", "s1u2.story", "s1u2.review", "s1u2.check"
-    kind: str  # lesson | grammar | story | review | check
+    id: str  # "s1u2.l3", "s1u2.g1", "s1u2.story", "s1u2.check"
+    kind: str  # lesson | grammar | story | check
     unit: str
-    n: int  # lesson number in the unit (0 for story/review/check)
+    n: int  # lesson number in the unit (0 for story/check)
     items: list[str]
     title: str = ""
 
@@ -40,6 +43,7 @@ class Unit:
     items: list[str]
     teachable: list[str]
     tutor_items: list[str]
+    no: int = 0  # 1-based through the whole course: what the learner sees as its number
     nodes: list[Node] = field(default_factory=list)
 
 
@@ -88,7 +92,7 @@ def load_course(pack_name: str) -> Course:
         for i, ru in enumerate(rs["units"], 1):
             ids = [x for x in ru["items"] if x in pack.items and x not in placed]
             placed.update(ids)
-            u = Unit(ru["id"], rs["n"], i, ru["title"], ru.get("goal", ""), ids, [], [])
+            u = Unit(ru["id"], rs["n"], i, ru["title"], ru.get("goal", ""), ids, [], [], no=len(units) + 1)
             su.append(u)
             units[u.id] = u
         sections.append(Section(rs["n"], rs["title"], rs.get("goal", ""), su))
@@ -133,7 +137,6 @@ def load_course(pack_name: str) -> Course:
         if u.id in scenes:
             u.nodes.append(Node(f"{u.id}.story", "story", u.id, 0, [], "Story: " + scenes[u.id].title_en))
         if u.teachable:
-            u.nodes.append(Node(f"{u.id}.review", "review", u.id, 0, list(u.teachable), "Review"))
             u.nodes.append(Node(f"{u.id}.check", "check", u.id, 0, list(u.teachable), "Unit check"))
     for s in sections:
         for u in s.units:

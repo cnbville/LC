@@ -12,7 +12,7 @@ The course works on its own, offline. The live tutor is an extra on top of it.
 
 | Part | Where |
 |---|---|
-| **Learn**: the course path, 10 sections, 63 units, 313 lessons (75 of them on how a sentence is built, at least one in every unit), unit reviews, checks and jump-ahead tests | `polyglot/engine/course.py`, `lesson.py`, `exercises.py`, `pattern_tasks.py`, `typed.py` |
+| **Learn**: the course path, 10 sections, 63 units, 313 lessons (75 of them on how a sentence is built, at least one in every unit), a check that finishes each unit, and jump-ahead tests | `polyglot/engine/course.py`, `lesson.py`, `exercises.py`, `pattern_tasks.py`, `typed.py` |
 | **Story**: one story in 63 scenes, a scene at the end of each unit | `polyglot/engine/story.py`, `scene_play.py` |
 | **Grammar**: a sentence lab, a map of all 75 patterns, and "Change one thing" | `polyglot/engine/lab.py`, `grammar_map.py` |
 | **Write**: short texts about your own days, read over offline and turned around as practice | `polyglot/engine/desk.py`, `proof.py`, `lint.py` |
@@ -39,7 +39,10 @@ Everything except the live tutor works with no internet and no API key.
   between them, then the rule, then the learner changes and builds sentences with it. Later lessons bring the
   pattern back with other words. What a learner knows well comes back as a whole sentence to type, checked word by
   word (`polyglot/engine/typed.py`). Each unit has a guidebook that starts with its grammar. Skipping ahead is a
-  test, not a button.
+  test, not a button. The top of the page says which unit and step the learner is in. Only what was done here counts
+  as progress: a unit is finished when its check is passed (8 of 10), and what a test skipped is shown as skipped. A
+  check that was missed is mended first, and the second go asks only what slipped. A word that was right today isn't
+  asked again in the same day's reviews.
 - **The story**: "Un aña na Otrobanda". The learner is in every scene and has things to say in it. A scene uses
   only what the course has taught by then, plus a few words that are explained on the spot. A scene that has been
   read can be played again from memory: the learner types the lines, their own and a few of the others'.
