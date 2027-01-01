@@ -188,6 +188,7 @@ class Library:
         texts.sort(key=lambda t: (bool(t["done"]), -t["share"], -self.ease(self.reading(t["id"]))))
         first = self.reading(texts[0]["id"]) if texts and not texts[0]["done"] else None
         return {"texts": texts, "topics": sorted({r.topic for r in self.readings}), "chapters": self.chapters(learner),
+                "story_total": len(self.path.play.story.scenes),
                 "opening": dict(zip(("pap", "en"), first.sentences[0])) if first else None}
 
     def suggestion(self, learner: Learner) -> dict | None:
@@ -252,7 +253,7 @@ class Library:
     def chapters(self, learner: Learner) -> list[dict]:
         story = self.path.play.story
         played = {run.node_id for run in self.path._runs(learner) if run.kind == "story" and run.finished_at}
-        return [{"unit": s.unit, "n": story.number(s.unit), "title": s.title, "en": s.title_en} for s in story.scenes if f"{s.unit}.story" in played]
+        return [{"unit": s.unit, "n": story.place(s.unit)[0], "chat": s.chat, "label": story.label(s.unit), "title": s.title, "en": s.title_en} for s in story.scenes if f"{s.unit}.story" in played]
 
     def chapter(self, learner: Learner, unit: str) -> dict | None:
         """A scene as it reads when it's done, with the lines the learner said in it."""
@@ -273,5 +274,6 @@ class Library:
                     if h and h in s.glosses.values():
                         t["here"] = h
             rows.append(row)
-        after = [c for c in self.chapters(learner) if c["n"] > story.number(unit)]
-        return {"unit": unit, "n": story.number(unit), "title": s.title, "en": s.title_en, "story": story.title, "lines": rows, "next": after[0] if after else None}
+        done = self.chapters(learner)
+        after = done[[c["unit"] for c in done].index(unit) + 1:]
+        return {"unit": unit, "label": story.label(unit), "chat": s.chat, "title": s.title, "en": s.title_en, "story": story.title, "lines": rows, "next": after[0] if after else None}

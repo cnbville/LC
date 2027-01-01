@@ -1374,8 +1374,8 @@ Nelis: Nos mayornan a baila esaki tras di un trankera di kadushi. | Our parents 
 ? Where did Nelis's parents dance? = Out in the country / In a hotel / On a ship
 Mener Eduard: I hopi tempu promé ku nan, hende ku no tabatin libertat. | And long before them, people who had no freedom.
 @ For once he isn't joking.
-Mener Eduard: Na 1795 Tula a lucha pa libertat. Nan a mat'é. Ma nos ta baila ainda. | In 1795 Tula fought for freedom. They killed him. But we're still dancing.
-= mat'é = killed him
+Mener Eduard: Na 1795 Tula a lucha pa libertat. El a ser matá. Ma nos ta baila ainda. | In 1795 Tula fought for freedom. He was killed. But we're still dancing.
+= matá = killed
 = tula = the leader of the slave uprising on Curaçao in 1795
 ? What is Mener Eduard proud of? = That the people and their dance are still here / That he knew Tula / That he can dance
 + Say: "This history is very deep." | E historia aki ta mashá profundo.
@@ -1422,7 +1422,7 @@ Muhé: I abo? | And you?
 > Mi a bini pa un aña. | I came for a year.
 x Mi a bini pa e presupuesto. | I came for the budget. | That's something for a minister.
 x Mi ta un supsidio. | I'm a subsidy. | Shon Rudy would like that, but no.
-Tante Mira: Un ratu. E no a nase aki. Ma e sa unda e yabi ta. | One moment. Not born here. But this one knows where the key is.
+Tante Mira: Un ratu. E no a nase aki. Ma e sa unda e yabi ta, no ta asina? | One moment. Not born here. But this one knows where the key is, isn't that so?
 ? What does Tante Mira want to say about you? = That you belong here / That you've lost the key / That you have to open the door
 @ The woman writes it down, word for word. She draws a line under it.
 Elio: Esei ta nos herensia. Un porta habrí. | That's our heritage. An open door.

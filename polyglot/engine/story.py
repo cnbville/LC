@@ -24,6 +24,9 @@ The scenes are plain text in the pack's story.txt, one step per line:
   = shon = sir, madam                      the meaning to show for a word here, when the dictionary's won't do
 
 Words the course has not taught by that unit can be tapped for their meaning; the tests keep them few.
+
+Some units have a chat instead (chats.txt, the same format): messages from the same people on the learner's phone,
+in the short forms people really use (m'a, mi'n, p'abo). Scenes and chats are numbered apart.
 """
 
 from __future__ import annotations
@@ -33,7 +36,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
-from ..langpack import PACKS_DIR
+from ..langpack import PACKS_DIR, read_yaml
 
 YOU = "You"
 
@@ -65,6 +68,7 @@ class Scene:
     title_en: str
     steps: list[Step] = field(default_factory=list)
     glosses: dict[str, str] = field(default_factory=dict)
+    chat: bool = False  # messages on the phone, not a scene of the story
 
     @property
     def speakers(self) -> list[str]:
@@ -108,8 +112,15 @@ class Story:
     def scene(self, unit: str) -> Scene | None:
         return next((s for s in self.scenes if s.unit == unit), None)
 
-    def number(self, unit: str) -> int:
-        return next((i for i, s in enumerate(self.scenes, 1) if s.unit == unit), 0)
+    def place(self, unit: str) -> tuple[int, int]:
+        """Which scene it is and how many there are; a chat is counted among the chats."""
+        sc = self.scene(unit)
+        alike = [s.unit for s in self.scenes if sc and s.chat == sc.chat]
+        return (alike.index(unit) + 1, len(alike)) if sc else (0, 0)
+
+    def label(self, unit: str) -> str:
+        sc = self.scene(unit)
+        return f"{'Chat' if sc and sc.chat else 'Scene'} {self.place(unit)[0]}"
 
 
 ACTS = ("ask", "guess", "reply", "build", "own")  # the steps the learner does something in
@@ -218,6 +229,15 @@ def parse_story(text: str, name: str = "story") -> Story:
 
 @lru_cache(maxsize=4)
 def load_story(pack_name: str) -> Story:
-    """The pack's story; one without scenes when the pack has none."""
-    path: Path = PACKS_DIR / pack_name / "story.txt"
-    return parse_story(path.read_text(encoding="utf-8"), path.name) if path.exists() else Story()
+    """The pack's story with its chats, in the order of the units; one without scenes when the pack has none."""
+    base: Path = PACKS_DIR / pack_name
+    if not (base / "story.txt").exists():
+        return Story()
+    story = parse_story((base / "story.txt").read_text(encoding="utf-8"), "story.txt")
+    if (base / "chats.txt").exists():
+        chats = parse_story((base / "chats.txt").read_text(encoding="utf-8"), "chats.txt").scenes
+        for sc in chats:
+            sc.chat = True
+        order = {u["id"]: n for n, u in enumerate(u for s in read_yaml(base / "path.yaml")["sections"] for u in s["units"])}
+        story.scenes = sorted([*story.scenes, *chats], key=lambda s: order.get(s.unit, len(order)))
+    return story

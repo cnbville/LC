@@ -1,0 +1,151 @@
+# Everyday Papiamentu: the short forms people say, text and sing, and what each one stands for (1 January 2027).
+# The course writes the full forms. Songs, chats and blogs often don't, so both count as right, and the app says what
+# the short one stands for. Which forms are in here, and how common they are, comes from everyday_usage.yaml.
+#
+# short   form: full form | what it means. Words that follow a rule don't have to be here: p'otro is pa otro, and
+#         kamin'i is found by the rule for 'i when the word before it is in the dictionary (see polyglot/everyday.py).
+# only_before   these are words of their own too; they're the short form only in front of one of these words
+# in_print      short forms that newspapers write as well, so nothing is said about them in a text of the learner's own
+# loose_ta      verbs that are said with and without ta: mi ta gusta, mi gusta
+# ways    the part "How people really say it" on the Grammar page. counts: points of everyday_usage.yaml, added up.
+#         pairs: in full | short | English (own sentences). learn: the grammar step that practises it.
+short:
+  # mi, bo and e before a and no
+  "m'a": mi a | I (did)
+  "b'a": bo a | you (did)
+  "e'la": el a | he / she (did)
+  "mi'n": mi no | I don't, I'm not
+  "m'n": mi no | I don't, I'm not
+  min: mi no | I don't, I'm not
+  "bo'n": bo no | you don't, you're not
+  "e'n": e no | he / she doesn't, isn't
+  # ta, pa, ku and na before a vowel
+  "t'e": ta e | it's the; it's him / her
+  "t'un": ta un | is a, it's a
+  "t'ami": ta ami | it's me
+  "t'abo": ta abo | it's you
+  "t'esaki": ta esaki | it's this
+  "t'esei": ta esei | it's that
+  "t'asina": ta asina | it's like that
+  "t'aki": ta aki | is here
+  "t'ei": ta ei | is there
+  "tabat'ei": tabata ei | was there
+  "p'e": pa e | for the; for him / her / it
+  "p'un": pa un | for a
+  "p'ami": pa ami | for me
+  "p'abo": pa abo | for you
+  "p'esaki": pa esaki | for this
+  "p'esei": pa esei | that's why; for that
+  "p'asina": pa asina | so that
+  "p'aki": pa aki | this way
+  "p'aya": pa aya | that way
+  "k'e": ku e | with the; that the
+  "k'un": ku un | with a
+  "k'ami": ku ami | with me
+  "k'abo": ku abo | with you
+  "n'e": na e | to the; to him / her / it
+  # di after a word
+  "fo'i": for di | from, out of
+  "kant'i": kantu di | by, at the edge of
+  "band'i": banda di | next to
+  "tra'i": tras di | behind
+  "bou'i": bou di | under
+  "yu'i": yu di | child of, a small one of
+  "ko'i": kos di | things to, things for
+  "ka'i": kaha di | box of
+  "pal'i": palu di | tree of, stick of
+  "nort'i": nort di | north of
+  "ser'i": seru di | hill of
+  "port'i": porta di | door of
+  "kabe'i": kabes di | head of
+  "weg'i": wega di | game of
+  "bich'i": bichi di | bug of, worm of
+  "fòrn'i": fòrnu di | oven of
+  # one word that lost a piece
+  awo: awor | now
+  awoki: aworaki | right now
+  "awo'ki": aworaki | right now
+  ki: kiko | what
+  bin: bini | come
+  mane: manera | like, as
+  paso: pasobra | because
+  ko: kos | thing
+  "asin'aki": asina aki | like this
+  "asina'ki": asina aki | like this
+  "asin'ei": asina ei | like that
+  "aña'ki": aña aki | this year
+  # two words written as one
+  pami: pa mi | for me, to me
+  pabo: pa bo | for you, to you
+  panos: pa nos | for us
+  kumi: ku mi | with me
+  kubo: ku bo | with you
+  kunos: ku nos | with us
+  kemen: ke men | that means
+
+only_before:
+  ki: mi bo e el nan nos boso ta a lo tabata tin tabatin m'a b'a mi'n bo'n
+in_print: p'esei p'asina p'e n'e t'ei ko'i ka'i ser'i nort'i pal'i weg'i bich'i fòrn'i asin'aki bin kemen
+loose_ta: gusta stima sinti kere kòrda kosta meresé
+
+ways:
+  - id: with_a
+    title: "mi a → m'a, bo a → b'a"
+    text: "In front of a, mi and bo lose their vowel. In songs it's nearly always like this. Newspapers keep mi a."
+    counts: [mi_a, bo_a]
+    pairs: ["Mi a kome kaba. | M'a kome kaba. | I've already eaten.", "Bo a mir'é? | B'a mir'é? | Did you see it?"]
+    learn: ma_ba
+  - id: with_no
+    title: "mi no → mi'n, bo no → bo'n"
+    text: "No shrinks to an n that hangs on the word before it. You'll also see min, or an n' in front of the verb: mi n' sa."
+    counts: [mi_no, bo_no]
+    pairs: ["Mi no sa. | Mi'n sa. | I don't know.", "Bo no ke bai? | Bo'n ke bai? | Don't you want to go?", "E no por. | E n' por. | He can't."]
+    learn: n_contraction
+  - id: before_vowel
+    title: "ta, pa, ku → t', p', k'"
+    text: "These three drop their vowel when the next word starts with one. P'esei has become a word of its own, and newspapers write it too."
+    counts: [t_vowel, p_vowel, k_vowel]
+    pairs: ["Ta ami! | T'ami! | It's me!", "Esaki ta pa abo. | Esaki ta p'abo. | This is for you.", "Mi ta bin ku e outo. | Mi ta bin k'e outo. | I'm coming with the car."]
+    learn: pk_contraction
+  - id: di_i
+    title: "di → 'i"
+    text: "After a short word di melts to 'i, and the word itself often loses its end: for di becomes fo'i, kantu di becomes kant'i."
+    counts: [di_elide]
+    pairs: ["Mi ta bin for di trabou. | Mi ta bin fo'i trabou. | I'm coming from work.", "E ta sinta kantu di laman. | E ta sinta kant'i laman. | She's sitting by the sea."]
+    learn: i_short
+  - id: clipped
+    title: "awor → awo, manera → mane, kiko → ki"
+    text: "Some everyday words lose their last piece: awo for awor, mane for manera, paso for pasobra, ki for kiko (in front of mi, bo, ta ...), ko for kos."
+    counts: [awor_awo, mane, kiko_ki]
+    pairs: ["Kiko bo ke awor? | Ki bo ke awo? | What do you want now?", "E ta baila manera un reina. | E ta baila mane un reina. | She dances like a queen."]
+    learn: s3u8
+  - id: bin
+    title: "bini → bin"
+    text: "Bin is the one short form that's just as common in the newspaper. Calling somebody, and with another verb after it, it's almost always bin."
+    counts: [bini_bin]
+    pairs: ["Bini kome! | Bin kome! | Come and eat!", "Mi ta bini mañan. | Mi ta bin mañan. | I'm coming tomorrow."]
+    learn: bin_verb
+  - id: one_word
+    title: "pa mi → pami, ku bo → kubo"
+    text: "In lyrics, and now and then in blogs, the little word and the person are typed as one. In a letter they stay apart."
+    counts: [fused_pron]
+    pairs: ["Kumpra un kòfi pa mi. | Kumpra un kòfi pami. | Buy me a coffee.", "Mi ke bai ku bo. | Mi ke bai kubo. | I want to go with you."]
+    learn: s6u14
+  - id: loose_ta
+    title: "mi ta gusta → mi gusta"
+    text: "With gusta, stima and a few more verbs of feeling and thinking, ta may stay away. Both are right."
+    counts: [ta_drop_gusta, ta_drop_stima, ta_drop_kere]
+    pairs: ["Mi ta gusta e kantika aki. | Mi gusta e kantika aki. | I like this song.", "Mi ta stima bo. | Mi stima bo. | I love you."]
+    learn: ""
+  - id: no_accents
+    title: "Kòrsou → Korsou, mihó → miho"
+    text: "In songs and blogs many people leave the accents out. You'll be understood. In your answers it counts as right, and you get to see the accent."
+    counts: [acc_korsou, acc_miho, acc_muhe]
+    pairs: ["Kòrsou ta mihó. | Korsou ta miho. | Curaçao is better."]
+    learn: ""
+  - id: fixed
+    title: "What nobody shortens"
+    text: "Mi ta, nan a and tabata stay whole, in songs too. And a plural is one word: muchanan."
+    counts: [mi_ta, nan_a, tabata]
+    pairs: ["Mi ta traha. | | I'm working.", "Nan a bai. | | They've left.", "E tabata bunita. | | It was beautiful."]
+    learn: ""

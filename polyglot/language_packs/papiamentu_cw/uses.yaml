@@ -95,6 +95,10 @@ names: [Tante Mira, Shon Rudy, Djuna, Mener Eduard, "Kòrsou", Papiamentu, Aruba
 items:
   mi_ta_di: {next_not: [akuerdo, opinion], en: "\\bfrom\\b"}
   kuenta: {only: own}
+  pomp: {only: own}  # a heart pumps too
+  nota: {only: own}  # el a nota = he noticed
+  pas: {only: own}  # pas is peace as well
+  liber: {only: own}  # and liber a pound
   kura: {en: "\\b(yard|garden)"}
   banko: {en: "\\bbank"}
   sita: {en: "\\bappointment"}

@@ -134,9 +134,9 @@ class ScenePlay:
         for i, s in enumerate(scene.steps):
             if s.kind == "guess" and memory is None:
                 self._hold(scene, steps, i)
-        n = self.story.number(scene.unit)
+        n, of = self.story.place(scene.unit)
         return {
-            "unit": scene.unit, "chapter": n, "chapters": len(self.story.scenes), "title": scene.title, "title_en": scene.title_en,
+            "unit": scene.unit, "chapter": n, "chapters": of, "chat": scene.chat, "title": scene.title, "title_en": scene.title_en,
             "story": self.story.title, "steps": steps, "memory": memory is not None,
             "people": [{"name": w, "about": self.story.cast.get(w, "")} for w in scene.speakers],
             "tones": {w: i for i, w in enumerate(self.story.cast)},  # so a face keeps its colour through the story
@@ -214,12 +214,14 @@ class ScenePlay:
         if not words_of(text):
             return {"done": False, "free": True, "text": "Type the line in Papiamentu."}
         plain = [self.ex._plain_words(pap) for pap, _ in models]
-        got = closest(words_of(text), [*plain, *(o for (pap, _), ws in zip(models, plain) for o in orders(pap, ws))], self.ex._same_word)
+        every = self.ex.d.everyday
+        got = closest(words_of(text), [*plain, *(o for (pap, _), ws in zip(models, plain) for o in orders(pap, ws))], self.ex._same_word, every.full)
         rep = self.ex.proof.read(text, mine | self.names)
         own = {"tokens": self.tokens(rep.fixed, scene, met), "en": models[0][1]}
         if got.right:
-            word_for_word = got.goal == [w.lower() for w in plain[0]]
-            return {"done": True, "ok": not tries, "said": line if word_for_word else own, "text": " ".join(dict.fromkeys(got.notes))}
+            word_for_word = got.model == [w.lower() for w in plain[0]] and not got.back
+            notes = [*got.notes, *([every.note(words_of(text), got.model)] if got.back else [])]
+            return {"done": True, "ok": not tries, "said": line if word_for_word else own, "text": " ".join(dict.fromkeys(notes))}
         # Good Papiamentu that shares half its words with the line may be another way to say it: "Kon bo ta?" for "Kon ta bai?"
         fair = not rep.unknown and not rep.slips and 2 * sum(not x for x in got.odd) >= len(got.words) and 2 * len(got.missing) <= len(got.goal)
         if claim and fair:
@@ -243,7 +245,8 @@ class ScenePlay:
             maybe = [u["word"] for u in rep.unknown if u["name"]]  # somebody's name costs no try
             return {"done": False, "text": rep.unknown_text() + names, "names": maybe, "free": len(maybe) == len(rep.unknown)}
         have = words_of(rep.fixed)
-        if need and not any(have[i:i + len(n)] == n for n in need for i in range(len(have))):
+        whole = self.ex.d.everyday.full(have)[0]  # "Mi'n por a bin" has por a in it, and no too
+        if need and not any(ws[i:i + len(n)] == n for n in need for ws in (have, whole) for i in range(len(ws))):
             return {"done": False, "text": "The spelling is fine. Now use " + _either(s.words) + " in it."}
         if rep.slips and tries + 1 < OWN_TRIES:
             return {"done": False, "text": "Every word is right. One thing: " + rep.slips[0].why}

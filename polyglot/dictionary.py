@@ -9,12 +9,13 @@ import csv
 import hashlib
 import math
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from itertools import zip_longest
 from pathlib import Path
 
 from . import english
+from .everyday import read_everyday
 from .langpack import PACKS_DIR, LanguagePack, _bare
 
 TOKEN = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)*|\d+|\s+|[^\w\s]+", re.UNICODE)
@@ -65,6 +66,8 @@ class Entry:
         }
 
 
+# What the little words mean when one of them is half of a short form: k'otro, with another.
+_LITTLE = {"ta": "is", "pa": "for", "ku": "with", "na": "to", "di": "of", "un": "a", "e": "the", "no": "not", "a": "(did)", "mi": "I", "bo": "you", "nan": "they", "nos": "we"}
 _PARTICLES = {"for", "up", "down", "out", "off", "away", "back", "after"}
 _SHORT = [(r"\bcan't\b|\bcannot\b", "can not"), (r"\bwon't\b", "will not"), (r"n't\b", " not"), (r"\blet's\b", "let us"), (r"'m\b", " am"), (r"'re\b", " are"),
           (r"'ll\b", " will"), (r"'ve\b", " have"), (r"\b(it|he|she|that|there|here|what|who|where|how|when)'s\b", r"\1 is")]
@@ -207,6 +210,7 @@ class Dictionary:
             )
             e.en = _once(e.en)
             self.entries[r["word"].lower()] = e
+        self.everyday = replace(read_everyday(pack_name), known=lambda w: self.entries[w].count + 1 if w in self.entries else 0)
         self.english_verbs = english.VERBS | {m.group(1) for e in self.entries.values() for g in e.en if (m := re.match(r"to ([a-z]+)", g))}
         self.family: dict[str, list[Entry]] = {}  # kumpra: kumprá, kumpr'é, kumprando, kumpramentu, kumpradó
         for e in self.entries.values():
@@ -357,8 +361,8 @@ class Dictionary:
 
     def lookup(self, word: str) -> dict | None:
         key, how = self.resolve(word)
-        if key is None:
-            return None
+        if key is None or how == "accents" and self.everyday.parts(word):  # p'e is pa e, and not p'é
+            return self._short(word)
         e = self.entries[key]
         main = self.entries.get(e.plural_of) if e.plural_of else None
         out = (main or e).json()
@@ -372,6 +376,8 @@ class Dictionary:
             out["note"] = f"{word} is the Aruban spelling; on Curaçao it's {e.word}"
         elif how == "accents":
             out["note"] = f"Written with accents: {e.word}"
+        elif how == "exact" and (whole := self.everyday.parts(word)) and f"({' '.join(whole)})" not in "; ".join(e.en):
+            out["note"] = self._short_note(word, whole)
         elif how in ("done", "glued", "doing", "act", "doer"):
             out["note"] = self._form_note(word.lower(), e.word, how)
         elif e.form_of:
@@ -383,9 +389,30 @@ class Dictionary:
         out["family"] = [{"word": x.word, "en": x.brief(), "form": x.form} for x in sorted(self.family.get(verb, []), key=lambda x: _FORMS.index(x.form)) if x is not e and x.en]
         return out
 
+    def _short_note(self, word: str, whole: list[str]) -> str:
+        e = self.entries.get(word.lower())
+        ordinary = "'" not in word and e is not None and len(e.en) > 1  # paso is also a step
+        return f"{word} {'can be' if ordinary else 'is'} short for {' '.join(whole)}."
+
+    def _short(self, word: str) -> dict | None:
+        """A short form that has no entry of its own: p'otro is pa otro, for another."""
+        whole = self.everyday.parts(word)
+        if not whole:
+            return None
+        e = Entry(word=word.lower().replace("’", "'"), pos="", en=[self._short_en(word, whole)])
+        return e.json() | {"matched": "short", "asked": word, "note": self._short_note(word, whole), "examples": self.examples(" ".join(whole), 4),
+                           "related": [], "rule": None, "family": []}
+
+    def _short_en(self, word: str, whole: list[str]) -> str:
+        """Its English: from the list, or the first meaning of each word it stands for."""
+        first = lambda w: re.split(r"[;,(]", _LITTLE.get(w) or self.lookup_brief(w))[0].strip()
+        return self.everyday.meaning(word) or " ".join(x for w in whole if (x := first(w)))
+
     def lookup_brief(self, word: str, lang: str = "en") -> str:
         """A short translation, or nothing."""
         key, how = self.resolve(word)
+        if (key is None or how == "accents") and lang == "en" and (whole := self.everyday.parts(word)):
+            return self._short_en(word, whole)
         return self._brief(key, how, lang) if key else ""
 
     def _brief(self, key: str, how: str, lang: str = "en") -> str:
@@ -473,7 +500,7 @@ class Dictionary:
         def taught(k: str, q: str) -> bool:
             """A word of the course with this meaning: its first one before a second one, an early word before a late one."""
             e = self.entries[k]
-            if not e.items or " " in k or q not in (glosses := _glosses(e)):
+            if not e.items or " " in k or k in self.everyday.short and k != "bin" or q not in (glosses := _glosses(e)):  # awor before awo
                 return False
             plainly = q in (re.sub(r"^to ", "", p.strip()) for g in e.en for p in _COMMA.split(g.lower()))  # not "keep (a promise)"
             hit(k, 5e8 + 1e7 * ((glosses[0] == q) + 2 * plainly) - 1e5 * (e.level or 10) + min(e.count, 9e4))
@@ -569,7 +596,7 @@ class Dictionary:
                 out.append({"t": t})
                 continue
             key, how = self.resolve(t)
-            brief = self._brief(key, how, lang) if key else ""
+            brief = self._brief(key, how, lang) if key else self.lookup_brief(t, lang)  # p'otro: a short form without an entry
             e = self.entries.get(key) if key else None
             if e and e.plural_of:
                 e = self.entries.get(e.plural_of, e)

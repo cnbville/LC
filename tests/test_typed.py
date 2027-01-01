@@ -50,17 +50,17 @@ def test_a_typed_line_is_held_against_every_right_way():
 def test_what_counts_as_right(tmp_path):
     p, lr, known = lesson(tmp_path)
 
-    def answer(item, change, seed=1):
-        ep = say(p, lr, known, item, seed)
+    def answer(item, change, has=""):
+        ep = next(e for e in (say(p, lr, known, item, seed) for seed in range(1, 60)) if has in e.scene["pap"])
         return ep, p.ex.answer(lr, ep, answer=change(ep.scene["pap"]))
 
     ep, out = answer("kofi", lambda s: s)
     assert out["done"] and out["success"] and out["correct"] == ep.scene["pap"]
     _, out = answer("kofi", lambda s: s.lower().replace("ò", "o").rstrip(".?!"))
     assert out["success"] and "kòfi" in out["note"]  # an accent short is right, and said
-    _, out = answer("traha", lambda s: s.replace("ta traha", "ta trahando"), seed=5)
+    _, out = answer("traha", lambda s: s.replace("ta traha", "ta trahando"), has="ta traha")
     assert out["success"] and "trahando" in out["note"]
-    _, out = answer("bo", lambda s: s.replace("Bo ", "Boso ").replace(" bo ", " boso "), seed=7)
+    _, out = answer("bo", lambda s: s.replace("Bo ", "Boso ").replace(" bo ", " boso "), has="Bo ")
     assert out["success"] and "boso" in out["note"]
     ep = say(p, lr, known, "lo_future", 3)
     other = next(o for o in ep.scene["orders"])
@@ -84,7 +84,7 @@ def test_mi_gusta_and_mi_ta_gusta_are_both_right():
 
 def test_a_miss_says_what_is_off_and_then_shows_the_sentence(tmp_path):
     p, lr, known = lesson(tmp_path)
-    ep = say(p, lr, known, "mester", 2)
+    ep = next(e for e in (say(p, lr, known, "mester", 2) for _ in range(20)) if "mester di" not in e.scene["pap"])  # mester + verb
     out = p.ex.answer(lr, ep, answer=ep.scene["pap"].replace("mester", "mester ta"))
     assert not out["done"] and "mester" in out["text"] and any(t.get("slip") for t in out["tokens"])  # the reason, not just "wrong"
     assert p.ex.answer(lr, ep, answer=ep.scene["pap"])["success"]

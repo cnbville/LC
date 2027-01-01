@@ -260,9 +260,9 @@ class Path:
         old = {r.node_id for r in played if r.day < today()} - said
         say = next(((n, s) for n, s in nodes if n in old), None)
         return {"title": story.title, "title_en": story.title_en, "total": len(nodes), "read": sum(1 for n, _ in nodes if n in finished),
-                "next": {"node": nxt[0], "chapter": story.number(nxt[1].unit), "title": nxt[1].title, "title_en": nxt[1].title_en,
+                "next": {"node": nxt[0], "label": story.label(nxt[1].unit), "title": nxt[1].title, "title_en": nxt[1].title_en,
                          "open": at[nxt[0]] <= cur_idx} if nxt else None,
-                "said": len(said), "say": {"node": f"say:{say[0]}", "chapter": story.number(say[1].unit), "title_en": say[1].title_en} if say else None}
+                "said": len(said), "say": {"node": f"say:{say[0]}", "label": story.label(say[1].unit), "title_en": say[1].title_en} if say else None}
 
     def _item_brief(self, item_id: str, lis: dict) -> dict:
         it = self.pack.items[item_id]
@@ -615,7 +615,7 @@ class Path:
         if len(ids) <= run.pos:
             self.ex.level = self.level(learner, run.node_id)
         while len(ids) <= run.pos:
-            entry = run.queue[len(ids)]
+            entry = self._not_twice(run, len(ids))
             used = self._used_sentences(ids)
             mates = [q["item"] for q in run.queue if q["item"] != entry["item"]]
             met = self._met(learner, run.node_id)
@@ -634,6 +634,18 @@ class Path:
         self.db.flush()
         ep = self.db.get(Episode, ids[run.pos])
         return {"run": self._run_json(run), "exercise": self.ex.public(ep)}
+
+    @staticmethod
+    def _not_twice(run: LessonRun, at: int) -> dict:
+        """The next entry of the queue. What stood between two questions about one word can have dropped out: then another word goes first."""
+        q = list(run.queue)
+        entry = q[at]
+        if run.kind in ("lesson", "review", "check", "jump") and at and entry["mode"] != "retry" and q[at - 1]["item"] == entry["item"]:
+            other = next((i for i in range(at + 1, len(q)) if q[i]["item"] != entry["item"]), None)
+            if other is not None:
+                q.insert(at, q.pop(other))
+                run.queue = q
+        return q[at]
 
     def _used_sentences(self, ids: list[int]) -> set[str]:
         if not ids:
@@ -933,8 +945,7 @@ class Path:
         if run.kind == "story":
             scene, met = self._scene(run), self._met(learner, run.node_id)
             story = self.play.story
-            more = {"title": scene.title, "title_en": scene.title_en, "story": story.title, "chapter": story.number(scene.unit),
-                    "chapters": len(story.scenes), "memory": _from_memory(run), "transcript": self.play.transcript(scene, met, run.results),
+            more = {"title": scene.title, "title_en": scene.title_en, "story": story.title, "label": story.label(scene.unit), "chat": scene.chat, "memory": _from_memory(run), "transcript": self.play.transcript(scene, met, run.results),
                     "words": self.play.fresh_words(scene, met)}
         if run.kind == "chain":
             start = self.lab.say(self.lab.spec(run.queue[0]["from"])) if run.queue else None

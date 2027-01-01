@@ -12,14 +12,16 @@ function enterScene(r) {
   $("#ls-scene").hidden = false; $("#ls-tally").hidden = true; $("#sc-people-panel").hidden = false;
   const s = r.scene;
   $("#sc-num").textContent = s.chapter;
-  $("#sc-story").textContent = `${s.story} · ${s.chapter} of ${s.chapters}`;
+  $("#sc-story").textContent = s.chat ? `On your phone · chat ${s.chapter} of ${s.chapters}` : `${s.story} · scene ${s.chapter} of ${s.chapters}`;
+  $("#ls-scene").classList.toggle("chat", s.chat);
   $("#sc-title").textContent = s.title; $("#sc-title-en").textContent = s.title_en;
+  $("#sc-people-panel h2").textContent = s.chat ? "In this chat" : "In this scene";
   const ul = $("#sc-people"); ul.innerHTML = "";
   s.people.forEach((p) => {
     const li = el("li"); li.append(face(p.name));
     const t = el("span"); t.append(el("b", "", p.name), el("small", "", p.about)); li.append(t); ul.append(li);
   });
-  $("#ls-entry").innerHTML = s.memory ? '<p class="st-muted small">You know this scene. Now you say the lines: your own, and a few of the others\'. Another way of putting it is fine.</p>'
+  $("#ls-entry").innerHTML = s.memory ? '<p class="st-muted small">You know this one. Now you say the lines: your own, and a few of the others\'. Another way of putting it is fine.</p>'
     : '<p class="st-muted small">Tap any word to see what it means. A dotted line marks words the course hasn\'t taught yet.</p>';
   $("#sc-log").innerHTML = ""; $("#sc-act").innerHTML = "";
   sceneBar();
@@ -131,7 +133,7 @@ function saidNode(s, d) {
   }
   const n = bubble(s.who || "", d.said.tokens, d.said.en, !s.who || s.who === "You");
   if (d.example) {
-    const x = el("div", "sc-example"); x.append(el("span", "st-label", s.kind === "say" ? "In the story" : "One way to say it"), sceneTokens(d.example.tokens, "sentence small-s"), el("small", "", d.example.en));
+    const x = el("div", "sc-example"); x.append(el("span", "st-label", s.kind === "say" ? (scene.data.chat ? "In the chat" : "In the story") : "One way to say it"), sceneTokens(d.example.tokens, "sentence small-s"), el("small", "", d.example.en));
     n.append(x);
   }
   if (d.text) n.append(el("p", "sc-mark", d.text));
@@ -266,7 +268,7 @@ function finishAct(r) {
 
 function showSceneEnd() {
   const box = $("#sc-act"); box.className = "scene-act end"; box.innerHTML = "";
-  const b = el("button", "st-btn primary", "Close the scene "); b.append(el("kbd", "", "↵")); b.id = "sc-go"; b.onclick = closeScene;
+  const b = el("button", "st-btn primary", scene.data.chat ? "Close the chat " : "Close the scene "); b.append(el("kbd", "", "↵")); b.id = "sc-go"; b.onclick = closeScene;
   box.append(b);
   b.focus({ preventScroll: true });
 }
@@ -292,7 +294,7 @@ function sceneSummary(box, s) {
   $("#ls-entry").innerHTML = '<p class="st-muted small">Tap any word to see what it means.</p>';
   const hero = el("div", "sum-hero");
   hero.append(el("span", "st-outline sum-xp", `+${s.xp}`), el("div", "st-kicker", "XP"), el("h1", "", s.title));
-  hero.append(el("p", "st-hero-line", `${s.story}, scene ${s.chapter} of ${s.chapters}. ` + (s.memory ? `${s.right} of ${s.total} lines from memory, first time.` : `${s.right} of ${s.total} right first time.`)));
+  hero.append(el("p", "st-hero-line", `${s.chat ? s.label : `${s.story}, ${s.label.toLowerCase()}`}. ` + (s.memory ? `${s.right} of ${s.total} lines from memory, first time.` : `${s.right} of ${s.total} right first time.`)));
   box.append(hero);
   if (s.words.length) {
     box.append(el("h2", "sum-h", "Words you met on the way"));
@@ -300,7 +302,7 @@ function sceneSummary(box, s) {
     s.words.forEach((w) => { const li = el("li"); const t = el("span"); const b = el("b", "", w.form); b.lang = "pap"; t.append(b, el("small", "", w.gloss)); li.append(t); ul.append(li); });
     box.append(ul);
   }
-  box.append(el("h2", "sum-h", "The scene, start to finish"), transcript(s.transcript));
+  box.append(el("h2", "sum-h", s.chat ? "The chat, start to finish" : "The scene, start to finish"), transcript(s.transcript));
 }
 
 function transcript(rows) {

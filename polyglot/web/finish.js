@@ -120,7 +120,7 @@ function jumpDone(box, s) {
 // ------------------------------------------------------------------ and now
 function nextLabel(s) {
   const n = s.next_step, same = s.unit && n.unit === s.unit.no;
-  const what = n.kind === "story" ? "the story" : n.kind === "check" ? "the unit check" : n.kind === "grammar" ? "how it works" : n.name.toLowerCase();
+  const what = n.kind === "story" ? (n.name.startsWith("Chat: ") ? "a chat on your phone" : "the story") : n.kind === "check" ? "the unit check" : n.kind === "grammar" ? "how it works" : n.name.toLowerCase();
   if (s.unit?.complete || (s.kind === "jump" && s.unit)) return `Start unit ${n.unit}: ${n.title}`;
   return same ? `Next: ${what}` : `On with unit ${n.unit}: ${what}`;
 }

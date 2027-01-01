@@ -8,7 +8,7 @@ const ROLE = { who: "who", neg: "not", when: "when", verb: "does", what: "what",
 async function loadGrammar() {
   const [map, options] = await Promise.all([api(`/api/learners/${state.learner.id}/grammar`), gram.options || api("/api/lab")]);
   gram.map = map; gram.options = options;
-  gramMap(); gramSide();
+  gramMap(); gramSide(); gramWays();
   if (!gram.now) { gram.now = { ...LAB_START }; gram.before = null; }
   drawPicks(); await sayLab();
 }
@@ -113,6 +113,44 @@ function gramSide() {
 $("#gm-mix").onclick = () => startNode("patterns");
 $("#gm-chain").onclick = () => startNode("chain");
 
+// ------------------------------------------------------------------ how people really say it
+// Each way of shortening: what happens, two sentences both ways, and how common it is. The first row is open, the rest a tap away.
+const SOURCES = { songs: "Songs", blogs: "Blogs", news: "News" };
+function gramWays() {
+  const box = $("#gm-ways"), all = $("#gm-ways-all"), rows = gram.map.everyday; box.innerHTML = "";
+  const row = getComputedStyle(box).gridTemplateColumns.split(" ").length, first = row === 2 ? 4 : Math.max(3, row); // full rows only
+  const fold = (shut) => {
+    $$(".way", box).forEach((c, i) => { c.hidden = shut && i >= first; });
+    all.setAttribute("aria-expanded", String(!shut)); all.textContent = shut ? `Show all ${rows.length}` : "Show fewer";
+  };
+  rows.forEach((w) => box.append(wayCard(w)));
+  all.hidden = rows.length <= first;
+  all.onclick = () => { const shut = all.getAttribute("aria-expanded") === "true"; fold(shut); if (shut) box.scrollIntoView({ block: "nearest" }); };
+  fold(true);
+}
+
+function wayCard(w) {
+  const card = el("section", "way card st-panel"), h = el("h3", "", w.title.replaceAll(" → ", "\u00a0→\u00a0")), ul = el("ul", "way-pairs"), dl = el("dl", "way-share");
+  if (w.pairs[0].short) h.lang = "pap";
+  w.pairs.forEach((p) => {
+    const li = el("li"), a = el("span", "way-full", p.full); a.lang = "pap"; li.append(a);
+    if (p.short) { const b = el("b", "", p.short); b.lang = "pap"; li.append(b); }
+    li.append(el("small", "", p.en)); ul.append(li);
+  });
+  Object.entries(SOURCES).forEach(([k, name]) => {
+    const s = w.share[k], bar = el("span", "way-bar"), fill = el("i"), d = el("dd");
+    fill.style.width = `${s.pct}%`; bar.append(fill); bar.setAttribute("aria-hidden", "true");
+    d.append(bar, el("span", "way-pct", `${s.pct}%`)); d.title = `${s.short.toLocaleString()} of ${s.all.toLocaleString()} times`;
+    dl.append(el("dt", "", name), d);
+  });
+  card.append(h, el("p", "", w.text), ul, dl);
+  if (w.unit) {
+    const go = el("button", "flag-go", `Unit ${w.unit.no}: ${w.unit.title}`); go.type = "button"; go.onclick = () => (w.pattern ? openPattern(w.pattern) : openGuide(w.unit.id));
+    const p = el("p", "way-go", "You practise it in "); p.append(go); card.append(p);
+  }
+  return card;
+}
+
 // ------------------------------------------------------------------ the map
 function gramMap() {
   const box = $("#gram-map"); box.innerHTML = "";
@@ -198,7 +236,7 @@ async function openPattern(id) {
     rest.append(ul);
   };
   list("In use", c.examples, (r) => r.en);
-  list("In the story", c.story, (r) => `${r.en} (${r.who ? r.who + ", " : ""}scene ${r.chapter})`);
+  list("In the story", c.story, (r) => `${r.en} (${r.who ? r.who + ", " : ""}${r.label.toLowerCase()})`);
   sheet.append(rest);
 
   const row = el("div", "st-actions gc-go");

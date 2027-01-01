@@ -69,6 +69,23 @@ sections:
     - solo
     - kacho
     - di_nada
+  - id: s1u5
+    title: Fruit and juice
+    goal: Ask for fruit and something cold to drink
+    items:
+    - djus
+    - apel
+    - bakoba
+    - mango
+    - di_kind
+    - patia
+    - papaya
+    - anasa
+    - koko
+    - lamunchi
+    - batido
+    - refresko
+    - kenepa
 - n: 2
   title: Yesterday and tomorrow
   goal: Talk about what happened and what will happen, say no, ask, count, talk about food and family.
@@ -108,6 +125,23 @@ sections:
     - kuminda
     - piska
     - serbes
+  - id: s2u5
+    title: Animals
+    goal: Say which animal it is, and where you saw it
+    items:
+    - pushi
+    - lora
+    - gai
+    - animal
+    - ta_it_is
+    - lagadishi
+    - kolebra
+    - sapu
+    - djaka
+    - muskita
+    - barbulete
+    - turtuga
+    - arana
   - id: s2u3
     title: Counting and cooking
     goal: Count to ten, say what there is, tell someone what to do
@@ -143,6 +177,23 @@ sections:
     - lechi
     - ruman
     - famia
+  - id: s2u6
+    title: At the snèk
+    goal: 'Order at the snack bar: a piece of this, one more of that'
+    items:
+    - snek
+    - kopi
+    - hamburger
+    - pizza
+    - number_mas
+    - batata_hasa
+    - kroket
+    - pida
+    - eiskrim
+    - menu
+    - pika
+    - ekstra
+    - desayuno
 - n: 3
   title: Getting around
   goal: Ask where, when, who and why; get to places; tell the time; say what you can, must and like.
@@ -249,6 +300,55 @@ sections:
     - bolo
     - bibida
     - sopi
+  - id: s3u6
+    title: On the road
+    goal: Streets, cars, and how far it is
+    items:
+    - taksi
+    - adres
+    - skina
+    - mapa
+    - kon_adj
+    - stur
+    - motor
+    - gasolin
+    - pomp
+    - ordinal_di
+    - parker
+    - hanchi
+    - rotonde
+    - fila
+  - id: s3u7
+    title: At the beach
+    goal: Come swim, sit in the shade, look out for the waves
+    items:
+    - bin
+    - arena
+    - ola
+    - sombra
+    - bin_verb
+    - krema
+    - kima
+    - sambuya
+    - snorkel
+    - kokolishi
+    - dolfein
+    - tribon
+    - fresku
+  - id: s3u8
+    title: How people say it
+    goal: 'm''a, b''a, mi''n: the short forms you hear everywhere'
+    items:
+    - m_a
+    - b_a
+    - ma_ba
+    - mi_n
+    - bo_n
+    - n_contraction
+    - awo
+    - ki
+    - masha
+    - atrobe
 - n: 4
   title: Home and body
   goal: Talk about the house, your body, how you feel, colours and days; say whose, never, each other.
@@ -362,6 +462,27 @@ sections:
     - bisina
     - pidi
     - hospital
+  - id: s4u8
+    title: At the doctor's
+    goal: Say what hurts, get a prescription, take it three times a day
+    items:
+    - botika
+    - dolo
+    - mi_tin_dolo_di_kabes
+    - remedi
+    - pa_dia
+    - resept
+    - keintura
+    - tosa
+    - grip
+    - garganta
+    - stoma
+    - rudia
+    - herida
+    - dentista
+    - enfermera
+    - angua
+    - saludabel
   - id: s4u6
     title: Weather and fun
     goal: Rain, wind, dancing and singing; so hot, so much
@@ -404,6 +525,24 @@ sections:
     - kushina
     - djamars_djarason_djaweps
     - wikent
+  - id: s4u9
+    title: Cleaning day
+    goal: 'What you need, and who does what: you sweep, I wash'
+    items:
+    - basora
+    - bari
+    - flur
+    - stof
+    - mester_di
+    - tampoko
+    - strika
+    - wasmashin
+    - kashi
+    - strong_ami
+    - lampi
+    - muraya
+    - hember
+    - habon
 - n: 5
   title: Telling a story
   goal: Tell what used to happen, what was going on, when and if; compare things; say what you think.
@@ -415,9 +554,8 @@ sections:
     - tabata_was
     - paden
     - hiba
-    - remedi
-    - tabata
     - meimei
+    - tabata
     - kita
     - fiesta
     - tabatin
@@ -451,6 +589,23 @@ sections:
     - hasi_ana
     - selebra
     - pronto
+  - id: s5u9
+    title: Back at school
+    goal: Lessons, homework, marks, and how many years ago that was
+    items:
+    - yufrou
+    - les
+    - huiswerk
+    - nota
+    - ago_pasa
+    - pen
+    - papel
+    - borchi
+    - matematika
+    - kompanero
+    - diploma
+    - universidat
+    - studiante
   - id: s5u3
     title: If you ask me
     goal: Say if, and say what you think, know and hope
@@ -489,6 +644,28 @@ sections:
     - mesun
     - persona
     - skur
+  - id: s5u10
+    title: What shall I wear?
+    goal: Clothes and colours, and whose they are
+    items:
+    - kolo
+    - orano
+    - rosa
+    - maron
+    - ki_noun
+    - shinishi
+    - saya
+    - short
+    - sandalia
+    - mea
+    - par
+    - tas
+    - brel
+    - di_mi
+    - oloshi
+    - renchi
+    - pas
+    - moda
   - id: s5u5
     title: Starting out
     goal: Start, go on, stop; the countryside
@@ -552,20 +729,38 @@ sections:
     items:
     - patras
     - perde
-    - pushi
     - despensa
-    - laga_causative
     - abou
+    - laga_causative
     - manda
     - malesa
     - ariba
     - risibi
-    - dolo
     - pafo
     - trese
-    - mi_tin_dolo_di_kabes
     - edifisio
     - ofisina
+  - id: s5u11
+    title: On the phone
+    goal: Call, text, charge, and say why you couldn't
+    items:
+    - selular
+    - number
+    - lina
+    - momentu
+    - por_a
+    - tei
+    - kologa
+    - bateria
+    - karga
+    - internet
+    - foto
+    - app
+    - kodigo
+    - link
+    - video
+    - asta
+    - parse
 - n: 6
   title: Everyday detail
   goal: Join ideas with 'that', 'after', 'since'; the kitchen, shopping, feelings and opinions.
@@ -672,6 +867,27 @@ sections:
     - habri_adj
     - mustra
     - duru
+  - id: s6u11
+    title: Cooking a recipe
+    goal: Fry, boil, mix and pour, and what comes before what
+    items:
+    - wea
+    - panchi
+    - stof_kushina
+    - hasa
+    - before_after_verb
+    - herebe
+    - zeta
+    - harina
+    - meskla
+    - basha
+    - raspa
+    - konoflo
+    - tomati
+    - bonchi
+    - pampuna
+    - frishider
+    - kilo
   - id: s6u6
     title: Are you sure?
     goal: Choose, prefer, maybe, one way or the other
@@ -714,6 +930,28 @@ sections:
     - nanishi
     - entre
     - gastu
+  - id: s6u12
+    title: At work
+    goal: Who does what, where, and how well
+    items:
+    - karpinte
+    - mekaniko
+    - shofur
+    - bendedo
+    - job_no_un
+    - kantor
+    - sekretaria
+    - abogado
+    - kompania
+    - bare_adverb
+    - turno
+    - liber
+    - vakashon
+    - empleado
+    - entrevista
+    - solisita
+    - periodista
+    - sirbi
   - id: s6u8
     title: You're right
     goal: Opinions, blame, and exactly who it was
@@ -777,6 +1015,42 @@ sections:
     - priminti
     - avion
     - kumpli
+  - id: s6u13
+    title: Love
+    goal: Falling in love, missing someone, making up
+    items:
+    - amor
+    - namora
+    - sunchi
+    - felis
+    - as_as
+    - falta
+    - soledat
+    - preokupa
+    - sonrisa
+    - feel_prep
+    - kasamentu
+    - engana
+    - pordon
+    - pleita
+    - fiel
+    - spanta
+    - sintimentu
+    - alegria
+  - id: s6u14
+    title: How people say it II
+    goal: 'p''abo, t''ami, mane: what songs and messages do to words'
+    items:
+    - mane
+    - paso
+    - pami
+    - kubo
+    - pk_contraction
+    - t_contraction
+    - ko
+    - min
+    - dus
+    - awoki
 - n: 7
   title: Island life
   goal: Say that things were done, again, without, even if; family, celebrations and island life.
@@ -918,6 +1192,27 @@ sections:
     - trata
     - mi_ta_kere_ku
     - edat
+  - id: s7u10
+    title: Karnaval and music
+    goal: Costumes, drums and stages, and what people are doing
+    items:
+    - marcha
+    - reina
+    - rei
+    - disfras
+    - tin_hende_ta
+    - ritmo
+    - toka
+    - kitara
+    - kuarta
+    - bandera
+    - grita
+    - premio
+    - konkurso
+    - kantante
+    - konsierto
+    - tarima
+    - trahe
   - id: s7u8
     title: Games and sport
     goal: Cousins, football, and the one who does it
@@ -960,6 +1255,19 @@ sections:
     - dono
     - bario
     - publiko
+  - id: s7u11
+    title: How people say it III
+    goal: 'fo''i, kant''i, yu''i: what happens to di'
+    items:
+    - fo_i
+    - kant_i
+    - yu_i
+    - band_i
+    - i_short
+    - tra_i
+    - ko_i
+    - asin_aki
+    - bou_i
 - n: 8
   title: Making a point
   goal: If only, although, not only ... but also, as soon as; society, news and work.
@@ -1091,6 +1399,27 @@ sections:
     - solamente
     - kurashi
     - turismo
+  - id: s8u10
+    title: Travel
+    goal: Flights, suitcases, customs, and asking without asking
+    items:
+    - maleta
+    - pasaporte
+    - pasashi
+    - buelo
+    - indirect_question
+    - hotel
+    - reserva
+    - bista
+    - dura
+    - duana
+    - frontera
+    - retraso
+    - guia
+    - tradusi
+    - doler
+    - euro
+    - destinashon
   - id: s8u7
     title: Probably
     goal: Probably, really, mainly; feelings, wages, taxes
@@ -1112,6 +1441,23 @@ sections:
     - realmente
     - rabia_noun
     - seguro
+  - id: s8u11
+    title: House and money
+    goal: Moving, building, borrowing, paying
+    items:
+    - apartamento
+    - muda
+    - konstrui
+    - horta
+    - nan_people
+    - dak
+    - tereno
+    - piso
+    - hipotek
+    - fiansa
+    - kesh
+    - tarheta
+    - faktura
   - id: s8u8
     title: Hope
     goal: Wishes, agreements, memory, projects
@@ -1194,7 +1540,6 @@ sections:
     - redu
     - chuchubi
     - menshona
-    - m_a
     - watapana
     - tula
     - krea
@@ -1202,13 +1547,13 @@ sections:
     - tema
   - id: s9u3
     title: History
-    goal: Culture, history, festivals, and ta in fast speech
+    goal: Culture, history, festivals, and how a newspaper says it was done
     items:
     - demostra
     - pa_motibu_di
     - kadushi
     - soberania
-    - t_contraction
+    - ser_passive
     - refleha
     - den_kuadro_di
     - trankera
@@ -1243,13 +1588,13 @@ sections:
     - antepasado
   - id: s9u5
     title: Yu di Kòrsou
-    goal: Identity and heritage, and no in fast speech
+    goal: 'Identity and heritage, and asking: isn''t it?'
     items:
     - medida
     - estrecho
     - dikon
     - sklabitut
-    - n_contraction
+    - tag_question
     - supsidio
     - eksitoso
     - mucha_homber
@@ -1262,6 +1607,23 @@ sections:
     - yu_di_korsou
     - origen
     - enfrenta
+  - id: s9u6
+    title: Street talk
+    goal: 'Kumbai, swa: how friends talk to each other'
+    items:
+    - kumbai
+    - swa
+    - mai
+    - kompai
+    - numa_soft
+    - gewoon
+    - net
+    - chill
+    - chens
+    - djop
+    - ke_men
+    - wanta
+    - oke
 - n: 10
   title: Sayings
   goal: The idioms and proverbs people actually use.

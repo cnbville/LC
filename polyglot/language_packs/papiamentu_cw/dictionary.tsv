@@ -1,9 +1,11 @@
 # Offline dictionary, Curaçao spelling. Built by scripts/build_dictionary.py; see SOURCES.md.
 word	pos	en	en_source	nl	es	plural_of	aruba	items	level	count	official
+..., no ta asina?	phrase	isn't it? don't you? right? (one question for all of them)	course					tag_question	9	0	
 a	tense marker	marks what happened (mi a kome: I ate, I've eaten)	aruba							60890	
 a + verb	phrase	completed past action (mi a bai)	course					a_past	2	0	
 a kaba di + verb	phrase	have just done	course					kaba_di	6	0	
 a keda + participle	phrase	got / ended up ...-ed	course					keda_passive	7	0	
+a ser + participle	phrase	was ...-ed, in news and letters (a ser bendí = was sold)	course					ser_passive	9	0	
 a wòrdu + participle	phrase	passive: was ...-ed	course					wordu_passive	7	0	
 abandono	noun	neglect	gatitos							0	yes
 abarká	verb	embrace; cover (a subject)	claude							0	yes
@@ -42,7 +44,7 @@ ablativo	noun									0	yes
 ablativonan						ablativo				0	yes
 ablif	interjection									0	yes
 abo	pronoun	you (with emphasis); you; you (emphatic); you (singular, emphatic)	aruba,course,gatitos	jij (met nadruk); jou	tú; ti			ami_abo	4	882	yes
-abogado	noun	lawyer	gatitos	advocaat	abogado					23	yes
+abogado	noun	lawyer	gatitos	advocaat	abogado			abogado	6	23	yes
 abogadonan						abogado				13	yes
 abogasia	noun	law; the legal profession	claude							0	yes
 abolí	adjective, verb	to abolish	aruba	afschaffen	abolir		aboli			11	yes
@@ -143,7 +145,7 @@ adorno	noun	decoration; ornament	claude							7	yes
 adornonan						adorno				8	yes
 adrei	noun									7	yes
 adreinan						adrei				0	yes
-adrès	noun	address	gatitos	adres	dirección		adres			90	yes
+adrès	noun	address	gatitos	adres	dirección		adres	adres	3	90	yes
 adrèsnan						adrès				3	yes
 adúltera										17	
 adulterio	noun	adultery	claude							47	yes
@@ -497,7 +499,7 @@ alegóriko	adjective									0	yes
 alegrá	verb	to cheer up; glad	claude							19	yes
 alegrando										0	yes
 alegre	adjective	cheerful	claude							27	yes
-alegria	noun	joy; happiness	aruba	vreugde; blijdschap	alegría					134	yes
+alegria	noun	joy; happiness	aruba	vreugde; blijdschap	alegría			alegria	6	134	yes
 alehá	adjective, verb	to move away; to distance; to keep away	aruba	verwijderen; op afstand houden	alejar; alejarse		aleha			35	yes
 alehando										0	yes
 alehandrino	noun									0	yes
@@ -703,6 +705,7 @@ amerikano	adjective, noun	American	claude							14	yes
 amerikanonan						amerikano				0	yes
 amétriko	adjective									0	yes
 ami	pronoun	me (with emphasis); I; me; I (emphatic); me (emphatic)	aruba,course,gatitos	ik (met nadruk); mij	yo; mí			ami_abo	4	1108	yes
+ami! abo!	phrase	me, you, when it's really about you (Ami tambe = me too)	course					strong_ami	4	0	
 amienda										8	
 amiga	noun	friend (female)	aruba	vriendin	amiga					14	yes
 amigabel	adjective									4	yes
@@ -726,7 +729,7 @@ amonestashon	noun									0	yes
 amoniak	noun	ammonia	claude							0	yes
 amonita										13	
 amonitanan						amonita				15	
-amor	noun	love	gatitos	liefde	amor					283	yes
+amor	noun	love	gatitos	liefde	amor			amor	6	283	yes
 amoral	adjective									0	yes
 amoralidat	noun									0	yes
 amoreo										24	
@@ -780,7 +783,7 @@ anárkiko	adjective									0	yes
 anarkismo	noun									0	yes
 anarkista	noun									0	yes
 anarkistanan						anarkista				0	yes
-anasa	noun	pineapple	gatitos							0	yes
+anasa	noun	pineapple	gatitos					anasa	1	0	yes
 anasanan						anasa				0	yes
 anatomia	noun	anatomy	claude							0	yes
 anatómiko	adjective									0	yes
@@ -830,7 +833,7 @@ anglonan						anglo				0	yes
 Angola	noun									3	yes
 angoles	adjective, noun									0	yes
 angolesnan						angoles				0	yes
-angua	noun	needle	claude							8	yes
+angua	noun	needle, injection	claude,course					angua	4	8	yes
 anguanan						angua				0	yes
 anguelitu	noun									0	yes
 anguelitunan						anguelitu				0	yes
@@ -852,7 +855,7 @@ anilina	noun									0	yes
 animá	adjective, verb	encourage; cheer	gatitos							23	yes
 animadó	noun									0	yes
 animadónan						animadó				0	yes
-animal	adjective, noun	animal	aruba	dier	animal					56	yes
+animal	adjective, noun	animal	aruba	dier	animal			animal	2	56	yes
 animalnan						animal				20	yes
 animando										0	yes
 animashon	noun									9	yes
@@ -1013,7 +1016,7 @@ aparishon	noun	appearance	claude							6	yes
 aparishonnan						aparishon				0	yes
 apart	adjective	separate; apart	gatitos							17	yes
 apartá	adjective, verb	remote	gatitos							62	yes
-apartamento	noun	apartment	gatitos							19	yes
+apartamento	noun	flat, apartment	course,gatitos					apartamento	8	19	yes
 apartamentonan						apartamento				6	yes
 apartamentu	noun									10	yes
 apartando										0	yes
@@ -1029,7 +1032,7 @@ apdiká	verb									0	yes
 apdikashon	noun									0	yes
 apdómen	noun	abdomen	claude							0	yes
 apdominal	adjective									0	yes
-apel	noun	apple	gatitos							6	yes
+apel	noun	apple	gatitos					apel	1	6	yes
 apèl	noun	appeal	claude							0	yes
 apelá	adjective, verb	to appeal	aruba	in beroep gaan; een beroep doen op	apelar		apela			17	yes
 apelando										0	yes
@@ -1096,7 +1099,7 @@ apostròfnan						apostròf				0	yes
 apoyá	adjective, verb	to support	aruba	steunen; ondersteunen	apoyar		apoya			43	yes
 apoyando										0	yes
 apoyo	noun	support	gatitos	steun	apoyo					54	yes
-app	noun	app	claude							74	
+app	noun	app, WhatsApp message	claude,course					app	5	74	
 aprel	noun	april	gatitos					aprel_mei_yuni	5	470	yes
 aprendis	noun	apprentice	claude							0	yes
 aprendisnan						aprendis				0	yes
@@ -1159,7 +1162,7 @@ arabirnan						arabir				6	yes
 aram										23	
 arameo										10	
 aranan						ara				0	yes
-araña	noun	spider	claude							5	yes
+araña	noun	spider	claude					arana	2	5	yes
 arañanan						araña				0	yes
 arawak	adjective, noun	Arawak	claude							0	yes
 arawaknan						arawak				0	yes
@@ -1188,7 +1191,7 @@ areglista	noun									0	yes
 areglistanan						areglista				0	yes
 areglo	noun	arrangement; settlement	claude							222	yes
 areglonan						areglo				11	yes
-arena	noun	arena; sand	claude							6	yes
+arena	noun	arena; sand	claude					arena	3	6	yes
 arenanan						arena				0	yes
 arepa	noun	arepa; cornmeal cake	claude							0	yes
 arepanan						arepa				0	yes
@@ -1402,7 +1405,7 @@ asimétriko	adjective									0	yes
 asimilá	adjective, verb	assimilate	claude							0	yes
 asimilando										0	yes
 asimilashon	noun									0	yes
-asin'aki	adverb	like this (asina aki)	claude							71	
+asin'aki	adverb	like this (asina aki)	claude					asin_aki	7	71	
 asin'akí										11	
 asina	adverb	like this, so; thus; as soon as	aruba,course	zo; aldus	así; tan			asina	4	5083	yes
 asina + adjective	phrase	so ... , this ...	course					asina_adj	4	0	
@@ -1458,7 +1461,7 @@ aspirin	noun	aspirin	claude							0	yes
 aspirina	noun	aspirin	claude							0	yes
 aspirinanan						aspirina				0	yes
 aspirinnan						aspirin				0	yes
-asta	preposition	even; until	claude							291	yes
+asta	preposition	even; until	claude					asta	5	291	yes
 aster	noun, verb									0	yes
 asterisko	noun									0	yes
 asteriskonan						asterisko				0	yes
@@ -1592,7 +1595,7 @@ atributo	noun	attribute	gatitos							0	yes
 atributonan						atributo				0	yes
 atril	noun	lectern; music stand	claude							0	yes
 atrilnan						atril				0	yes
-atrobe	adverb	re; again	gatitos	weer; opnieuw	otra vez; de nuevo					354	yes
+atrobe	adverb	re; again	gatitos	weer; opnieuw	otra vez; de nuevo			atrobe	3	354	yes
 atvènt	noun									0	yes
 atventismo	noun									0	yes
 atventista	adjective, noun									4	yes
@@ -1679,6 +1682,8 @@ awèl	interjection	then; well (interjection); well then	aruba,gatitos	nou; welnu
 awendia	adverb	nowadays; today	aruba,gatitos	tegenwoordig; vandaag de dag	hoy en día; actualmente					45	yes
 aweró	adverb	later	gatitos							0	yes
 awó	adverb	now	aruba	nu	ahora		awo			3	yes
+awo	adverb	now (awor)	claude					awo	3	0	
+awoki	adverb	right now (awor aki)	claude					awoki	6	0	
 awor	adverb	now	course	nu	ahora			awor	3	2806	yes
 aworaki	adverb	right now, nowadays; now; immediately	aruba,course,gatitos	nu meteen; direct	ahora mismo; enseguida			aworaki	6	22	
 aworakí	adverb	right now; immediately	aruba	nu meteen; direct	ahora mismo; enseguida		aworaki			26	
@@ -1696,6 +1701,7 @@ ayudo	noun	help; aid; assistance	aruba	hulp; bijstand	ayuda					89	yes
 azar		chance	claude							15	
 Azerbeidjan	noun									0	yes
 b	noun									217	yes
+b'a	pronoun, tense marker	you did (bo a)	claude					b_a	3	0	
 ba	interjection									9	yes
 baba	noun, verb									3	yes
 babá	adjective									0	yes
@@ -1747,6 +1753,7 @@ bai + verb	phrase	go and do, going to	course					bai_verb	3	0
 bai bèk	phrase	to go back	claude							0	
 bai gaña baka	phrase	I don't believe you (go lie to a cow)	course					bai_gana_baka	10	0	
 bai laga	phrase	go and leave behind	course					bai_laga	8	0	
+bai numa, laga numa	phrase	just ..., go ahead (numa after the verb)	course					numa_soft	9	0	
 baiben	noun									0	yes
 baibennan						baiben				0	yes
 baidó	noun									0	yes
@@ -1787,7 +1794,7 @@ bakianunan						bakianu				0	yes
 bakinan						baki				51	yes
 bakiou	noun									0	yes
 bakiounan						bakiou				0	yes
-bakoba	noun	banana	gatitos	banaan	banana; banano		bacoba			0	yes
+bakoba	noun	banana	gatitos	banaan	banana; banano		bacoba	bakoba	1	0	yes
 bakobanan						bakoba				0	yes
 bakteria	noun	bacteria	claude							26	yes
 bakterianan						bakteria				0	yes
@@ -1891,14 +1898,14 @@ banana	noun	plantain; banana	aruba	bakbanaan; banaan	plátano macho; banana					
 banananan						banana				0	yes
 banchi	noun									19	yes
 banchinan						banchi				12	yes
-band'i										12	
+band'i	preposition	next to (banda di)	claude					band_i	7	12	
 banda	noun, verb	side; band	gatitos	kant; zijde	lado					1413	yes
 bandá	adjective	side	aruba	kant; zijde	lado		banda			0	yes
 banda di	phrase	next to; around (a time); beside	course,gatitos					banda_di	5	0	
 Bándabou	noun	the western, rural side of the island	course					bandabou	9	54	yes
 bandanan						banda				23	yes
 Bándariba	noun	the eastern part of Curaçao	claude							24	yes
-bandera	noun	flag	gatitos	vlag	bandera					201	yes
+bandera	noun	flag	gatitos	vlag	bandera			bandera	7	201	yes
 banderá	adjective						bandera			0	yes
 banderanan						bandera				0	yes
 banderin	noun									0	yes
@@ -1993,7 +2000,7 @@ barbí	noun									0	yes
 barbínan						barbí				0	yes
 barbon	adjective, noun	man with a beard	claude							0	yes
 Barbuda										10	yes
-barbulètè	noun	butterfly	gatitos							0	yes
+barbulètè	noun	butterfly	gatitos					barbulete	2	0	yes
 barbulètènan						barbulètè				0	yes
 barera	noun	barrier; obstacle	aruba,gatitos	barrière; obstakel	barrera; obstáculo					23	
 bareranan						barera				12	
@@ -2001,7 +2008,7 @@ barèt	noun	beret	claude							12	yes
 barete	noun									0	yes
 baretenan						barete				0	yes
 barètnan						barèt				0	yes
-bari	verb	sweep; barrel	aruba,gatitos	vegen; vat	barrer; barril					20	yes
+bari	verb	sweep; barrel	aruba,gatitos	vegen; vat	barrer; barril			bari	4	20	yes
 barí	adjective, noun	to sweep; barrel	aruba	vegen; vat	barrer; barril		bari			15	yes
 bariante	noun									0	yes
 bariantenan						bariante				0	yes
@@ -2054,7 +2061,7 @@ base	noun	base; basis	aruba,gatitos	basis	base					616	yes
 basenan						base				18	yes
 bash'abou										38	
 bash'é										21	
-basha	verb	to pour; to spill; to throw down	aruba	gieten; morsen; neergooien	verter; derramar; tirar					236	yes
+basha	verb	to pour; to spill; to throw down	aruba	gieten; morsen; neergooien	verter; derramar; tirar			basha	6	236	yes
 bashá	adjective	to pour; to spill; to throw down	aruba	gieten; morsen; neergooien	verter; derramar; tirar		basha			80	yes
 bashamentu	noun									0	yes
 bashando										4	yes
@@ -2076,7 +2083,7 @@ basket	noun	basket; basketball	claude							0	yes
 basketbòl	noun	basketball	claude							4	yes
 basketnan						basket				0	yes
 basnan						bas				0	yes
-basora	noun	broom	gatitos	bezem	escoba					0	yes
+basora	noun	broom	gatitos	bezem	escoba			basora	4	0	yes
 basoranan						basora				0	yes
 basta	adjective, adverb, interjection	quite, enough; plenty; fairly; as long as (basta ku)	aruba,course,gatitos	genoeg; tamelijk; mits (basta ku)	suficiente; bastante; con tal que (basta cu)			basta	4	184	yes
 bastante	adjective	quite a lot; enough; rather	aruba	behoorlijk veel; genoeg; tamelijk	bastante					75	yes
@@ -2090,6 +2097,7 @@ bastonnan						baston				0	yes
 bata	noun	dressing gown; coat	claude							7	yes
 batanan						bata				0	yes
 batata	noun	potato	gatitos	aardappel	papa; patata			batata	6	8	yes
+batata hasá	phrase	fries	course					batata_hasa	2	0	
 batatanan						batata				0	yes
 bataya	noun	battle; fight; struggle	aruba,gatitos	strijd; gevecht; veldslag	batalla; lucha					203	yes
 batayá	adjective, verb	to battle, fight	claude	strijden	batallar		bataya			4	yes
@@ -2100,13 +2108,13 @@ batayonnan						batayon				0	yes
 bate	noun	baseball bat	claude							0	yes
 bateadó		batter (baseball)	claude							0	
 batenan						bate				0	yes
-bateria	noun	battery	gatitos							18	yes
+bateria	noun	battery	gatitos					bateria	5	18	yes
 baterianan						bateria				0	yes
 bati	verb	beat, knock; stir; shake; to clap	aruba,course,gatitos	slaan; kloppen; klappen	golpear; batir; tocar			bati	7	150	yes
 batí	adjective	to beat; to knock; to clap	aruba	slaan; kloppen; klappen	golpear; batir; tocar		bati			27	yes
 batiandi	adjective, noun									0	yes
 batiandinan						batiandi				0	yes
-batido	noun	milkshake; shaken drink	claude							3	yes
+batido	noun	smoothie, milkshake; shaken drink	claude,course					batido	1	3	yes
 batidó	noun									0	yes
 batidonan						batido				0	yes
 batidónan						batidó				0	yes
@@ -2218,7 +2226,7 @@ bend'é										14
 benda	noun, verb									0	yes
 bendá	adjective									0	yes
 bende	noun, verb	sell	course	verkopen	vender			bende	3	300	yes
-bendedó	noun	vendor	gatitos							34	yes
+bendedó	noun	seller, shop assistant; vendor	course,gatitos					bendedo	6	34	yes
 bendedónan						bendedó				6	yes
 bendementu	noun									3	yes
 bènder	noun									0	yes
@@ -2448,7 +2456,8 @@ bilingwismo	noun									0	yes
 bim	interjection									5	yes
 bimensual	adjective									0	yes
 bimestral	adjective									0	yes
-bin	verb	to come	aruba	komen	venir					3141	yes
+bin	verb	come (short for bini); to come	aruba,course	komen	venir			bin	3	3141	yes
+bin + verb	phrase	come and ... (Bin kome! = Come and eat!)	course					bin_verb	3	0	
 biná	noun	deer	gatitos	hert	venado; ciervo		bina			24	yes
 binager	noun	vinegar	gatitos							12	yes
 binagernan						binager				0	yes
@@ -2564,7 +2573,7 @@ bisòn	noun									0	yes
 bisònnan						bisòn				0	yes
 bispou	adjective									0	yes
 bispu	noun	bishop	claude							4	yes
-bista	noun	view; glance; sight; given that (en bista cu)	aruba,gatitos	zicht; uitzicht; gezien (en bista cu)	vista; en vista de que					934	yes
+bista	noun	view; glance; sight; given that (en bista cu)	aruba,gatitos	zicht; uitzicht; gezien (en bista cu)	vista; en vista de que			bista	8	934	yes
 bistanan						bista				0	yes
 bistek	noun	steak	claude							0	yes
 bisteknan						bistek				0	yes
@@ -2694,6 +2703,7 @@ bo mes	phrase	yourself	course					mi_mes	7	0
 bo no por kome karni, nenga wesu	phrase	you can't take the good and refuse the hard part	course					kome_karni_nenga_wesu	10	0	
 bo por yuda mi?	phrase	can you help me?	course					bo_por_yuda_mi	5	0	
 bo tin rason	phrase	you're right	course					bo_tin_rason	6	0	
+bo'n	pronoun	you don't (bo no)	claude					bo_n	3	0	
 bobedat	noun	foolishness	claude							24	yes
 bobedatnan						bobedat				0	yes
 bòbelgòm	noun	bubble gum	claude							0	yes
@@ -2833,7 +2843,7 @@ Bonaire	noun	Bonaire	aruba	Bonaire	Bonaire					50	yes
 bonansa	noun	calm; prosperity	claude							0	yes
 bonbiní		welcome	aruba	welkom	bienvenido		bonbini			15	
 bòncha	verb									0	yes
-bonchi	noun	bean	aruba	boon	frijol; judía					4	yes
+bonchi	noun	beans; bean	aruba,course	boon	frijol; judía			bonchi	6	4	yes
 bònchi	noun	bean	aruba	boon	frijol; judía		bonchi			0	yes
 bonchinan		beans	gatitos			bonchi				0	yes
 bònchinan						bònchi				0	yes
@@ -2865,7 +2875,7 @@ bora	verb	bore	gatitos							6	yes
 borá	adjective									0	yes
 boramentu	noun									0	yes
 borando										0	yes
-bòrchi	noun	board; sign	aruba,gatitos	bord; bordje	letrero; tablero		borchi			99	yes
+bòrchi	noun	board, blackboard; sign	aruba,course,gatitos	bord; bordje	letrero; tablero		borchi	borchi	5	99	yes
 bòrchinan						bòrchi				79	yes
 bòrda	verb	embroider; embroidery	claude							0	yes
 bòrdadó	noun									0	yes
@@ -2921,7 +2931,7 @@ boteyadó	noun									0	yes
 boteyadónan						boteyadó				0	yes
 boteyamentu	noun									0	yes
 boteyando										0	yes
-botika	noun	pharmacy; chemist's	claude							21	yes
+botika	noun	pharmacy; chemist's	claude					botika	4	21	yes
 botikanan						botika				5	yes
 botikario	noun									14	yes
 botikarionan						botikario				0	yes
@@ -2939,6 +2949,7 @@ botoreinan						botorei				0	yes
 botsuano										0	yes
 Botswana										0	yes
 bou	noun, verb	under; below	aruba	onder; beneden	debajo; bajo					1372	yes
+bou'i	preposition	under (bou di)	claude					bou_i	7	0	
 bout	adjective, noun									0	yes
 boutismo	noun	baptism	claude							22	yes
 boutiso	noun									0	yes
@@ -2998,7 +3009,7 @@ breitnan						breit				0	yes
 brek	noun, verb									5	yes
 brekmentu	noun									0	yes
 breknan						brek				0	yes
-brel	noun	glasses	claude							5	yes
+brel	noun	glasses	claude					brel	5	5	yes
 brelnan		glasses	gatitos			brel				0	yes
 brenòli	noun									0	yes
 brenòlinan						brenòli				0	yes
@@ -3126,7 +3137,7 @@ budista	adjective, noun									0	yes
 budistanan						budista				0	yes
 budum	interjection									0	yes
 bue	noun	ox	gatitos							141	yes
-buelo	noun	flight	claude							78	yes
+buelo	noun	flight	claude					buelo	8	78	yes
 buelonan						buelo				43	yes
 buèlta	noun	turn; round; twist	aruba	draai; ronde; wending	vuelta		buelta			11	yes
 buèltanan						buèlta				0	yes
@@ -3370,7 +3381,7 @@ chemené	noun	chimney	claude							3	yes
 chèmènè	noun									0	yes
 chemenénan						chemené				0	yes
 chèmènènan						chèmènè				0	yes
-chèns	noun	chance; odds; opportunity	aruba,gatitos	kans	oportunidad; chance		chens			74	yes
+chèns	noun	chance; odds; opportunity	aruba,gatitos	kans	oportunidad; chance		chens	chens	9	74	yes
 chènsnan						chèns				0	yes
 chep	noun, verb									0	yes
 chèpèchèpè	adjective, noun									0	yes
@@ -3417,6 +3428,7 @@ chilenanan						chilena				0	yes
 chileno	adjective, noun	Chilean	claude							0	yes
 chilenonan						chileno				0	yes
 chilin	noun									0	yes
+chill	verb, adjective	to relax, relaxed; to relax, relaxed (from English)	claude,course					chill	9	0	
 chimené	noun	chimney	claude							0	yes
 chimenénan						chimené				0	yes
 chimichimi	noun									0	yes
@@ -3524,7 +3536,7 @@ dado	adjective	given; dice	aruba	gegeven; dobbelsteen	dado					32	yes
 dagfar	verb									0	yes
 dais	noun									0	yes
 daisnan						dais				0	yes
-dak	noun	roof	aruba	dak	techo					95	yes
+dak	noun	roof	aruba	dak	techo			dak	8	95	yes
 daka										0	yes
 daklos	adjective, noun	homeless	claude							0	yes
 daklosnan						daklos				0	yes
@@ -3852,7 +3864,7 @@ densidat	noun	density	gatitos							0	yes
 denso	adjective	dense	claude							0	yes
 dental	adjective									0	yes
 denter	adverb	inside; within	claude							139	yes
-dentista	noun	dentist	gatitos							0	yes
+dentista	noun	dentist	gatitos					dentista	4	0	yes
 dentistanan						dentista				0	yes
 dentro										40	
 denunsia	noun	formal complaint	claude							19	yes
@@ -3987,7 +3999,7 @@ desaster	noun	disaster	gatitos	ramp	desastre					93	yes
 desastroso	adjective	disastrous	aruba	rampzalig	desastroso					5	yes
 desayuná	verb	have breakfast	gatitos							3	yes
 desayunando										0	yes
-desayuno	noun	breakfast	gatitos							7	yes
+desayuno	noun	breakfast	gatitos					desayuno	2	7	yes
 desayunonan						desayuno				0	yes
 desbalansá	adjective									0	yes
 desbalanse	noun	imbalance	claude							0	yes
@@ -4226,7 +4238,7 @@ destilá	adjective, verb	distil	claude							0	yes
 destilando										0	yes
 destilashon	noun									0	yes
 destiná	adjective, verb	intended	gatitos							101	
-destinashon	noun	destination	aruba	bestemming	destino		destinacion			73	yes
+destinashon	noun	destination	aruba	bestemming	destino		destinacion	destinashon	8	73	yes
 destinashonnan						destinashon				11	yes
 destinatario	noun	recipient; addressee; target	aruba	ontvanger; geadresseerde; doel	destinatario					0	yes
 destinatarionan						destinatario				0	yes
@@ -4489,7 +4501,7 @@ diósesisnan						diósesis				0	yes
 diosnan						dios				223	yes
 diosolopaga										0	yes
 dipfris	adjective, verb									0	yes
-diploma	noun	degree; diploma	aruba,gatitos	diploma	diploma					72	yes
+diploma	noun	degree; diploma	aruba,gatitos	diploma	diploma			diploma	5	72	yes
 diplomá	adjective	qualified, with a diploma	claude	gediplomeerd	diplomado		diploma			0	yes
 diplomanan						diploma				7	yes
 diplomasia	noun	diplomacy	claude							8	yes
@@ -4539,7 +4551,7 @@ disernimentu										21
 disertashon	noun	dissertation	claude							24	
 disfemístiko	adjective									0	yes
 disformal	adjective									0	yes
-disfras	noun	disguise	gatitos							0	yes
+disfras	noun	costume; disguise	course,gatitos					disfras	7	0	yes
 disfrasá	adjective, verb	to disguise; to dress up	aruba	verkleden; vermommen	disfrazar; disfrazarse		disfrasa			12	yes
 disfrasnan						disfras				0	yes
 disfrutá	verb	enjoy	gatitos	genieten	disfrutar		disfruta			109	yes
@@ -4710,7 +4722,7 @@ djadjando										0	yes
 djadumingu	noun	Sunday	course					djadumingu	4	179	yes
 djadumingunan						djadumingu				0	yes
 djafó										3	yes
-djaka	noun	rat	gatitos							9	yes
+djaka	noun	rat	gatitos					djaka	2	9	yes
 djakanan						djaka				0	yes
 djakarou	noun									0	yes
 djakarounan						djakarou				0	yes
@@ -4794,7 +4806,7 @@ djondjorofé										0	yes
 djondjorofénan						djondjorofé				0	yes
 djònki	noun									0	yes
 djònkinan						djònki				0	yes
-djòp	noun	job	claude							0	yes
+djòp	noun	job	claude					djop	9	0	yes
 djòpnan						djòp				0	yes
 djosolopaga										0	yes
 djublum	interjection									0	yes
@@ -4808,7 +4820,8 @@ djukupreis	verb									0	yes
 djùmp	interjection, verb	jump	claude							0	yes
 djùmpùp	noun									0	yes
 djùmpùpnan						djùmpùp				0	yes
-djus	noun	juice	gatitos							6	yes
+djus	noun	juice	gatitos					djus	1	6	yes
+djus di + the kind	phrase	what something is made of (djus di apel = apple juice)	course					di_kind	1	0	
 djusnan						djus				0	yes
 do	noun	do (musical note); C	aruba	do; c	do					16	yes
 dobar	noun									0	yes
@@ -4856,12 +4869,12 @@ dokumentonan						dokumento				215	yes
 dokumentu	noun	document	claude							23	yes
 dokumentunan						dokumentu				29	yes
 dòl	noun, verb									0	yes
-dòler	noun	dollar	claude							14	yes
+dòler	noun	dollar	claude					doler	8	14	yes
 dòlernan						dòler				0	yes
-dòlfein	noun	dolphin	claude							14	yes
+dòlfein	noun	dolphin	claude					dolfein	3	14	yes
 dòlfeinnan						dòlfein				0	yes
 dòlnan						dòl				0	yes
-doló	noun	pain; sore; ache	course,gatitos					dolo	5	108	yes
+doló	noun	pain; sore; ache	course,gatitos					dolo	4	108	yes
 dòlò	noun									0	yes
 dolónan						doló				12	yes
 dòlònan						dòlò				0	yes
@@ -4945,6 +4958,8 @@ dòrnasolnan						dòrnasol				0	yes
 dorsla	noun									0	yes
 dorslanan						dorsla				0	yes
 dos	number	two	gatitos	twee	dos			un_dos_tres	2	2251	yes
+dos biaha pa dia	phrase	twice a day, once a week (un biaha pa siman)	course					pa_dia	4	0	
+dos siman pasá	phrase	two weeks ago (number + siman, luna, aña + pasá)	course					ago_pasa	5	0	
 dosein	noun	dozen	claude							0	yes
 dosente	noun	teacher	course	docent; leraar	docente; profesor		docente	dosente	7	130	yes
 dosentenan						dosente				96	yes
@@ -5064,7 +5079,7 @@ drùpelnan						drùpel				0	yes
 dry-clean	verb									0	yes
 dual	verb									6	yes
 dualu	verb									0	yes
-duana	noun	customs	gatitos							53	yes
+duana	noun	customs	gatitos					duana	8	53	yes
 duanero	noun	customs officer	claude							0	yes
 duaneronan						duanero				0	yes
 duars	adjective									0	yes
@@ -5129,7 +5144,7 @@ duplikado	noun									8	yes
 duplikadonan						duplikado				0	yes
 duplikando										0	yes
 duplikashon	noun									3	yes
-dura	verb	to last; to take (time)	aruba	duren	durar					131	yes
+dura	verb	to last, to take; to take (time)	aruba,course	duren	durar			dura	8	131	yes
 durabel	adjective	sustainable	gatitos							0	yes
 durabilidat	noun	sustainability	gatitos							16	yes
 duradero	adjective	lasting; durable	aruba	duurzaam; blijvend	duradero					421	yes
@@ -5140,6 +5155,7 @@ durativo	adjective									0	yes
 duresa		hardness; toughness	claude							8	
 durmiendo		sleeping	claude							0	yes
 duru	adjective	hard; loud; harsh; solid; rigid; heavily	aruba,gatitos	hard; flink	duro; fuerte		duro	duru	6	345	yes
+dus	adverb	so (from Dutch)	claude					dus	6	0	
 dushi	adjective, noun	sweet, tasty, lovely; darling; delicious; yummy; nice	aruba,course,gatitos	lekker; heerlijk; fijn	dulce; rico; agradable			dushi	1	220	yes
 dushinan						dushi				0	yes
 dùster	noun									0	yes
@@ -5148,6 +5164,8 @@ dwal										50
 e	article, pronoun	he, she, it; also 'the'; the; her; him; it (emphatic)	aruba,course,gatitos	de, het; hij, zij, het	el, la; él, ella			e_he_she	1	119595	
 e + noun	phrase	the (e kas = the house)	course					e_the	1	0	
 e + noun + aki / ei	phrase	this ..., that ... (e kas aki = this house, e kas ei = that house)	course					e_aki	2	0	
+e di dos, e di tres	phrase	the second, the third (e di dos kaya = the second street)	course					ordinal_di	3	0	
+e'n	pronoun	he / she doesn't (e no)	claude							0	
 ébano	noun	ebony	claude							0	yes
 ebonit	noun									0	yes
 ebonitnan						ebonit				0	yes
@@ -5239,7 +5257,7 @@ einan	adverb	there (near you)	claude,course					akinan_einan	5	0
 eis	noun	ice	claude							25	yes
 eiskast	noun	fridge; icebox	claude							0	yes
 eiskastnan						eiskast				0	yes
-eiskrim	noun	ice cream	gatitos							0	yes
+eiskrim	noun	ice cream	gatitos					eiskrim	2	0	yes
 eiskrimnan						eiskrim				0	yes
 eispik	noun									0	yes
 eispiknan						eispik				0	yes
@@ -5469,7 +5487,7 @@ eksterior	adjective, noun	foreign; exterior	claude							278	yes
 eksterminá	adjective, verb	exterminate	claude							0	yes
 eksterminashon	noun									0	yes
 eksterno	adjective	external	gatitos							74	yes
-èkstra	adjective	extra	gatitos							158	yes
+èkstra	adjective	extra	gatitos					ekstra	2	158	yes
 ekstrabagansia	noun									0	yes
 ekstrabagansianan						ekstrabagansia				0	yes
 ekstrabagante	adjective									0	yes
@@ -5644,7 +5662,7 @@ empirismo	noun									0	yes
 empleá	adjective, verb	hire	gatitos							10	yes
 empleada	noun	employee (woman)	claude							0	yes
 empleadanan						empleada				0	yes
-empleado	noun	staff; employee; clerk	gatitos	werknemer; employé	empleado					190	yes
+empleado	noun	staff; employee; clerk	gatitos	werknemer; employé	empleado			empleado	6	190	yes
 empleadonan		employees	gatitos			empleado				271	yes
 empleo	noun	employment	gatitos							38	yes
 empleonan						empleo				0	yes
@@ -5683,7 +5701,7 @@ enfátiko	adjective	emphatic	aruba	nadrukkelijk; emfatisch	enfático		enfatico		
 enfatisá	adjective, verb	emphasise; emphasize	course,gatitos	benadrukken	enfatizar		enfatisa	enfatisa	9	366	yes
 enfatisando										13	yes
 enfermedat	noun	illness	claude							21	yes
-enfermera	noun	nurse	claude							12	yes
+enfermera	noun	nurse	claude					enfermera	4	12	yes
 enfermeria	noun	nursing	claude							15	yes
 enfermero	noun	nurse	claude							12	yes
 enfermo	noun	patient; ill person	claude							0	yes
@@ -5696,7 +5714,7 @@ enfokenan						enfoke				3	yes
 enfrentá	adjective, verb	face, confront	course	het hoofd bieden; confronteren	enfrentar		enfrenta	enfrenta	9	114	yes
 enfrentando										12	
 enfrente	adverb	opposite; in front of	claude							65	
-engañá	adjective, verb	deceive; deceived	claude							4	yes
+engañá	adjective, verb	to deceive, to cheat; deceived	claude,course					engana	6	4	yes
 engaño	noun	deception; deceit	aruba	bedrog; misleiding	engaño					66	yes
 engañonan						engaño				0	yes
 engañoso	adjective	deceitful	claude							41	yes
@@ -5801,7 +5819,7 @@ entrenando										0	yes
 entretantu	adverb	meanwhile	claude							58	
 entretené	verb	entertain	claude							13	yes
 entretenimentu										10	
-entrevista	noun	interview	gatitos							40	yes
+entrevista	noun	interview	gatitos					entrevista	6	40	yes
 entrevistá	adjective, verb	interview	claude							8	yes
 entrevistado	noun	interviewee	claude							0	yes
 entrevistadó	noun									0	yes
@@ -6123,7 +6141,7 @@ eukumene	noun									0	yes
 eukuméniko	adjective									0	yes
 eunuko										18	
 eunukonan						eunuko				17	
-euro	noun	euro	claude							29	yes
+euro	noun	euro	claude					euro	8	29	yes
 euronan						euro				0	yes
 Europa	noun	Europe	aruba	Europa	Europa					27	yes
 europarlamento	noun	European Parliament	claude							0	yes
@@ -6217,7 +6235,7 @@ faktibel	adjective									8	yes
 faktibilidat	noun	feasibility	claude							6	yes
 faktor	noun	factor	gatitos	factor	factor		factor			33	yes
 faktornan						faktor				30	yes
-faktura	noun	invoice	gatitos							14	yes
+faktura	noun	bill, invoice	course,gatitos					faktura	8	14	yes
 fakturá	adjective, verb									0	yes
 fakturanan						faktura				0	yes
 fakultat	noun	faculty	claude							32	yes
@@ -6238,7 +6256,7 @@ falsifikando										0	yes
 falsifikashon	noun									4	yes
 falsifikashonnan						falsifikashon				0	yes
 falsu	adjective	fake; FALSE	gatitos	vals; onecht; nep	falso		falso			92	yes
-falta	noun, verb	lack; fault; shortage; to be missing	aruba,gatitos	gebrek; tekort; ontbreken	falta; carencia; faltar					296	yes
+falta	noun, verb	lack; fault; shortage; to be missing	aruba,gatitos	gebrek; tekort; ontbreken	falta; carencia; faltar			falta	6	296	yes
 faltamentu	noun									0	yes
 faltanan						falta				0	yes
 faltando										0	yes
@@ -6359,7 +6377,7 @@ fékula	noun									0	yes
 fékulanan						fékula				0	yes
 fekundá	adjective, verb									0	yes
 fekundashon	noun									0	yes
-felis	adjective	happy	gatitos	gelukkig	feliz		feliz			83	yes
+felis	adjective	happy	gatitos	gelukkig	feliz		feliz	felis	6	83	yes
 felisidat	noun	happiness	gatitos	geluk	felicidad		felicidad			12	yes
 felisitá	adjective, verb	congratulate	claude							132	yes
 felisitando										6	yes
@@ -6456,7 +6474,7 @@ fiadó	noun									5	yes
 fiadónan						fiadó				0	yes
 fiamentu	noun									0	yes
 fiando										0	yes
-fiansa	noun	loan	gatitos							73	yes
+fiansa	noun	loan	gatitos					fiansa	8	73	yes
 fiansanan						fiansa				17	yes
 fibra	noun	fibre	claude							0	yes
 fibranan						fibra				0	yes
@@ -6467,7 +6485,7 @@ ficho	noun									0	yes
 fichonan						ficho				0	yes
 fidedigno	adjective									0	yes
 fidelidat	noun	faithfulness	claude							0	yes
-fiel	adjective, noun	faithful; loyal	aruba	trouw	fiel					92	yes
+fiel	adjective, noun	faithful; loyal	aruba	trouw	fiel			fiel	6	92	yes
 fieldat	noun	faithfulness; loyalty	claude							57	yes
 fielmente	adverb	faithfully	claude							9	yes
 fièrnu	noun	hell	gatitos							17	yes
@@ -6497,7 +6515,7 @@ fíkus										0	yes
 fíkùs	noun									0	yes
 fíkusnan						fíkus				0	yes
 fíkùsnan						fíkùs				0	yes
-fila	noun, verb	row; line; queue	aruba	rij; file	fila; cola					8	yes
+fila	noun, verb	row; line; queue	aruba	rij; file	fila; cola			fila	3	8	yes
 filanan						fila				4	yes
 filarmóniko	adjective									0	yes
 filatelia	noun	stamp collecting	claude							0	yes
@@ -6736,12 +6754,13 @@ fluktuando										0	yes
 fluktuashon	noun									0	yes
 fluor										0	yes
 flúòr										0	yes
-flur	noun	floor	gatitos							27	yes
+flur	noun	floor	gatitos					flur	4	27	yes
 flurnan						flur				0	yes
 flus	noun	bottle	aruba	fles	botella					0	yes
 flùsh	verb									0	yes
 flusnan						flus				0	yes
-fo'i		from (short for for di)	claude							29	
+fo'i	preposition	from (for di); from (short for for di)	claude,course					fo_i	7	29	
+fo'i, kant'i, yu'i	phrase	di in fast speech: 'i (fo'i Kòrsou = from Curaçao)	course					i_short	7	0	
 foam										5	yes
 foamnan						foam				0	yes
 fobia	noun	phobia	claude							0	yes
@@ -6801,7 +6820,7 @@ fònteinnan						fòntein				0	yes
 fòñèkè	noun									0	yes
 foño										0	yes
 foñonan						foño				0	yes
-for	preposition	out, from	course					for	5	7386	yes
+for	preposition	out, from	course							7386	yes
 for di	phrase	from, out of; since	course,gatitos					for_di	3	0	
 for di awor	phrase	from now on	claude							0	
 forbei										14	
@@ -6889,7 +6908,7 @@ fosilisando										0	yes
 fosilisashon	noun									0	yes
 fosilnan						fosil				0	yes
 fòsilnan						fòsil				0	yes
-foto	noun	photo; photograph	aruba	foto	foto; fotografía					68	
+foto	noun	photo; photograph	aruba	foto	foto; fotografía			foto	5	68	
 fotogéniko	adjective	photogenic	claude							0	yes
 fotografia	noun									4	yes
 fotografiá	adjective, verb	photograph	claude							0	yes
@@ -7011,7 +7030,7 @@ freska	verb									0	yes
 freskando										0	yes
 frèskòt	noun									0	yes
 frèskòtnan						frèskòt				0	yes
-fresku	adjective, noun	fresh; sassy; cool	aruba,gatitos	vers; fris; koel	fresco		fresco			48	yes
+fresku	adjective, noun	fresh; sassy; cool	aruba,gatitos	vers; fris; koel	fresco		fresco	fresku	3	48	yes
 freskura	noun	coolness; cheek	claude							0	yes
 fret										0	yes
 frèt	noun									0	yes
@@ -7043,7 +7062,7 @@ frinchinan						frinchi				0	yes
 friofrio	noun									0	yes
 friofrionan						friofrio				0	yes
 fris	verb	freeze	gatitos							0	yes
-frishidèr	noun	fridge; refrigerator	gatitos							0	yes
+frishidèr	noun	fridge; refrigerator	gatitos					frishider	6	0	yes
 frishidèrnan						frishidèr				0	yes
 frismentu	noun									0	yes
 friu	adjective	cold	course	koud; kou	frío			friu	2	29	yes
@@ -7054,7 +7073,7 @@ frònchi	noun									0	yes
 frònchinan						frònchi				0	yes
 fronta	verb									3	yes
 frontal	adjective									0	yes
-frontera	noun	border	claude							298	yes
+frontera	noun	border	claude					frontera	8	298	yes
 fronteranan						frontera				73	yes
 fròt	adjective									0	yes
 froude	noun	fraud; scam	gatitos							15	yes
@@ -7191,7 +7210,7 @@ gachá	adjective									0	yes
 gachando										0	yes
 gaditanan										14	
 gagu	adjective	stammering; stutterer	aruba	stotterend; stotteraar	tartamudo		gago			0	yes
-gai	noun	trigger; guy; rooster; cock	aruba,gatitos	haan	gallo		gay			14	yes
+gai	noun	trigger; guy; rooster; cock	aruba,gatitos	haan	gallo		gay	gai	2	14	yes
 gainan						gai				0	yes
 gaita	noun	gaita (Christmas music from Zulia); bagpipes	claude							0	yes
 gaitanan						gaita				0	yes
@@ -7288,7 +7307,7 @@ garashi	noun	garage	gatitos							10	yes
 garashinan						garashi				5	yes
 garbanso	noun									0	yes
 garbansonan						garbanso				0	yes
-garganta	noun	throat	gatitos	keel	garganta					37	yes
+garganta	noun	throat	gatitos	keel	garganta			garganta	4	37	yes
 gargantanan						garganta				0	yes
 garna	verb									16	yes
 garná	adjective, noun									7	yes
@@ -7307,7 +7326,7 @@ gasnan						gas				3	yes
 gasodukto	noun									0	yes
 gasoduktonan						gasodukto				0	yes
 gasoil		diesel oil	claude							10	
-gasolin	noun	gasoline; petrol	aruba	benzine	gasolina					40	yes
+gasolin	noun	gasoline; petrol	aruba	benzine	gasolina			gasolin	3	40	yes
 gasolinnan						gasolin				0	yes
 gasta	verb	spend	gatitos							34	yes
 gastá	adjective									8	yes
@@ -7406,7 +7425,7 @@ gesto	noun	gesture	gatitos							32	yes
 gestonan						gesto				0	yes
 geteo										9	
 gewef										28	
-gewoon										0	yes
+gewoon	adverb	just, simply	claude					gewoon	9	0	yes
 gezag	noun									0	yes
 gezaghebber	noun									8	yes
 gezaghebbernan						gezaghebber				0	yes
@@ -7642,11 +7661,11 @@ grima	verb									0	yes
 grinòli	noun									0	yes
 grinòlinan						grinòli				0	yes
 griña	verb									0	yes
-grip	noun	flu	gatitos							9	yes
+grip	noun	the flu; flu	course,gatitos					grip	4	9	yes
 grips	verb									0	yes
 gris	noun	grey	claude							0	yes
 grismentu	noun									0	yes
-grita	verb	shout; scream; yell	gatitos	schreeuwen; roepen	gritar					195	yes
+grita	verb	shout; scream; yell	gatitos	schreeuwen; roepen	gritar			grita	7	195	yes
 gritamentu	noun									14	yes
 gritando										9	yes
 gritu	noun	shout; scream; cry	aruba	schreeuw; kreet	grito		grito			85	yes
@@ -7708,7 +7727,7 @@ gueria	noun									0	yes
 guerianan						gueria				0	yes
 gueriero	adjective, verb									0	yes
 guerieronan						gueriero				0	yes
-guia	noun, verb	lead; guide; guidance	gatitos	gids; leiden; begeleiden	guía; guiar					618	yes
+guia	noun, verb	lead; guide; guidance	gatitos	gids; leiden; begeleiden	guía; guiar			guia	8	618	yes
 guiá	adjective	guide	aruba	gids; leiden; begeleiden	guía; guiar		guia			57	yes
 guiabo										10	
 guiadó	noun									10	yes
@@ -7791,7 +7810,7 @@ habitantenan						habitante				428	yes
 habitashon										14	
 habla										3	yes
 hablá										0	yes
-habon	noun	soap	gatitos							10	yes
+habon	noun	soap	gatitos					habon	4	10	yes
 haboná	adjective, verb									0	yes
 habonnan						habon				0	yes
 habraká	adjective, verb									20	yes
@@ -7851,13 +7870,13 @@ hamakanan						hamaka				0	yes
 hamas	adverb	never	aruba	nooit	jamás; nunca					8	yes
 hamber	noun	hungry; famine; hunger	aruba,gatitos	honger	hambre					187	yes
 hambrá	adjective	starving	gatitos							3	yes
-hamburger	noun	hamburger	claude							0	yes
+hamburger	noun	hamburger	claude					hamburger	2	0	yes
 hamburgernan						hamburger				0	yes
 hamnan						ham				0	yes
 hancha										0	yes
 hanchá										0	yes
 hanchamentu										0	yes
-hanchi	noun									16	yes
+hanchi	noun	alley	claude					hanchi	3	16	yes
 hanchinan						hanchi				4	yes
 hanchu	adjective	wide; broad	gatitos	breed; wijd	ancho		hancho			93	yes
 hanchura	noun	width	claude							60	yes
@@ -7899,7 +7918,7 @@ harí	adjective, noun	to laugh	aruba	lachen	reír		hari			0	yes
 hariendo		laughing	gatitos							0	yes
 harimentu	noun	laughter	gatitos							7	yes
 harínan						harí				0	yes
-hariña	noun	flour	gatitos							69	yes
+hariña	noun	flour	gatitos					harina	6	69	yes
 hariñanan						hariña				0	yes
 harka	noun									0	yes
 harká	adjective									0	yes
@@ -7928,7 +7947,7 @@ hartbortnan						hartbort				0	yes
 harto	adjective									0	yes
 hartwer	noun									0	yes
 hartwernan						hartwer				0	yes
-hasa	verb	to fry; to bake; to roast	aruba	bakken; braden; roosteren	freír; hornear; asar					4	yes
+hasa	verb	to fry; to bake; to roast	aruba	bakken; braden; roosteren	freír; hornear; asar			hasa	6	4	yes
 hasá	adjective	to fry; to bake; to roast	aruba	bakken; braden; roosteren	freír; hornear; asar		hasa			3	yes
 hasamentu	noun									0	yes
 hasando										0	yes
@@ -8007,7 +8026,7 @@ hèlmnan						hèlm				0	yes
 hèlmu	noun	helmet	claude							0	yes
 hèlmunan						hèlmu				0	yes
 helpdesk										43	
-hèmber	noun	bucket	gatitos							3	yes
+hèmber	noun	bucket	gatitos					hember	4	3	yes
 hèmbernan						hèmber				0	yes
 hembra	noun	female	claude							0	yes
 hembranan						hembra				0	yes
@@ -8048,7 +8067,7 @@ herarkanan						herarka				0	yes
 herarkia	noun	hierarchy	gatitos							0	yes
 herarkianan						herarkia				0	yes
 herárkiko	adjective									0	yes
-herebé	adjective, verb	boil	gatitos							24	yes
+herebé	adjective, verb	to boil, boiled	course,gatitos					herebe	6	24	yes
 herebementu	noun									0	yes
 herebiendo										0	yes
 heredá	verb	inherit; inherited	claude							3	yes
@@ -8062,7 +8081,7 @@ herenshanan						herensha				0	yes
 herensia	noun	heritage, inheritance	course					herensia	9	171	yes
 herensianan						herensia				0	yes
 hèrfst	noun	autumn	gatitos							6	yes
-herida	noun	wound	gatitos							32	yes
+herida	noun	wound	gatitos					herida	4	32	yes
 heridá	adjective, verb	wounded	claude							51	yes
 heridanan						herida				18	yes
 heridando										0	yes
@@ -8184,7 +8203,7 @@ hipokresia	noun	hypocrisy	claude							10	yes
 hipókrita	noun	hypocrite	claude							0	yes
 hipókritanan						hipókrita				0	yes
 hipokrítnan										18	
-hipotek	noun	mortgage	gatitos							8	yes
+hipotek	noun	mortgage	gatitos					hipotek	8	8	yes
 hipoteká	adjective, verb	mortgage	claude							0	yes
 hipotekario	adjective									0	yes
 hipoteknan						hipotek				0	yes
@@ -8343,7 +8362,7 @@ horornan						horor				0	yes
 hororoso	adjective									0	yes
 horoskop	noun	horoscope	claude							0	yes
 horoskopnan						horoskop				0	yes
-hòrta	verb	steal	gatitos	stelen	robar		horta			65	yes
+hòrta	verb	steal	gatitos	stelen	robar		horta	horta	8	65	yes
 hòrtá	adjective	to steal	aruba	stelen	robar		horta			16	yes
 hòrtadó	noun									0	yes
 hòrtadónan						hòrtadó				0	yes
@@ -8373,7 +8392,7 @@ hostianan						hostia				0	yes
 hostil	adjective	hostile	gatitos							0	yes
 hostiná	adjective									0	yes
 hòstinan						hòsti				0	yes
-hotèl	noun	hotel	gatitos	hotel	hotel		hotel			93	yes
+hotèl	noun	hotel	gatitos	hotel	hotel		hotel	hotel	8	93	yes
 hoteleria	noun	hotel trade	claude							3	yes
 hotelero	noun	hotel (adjective)	claude							21	yes
 hoteleronan						hotelero				0	yes
@@ -8419,7 +8438,7 @@ huimentu	noun									0	yes
 huisio	noun	trial; judgment	aruba	proces; rechtszaak; oordeel	juicio		huicio			197	yes
 huisionan						huisio				39	yes
 huisioso	adjective									6	yes
-hùiswèrk	noun	homework	gatitos	huiswerk	tarea; deberes		huiswerk			0	yes
+hùiswèrk	noun	homework	gatitos	huiswerk	tarea; deberes		huiswerk	huiswerk	5	0	yes
 huki	noun	corner	gatitos	hoek	esquina; rincón					7	yes
 hukinan						huki				0	yes
 hul	verb									9	yes
@@ -9350,7 +9369,7 @@ internashonalisashon	noun									3	yes
 internashonalmente	adverb	internationally	claude							46	yes
 internat	noun	boarding school	claude							10	yes
 internatnan						internat				0	yes
-internet	noun	internet	claude							20	yes
+internet	noun	internet	claude					internet	5	20	yes
 internista	noun									0	yes
 internistanan						internista				0	yes
 interno	adjective	internal	gatitos	intern	interno					209	yes
@@ -10001,7 +10020,7 @@ kansierianan						kansieria				0	yes
 kansiernan						kansier				0	yes
 kansion	noun	song	claude							35	yes
 kansionnan						kansion				12	yes
-kant'i		along, beside (kantu di)	claude							0	
+kant'i	preposition	by, at the edge of (kantu di); along, beside (kantu di)	claude,course					kant_i	7	0	
 kanta	verb	sing	course	zingen	cantar		canta	kanta	4	191	yes
 kantá	adjective	to sing	aruba	zingen	cantar		canta			7	yes
 kantábriko	adjective									0	yes
@@ -10009,7 +10028,7 @@ kantadó	noun									7	yes
 kantadónan						kantadó				35	yes
 kantamentu	noun									14	yes
 kantando		singing	aruba	zingend	cantando		cantando			6	yes
-kantante	noun	singer	gatitos							15	yes
+kantante	noun	singer	gatitos					kantante	7	15	yes
 kantantenan						kantante				4	yes
 kantidat	noun	amount; quantity	gatitos	hoeveelheid	cantidad		cantidad	kantidat	7	782	yes
 kantidatnan						kantidat				12	yes
@@ -10019,7 +10038,7 @@ kantina	noun	canteen	claude							13	yes
 kantinanan						kantina				0	yes
 kanto	noun	edge; shore; side	aruba	rand; kust; kant	borde; orilla; lado		canto			30	yes
 kantonan						kanto				0	yes
-kantor	noun	office	gatitos							22	yes
+kantor	noun	office	gatitos					kantor	6	22	yes
 kantornan						kantor				3	yes
 kantu	adverb, noun	edge; shore; side	aruba	rand; kust; kant	borde; orilla; lado		canto			142	yes
 kaña	noun	cane, sugar cane	claude	riet; suikerriet	caña		cana			6	yes
@@ -10175,7 +10194,7 @@ karèt	noun	hawksbill turtle; tortoiseshell	claude							0	yes
 karetera	noun	road; highway	claude							54	yes
 kareteranan						karetera				39	yes
 karètnan						karèt				0	yes
-karga	noun, verb	carry; burden; load; cargo	aruba,gatitos	dragen; lading; vracht	cargar; carga		carga			514	yes
+karga	noun, verb	to charge, to carry; burden; load; cargo	aruba,course,gatitos	dragen; lading; vracht	cargar; carga		carga	karga	5	514	yes
 kargá	adjective	to carry; load; cargo	aruba	dragen; lading; vracht	cargar; carga		carga			50	yes
 kargadó	noun									37	yes
 kargadónan						kargadó				7	yes
@@ -10245,7 +10264,7 @@ karpata	noun	tick	gatitos							5	yes
 karpatanan						karpata				0	yes
 karpeu	noun									0	yes
 karpeunan						karpeu				0	yes
-karpinté	noun	carpenter	gatitos	timmerman	carpintero		carpinte			15	yes
+karpinté	noun	carpenter	gatitos	timmerman	carpintero		carpinte	karpinte	6	15	yes
 karpinténan						karpinté				5	yes
 karpinteria	noun	carpentry	claude							8	yes
 karpinterianan						karpinteria				0	yes
@@ -10281,7 +10300,7 @@ kasabi	noun									0	yes
 kasadó	noun	groom	gatitos							0	yes
 kasadónan						kasadó				0	yes
 kásalòn	noun									0	yes
-kasamentu	noun									24	yes
+kasamentu	noun	wedding, marriage	course					kasamentu	6	24	yes
 kasamentunan						kasamentu				0	yes
 kasánan						kasá				0	yes
 kasando										0	yes
@@ -10295,7 +10314,7 @@ kasètrikòrdernan						kasètrikòrder				0	yes
 kashá	noun									0	yes
 kashé	noun									0	yes
 kashèt	noun									0	yes
-kashi	noun	cupboard; closet; cabinet	gatitos	kast	armario		cashi			18	yes
+kashi	noun	cupboard, wardrobe; closet; cabinet	course,gatitos	kast	armario		cashi	kashi	4	18	yes
 kashinan						kashi				4	yes
 kashipete	noun									0	yes
 kashipetenan						kashipete				0	yes
@@ -10440,6 +10459,7 @@ kazèrne	noun	barracks	claude							16	yes
 kazèrnenan						kazèrne				0	yes
 ke	verb	want; wanna	course,gatitos	willen	querer			ke	1	764	yes
 ke / por / mester / sa + verb	phrase	want to, can, must, know how to (mi ke kome)	course					ke_verb	1	0	
+ke men	phrase	to mean, that means	course					ke_men	9	0	
 ke, tin, por, sa, mester, konosé: no ta	phrase	verbs that never take ta (mi sa, mi konosé Djuna)	course					bare_verbs	3	0	
 keaser	noun									0	yes
 keasernan						keaser				0	yes
@@ -10464,7 +10484,7 @@ keilboutnan						keilbout				0	yes
 keinta	verb									12	yes
 keintá	adjective									0	yes
 keintando										0	yes
-keintura	noun	fever	gatitos							28	
+keintura	noun	fever	gatitos					keintura	4	28	
 keiru	verb	hiking; sightseeing; hike	gatitos							3	yes
 keirumentu	noun									0	yes
 keit	noun									0	yes
@@ -10485,7 +10505,7 @@ kende	pronoun, question word	who, whom (after a preposition, or emphatic); whom	
 kende su	phrase	whose	course					kende_su	7	0	
 kendenan						kende				313	yes
 kènèp	verb									0	yes
-kenepa	noun	kenepa, Spanish lime (a fruit)	claude							32	yes
+kenepa	noun	kenepa, a small green fruit; kenepa, Spanish lime (a fruit)	claude,course					kenepa	1	32	yes
 kenepanan						kenepa				0	yes
 Kenia	noun									0	yes
 keniano	adjective, noun	Kenyan	claude							0	yes
@@ -10533,7 +10553,7 @@ kèrstbom	noun	Christmas tree	claude							4	yes
 kèrstbomnan						kèrstbom				0	yes
 kerubin	noun	cherub	claude							42	
 kerubinnan						kerubin				49	
-kèsh	adjective, noun	cash	gatitos							25	yes
+kèsh	adjective, noun	cash	gatitos					kesh	8	25	yes
 keshi	noun	cheese	gatitos	kaas	queso			keshi	3	3	yes
 keshinan						keshi				0	yes
 kesio	noun									0	yes
@@ -10549,7 +10569,8 @@ ketnan						ket				0	yes
 kèts	noun	trainers; sneakers	claude							0	yes
 kètsnan						kèts				0	yes
 ketu	adjective	quiet, still; calm	aruba,course	stil; rustig	quieto; tranquilo		keto	ketu	7	441	yes
-ki	adverb	what; which	aruba	wat; welk	qué; cuál					435	yes
+ki	adverb	what (kiko); which	aruba,course	wat; welk(e)	qué; cual			ki	3	435	yes
+ki + thing	phrase	what ..., which ... (Ki koló e ta? = What colour is it?)	course					ki_noun	5	0	
 ki bo nòmber ta?	phrase	what's your name?	course					kon_ta_bo_nomber	3	0	
 ki dia	phrase	which day; when	course					ki_dia	5	0	
 ki ora	phrase	what time, when	course					ki_ora	3	0	
@@ -10592,7 +10613,7 @@ kiko ta pasa?	phrase	what's going on?	course					kiko_ta_pasa	7	0
 kil	noun									0	yes
 kilate	noun	carat	claude							0	yes
 kilnan						kil				0	yes
-kilo	noun	kilo	aruba	kilo	kilo					18	yes
+kilo	noun	kilo	aruba	kilo	kilo			kilo	6	18	yes
 kiloampèr	noun									0	yes
 kiloampèrnan						kiloampèr				0	yes
 kilobait	noun	kilobyte	claude							0	yes
@@ -10613,7 +10634,7 @@ kilosiklonan						kilosiklo				0	yes
 kilowatt	noun	kilowatt	claude							0	yes
 kilowattnan						kilowatt				0	yes
 kim'é										25	
-kima	verb	burn	gatitos	branden; verbranden	quemar					312	yes
+kima	verb	burn	gatitos	branden; verbranden	quemar			kima	3	312	yes
 kimá	adjective	to burn	aruba	branden; verbranden	quemar		kima			357	yes
 kimakima	noun									0	yes
 kimakimanan						kimakima				0	yes
@@ -10672,7 +10693,7 @@ kita	verb	take off, remove; take away	course,gatitos	verwijderen; weghalen; uitt
 kitá	adjective	to remove; to take off; to take away	aruba	verwijderen; weghalen; uittrekken	quitar		kita			205	yes
 kitamentu	noun									12	yes
 kitando										0	yes
-kitara	noun	guitar	claude							0	yes
+kitara	noun	guitar	claude					kitara	7	0	yes
 kitaranan						kitara				0	yes
 kitarista	noun									0	yes
 kitaristanan						kitarista				0	yes
@@ -10840,7 +10861,8 @@ klùster	noun, verb	cluster	gatitos	cluster	grupo		cluster			0	yes
 klùsternan						klùster				0	yes
 knock-out	noun, verb									0	yes
 knopwèrk										10	
-ko'i		things of, things for (short for kos di)	claude							15	
+ko	noun	thing (kos)	claude					ko	6	0	
+ko'i		things to, things for (kos di); things of, things for (short for kos di)	claude,course					ko_i	7	15	
 koaha	verb									0	yes
 koahá	adjective									0	yes
 koalishon	noun									12	yes
@@ -10882,7 +10904,7 @@ kodaknan						kodak				0	yes
 kodifiká	adjective, verb									6	yes
 kodifikando										0	yes
 kodifikashon	noun									0	yes
-kódigo	noun	code	claude							85	yes
+kódigo	noun	code, password	claude,course					kodigo	5	85	yes
 kódigonan						kódigo				10	yes
 kodisiá										0	yes
 kodo	noun	elbow	claude							289	
@@ -10929,11 +10951,11 @@ kòkchi	noun									0	yes
 kòkchinan						kòkchi				0	yes
 kòki	noun	cook	gatitos	kok	cocinero		coki			6	yes
 kòkinan						kòki				0	yes
-koko	noun	coconut	aruba	kokosnoot	coco		coco			6	yes
+koko	noun	coconut	aruba	kokosnoot	coco		coco	koko	1	6	yes
 kokobiá	verb									0	yes
 kokochá	verb									0	yes
 kòkòdèk	noun									0	yes
-kokolishi	noun	shell	gatitos							0	yes
+kokolishi	noun	shell	gatitos					kokolishi	3	0	yes
 kokolishinan						kokolishi				0	yes
 kokomakaku	noun									0	yes
 kokomakakunan						kokomakaku				0	yes
@@ -10963,7 +10985,7 @@ kolbino	noun									0	yes
 kolbinonan						kolbino				0	yes
 kolchon	noun									0	yes
 kolchonnan						kolchon				0	yes
-kolebra	noun	snake	gatitos							60	yes
+kolebra	noun	snake	gatitos					kolebra	2	60	yes
 kolebranan						kolebra				3	yes
 kolega	noun	colleague; peer	course,gatitos	collega	colega		colega	kolega	7	92	yes
 koleganan		colleagues; peers	gatitos			kolega				125	yes
@@ -10993,8 +11015,8 @@ kolibrí	noun	hummingbird	claude							0	yes
 kolmo	noun	height; limit; (pa colmo) to top it all	aruba	toppunt; (pa colmo) tot overmaat van ramp	colmo; (pa colmo) para colmo		colmo			4	yes
 kòlnan						kòl				0	yes
 kolo	noun	cabbage	claude	kool	col		colo			9	yes
-koló	noun	color; colour	gatitos	kleur	color		colo			69	yes
-kologá	adjective, verb	hang	gatitos							64	yes
+koló	noun	color; colour	gatitos	kleur	color		colo	kolo	5	69	yes
+kologá	adjective, verb	to hang, to hang up	course,gatitos					kologa	5	64	yes
 kologamentu	noun									0	yes
 kologando										0	yes
 kolokial	adjective									0	yes
@@ -11147,12 +11169,12 @@ kompa	noun	pal; buddy	aruba	maat; kameraad	compadre; compañero		compa			3	yes
 kompa nanzi	phrase	Anansi the spider, trickster of the folk tales	course					kompa_nanzi	9	0	
 kompader	noun	friend; godfather of one's child	claude							5	yes
 kompadernan						kompader				7	yes
-kompai	noun	mate; buddy	claude							0	yes
+kompai	noun	mate; buddy	claude					kompai	9	0	yes
 kompainan						kompai				0	yes
 kompakt										0	yes
 kompakto	adjective	compact	claude							0	yes
 kompanan						kompa				0	yes
-kompania	noun	company; firm; companionship	aruba,gatitos	bedrijf; gezelschap	compañía; empresa		compania			431	yes
+kompania	noun	company; firm; companionship	aruba,gatitos	bedrijf; gezelschap	compañía; empresa		compania	kompania	6	431	yes
 kompanianan						kompania				244	yes
 kompañ'é										10	
 kompañá	adjective, verb	to accompany	aruba	vergezellen; begeleiden	acompañar		compaña			85	yes
@@ -11162,7 +11184,7 @@ kompañera	noun	companion; colleague (woman)	claude							0	yes
 kompañeranan						kompañera				3	yes
 kompañeril	adjective									0	yes
 kompañerismo	noun									5	yes
-kompañero	noun	fellow; companion; mate; comrade	aruba,gatitos	metgezel; makker; kameraad	compañero		compañero			42	yes
+kompañero	noun	fellow; companion; mate; comrade	aruba,gatitos	metgezel; makker; kameraad	compañero		compañero	kompanero	5	42	yes
 kompañeronan						kompañero				55	yes
 kompaño	noun									0	yes
 kompará	adjective, verb	compare	course	vergelijken	comparar		compara	kompara	8	242	yes
@@ -11303,6 +11325,7 @@ komunista	adjective, noun									0	yes
 komunistanan						komunista				0	yes
 komunmente	adverb	commonly	claude							0	yes
 kon	question word	how	course	hoe	cómo		con	kon	3	1426	yes
+kon + leu, grandi ...	phrase	how far, how big (Kon leu e playa ta?)	course					kon_adj	3	0	
 kon ta bai?	phrase	how are you? / how's it going?	course					kon_ta_bai	1	0	
 konbenio	noun	agreement, covenant	claude							30	
 koncha	noun									0	yes
@@ -11484,7 +11507,7 @@ konkurensianan						konkurensia				0	yes
 konkuriendo										0	yes
 konkursante	noun									0	yes
 konkursantenan						konkursante				0	yes
-konkurso	noun	contest; competition	claude							7	yes
+konkurso	noun	contest; competition	claude					konkurso	7	7	yes
 konkursonan						konkurso				0	yes
 konmemorá	adjective, verb	to commemorate	aruba	herdenken	conmemorar		conmemora			103	yes
 konmemorando										3	yes
@@ -11496,7 +11519,7 @@ konmové	verb	move; touch (the feelings)	claude							0	yes
 konmoví	adjective									11	
 kónofes										0	yes
 kónofesnan						kónofes				0	yes
-konofló	noun	garlic	gatitos							0	yes
+konofló	noun	garlic	gatitos					konoflo	6	0	yes
 konoflok										0	yes
 konofloknan						konoflok				0	yes
 konoflónan						konofló				0	yes
@@ -11589,7 +11612,7 @@ konsientemente	adverb	consciously	claude							19	yes
 konsientisá	adjective, verb	raise awareness	claude							92	yes
 konsientisando										0	yes
 konsientisashon	noun	awareness raising	claude							188	yes
-konsierto	noun	concert	gatitos							6	yes
+konsierto	noun	concert	gatitos					konsierto	7	6	yes
 konsiertonan						konsierto				3	yes
 konsilio	noun	council	claude							25	yes
 konsilionan						konsilio				0	yes
@@ -11641,7 +11664,7 @@ konstitushonnan						konstitushon				0	yes
 konstituyendo										0	yes
 konstituyente	adjective, noun									0	yes
 konstituyentenan						konstituyente				0	yes
-konstruí	adjective, verb	build; to construct	aruba,gatitos	bouwen; construeren	construir		construi			202	yes
+konstruí	adjective, verb	to build, built; to construct	aruba,course,gatitos	bouwen; construeren	construir		construi	konstrui	8	202	yes
 konstrukshon	noun	construction	gatitos							534	yes
 konstrukshonnan						konstrukshon				17	yes
 konstruktivo	adjective	constructive	aruba	constructief	constructivo		constructivo			53	yes
@@ -11827,7 +11850,7 @@ kopeta	noun									0	yes
 kopetanan						kopeta				0	yes
 kopete	noun									0	yes
 kopetenan						kopete				0	yes
-kòpi	noun	cup; mug	gatitos	kopje	taza		copi			0	yes
+kòpi	noun	cup; mug	gatitos	kopje	taza		copi	kopi	2	0	yes
 kopia	noun, verb	copy	aruba	kopie; kopiëren; overschrijven	copia; copiar		copia			105	yes
 kopiadó	noun									0	yes
 kopiadónan						kopiadó				0	yes
@@ -12112,7 +12135,7 @@ kreitnan						kreit				0	yes
 krekeché	noun									0	yes
 krem	verb									0	yes
 krèm	adjective, noun	cream	claude							0	yes
-krema	noun	cream	claude							3	yes
+krema	noun	cream, sun cream	claude,course					krema	3	3	yes
 kremanan						krema				0	yes
 kremashon	noun									0	yes
 krematorio	noun	crematorium	claude							0	yes
@@ -12198,7 +12221,7 @@ krítikonan						krítiko				0	yes
 kriul	noun	creole	claude							21	
 Kroasia										3	yes
 kroata		Croatian	claude							0	yes
-krokèt	noun	croquette	claude							0	yes
+krokèt	noun	croquette	claude					kroket	2	0	yes
 krokètnan						krokèt				0	yes
 kromátiko	adjective									0	yes
 kronchi	noun									0	yes
@@ -12305,7 +12328,7 @@ kuarentitres		forty-three	aruba	drieënveertig	cuarenta y tres		cuarentitres			0
 kuarentiun		forty-one	aruba	eenenveertig	cuarenta y uno		cuarentiun			0	yes
 kuaresma	noun	Lent	claude							0	yes
 kuart	noun	quarter; fourth	aruba	kwart; vierde deel	cuarto		cuart			6	yes
-kuarta	noun	quarter	claude							5	yes
+kuarta	noun	kuarta, a small guitar; quarter	claude,course					kuarta	7	5	yes
 kuartal	noun	quarter	gatitos							74	yes
 kuartalnan						kuartal				5	yes
 kuartanan						kuarta				0	yes
@@ -12325,7 +12348,7 @@ kubanonan						kubano				0	yes
 kubero	noun									0	yes
 kuberonan						kubero				0	yes
 kúbiko	adjective									0	yes
-kubo	noun									8	yes
+kubo	pronoun	with you (ku bo); cube	claude	kubus	cubo			kubo	6	8	yes
 kubonan						kubo				0	yes
 kubri	verb	to cover	aruba	bedekken	cubrir		cubri			121	yes
 kubrí	adjective	to cover	aruba	bedekken	cubrir		cubri			17	yes
@@ -12414,11 +12437,13 @@ kulto	adjective, noun	worship; cult	claude							0	yes
 kultura	noun	culture	course	cultuur	cultura		cultura	kultura	7	1388	yes
 kultural	adjective	cultural	aruba	cultureel	cultural		cultural			498	yes
 kulturanan						kultura				3	yes
+kumbai		hi, how's it going (kon ta bai)	claude					kumbai	9	0	
 kumbiní	adjective, verb	suit	gatitos							34	yes
 kumbiniente	adjective									4	yes
 kumbre	noun	summit	claude							24	yes
 kumbrenan						kumbre				0	yes
 kumbu	noun									0	yes
+kumi	pronoun	with me (ku mi)	claude							0	
 kuminda	noun	food, meal; dish	course	eten; maaltijd	comida		cuminda	kuminda	2	427	yes
 kumindá	verb	to greet; to send regards	claude	groeten	saludar		cuminda			5	yes
 kumindamentu	noun	greetings; greeting	gatitos							0	yes
@@ -12605,7 +12630,7 @@ laf	adjective	boring; dull; lame	gatitos							0	yes
 laga	verb	let, leave	course	laten; achterlaten	dejar			laga	4	2050	yes
 laga + person + verb	phrase	let / make someone do	course					laga_causative	5	0	
 lagabo										39	
-lagadishi	noun	lizard	gatitos							3	yes
+lagadishi	noun	lizard	gatitos					lagadishi	2	3	yes
 lagadishinan						lagadishi				0	yes
 lagami		let me; leave me (laga mi)	claude							130	
 lagando		letting; leaving	aruba	latend	dejando					4	yes
@@ -12652,11 +12677,11 @@ lamentonan						lamento				0	yes
 lamí										0	yes
 lamir	noun									0	yes
 lamper										33	
-lampi	noun	lamp	gatitos	lamp	lámpara					51	yes
+lampi	noun	lamp	gatitos	lamp	lámpara			lampi	4	51	yes
 lampinan						lampi				28	yes
 lamta										0	yes
 Lamuèrtè	noun									0	yes
-lamunchi	noun	lime (the fruit)	claude							0	yes
+lamunchi	noun	lime; lime (the fruit)	claude,course					lamunchi	1	0	yes
 lamunchinan						lamunchi				0	yes
 lamungras	noun									0	yes
 lana	noun, verb	wool	gatitos	wol	lana					41	yes
@@ -12902,7 +12927,7 @@ lepstek	noun	lipstick	claude							0	yes
 lepsteknan						lepstek				0	yes
 lèrchi	noun									0	yes
 lèrchinan						lèrchi				0	yes
-lès	noun	lesson	gatitos	les	lección; clase		les			64	yes
+lès	noun	lesson	gatitos	les	lección; clase		les	les	5	64	yes
 les'é										13	
 lesa	verb	read	course	lezen	leer			lesa	4	165	yes
 lesá	adjective	to read	aruba	lezen	leer		lesa			11	yes
@@ -12945,7 +12970,7 @@ leyendanan						leyenda				0	yes
 li	noun									12	yes
 libanes		Lebanese	claude							0	yes
 Líbano		Lebanon	claude							71	yes
-liber	adjective	free; off; pound; vacant	aruba,gatitos	vrij	libre					274	yes
+liber	adjective	free, off work; off; pound; vacant	aruba,course,gatitos	vrij	libre			liber	6	274	yes
 liberá	adjective, verb	release	gatitos							8	yes
 liberal	adjective									3	yes
 liberalismo	noun									0	yes
@@ -13053,14 +13078,14 @@ linia										4	yes
 linial		ruler	gatitos							0	yes
 linialnan						linial				0	yes
 linianan						linia				0	yes
-link	noun	link	aruba	link; koppelen	enlace; vincular					122	
+link	noun	link	aruba	link; koppelen	enlace; vincular			link	5	122	
 lino	noun	linen	claude							109	
 linoli	noun	linoleum	claude							0	yes
 linolinan						linoli				0	yes
 linolio	noun	linoleum	claude							0	yes
 linolionan						linolio				0	yes
 linòlzür	noun									0	yes
-liña	noun, verb	line; fishing line	aruba,gatitos	lijn; vislijn	línea; sedal					130	yes
+liña	noun, verb	line; fishing line	aruba,gatitos	lijn; vislijn	línea; sedal			lina	5	130	yes
 liñal	noun									0	yes
 liñalnan						liñal				0	yes
 liñamentu	noun									0	yes
@@ -13207,7 +13232,7 @@ loopjongen	noun									0	yes
 loopjongennan						loopjongen				0	yes
 lop	noun									0	yes
 lopnan						lop				0	yes
-lora	noun, verb	spin; parrot; roll; to turn; to wind	aruba,gatitos	rollen; draaien; wikkelen	rodar; enrollar; dar vueltas					64	yes
+lora	noun, verb	spin; parrot; roll; to turn; to wind	aruba,gatitos	rollen; draaien; wikkelen	rodar; enrollar; dar vueltas			lora	2	64	yes
 lorá	adjective	to roll; to turn; to wind	aruba	rollen; draaien; wikkelen	rodar; enrollar; dar vueltas		lora			16	yes
 lorada	noun									0	yes
 loradanan						lorada				0	yes
@@ -13301,7 +13326,8 @@ luteranonan						luterano				0	yes
 luto	noun	grief	gatitos							5	yes
 Luxemburg										6	yes
 ly										25	
-m'a	pronoun, tense marker	I did (mi a)	course					m_a	9	24	
+m'a	pronoun, tense marker	I did (mi a)	course					m_a	3	24	
+m'a, b'a	phrase	mi a and bo a in everyday speech (M'a kome = I ate)	course					ma_ba	3	0	
 ma	conjunction	but	course	maar	pero			ma	4	4281	yes
 mabi	noun									0	yes
 Macao										0	yes
@@ -13380,7 +13406,7 @@ mahòk	noun									0	yes
 mahòknan						mahòk				0	yes
 mahos	adjective	ugly	gatitos	lelijk	feo			bunita_mahos	4	9	yes
 mahoso										0	yes
-mai	noun	mother; mum	claude							4	yes
+mai	noun	mum, girl; mother	claude,course					mai	9	4	yes
 mail										352	
 mainan						mai				0	yes
 mainshi										314	
@@ -13474,7 +13500,7 @@ malechornan						malechor				5	yes
 malentendimentu	noun									0	yes
 malesa	noun	illness; disease; ailment	aruba,course,gatitos	ziekte; kwaal	enfermedad; mal			malesa	5	173	yes
 malesanan		diseases	gatitos			malesa				53	yes
-maleta	noun	suitcase	gatitos	koffer	maleta					0	yes
+maleta	noun	suitcase	gatitos	koffer	maleta			maleta	8	0	yes
 maletanan						maleta				0	yes
 malgastá	adjective, verb	waste	gatitos							6	yes
 Mali										0	yes
@@ -13573,6 +13599,7 @@ mandinga	adjective									0	yes
 mando	noun	command	claude							37	yes
 mandolin	noun	mandolin	claude							0	yes
 mandolinnan						mandolin				0	yes
+mane	preposition	like, as (manera)	claude					mane	6	0	
 manehá	adjective, verb	handle; to manage; to drive	aruba,gatitos	beheren; hanteren; besturen	manejar; administrar; conducir		maneha			167	yes
 manehabel	adjective	agile	gatitos							3	yes
 manehadó	noun									0	yes
@@ -13589,7 +13616,7 @@ mangasina	noun									11	yes
 mangasinanan						mangasina				8	yes
 mangel	noun	mangrove	aruba	mangrove; wortelboom	mangle					39	yes
 mangelnan						mangel				0	yes
-mango	noun	mango	claude							7	yes
+mango	noun	mango	claude					mango	1	7	yes
 mangonan						mango				0	yes
 mangusá	noun									0	yes
 maniak	noun	maniac	claude							0	yes
@@ -13660,7 +13687,7 @@ mañan	adverb	tomorrow	course	morgen	mañana			manan	2	143	yes
 mañanan						maña				0	yes
 mañoso	adjective									0	yes
 map	noun	folder; file	claude							6	yes
-mapa	noun	map	aruba	kaart; landkaart	mapa					40	yes
+mapa	noun	map	aruba	kaart; landkaart	mapa			mapa	3	40	yes
 mapamundi	noun	map of the world	claude							0	yes
 mapamundinan						mapamundi				0	yes
 mapanan						mapa				0	yes
@@ -13683,7 +13710,7 @@ maravianan						maravia				7	yes
 maravioso	adjective	gorgeous; wonderful	gatitos							3	yes
 maraviyanan		wonders	claude							55	
 maraviyoso	adjective	wonderful	claude							42	
-marcha	noun, verb	march	aruba	mars	marcha					114	yes
+marcha	noun, verb	march, Karnaval parade	aruba,course	mars	marcha			marcha	7	114	yes
 marchanan						marcha				27	yes
 marchando										0	yes
 marchante	noun									0	yes
@@ -13767,7 +13794,7 @@ marmòt	noun									0	yes
 marmòtnan						marmòt				0	yes
 marokano		Moroccan	claude							0	yes
 Maroko										0	yes
-maron	adjective, noun	brown	claude							3	yes
+maron	adjective, noun	brown	claude					maron	5	3	yes
 marsepein	noun	marzipan	claude							0	yes
 marsepeinnan						marsepein				0	yes
 marshe	noun	market	claude							169	yes
@@ -13808,7 +13835,7 @@ masashinan						masashi				0	yes
 masbangu	noun	bigeye scad (a small sea fish)	claude							0	yes
 masbangunan						masbangu				0	yes
 masedoniano										0	yes
-masha	adjective, adverb	very; very much	aruba	erg; zeer	muy; mucho					541	yes
+masha	adjective, adverb	very; very much	aruba	erg; zeer	muy; mucho			masha	3	541	yes
 mashá	adjective, adverb	very; very much	aruba	erg; zeer	muy; mucho		masha			94	yes
 masha danki	phrase	thank you very much; thank you so much	course,gatitos					masha_danki	1	0	
 mashibari	noun									0	yes
@@ -13861,7 +13888,7 @@ matapiská	noun									0	yes
 matapiskánan						matapiská				0	yes
 mataraton	noun									0	yes
 mataratonnan						mataraton				0	yes
-matemátika	noun	math; mathematics	aruba,gatitos	wiskunde	matemáticas		matematica			75	yes
+matemátika	noun	maths; math; mathematics	aruba,course,gatitos	wiskunde	matemáticas		matematica	matematika	5	75	yes
 matemátikamente	adverb	mathematically	claude							0	yes
 matemátiko	adjective, noun									0	yes
 matemátikonan						matemátiko				0	yes
@@ -13921,7 +13948,7 @@ mazóniko	adjective									0	yes
 mazònnan						mazòn				0	yes
 mazurka	noun									5	yes
 mazurkanan						mazurka				0	yes
-mea	noun	sock	aruba	sok	calcetín					0	yes
+mea	noun	sock	aruba	sok	calcetín			mea	5	0	yes
 meanan						mea				0	yes
 mèch	noun, verb									0	yes
 mecha	noun									9	yes
@@ -13993,7 +14020,7 @@ meimei	adverb	in the middle, between; amid; middle	aruba,course,gatitos	midden; 
 mek	verb									5	yes
 mekánika	noun	mechanics	claude							0	yes
 mekánikamente	adverb	mechanically	claude							0	yes
-mekániko	noun									10	yes
+mekániko	noun	mechanic	claude					mekaniko	6	10	yes
 mekánikonan						mekániko				0	yes
 mekanisá	adjective, verb									0	yes
 mekanisashon	noun									0	yes
@@ -14076,7 +14103,7 @@ mèntòl	noun	menthol	claude							0	yes
 mèntòlnan						mèntòl				0	yes
 mèntòr	noun	mentor	gatitos							4	yes
 mèntòrnan						mèntòr				0	yes
-menú	noun	menu	claude							5	yes
+menú	noun	menu	claude					menu	2	5	yes
 menúnan						menú				0	yes
 meo										826	
 mèp	noun, verb									0	yes
@@ -14113,6 +14140,7 @@ mèrslá										0	yes
 mèrslánan						mèrslá				0	yes
 mes	adverb	self; same; really	aruba,course	zelf; zelfde; echt	mismo			mes	4	4124	yes
 mes ... ku	phrase	as ... as, the same ... as	course					mes_ku	6	0	
+mes haltu ku	phrase	as tall as (mes + describing word + ku)	course					as_as	6	0	
 mesa	noun	table	course	tafel	mesa			mesa	4	233	yes
 mesanan						mesa				8	yes
 Mesias	noun									4	yes
@@ -14120,7 +14148,7 @@ mesita	noun	small table	claude							0	yes
 mesitanan						mesita				0	yes
 meskita	noun	mosque	claude							0	yes
 meskitanan						meskita				0	yes
-meskla	noun, verb	mingle; blend; to mix; mixture	aruba,gatitos	mengen; mengsel	mezclar; mezcla		mescla			27	yes
+meskla	noun, verb	mingle; blend; to mix; mixture	aruba,gatitos	mengen; mengsel	mezclar; mezcla		mescla	meskla	6	27	yes
 mesklá	adjective	to mix; mixture	aruba	mengen; mengsel	mezclar; mezcla		mescla			57	yes
 mesklamentu	noun									0	yes
 mesklanan						meskla				0	yes
@@ -14135,6 +14163,7 @@ mèst	noun	manure	claude							24	yes
 mesté	noun									5	yes
 mesténan						mesté				0	yes
 mester	verb	must, need; to have to	aruba,course	moeten; nodig hebben	deber; tener que; necesitar			mester	3	6214	yes
+mester di + a thing	phrase	need something (mi mester di un basora = I need a broom)	course					mester_di	4	0	
 mèstnan						mèst				0	yes
 mesun	pronoun	same	aruba	zelfde; dezelfde	mismo			mesun	5	550	
 mésun	pronoun	same	gatitos	zelfde; dezelfde	mismo		mesun			32	
@@ -14186,18 +14215,19 @@ meuchinan						meuchi				0	yes
 México		Mexico	aruba	Mexico	México		mexico			6	yes
 mi	pronoun	I, me, my; myself	aruba,course	ik; mij; mijn	yo; me; mi			mi	1	15854	yes
 mi mes	phrase	myself	course					mi_mes	7	0	
-mi n' sa, mi n' por	phrase	no shortened to n' in fast speech	course					n_contraction	9	0	
+mi n' sa, bo n' ke	phrase	no shortened to n' in fast speech	course					n_contraction	3	0	
 mi no sa	phrase	I don't know; I do not know; I don’t know	course,gatitos					mi_no_sa	4	0	
 mi no ta komprondé	phrase	I don't understand; I don’t understand; I do not understand	course,gatitos					mi_no_ta_kompronde	4	0	
 mi nòmber ta + name	phrase	my name is ...	course					mi_nomber_ta	1	0	
 mi ta bon	phrase	I'm fine; I'm good; I am fine	course,gatitos					mi_ta_bon	1	0	
 mi ta di	phrase	I'm from	course					mi_ta_di	3	0	
 mi ta kere ku ...	phrase	I think that ...	course					mi_ta_kere_ku	7	0	
-mi tin doló di kabes	phrase	I have a headache	course					mi_tin_dolo_di_kabes	5	0	
+mi tin doló di kabes	phrase	I have a headache	course					mi_tin_dolo_di_kabes	4	0	
 mi tin hamber	phrase	I'm hungry	course					mi_tin_hamber	3	0	
 mi tin kalor	phrase	I'm hot	course					mi_tin_kalor	4	0	
 mi tin set	phrase	I'm thirsty	course					mi_tin_set	3	0	
 mi tin soño	phrase	I'm sleepy	course					mi_tin_sono	4	0	
+mi'n	pronoun	I don't (mi no)	claude					mi_n	3	0	
 mi, bo, e, nos, boso, nan	phrase	person words: one form for I / me / my	course					pronouns	1	0	
 mia	noun	mile	claude							29	yes
 mianan						mia				0	yes
@@ -14277,6 +14307,7 @@ mimétiko	adjective									0	yes
 mímika	noun	gestures; mime	claude							0	yes
 mímiko	adjective, noun, verb									0	yes
 mimu	adjective									0	yes
+min	pronoun	I don't (mi no)	claude					min	6	0	
 mina	noun, verb	mine	claude							24	yes
 minamentu	noun									0	yes
 minanan						mina				3	yes
@@ -14405,7 +14436,7 @@ mochi	noun									0	yes
 mochila	noun	rucksack	claude							0	yes
 mochilanan						mochila				0	yes
 mochinan						mochi				0	yes
-moda	noun	fashion	gatitos	mode	moda					103	yes
+moda	noun	fashion	gatitos	mode	moda			moda	5	103	yes
 modal	noun									0	yes
 modalidat	noun	form, way	claude							0	yes
 modalidatnan						modalidat				0	yes
@@ -14485,7 +14516,7 @@ molusko	noun	mollusc	claude							0	yes
 moluskonan						molusko				0	yes
 momento	noun	moment	gatitos	moment; ogenblik	momento					413	yes
 momentonan						momento				25	yes
-momentu	noun	moment	aruba	moment; ogenblik	momento		momento			954	yes
+momentu	noun	moment	aruba	moment; ogenblik	momento		momento	momentu	5	954	yes
 momentunan						momentu				189	yes
 momia	noun	mummy (an embalmed body)	claude							0	yes
 momianan						momia				0	yes
@@ -14648,7 +14679,7 @@ motivá	adjective, verb	motivate	claude							77	yes
 motivando										0	yes
 motivante	adjective									0	yes
 motivashon	noun	motivation	gatitos							49	yes
-motor	noun	engine	gatitos							19	yes
+motor	noun	motorbike; engine	course,gatitos					motor	3	19	yes
 motorisá	adjective	motorised	claude							28	
 motornan						motor				0	yes
 motosaikel	noun	motorcycle	claude							45	
@@ -14677,7 +14708,7 @@ muchilanan						muchila				0	yes
 muchu	adverb	too (much); too; too much	aruba,course	te; te veel	demasiado		mucho	muchu	4	277	yes
 muchu amèn ta daña misa	phrase	too much of a good thing spoils it	course					muchu_amen	10	0	
 muchu mas / hopi mas	phrase	much more	course					hopi_mas	6	0	
-muda	adjective, noun, verb	to move (house); to relocate	aruba	verhuizen	mudarse					35	yes
+muda	adjective, noun, verb	to move (house); to relocate	aruba	verhuizen	mudarse			muda	8	35	yes
 mudamentu	noun									0	yes
 mudando										0	yes
 mudansa	noun	move (to another house)	claude							36	yes
@@ -14747,7 +14778,7 @@ mundu	noun	world; earth	course,gatitos	wereld	mundo		mundo	mundu	5	884	yes
 mundunan						mundu				0	yes
 munisipio		municipality	claude							14	
 mural										11	
-muraya	noun	wall	gatitos	muur	muro; pared					234	yes
+muraya	noun	wall	gatitos	muur	muro; pared			muraya	4	234	yes
 murayanan						muraya				67	yes
 muri	verb	die	course	sterven; doodgaan	morir			muri	6	710	yes
 muriendo		dying	gatitos							7	yes
@@ -14771,7 +14802,7 @@ musikólogonan						musikólogo				0	yes
 músikonan						músiko				13	yes
 muska	noun	fly	aruba	vlieg	mosca		musca			11	yes
 muskanan						muska				4	yes
-muskita	noun	fly (the insect)	claude							5	yes
+muskita	noun	fly; fly (the insect)	claude,course					muskita	2	5	yes
 muskitanan						muskita				0	yes
 muskitero	noun	mosquito net	claude							0	yes
 muskiteronan						muskitero				0	yes
@@ -14830,7 +14861,8 @@ nainan						nai				0	yes
 Namibia										0	yes
 namibio										0	yes
 namnam										0	yes
-namorá	adjective, verb	to fall in love; in love; crush	aruba,gatitos	verliefd worden; verliefd	enamorarse; enamorado		namora			0	yes
+namorá	adjective, verb	to fall in love; in love; crush	aruba,gatitos	verliefd worden; verliefd	enamorarse; enamorado		namora	namora	6	0	yes
+namorá di, kontentu ku	phrase	in love with, happy with, afraid of: each has its own little word	course					feel_prep	6	0	
 namorada	noun	in love; sweetheart	claude							0	yes
 namoradanan						namorada				0	yes
 namorado	noun	in love; sweetheart	claude							0	yes
@@ -14838,6 +14870,7 @@ namoradonan						namorado				0	yes
 namoramentu	noun									0	yes
 namorando										0	yes
 nan	pronoun	they, them, their; (plural marker); themselves	aruba,course	zij; hun; (meervoudsmarkering)	ellos; su; (marca de plural)			nan	2	24919	yes
+nan = people	phrase	they, somebody, people in general (Nan a sera e kaya = The street has been closed)	course					nan_people	8	0	
 nana	verb									0	yes
 nanishi	noun	nose	course	neus	nariz			nanishi	6	42	yes
 nanishinan						nanishi				0	yes
@@ -14982,7 +15015,7 @@ nèshi	noun	nest	gatitos							0	yes
 nèshinan						nèshi				0	yes
 nèstòr	noun									0	yes
 nèstòrnan						nèstòr				0	yes
-nèt	noun	net; just; exactly; right	aruba,gatitos	net; precies	justo; exactamente		net			72	yes
+nèt	noun	net; just; exactly; right	aruba,gatitos	net; precies	justo; exactamente		net	net	9	72	yes
 netamente	adverb	clearly; purely	claude							78	yes
 nètnan						nèt				0	yes
 neto	adjective	net (after deductions)	claude							0	yes
@@ -15153,7 +15186,7 @@ noshon	noun	notion	aruba	begrip; notie	noción		nocion			5	yes
 noshonnan						noshon				0	yes
 nosivo	adjective									0	yes
 not	noun									3	yes
-nota	noun, verb	note; to notice	aruba,gatitos	notitie; aantekening; opmerken	nota; notar					727	yes
+nota	noun, verb	mark, grade; note; to notice	aruba,course,gatitos	notitie; aantekening; opmerken	nota; notar			nota	5	727	yes
 notá	adjective	note; to notice	aruba	notitie; aantekening; opmerken	nota; notar		nota			0	yes
 notabel	adjective, noun	notable; remarkable	aruba	opmerkelijk; noemenswaardig	notable					15	yes
 notadó	noun									0	yes
@@ -15216,7 +15249,7 @@ núkleo	noun	core; nucleus	aruba,gatitos	kern	núcleo		nucleo			18	yes
 núkleonan						núkleo				0	yes
 nulo	adjective	null; void	claude							0	yes
 numa	adverb	just, go ahead (softens a command); only	aruba,course	maar; slechts; alleen	solo; nada más			numa	7	35	yes
-number	noun	number	gatitos	nummer; getal	número					437	yes
+number	noun	number	gatitos	nummer; getal	número			number	5	437	yes
 number + noun, no -nan	phrase	after a number the noun stays bare (dos mucha)	course					number_no_nan	3	0	
 number + or	phrase	o'clock (tres or di atardi = three in the afternoon)	course					clock	3	0	
 numbernan						number				68	yes
@@ -15350,6 +15383,7 @@ oira										0	yes
 okashon	noun	occasion; opportunity	aruba	gelegenheid	ocasión		ocasion			232	yes
 okashoná	adjective, verb	cause	claude							59	yes
 okashonnan						okashon				4	yes
+oké		OK	claude					oke	9	0	
 oker		ochre	claude							0	
 okfes	noun									0	yes
 okfesnan						okfes				0	yes
@@ -15380,7 +15414,7 @@ okurensia	noun									0	yes
 okurensianan						okurensia				0	yes
 okurí	adjective, verb	to occur, to happen	claude							0	yes
 okuriendo										0	yes
-ola	noun	wave	gatitos	golf	ola					16	yes
+ola	noun	wave	gatitos	golf	ola			ola	3	16	yes
 olanan						ola				33	yes
 ole	verb									0	yes
 oleander	noun									3	yes
@@ -15401,7 +15435,7 @@ olimpiada	noun	Olympic Games	claude							7	yes
 olimpiadanan						olimpiada				0	yes
 olímpiko	adjective	Olympic	claude							37	yes
 oló	noun									0	yes
-oloshi	noun	clock	gatitos							0	yes
+oloshi	noun	watch, clock	course,gatitos					oloshi	5	0	yes
 oloshinan						oloshi				0	yes
 olvido	noun	oblivion	claude							3	yes
 òm	noun									0	yes
@@ -15561,7 +15595,7 @@ oranan		hours	gatitos			ora				143	yes
 orando										0	yes
 orángutan		orangutan	claude							0	yes
 orángutannan						orángutan				0	yes
-oraño	adjective, noun	orange	gatitos	oranje	anaranjado; naranja					50	yes
+oraño	adjective, noun	orange (the colour); orange	course,gatitos	oranje	anaranjado; naranja			orano	5	50	yes
 orario	noun	schedule; opening hours	aruba,gatitos	rooster; openingstijden	horario					238	yes
 orarionan						orario				32	yes
 orashon	noun	prayer	claude							285	yes
@@ -15776,6 +15810,7 @@ overtaim	noun	overtime	claude							7	yes
 oyada	noun									0	yes
 oyente	noun									0	yes
 p'abo		for you (pa abo)	claude							0	
+p'abo, k'e	phrase	pa and ku glued onto the next word (p'esei = that's why)	course					pk_contraction	6	0	
 p'aki										17	
 p'ami		for me (pa ami)	claude							0	
 p'ariba	adverb	upward; up there	claude							49	
@@ -15793,6 +15828,7 @@ pa motibu di	phrase	because of (formal); due; due to	course,gatitos					pa_motib
 pa semper	phrase	forever; for ever	claude							0	
 pa un bon hamber no tin pan duru	phrase	when you're hungry everything tastes good	course					pa_un_bon_hamber	10	0	
 pabien	interjection, noun	congratulations; happy birthday; congrats	course,gatitos					pabien	7	63	yes
+pabo	pronoun	for you, to you (pa bo)	claude							0	
 pabou	adverb	below; down; downstairs	aruba	beneden; onder; omlaag	abajo; debajo					123	yes
 pachanga	noun									0	yes
 pachanganan						pachanga				0	yes
@@ -15919,7 +15955,8 @@ pamfletanan						pamfleta				0	yes
 pamfletista	noun									0	yes
 pamfletistanan						pamfletista				0	yes
 pamflètnan						pamflèt				0	yes
-pampuna	noun	pumpkin	gatitos							3	yes
+pami	pronoun	for me, to me (pa mi)	claude					pami	6	0	
+pampuna	noun	pumpkin	gatitos					pampuna	6	3	yes
 pampunanan						pampuna				0	yes
 pan	noun	bread	course	brood	pan			pan	1	452	yes
 panaderia	noun	bakery	gatitos							4	yes
@@ -15929,7 +15966,7 @@ panaderonan						panadero				7	yes
 Panamá	noun	Panama	claude							30	yes
 panameño	adjective, noun	Panamanian	claude							3	yes
 panasea	noun	panacea	claude							0	yes
-panchi	noun	pan	gatitos							7	yes
+panchi	noun	frying pan; pan	course,gatitos					panchi	6	7	yes
 panchinan						panchi				0	yes
 pandemia	noun	pandemic	gatitos							208	
 panel	noun	panel	claude							22	
@@ -15967,9 +16004,9 @@ papai	noun	daddy; dad	claude							0	yes
 papainan						papai				0	yes
 papamobil	noun									0	yes
 papanan						papa				0	yes
-papaya	noun	papaya	claude							7	yes
+papaya	noun	papaya	claude					papaya	1	7	yes
 papayanan						papaya				0	yes
-papel	noun	paper; role	gatitos	papier; rol	papel					115	yes
+papel	noun	paper; role	gatitos	papier; rol	papel			papel	5	115	yes
 papelá	adjective, verb									0	yes
 papelando										0	yes
 papeleria	noun	stationer's; paperwork	claude							0	yes
@@ -15995,7 +16032,7 @@ Papoea-Nieuw-Guinea										0	yes
 papua										0	yes
 papurèshi	noun									0	yes
 papurèshinan						papurèshi				0	yes
-par	adjective, noun, verb	couple; pair	gatitos	paar	par					64	yes
+par	adjective, noun, verb	couple; pair	gatitos	paar	par			par	5	64	yes
 para	noun, verb	bird; also: stop, stand; to stop	aruba,course	staan; stoppen	estar de pie; pararse; detenerse			para	5	1086	yes
 pará	adjective	steep; to stand; to stop	aruba,gatitos	staan; stoppen	estar de pie; pararse; detenerse		para			439	yes
 parabel	noun									0	yes
@@ -16081,7 +16118,7 @@ paritario	adjective									0	yes
 parke	noun	park	gatitos	park	parque					121	yes
 parkenan						parke				8	yes
 parkeo		parking	claude							20	
-parker	verb									61	yes
+parker	verb	to park	claude					parker	3	61	yes
 parkermentu	noun									16	yes
 parkèt	noun									0	yes
 parlamentario	noun	member of parliament; parliamentary	aruba	parlementariër; parlementair	parlamentario					55	yes
@@ -16102,7 +16139,7 @@ parokianan						parokia				0	yes
 parokiano	noun	parishioner	claude							0	yes
 parokianonan						parokiano				0	yes
 parotin	adjective									0	yes
-parse	verb	appear; seem; seems; resemble; to look like	aruba,gatitos	lijken; lijken op	parecer; parecerse		parce			98	yes
+parse	verb	appear; seem; seems; resemble; to look like	aruba,gatitos	lijken; lijken op	parecer; parecerse		parce	parse	5	98	yes
 parsela	noun	lot	gatitos							37	yes
 parselá	adjective, verb									4	yes
 parselanan						parsela				0	yes
@@ -16161,7 +16198,7 @@ partnernan						partner				231	yes
 parto	noun	childbirth	claude							40	yes
 partonan						parto				0	yes
 parumpinga	adverb									0	yes
-pas	noun, verb	fit; peace; pass; to try on	aruba,gatitos	passen; aanpassen	probarse; quedar bien					678	yes
+pas	noun, verb	to fit, to suit; peace; pass; to try on	aruba,course,gatitos	passen; aanpassen	probarse; quedar bien			pas	5	678	yes
 pas'é										11	
 pasa	verb	pass; happen; drop by; to spend (time)	aruba,course	passeren; doorbrengen; gebeuren	pasar			pasa	7	1663	yes
 pasá	adjective	over; previous; ago; to pass; to spend (time); to happen	aruba,gatitos	passeren; doorbrengen; gebeuren	pasar		pasa			318	yes
@@ -16182,9 +16219,9 @@ pasamentu	noun									3	yes
 pasando		passing; going through; happening	aruba	voorbijgaand; doormakend	pasando					64	yes
 pasapalu	noun	snack; appetiser	claude							0	yes
 pasapalunan						pasapalu				0	yes
-pasaporte	noun	passport	claude							26	yes
+pasaporte	noun	passport	claude					pasaporte	8	26	yes
 pasaportenan						pasaporte				0	yes
-pasashi	noun	ticket; fare	claude							23	yes
+pasashi	noun	ticket; fare	claude					pasashi	8	23	yes
 pasashinan						pasashi				9	yes
 pasat		trade wind	claude							0	
 pasekiko										0	yes
@@ -16232,7 +16269,7 @@ pasma	verb									0	yes
 pasmá	adjective									0	yes
 pasmentu	noun									0	yes
 pasnan						pas				0	yes
-paso	noun	step; because	aruba,gatitos	stap; omdat	paso; porque					339	yes
+paso	noun, conjunction	because (pasobra); step	aruba,course,gatitos	stap; omdat	paso; porque			paso	6	339	yes
 pasó		step; because	aruba	stap; omdat	paso; porque		paso			66	yes
 pasobra	conjunction	because	course	omdat	porque			pasobra	4	5088	yes
 pasombra		because	claude							19	
@@ -16271,7 +16308,7 @@ paternidat	noun	fatherhood	claude							0	yes
 paterno	adjective	paternal	claude							0	yes
 paternòster	noun									0	yes
 paternòsternan						paternòster				0	yes
-patia	noun	watermelon	gatitos	watermeloen	sandía					0	yes
+patia	noun	watermelon	gatitos	watermeloen	sandía			patia	1	0	yes
 patianan						patia				0	yes
 patio	noun	patio; yard	claude							6	yes
 pationan						patio				5	yes
@@ -16418,7 +16455,7 @@ pelukeronan						pelukero				0	yes
 pèmper	noun	nappy; diaper	claude							0	yes
 pèmpernan						pèmper				0	yes
 pen	noun	pen	aruba	pen	bolígrafo; pluma					4	yes
-pèn	noun	pen	gatitos	pen	bolígrafo; pluma		pen			7	yes
+pèn	noun	pen	gatitos	pen	bolígrafo; pluma		pen	pen	5	7	yes
 pena	noun, verb	penalty; pity; sorrow	aruba	straf; jammer; verdriet	pena					17	yes
 pená	noun									0	yes
 penal	adjective	criminal; penal	aruba	strafrechtelijk	penal					39	yes
@@ -16543,7 +16580,7 @@ periódiko	adjective, noun									10	yes
 periódikonan						periódiko				0	yes
 periodisidat	noun									0	yes
 periodismo	noun									12	yes
-periodista	noun	journalist	gatitos	journalist	periodista					3	yes
+periodista	noun	journalist	gatitos	journalist	periodista			periodista	6	3	yes
 periodistanan						periodista				3	yes
 periodístiko	adjective									3	yes
 periodo	noun	period	aruba	periode	periodo					917	yes
@@ -16705,7 +16742,7 @@ pichiri	adjective	stingy	gatitos							0	yes
 pichnan						pich				0	yes
 pichon	adjective, noun									11	yes
 pichonnan						pichon				0	yes
-pida	noun	piece; part	aruba,gatitos	stuk; deel	pedazo; trozo; parte					338	yes
+pida	noun	piece; part	aruba,gatitos	stuk; deel	pedazo; trozo; parte			pida	2	338	yes
 pidanan		pieces	gatitos			pida				27	yes
 pidasitu	adjective									0	yes
 pidi	verb	to ask for; to order; to request	aruba,gatitos	vragen; verzoeken	pedir			pidi	4	897	yes
@@ -16732,7 +16769,7 @@ pifia	verb									0	yes
 pifio	noun									0	yes
 pifionan						pifio				0	yes
 pik	noun									14	yes
-pika	adjective, noun	spicy; sting; hot pepper	claude	heet; steek	picante; picadura		pica			6	yes
+pika	adjective, noun	spicy; sting; hot pepper	claude	heet; steek	picante; picadura		pica	pika	2	6	yes
 piká	noun	pity; spicy; to sting	aruba	jammer; pittig; steken	lástima; picante; picar		pica			424	yes
 pikalili	noun									0	yes
 pikamentu	noun									0	yes
@@ -16877,7 +16914,7 @@ piskarai	noun									0	yes
 piskarainan						piskarai				0	yes
 piskechi	noun									0	yes
 piskechinan						piskechi				0	yes
-piso	noun	floor; storey	aruba	verdieping; vloer	piso; planta					37	yes
+piso	noun	floor; storey	aruba	verdieping; vloer	piso; planta			piso	8	37	yes
 pisonan						piso				4	yes
 pispein	noun									0	yes
 pispis	noun									3	yes
@@ -16905,7 +16942,7 @@ pitseria		pizzeria	claude							0	yes
 pitserianan						pitseria				0	yes
 pitu	noun									4	yes
 pitunan						pitu				0	yes
-pizza	noun	pizza	claude							9	yes
+pizza	noun	pizza	claude					pizza	2	9	yes
 pizzanan						pizza				0	yes
 pizzeria	noun	pizzeria	claude							0	yes
 pizzerianan						pizzeria				0	yes
@@ -17036,7 +17073,7 @@ pleistermentu										0	yes
 pleisternan						pleister				0	yes
 pleistu	noun, verb									0	yes
 pleistunan						pleistu				0	yes
-pleita	verb	to argue; to quarrel	aruba	ruziemaken; twisten	pelear; discutir					58	yes
+pleita	verb	to argue; to quarrel	aruba	ruziemaken; twisten	pelear; discutir			pleita	6	58	yes
 pleitadó										8	
 pleitamentu	noun	quarrel	gatitos							7	yes
 pleitando										0	yes
@@ -17194,7 +17231,7 @@ pòm	noun									0	yes
 pomada	noun	ointment	claude							0	yes
 pomadanan						pomada				0	yes
 pòmnan						pòm				0	yes
-pòmp	noun, verb	pump; gas station	aruba	pomp; benzinepomp	bomba; gasolinera		pomp			20	yes
+pòmp	noun, verb	petrol station; pump; gas station	aruba,course	pomp; benzinepomp	bomba; gasolinera		pomp	pomp	3	20	yes
 pompa	verb	to pump	aruba	pompen	bombear					0	yes
 pompá	adjective	to pump	aruba	pompen	bombear		pompa			0	yes
 pompadó	noun									0	yes
@@ -17245,6 +17282,7 @@ populistanan						populista				0	yes
 pòpurèshi	noun									0	yes
 pòpurèshinan						pòpurèshi				0	yes
 por	verb	can, be able to; may	course,gatitos	kunnen	poder			por	3	11259	yes
+por a, mester a	phrase	could, had to (mi no por a bini = I couldn't come)	course					por_a	5	0	
 por ehèmpel	phrase	for example	claude							0	
 por fabor	phrase	please	course					por_fabor	1	0	
 por lo ménos	phrase	at least	claude							0	
@@ -17253,7 +17291,7 @@ pòrch	noun	porch	claude							0	yes
 pòrchnan						pòrch				0	yes
 pòrchòp										0	yes
 pòrchòpnan						pòrchòp				0	yes
-pordon	noun	forgiveness	claude							23	yes
+pordon	noun	forgiveness, sorry	claude,course					pordon	6	23	yes
 pordon'é										10	
 pordoná	adjective, verb	forgive; pardon	course,gatitos					pordona	7	131	yes
 pordonabel	adjective									0	yes
@@ -17486,7 +17524,7 @@ premi	noun									0	yes
 premier	noun									4	yes
 premiernan						premier				0	yes
 preminan						premi				0	yes
-premio	noun	award; prize	gatitos							259	yes
+premio	noun	award; prize	gatitos					premio	7	259	yes
 premionan						premio				15	yes
 premirá	adjective, verb	to reward	claude							46	yes
 premisa	noun	premise	claude							0	yes
@@ -17505,7 +17543,7 @@ prent	verb									4	yes
 prenter	noun	printer	claude							0	yes
 prentout	noun	printout	claude							0	yes
 prentoutnan						prentout				0	yes
-preokupá	adjective, verb	concerned; worried; to worry	aruba,gatitos	zich zorgen maken; bezorgd	preocupar; preocupado		preocupa			55	yes
+preokupá	adjective, verb	concerned; worried; to worry	aruba,gatitos	zich zorgen maken; bezorgd	preocupar; preocupado		preocupa	preokupa	6	55	yes
 preokupando										0	yes
 preokupante	adjective									13	yes
 preokupashon	noun	concern; worry	gatitos	zorg; bezorgdheid	preocupación		preocupacion			73	yes
@@ -17800,6 +17838,7 @@ prolongashon	noun	extension	claude							47	yes
 prolongashonnan						prolongashon				0	yes
 promé	adjective, adverb	first; before	course	eerste; voordat	primero; antes		prome	prome	4	3198	yes
 promé ku	phrase	before (doing)	course					prome_ku	6	0	
+promé ku / despues di + verb	phrase	before doing, after doing (promé ku kome = before eating)	course					before_after_verb	6	0	
 promedio	noun	average	gatitos	gemiddelde	promedio					75	yes
 promedionan						promedio				0	yes
 promèntè	noun									0	yes
@@ -18122,7 +18161,7 @@ pusha	verb	push; to shove; to stuff	aruba,course	duwen; proppen	empujar; meter		
 pushá	adjective	to push; to shove; to stuff	aruba	duwen; proppen	empujar; meter		pusha			5	yes
 pushamentu	noun									0	yes
 pushando										3	yes
-pushi	noun	cat; kitten	course,gatitos	kat	gato			pushi	5	3	yes
+pushi	noun	cat; kitten	course,gatitos	kat	gato			pushi	2	3	yes
 pushi ku hanskun no por kohe raton	phrase	if you're too careful you won't get anywhere	course					pushi_ku_hanskun	10	0	
 pushinan						pushi				0	yes
 pusibel										0	yes
@@ -18274,7 +18313,7 @@ rason	noun	reason; right (mi tin rason: I'm right)	course	reden; gelijk	razón		
 rasoná	verb	to reason	claude							21	yes
 rasonabel	adjective	reasonable	gatitos							17	yes
 rasonablemente	adverb	reasonably	claude							0	yes
-raspa	verb	scrape; scratch	claude							14	yes
+raspa	verb	to grate, to scrape; scratch	claude,course					raspa	6	14	yes
 raspá	adjective									0	yes
 raspaditu	noun	shaved ice with syrup	claude							0	yes
 raspaditunan						raspaditu				0	yes
@@ -18467,7 +18506,7 @@ refreská	adjective, verb	refresh	claude							12	yes
 refreskamentu	noun									0	yes
 refreskando										0	yes
 refreskante	adjective									0	yes
-refresko	noun	soft drink	aruba	frisdrank	refresco		refresco			0	yes
+refresko	noun	soft drink	aruba	frisdrank	refresco		refresco	refresko	1	0	yes
 refreskonan						refresko				0	yes
 refresku		soft drink	aruba	frisdrank	refresco		refresco			0	yes
 refreskunan						refresku				0	yes
@@ -18543,7 +18582,7 @@ rehabilitashon	noun	rehabilitation	claude							40	yes
 rehanan						reha				0	yes
 rehen	noun	hostage	claude							0	yes
 rehennan						rehen				0	yes
-rei	noun, verb	king	gatitos	koning	rey		rey			2917	yes
+rei	noun, verb	king	gatitos	koning	rey		rey	rei	7	2917	yes
 reibant	noun									0	yes
 reibeweis	noun	driving licence	claude							245	yes
 reibeweisnan						reibeweis				0	yes
@@ -18551,7 +18590,7 @@ reig	verb									0	yes
 reiki	noun									0	yes
 reimentu	noun									0	yes
 reimu	adjective									0	yes
-reina	noun, verb	queen	gatitos	koningin	reina					281	yes
+reina	noun, verb	queen	gatitos	koningin	reina			reina	7	281	yes
 reinado	noun	reign	claude							48	yes
 reinan						rei				309	yes
 reinanan						reina				4	yes
@@ -18730,7 +18769,7 @@ remarkenan						remarke				0	yes
 rematá	adjective, verb									0	yes
 rembak	noun									17	yes
 rembaknan						rembak				0	yes
-remedi	noun	medicine; remedy	aruba,course	medicijn; geneesmiddel	remedio; medicina			remedi	5	38	yes
+remedi	noun	medicine; remedy	aruba,course	medicijn; geneesmiddel	remedio; medicina			remedi	4	38	yes
 remediá	adjective, verb	to remedy	claude							38	yes
 remedinan						remedi				5	yes
 rementá	adjective, verb	to explode; to burst	aruba	ontploffen; barsten	explotar; estallar; reventar		rementa			9	yes
@@ -18760,7 +18799,7 @@ renasentista	adjective, noun									0	yes
 renasí	adjective									0	yes
 renasiendo										0	yes
 renasimentu	noun									0	yes
-renchi	noun	ring	gatitos	ring	anillo					52	yes
+renchi	noun	ring	gatitos	ring	anillo			renchi	5	52	yes
 renchinan						renchi				25	yes
 rendabel	adjective									3	yes
 rende	verb									4	yes
@@ -18907,12 +18946,12 @@ resepshonistanan						resepshonista				0	yes
 resepshonnan						resepshon				0	yes
 resèpsi	noun									0	yes
 resèpsinan						resèpsi				0	yes
-resèpt	noun	recipe; prescription	claude							0	yes
+resèpt	noun	recipe; prescription	claude					resept	4	0	yes
 reseptividat	noun									0	yes
 reseptivo	adjective									0	yes
 resèptnan						resèpt				0	yes
 reserva	noun	spare; reserve; reservation	aruba,gatitos	reserve; reservering	reserva					10	yes
-reservá	adjective, verb	reserve; reservation	aruba,gatitos	reserve; reservering	reserva		reserva			54	yes
+reservá	adjective, verb	to book, booked; reserve; reservation	aruba,course,gatitos	reserve; reservering	reserva		reserva	reserva	8	54	yes
 reservanan						reserva				3	yes
 reservando										0	yes
 reservashon	noun	reservation	gatitos							6	yes
@@ -19062,7 +19101,7 @@ retransmishonnan						retransmishon				0	yes
 retransmití	adjective, verb									0	yes
 retrasá	adjective, verb	delayed	gatitos							7	yes
 retrasando										0	yes
-retraso	noun	delay	gatitos							85	yes
+retraso	noun	delay	gatitos					retraso	8	85	yes
 retrasonan						retraso				9	yes
 retratando										0	yes
 retrato	noun	portrait	claude							0	yes
@@ -19193,7 +19232,7 @@ riskamentu	noun									0	yes
 riskando										0	yes
 rit	noun									0	yes
 rítmiko	adjective									7	yes
-ritmo	noun	rhythm	gatitos	ritme	ritmo					16	yes
+ritmo	noun	rhythm	gatitos	ritme	ritmo			ritmo	7	16	yes
 ritmonan						ritmo				0	yes
 ritnan						rit				0	yes
 rito	noun	rite	claude							0	yes
@@ -19286,7 +19325,7 @@ ròntsnuk	noun									0	yes
 ròntsnuknan						ròntsnuk				0	yes
 rop										344	
 ros	adjective, verb	pink	gatitos	roze	rosado; rosa					3	yes
-rosa	noun, verb	rose; to clear (land)	aruba	roos; ontginnen	rosa; desbrozar					46	yes
+rosa	noun, verb	pink; rose; to clear (land)	aruba,course	roos; ontginnen	rosa; desbrozar			rosa	5	46	yes
 rosakrus	adjective, noun									0	yes
 rosakrusnan						rosakrus				0	yes
 rósamarein										0	yes
@@ -19311,7 +19350,7 @@ rotan	noun	rattan	claude							0	yes
 rotativo	adjective									0	yes
 roti	noun									0	yes
 rotinan						roti				0	yes
-rotònde	noun	roundabout	claude							67	yes
+rotònde	noun	roundabout	claude					rotonde	3	67	yes
 rotòndenan						rotònde				5	yes
 ròtufal										0	yes
 ròtufalnan						ròtufal				0	yes
@@ -19335,7 +19374,7 @@ rubinan						rubi				0	yes
 rubriká	adjective, verb									0	yes
 rúbrika	noun	column; section	claude							0	yes
 rúbrikanan						rúbrika				0	yes
-rudia	noun	knee	gatitos							35	yes
+rudia	noun	knee	gatitos					rudia	4	35	yes
 rudianan						rudia				9	yes
 rudo	verb	rough; rude	claude							0	yes
 rueda		wheel	claude							25	
@@ -19373,6 +19412,7 @@ rutina	noun	routine	gatitos							0	yes
 rutiná	adjective									0	yes
 rutinario										11	
 sa	verb	know (a fact, how to); usually (before another verb)	aruba,course	weten; plegen (gewoonte)	saber; soler			sa	3	1205	yes
+sa unda, puntra si ...	phrase	a question inside a sentence (Mi no sa unda e ta)	course					indirect_question	8	0	
 Saba	noun									45	yes
 sabadia	noun									0	yes
 sábalo	noun									0	yes
@@ -19505,6 +19545,7 @@ salgando										0	yes
 sali	verb	go out, leave; to come out	aruba,course,gatitos	uitgaan; vertrekken; naar buiten gaan	salir			sali	4	1563	yes
 salí	adjective	to go out; to leave; to come out	aruba	uitgaan; vertrekken; naar buiten gaan	salir		sali			12	yes
 sali fo'i panchi, kai den kandela	phrase	out of the frying pan into the fire	course					sali_foi_panchi	10	0	
+sali for di	phrase	leave, get out of	course					for	5	0	
 salida	noun	departure; exit; way out; starting point	aruba,gatitos	uitgang; uitweg; vertrekpunt	salida					116	yes
 salidanan						salida				4	yes
 saliendo		coming out; going out	claude							64	yes
@@ -19538,7 +19579,7 @@ salú	noun	health; cheers (a toast)	course,claude	gezondheid	salud		salu	salu_he
 salubridat	noun	health (public health)	course					salubridat	8	291	yes
 salud'é										8	
 saludá	adjective, verb	greet	claude							53	yes
-saludabel	adjective	healthy	gatitos	gezond	saludable					35	yes
+saludabel	adjective	healthy	gatitos	gezond	saludable			saludabel	4	35	yes
 saludando										0	yes
 saludo	noun	regards; greeting	aruba,gatitos	groet	saludo					22	yes
 saludonan						saludo				4	yes
@@ -19558,7 +19599,7 @@ sambarkunan						sambarku				0	yes
 sambèchi	noun									0	yes
 sambèchinan						sambèchi				0	yes
 sambumbu	noun	whitewash of clay; simple maize mush; mash of beans, maize and pumpkin	claude							0	yes
-sambuyá	verb	dip; dive	gatitos							0	yes
+sambuyá	verb	dip; dive	gatitos					sambuya	3	0	yes
 sambuyadó	noun									0	yes
 sambuyadónan						sambuyadó				0	yes
 sambuyamentu	noun									0	yes
@@ -19579,7 +19620,7 @@ sanando										0	yes
 sanashon	noun	healing	gatitos							7	yes
 sanatorio	noun	sanatorium	claude							0	yes
 sanatorionan						sanatorio				0	yes
-sandalia	noun	sandal	claude							29	yes
+sandalia	noun	sandal	claude					sandalia	5	29	yes
 sandalianan						sandalia				0	yes
 saneá	adjective	clean up; put in order	claude							5	yes
 saneamentu	noun									7	yes
@@ -19633,7 +19674,7 @@ sapatiá	verb									3	yes
 sapatiando										0	yes
 sapatu	noun	shoe	course	schoen	zapato		sapato	sapatu	5	20	yes
 sapatunan		shoes	gatitos			sapatu				0	yes
-sapu	noun	frog	gatitos							0	yes
+sapu	noun	toad, frog	course,gatitos					sapu	2	0	yes
 sapunan						sapu				0	yes
 sara	verb									42	yes
 sará	adjective									0	yes
@@ -19683,7 +19724,7 @@ Saturno	noun									0	yes
 Saudita										0	yes
 sauko	noun									0	yes
 sauku										0	yes
-saya	noun	skirt	gatitos	rok	falda					0	yes
+saya	noun	skirt	gatitos	rok	falda			saya	5	0	yes
 sayanan						saya				5	yes
 scan	noun, verb	scan	claude							16	yes
 scanner	noun	scanner	claude							3	yes
@@ -19754,7 +19795,7 @@ sekat	noun									0	yes
 sekatnan						sekat				0	yes
 sekònde	noun	second (of a minute)	claude							11	yes
 sekòndenan						sekònde				0	yes
-sekretaria	noun	secretary (woman)	claude							3	yes
+sekretaria	noun	secretary; secretary (woman)	claude,course					sekretaria	6	3	yes
 sekretariado	noun	secretariat	claude							41	
 sekretarianan						sekretaria				0	yes
 sekretario	noun	secretary	aruba	secretaris	secretario		secretario			270	yes
@@ -19839,7 +19880,7 @@ selofan	noun									0	yes
 selonan										0	yes
 sélula	noun	cell	gatitos							8	yes
 sélulanan						sélula				3	yes
-selular	adjective, noun	mobile; cell phone; mobile phone	aruba,gatitos	mobiele telefoon; mobieltje	celular; teléfono móvil		celular			18	yes
+selular	adjective, noun	mobile; cell phone; mobile phone	aruba,gatitos	mobiele telefoon; mobieltje	celular; teléfono móvil		celular	selular	5	18	yes
 selularnan						selular				0	yes
 sèlulòit	noun									0	yes
 sèlulòitnan						sèlulòit				0	yes
@@ -20160,7 +20201,7 @@ shimaron	adjective	wild	aruba	wild	silvestre; salvaje; cimarrón					18	yes
 shimaruku	noun	West Indian cherry	claude							0	yes
 shimarukunan						shimaruku				0	yes
 shimis	noun	dress; shirt; blouse	aruba,gatitos	overhemd; bloes	camisa; blusa					0	yes
-shinishi	adjective, noun	grey; gray; ash	aruba,gatitos	grijs; as	gris; ceniza					41	yes
+shinishi	adjective, noun	grey; gray; ash	aruba,gatitos	grijs; as	gris; ceniza			shinishi	5	41	yes
 shintoismo	noun									0	yes
 shirishiri	noun									22	yes
 shirishirinan						shirishiri				0	yes
@@ -20172,7 +20213,7 @@ shoa	noun									0	yes
 shoarma	noun									0	yes
 shòbel	verb									0	yes
 shòbelmentu	noun									0	yes
-shofùr	noun	driver	claude							51	yes
+shofùr	noun	driver	claude					shofur	6	51	yes
 shofùrnan						shofùr				34	yes
 shòk	noun	shock	claude							7	yes
 shokes	noun									0	yes
@@ -20186,7 +20227,7 @@ shonnan						shon				15	yes
 shòp	noun	shop; store	aruba	winkel	tienda		shop			0	yes
 shòpnan						shòp				0	yes
 shorotá	adjective, verb									0	yes
-shòrt	noun	shorts	claude							0	yes
+shòrt	noun	shorts	claude					short	5	0	yes
 shòrtnan						shòrt				0	yes
 shorum	noun									0	yes
 shorumnan						shorum				0	yes
@@ -20480,7 +20521,7 @@ sintetisando										0	yes
 sinti	verb	feel	course	voelen	sentir; sentirse			sinti	5	194	yes
 sintí	adjective, noun	to feel	aruba	voelen	sentir; sentirse		sinti			15	yes
 sintiendo		feeling	aruba	voelend	sintiendo					0	yes
-sintimentu	noun	feeling; emotion	aruba	gevoel	sentimiento		sintimento			20	yes
+sintimentu	noun	feeling; emotion	aruba	gevoel	sentimiento		sintimento	sintimentu	6	20	yes
 sintimentunan						sintimentu				6	yes
 síntoma	noun	symptom	claude							14	yes
 síntomanan		symptoms	gatitos			síntoma				36	yes
@@ -20500,7 +20541,7 @@ siñansa	noun	teaching; lesson	claude							57	yes
 sipoti	noun									0	yes
 sipotinan						sipoti				0	yes
 siprès										20	
-sirbi	verb	serve; to be used for	aruba,gatitos	dienen	servir					594	yes
+sirbi	verb	to serve, to be of use; to be used for	aruba,course,gatitos	dienen	servir			sirbi	6	594	yes
 sirbi'é										35	
 sirbibo										23	
 sirbidó	noun	servant	claude							489	yes
@@ -20680,7 +20721,7 @@ skibimentu										3	yes
 skidó	noun									4	yes
 skidónan						skidó				0	yes
 skimentu	noun									8	yes
-skina	adjective, noun, verb	corner	aruba	hoek	esquina					51	yes
+skina	adjective, noun, verb	corner	aruba	hoek	esquina			skina	3	51	yes
 skinan						ski				0	yes
 skinanan						skina				26	yes
 skirbi	verb	write	aruba,course	schrijven	escribir			skirbi	4	223	yes
@@ -20864,7 +20905,7 @@ sneif	noun									0	yes
 sneiru	noun									0	yes
 sneirunan						sneiru				0	yes
 snek	verb	snack bar	claude							0	yes
-snèk	noun	snack bar; snack	claude							3	yes
+snèk	noun	snack bar; snack	claude					snek	2	3	yes
 snèkbar	noun									0	yes
 snèkbarnan						snèkbar				0	yes
 snèknan						snèk				0	yes
@@ -20877,7 +20918,7 @@ snobismo	noun									0	yes
 snobnan						snob				0	yes
 snòk	adjective									0	yes
 snòr	noun									0	yes
-snòrkel	noun	snorkel; to snorkel	claude							0	yes
+snòrkel	noun	snorkel; to snorkel	claude					snorkel	3	0	yes
 snòrkelnan						snòrkel				0	yes
 snòrnan						snòr				0	yes
 snui	verb									11	yes
@@ -20960,7 +21001,7 @@ sòlderbout	noun									0	yes
 sòlderboutnan						sòlderbout				0	yes
 sòldu	noun									0	yes
 solé	noun									0	yes
-soledat	noun	loneliness	claude							3	yes
+soledat	noun	loneliness	claude					soledat	6	3	yes
 sòlèm	adjective									20	yes
 solemne		solemn	claude							0	
 solemnidat	noun	solemnity	claude							0	yes
@@ -20973,7 +21014,7 @@ solidario	adjective									13	yes
 sólido	adjective	solid	claude							84	yes
 solípedo	adjective, noun									0	yes
 solípedonan						solípedo				0	yes
-solisitá	adjective, verb	to apply for, request	claude							27	yes
+solisitá	adjective, verb	to apply; to apply for, request	claude,course					solisita	6	27	yes
 solisitante	noun									0	yes
 solisitantenan						solisitante				0	yes
 solisitut	noun	application, request	claude							17	yes
@@ -20998,7 +21039,7 @@ sòm	noun	sum	gatitos							0	yes
 somalí		Somali	claude							0	yes
 Somalia										0	yes
 somátiko	adjective									0	yes
-sombra	noun	shadow; shade	gatitos	schaduw	sombra					78	yes
+sombra	noun	shadow; shade	gatitos	schaduw	sombra			sombra	3	78	yes
 sombranan						sombra				0	yes
 sombré	noun	hat	aruba	hoed	sombrero		sombre	sombre	5	0	yes
 sombrénan						sombré				0	yes
@@ -21022,7 +21063,7 @@ sonorisashon	noun									0	yes
 sonoro	adjective									0	yes
 sonreí	verb	smile	claude							0	yes
 sonriendo										0	yes
-sonrisa	noun	smile	gatitos	glimlach	sonrisa					4	yes
+sonrisa	noun	smile	gatitos	glimlach	sonrisa			sonrisa	6	4	yes
 sonrisanan						sonrisa				0	yes
 soña	verb	to dream	aruba	dromen	soñar					21	yes
 soñá	adjective									0	yes
@@ -21141,7 +21182,7 @@ spalk	noun, verb									0	yes
 spalknan						spalk				0	yes
 span	noun, verb	flex; tense; taut	aruba,gatitos	gespannen; strak	tenso; tirante					54	yes
 spanan						spa				0	yes
-spanta	verb	to frighten; to scare; to get scared	aruba	bang maken; schrikken	asustar; espantar					37	yes
+spanta	verb	to get a fright, to scare; to frighten; to get scared	aruba,course	bang maken; schrikken	asustar; espantar			spanta	6	37	yes
 spantá	adjective	frightened; to frighten; to scare; to get scared	aruba,gatitos	bang maken; schrikken	asustar; espantar		spanta			21	yes
 spantamentu	noun									0	yes
 spantando										0	yes
@@ -21506,8 +21547,8 @@ stiwando										0	yes
 stoba	verb	to stew	aruba	stoven; stoofpot	guisar; estofado					0	yes
 stobá	adjective, noun	stew	course	stoven; stoofpot	guisar; estofado		stoba	stoba	6	7	yes
 stobando										0	yes
-stof	noun	stove	gatitos							5	yes
-stòf	adverb, noun	dust	gatitos							127	yes
+stof	noun	stove	gatitos					stof_kushina	6	5	yes
+stòf	adverb, noun	dust	gatitos					stof	4	127	yes
 stòfia	verb									0	yes
 stòfmentu	noun									0	yes
 stofnan						stof				0	yes
@@ -21518,7 +21559,7 @@ stòki	noun									0	yes
 stòkinan						stòki				0	yes
 stom	verb									0	yes
 stòm	adjective									3	yes
-stoma	noun	stomach	gatitos							16	yes
+stoma	noun	stomach	gatitos					stoma	4	16	yes
 stomanan						stoma				0	yes
 stòmburachi	adjective									0	yes
 stòmpi	adjective, noun									4	yes
@@ -21585,7 +21626,7 @@ stret	adjective	straight	gatitos							31	yes
 stretmentu	noun									0	yes
 stribu	noun									0	yes
 stribunan						stribu				0	yes
-strika	verb	to iron	aruba	strijken	planchar		strica			0	yes
+strika	verb	to iron	aruba	strijken	planchar		strica	strika	4	0	yes
 strikadó	noun									0	yes
 strikadónan						strikadó				0	yes
 strikamentu	noun									0	yes
@@ -21627,7 +21668,7 @@ studia	verb	to study	aruba	studeren	estudiar			studia	4	155	yes
 studiá	adjective	to study	aruba	studeren	estudiar		studia			0	yes
 studiamentu	noun									11	yes
 studiando		studying	gatitos							12	yes
-studiante	noun	student	gatitos	student; leerling	estudiante					241	yes
+studiante	noun	student	gatitos	student; leerling	estudiante			studiante	5	241	yes
 studiantenan						studiante				319	yes
 studio	noun	studio	claude							23	yes
 studionan						studio				0	yes
@@ -21635,7 +21676,7 @@ stul	noun	chair	course					stul	4	43	yes
 stulnan						stul				5	yes
 stupi	noun	pavement	gatitos							0	yes
 stupinan						stupi				0	yes
-stür	verb	steer	claude							12	yes
+stür	verb	to drive, to steer	claude,course					stur	3	12	yes
 stürbort	noun									0	yes
 stürdó	noun									0	yes
 stürdónan						stürdó				0	yes
@@ -21758,7 +21799,7 @@ sumpiña	noun	thorn	claude							67	yes
 sumpiñanan						sumpiña				0	yes
 sunamita										9	
 sunch'é										12	
-sunchi	noun	kiss	gatitos	kussen; kus	besar; beso					36	yes
+sunchi	noun	kiss	gatitos	kussen; kus	besar; beso			sunchi	6	36	yes
 sunchimentu	noun									0	yes
 sunchinan						sunchi				0	yes
 sunita	adjective, noun									0	yes
@@ -21960,6 +22001,7 @@ sutando										0	yes
 sutil	adjective	subtle	gatitos							0	yes
 sutilesa	noun	subtlety	claude							0	yes
 sutilesanan						sutilesa				0	yes
+swa	noun	mate, brother-in-law	claude					swa	9	0	
 swafel										14	
 swak										11	
 swipe										37	
@@ -21967,7 +22009,7 @@ t'abo		it's you (ta abo)	claude							33
 t'aki		is here (ta aki)	claude							14	
 t'ami		it's me (ta ami)	claude							50	
 t'asina		it is like that (ta asina)	claude							104	
-t'asina, t'ami, t'esei	phrase	ta glued to the next word in speech	course					t_contraction	9	0	
+t'asina, t'ami, t'esei	phrase	ta glued to the next word in speech	course					t_contraction	6	0	
 t'awe		it's today (ta awe)	claude							0	
 t'é		it's him / her / it (ta e)	claude							23	
 t'ei		is there (contraction of ta ey)	aruba	is daar (samentrekking van ta ey)	está ahí (contracción de ta ey)		t'ey			62	
@@ -21976,9 +22018,12 @@ t'esei		it's that (ta esei)	claude							0
 ta	verb	is, am, are (never changes with the person); be; marks the present; puts stress on what follows (Ta mi: it's me)	aruba,course,gatitos	(partikel voor de tegenwoordige tijd); zijn; (focuspartikel)	(marcador de presente); ser; estar			ta_be	1	67812	yes
 ta + describing word	phrase	is, am, are (e kas ta grandi)	course					ta_be_adj	1	0	
 ta + focus + clause	phrase	it's ... that (Ta awe mi ta bai)	course					ta_focus	6	0	
+ta + job, without un	phrase	I'm a ..., she's a ... (mi ta karpinté)	course					job_no_un	6	0	
 ta + verb	phrase	present / ongoing action (mi ta traha)	course					ta_present	1	0	
 ta + verb + subject + same verb	phrase	the verb said twice for emphasis (Ta bini mi ta bini = I really am coming)	course					verb_fronting	9	0	
 ta + verb-ndo	phrase	in the middle of doing (e ta trahando)	course					gerund_ndo	7	0	
+ta + what it is	phrase	it's a ..., it's ... (Ta un lora = It's a parrot)	course					ta_it_is	2	0	
+ta di mi, ta di bo	phrase	it's mine, it's yours (E tas ta di mi)	course					di_mi	5	0	
 ta lástima	phrase	it's a pity	course					ta_lastima	7	0	
 tabako		tobacco	claude							19	yes
 tabakonan						tabako				0	yes
@@ -22046,7 +22091,7 @@ taksadónan						taksadó				0	yes
 taksamentu	noun									0	yes
 taksando										0	yes
 takser										0	yes
-taksi	noun	taxi	claude							101	yes
+taksi	noun	taxi	claude					taksi	3	101	yes
 taksinan						taksi				4	yes
 táktika	noun	tactics	claude							0	yes
 táktikamente	adverb	tactically	claude							0	yes
@@ -22082,7 +22127,7 @@ tamburero	noun	drummer	claude							0	yes
 tambureronan						tamburero				0	yes
 tampañá	noun									0	yes
 tampañánan						tampañá				0	yes
-tampoko	adverb	neither; not either	aruba	ook niet	tampoco		tampoco			259	yes
+tampoko	adverb	not ... either, me neither; neither; not either	aruba,course	ook niet	tampoco		tampoco	tampoko	4	259	yes
 tampon		tampon	claude							0	yes
 tamponá	adjective, verb									0	yes
 tamponnan						tampon				0	yes
@@ -22159,13 +22204,13 @@ tardansa	noun	delay; lateness	aruba	vertraging	tardanza; retraso		tardanza			23	
 tardi	noun	afternoon; late	aruba	middag; laat	tarde					18	yes
 tarea	noun	task; homework	aruba,gatitos	huiswerk; taak	tarea			tarea	6	234	yes
 tareanan						tarea				125	yes
-tarheta	noun	card	claude							15	yes
+tarheta	noun	card	claude					tarheta	8	15	yes
 tarhetanan						tarheta				0	yes
 tarifa	noun	rate; fee; tariff	aruba,gatitos	tarief	tarifa					116	yes
 tarifanan						tarifa				46	yes
-tarima	noun	platform; stage	claude							7	yes
+tarima	noun	platform; stage	claude					tarima	7	7	yes
 tarimanan						tarima				0	yes
-tas	noun	purse; bag; handbag	aruba,gatitos	tas	bolso; cartera					13	yes
+tas	noun	purse; bag; handbag	aruba,gatitos	tas	bolso; cartera			tas	5	13	yes
 tasa	noun	rate; tax	claude							17	yes
 tasanan						tasa				0	yes
 tasiturno	adjective									0	yes
@@ -22217,7 +22262,7 @@ tefinan						tefi				0	yes
 tehi	noun									0	yes
 tehido	noun									0	yes
 tehidonan						tehido				0	yes
-tei										114	
+tei	adverb	there, around	claude					tei	5	114	
 teim	noun									0	yes
 teima	verb									0	yes
 teimoso	adjective									0	yes
@@ -22404,7 +22449,7 @@ terapianan						terapia				0	yes
 teremoto	noun	earthquake	gatitos							0	yes
 teremotonan						teremoto				0	yes
 terenal										10	
-tereno	noun	plot (of land); land; lot	aruba	terrein; perceel; grond	terreno					912	yes
+tereno	noun	plot, piece of land; plot (of land); land; lot	aruba,course	terrein; perceel; grond	terreno			tereno	8	912	yes
 terenonan						tereno				93	yes
 teribel	adjective	terrible	gatitos							19	yes
 teriblemente	adverb	terribly	claude							0	yes
@@ -22510,6 +22555,7 @@ timon	noun	rudder; helm	claude							10	yes
 timonnan						timon				0	yes
 tin	verb	have, has; there is, there are (with no person: tin awa)	course,gatitos	hebben; er is, er zijn	tener; haber (hay)			tin,tin_have	2	9171	yes
 tin biaha	phrase	sometimes	course					tin_biaha	7	0	
+tin hende ta + verb	phrase	there's somebody doing it (Tin hende ta baila = There are people dancing)	course					tin_hende_ta	7	0	
 tin ku + verb	phrase	have to	course					tin_ku	3	0	
 tinashi	noun									8	yes
 tinashinan						tinashi				5	yes
@@ -22596,7 +22642,7 @@ toga	noun	gown; toga	claude							0	yes
 toganan						toga				0	yes
 Togo										0	yes
 togoles										0	yes
-toka	noun	to play (music); to touch; to fall to	aruba	spelen; aanraken; toekomen aan	tocar; corresponder		toca			188	yes
+toka	verb	to play (music); to touch; to fall to	aruba	spelen; aanraken; toekomen aan	tocar; corresponder		toca	toka	7	188	yes
 toká	noun	to play (music); to touch; to fall to	aruba	spelen; aanraken; toekomen aan	tocar; corresponder		toca			5	yes
 tokadisko	noun	record player	claude							0	yes
 tokadiskonan						tokadisko				0	yes
@@ -22624,7 +22670,7 @@ toleransia	noun	tolerance	course					toleransia	9	24	yes
 tolondrá	adjective, verb									0	yes
 tòm	noun									0	yes
 toma										10	
-tomati	noun	tomato	gatitos	tomaat	tomate					4	yes
+tomati	noun	tomato	gatitos	tomaat	tomate			tomati	6	4	yes
 tomatinan						tomati				0	yes
 tómbola	noun	tombola	claude							0	yes
 tómbolanan						tómbola				0	yes
@@ -22703,7 +22749,7 @@ torturá	adjective, verb	torture	gatitos							7	yes
 torturanan						tortura				0	yes
 torturashon										0	yes
 tos		cough	claude							0	
-tosa	verb	cough	gatitos							11	yes
+tosa	verb	cough	gatitos					tosa	4	11	yes
 tosamentu	noun									9	yes
 tosando										0	yes
 tosta	verb	toast	claude							0	yes
@@ -22735,6 +22781,7 @@ tour		tour, trip	claude							0
 touromakia	noun									0	yes
 toutologia	noun									0	yes
 tp										9	
+tra'i	preposition	behind (tras di)	claude					tra_i	7	0	
 traba	noun									0	yes
 trabahoso	adjective	laborious; difficult	claude							5	yes
 trabanan						traba				0	yes
@@ -22751,7 +22798,7 @@ tradukshon	noun	translation	claude							23	yes
 tradukshonnan						tradukshon				0	yes
 traduktor	noun	translator	claude							0	yes
 traduktornan						traduktor				0	yes
-tradusí	adjective, verb	translate	gatitos	vertalen	traducir		traduci			43	yes
+tradusí	adjective, verb	translate	gatitos	vertalen	traducir		traduci	tradusi	8	43	yes
 tradusibel	adjective									0	yes
 tradusiendo										0	yes
 trafat	noun									0	yes
@@ -22776,12 +22823,13 @@ tragonan						trago				0	yes
 trah'é		make it (traha e)	claude							49	
 traha	verb	work, make; to build	aruba,course	werken; maken; bouwen	trabajar; hacer; construir			traha	1	3262	yes
 trahá	adjective	made; built	aruba	gemaakt; gebouwd	hecho; construido		traha			171	yes
+traha bon, kore duru	phrase	well, fast, beautifully (the same word, nothing added)	course					bare_adverb	6	0	
 trahadó	noun	worker; laborer; employee	aruba,course	arbeider; werknemer	trabajador		trahado	trahado	7	207	yes
 trahadónan						trahadó				235	yes
 trahamentu	noun									27	yes
 trahami										10	
 trahando		working	gatitos	werkend	trabajando					295	yes
-trahe	noun	costume, dress, suit	claude							12	yes
+trahe	noun	costume, dress, suit	claude					trahe	7	12	yes
 trahenan						trahe				4	yes
 trai	noun									0	yes
 traidor	noun	traitor	claude							0	yes
@@ -23049,7 +23097,7 @@ tribi	verb	to dare	aruba	durven	atreverse					26	yes
 tribí	adjective	to dare	aruba	durven	atreverse		tribi			0	yes
 tribilidat	noun									6	yes
 tribilidatnan						tribilidat				0	yes
-tribon	noun	shark	claude							0	yes
+tribon	noun	shark	claude					tribon	3	0	yes
 tribonnan						tribon				0	yes
 tribu	noun	tribe	claude							255	yes
 tribulashon	noun	tribulation	claude							20	yes
@@ -23269,9 +23317,9 @@ turko		Turk; Turkish	claude							0	yes
 turna	verb									0	yes
 turnamentu	noun									0	yes
 turnando										0	yes
-turno	noun	turn	aruba	beurt	turno					165	yes
+turno	noun	turn, shift	aruba,course	beurt	turno			turno	6	165	yes
 turnonan						turno				0	yes
-turtuga	noun	turtle	gatitos	schildpad	tortuga					0	yes
+turtuga	noun	turtle	gatitos	schildpad	tortuga			turtuga	2	0	yes
 turtuganan						turtuga				3	yes
 tusa										0	yes
 tusanan						tusa				0	yes
@@ -23327,6 +23375,7 @@ umlautnan						umlaut				0	yes
 umpire	noun									0	yes
 umpirenan						umpire				0	yes
 un	article	a, an; one	aruba,course	een; één	un; uno			un,un_dos_tres	1	33799	yes
+un ... mas	phrase	one more, two more (un kòfi mas = one more coffee)	course					number_mas	2	0	
 un biaha mas	phrase	once more; one more time; again	claude							0	
 un konsenshi limpi ta e mihó kusinchi	phrase	a clear conscience is the best pillow	course					konsenshi_limpi	10	0	
 un man ta laba otro, tur dos ta bira limpi	phrase	people who help each other both win	course					un_man_ta_laba_otro	10	0	
@@ -23370,7 +23419,7 @@ unisèks	adjective	unisex	claude							0	yes
 unísono	adjective, noun	unison	claude							0	yes
 universal	adjective	universal	claude							24	yes
 universalidat	noun	universality	claude							0	yes
-universidat	noun	college; university	gatitos	universiteit	universidad		universidad			177	yes
+universidat	noun	college; university	gatitos	universiteit	universidad		universidad	universidat	5	177	yes
 universidatnan						universidat				27	yes
 universitario	noun	university (adjective)	claude							19	yes
 universitarionan						universitario				0	yes
@@ -23443,7 +23492,7 @@ vaguedatnan						vaguedat				0	yes
 vak	noun	subject	gatitos							9	yes
 vakante	adjective, noun									8	yes
 vakantenan						vakante				0	yes
-vakashon	noun	holiday; vacation	claude							67	yes
+vakashon	noun	holiday; vacation	claude					vakashon	6	67	yes
 vakashonnan						vakashon				0	yes
 vakatura	noun	vacancy	claude							20	yes
 vakaturanan						vakatura				7	yes
@@ -23660,7 +23709,7 @@ vibrando										0	yes
 vibrante	adjective	vibrant	claude							18	yes
 vibrashon	noun	vibration	claude							0	yes
 vibrashonnan						vibrashon				0	yes
-video	noun	video	gatitos							86	yes
+video	noun	video	gatitos					video	5	86	yes
 videokámara	noun	video camera	claude							0	yes
 videokámaranan						videokámara				0	yes
 videokasèt	noun	video cassette	claude							0	yes
@@ -23897,7 +23946,7 @@ wanete	noun									0	yes
 wanetenan						wanete				0	yes
 wangui	noun									0	yes
 wanguinan						wangui				0	yes
-wanta	noun, verb	to hold; to endure; to bear	aruba	vasthouden; verdragen; uithouden	aguantar; sostener; soportar					46	yes
+wanta	noun, verb	to hold on, to stand; to hold; to endure; to bear	aruba,course	vasthouden; verdragen; uithouden	aguantar; sostener; soportar			wanta	9	46	yes
 wantalodo	noun									0	yes
 wantalodonan						wantalodo				0	yes
 wantanan						wanta				0	yes
@@ -23935,7 +23984,7 @@ waserètnan						waserèt				0	yes
 washi	noun									0	yes
 washinan						washi				0	yes
 washiwashi	adjective									0	yes
-wasmashin	noun	washing machine	claude							0	yes
+wasmashin	noun	washing machine	claude					wasmashin	4	0	yes
 wasmashinnan						wasmashin				0	yes
 wastafel	noun	washbasin	claude							0	yes
 wastafelnan						wastafel				0	yes
@@ -23958,7 +24007,7 @@ wayakánan						wayaká				0	yes
 wayamentu	noun									0	yes
 wayanan						waya				4	yes
 wayando										0	yes
-wea	noun	dishes; crockery; plate	aruba	vaat; servies; bord	vajilla; plato					55	yes
+wea	noun	cooking pot; dishes; crockery; plate	aruba,course	vaat; servies; bord	vajilla; plato			wea	6	55	yes
 weanan						wea				21	yes
 webinar	noun	webinar	claude							28	
 webu	noun	egg	course	ei	huevo		webo	webu	2	26	yes
@@ -24221,7 +24270,7 @@ yoyo	noun	yo-yo	claude							0	yes
 yoyonan						yoyo				0	yes
 yu	noun	child (son or daughter)	course					yu	2	5205	yes
 yu di kòrsou	phrase	someone born and raised on Curaçao	course					yu_di_korsou	9	0	
-yu'i		child of (short for yu di)	claude							0	
+yu'i		child of (yu di); child of (short for yu di)	claude,course					yu_i	7	0	
 yuana	noun	iguana	course					yuana	6	0	yes
 yuananan						yuana				0	yes
 yuchi	noun									3	yes
@@ -24238,7 +24287,7 @@ yudansa	noun	help (noun); aid; help	aruba,course,gatitos	hulp	ayuda			yudansa	6	
 yudo	noun	judo	claude							0	yes
 yudoka	noun	judoka	claude							0	yes
 yudokanan						yudoka				0	yes
-yùfrou	noun	teacher (a woman); miss	claude							3	yes
+yùfrou	noun	teacher (a woman); miss	claude					yufrou	5	3	yes
 yùfrounan						yùfrou				0	yes
 yugo	noun	yoke	claude							61	yes
 yugonan						yugo				4	yes
@@ -24286,7 +24335,7 @@ zenkpùtnan						zenkpùt				0	yes
 zèpelin	noun	zeppelin	claude							0	yes
 zèpelinnan						zèpelin				0	yes
 zèt	noun									0	yes
-zeta	noun	oil	gatitos	olie	aceite					265	yes
+zeta	noun	oil	gatitos	olie	aceite			zeta	6	265	yes
 zetá	adjective	oiled	claude	geolied	aceitado		zeta			0	yes
 zetamentu	noun									0	yes
 zetanan						zeta				0	yes

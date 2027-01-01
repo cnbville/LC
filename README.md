@@ -12,9 +12,9 @@ The course works on its own, offline. The live tutor is an extra on top of it.
 
 | Part | Where |
 |---|---|
-| **Learn**: the course path, 10 sections, 63 units, 313 lessons (75 of them on how a sentence is built, at least one in every unit), a check that finishes each unit, and jump-ahead tests | `polyglot/engine/course.py`, `lesson.py`, `exercises.py`, `pattern_tasks.py`, `typed.py` |
-| **Story**: one story in 63 scenes, a scene at the end of each unit | `polyglot/engine/story.py`, `scene_play.py` |
-| **Grammar**: a sentence lab, a map of all 75 patterns, and "Change one thing" | `polyglot/engine/lab.py`, `grammar_map.py` |
+| **Learn**: the course path, 10 sections, 83 units, 404 lessons (102 of them on how a sentence is built, at least one in every unit), a check that finishes each unit, and jump-ahead tests | `polyglot/engine/course.py`, `lesson.py`, `exercises.py`, `pattern_tasks.py`, `typed.py` |
+| **Story**: one story in 63 scenes and 20 chats with the people in it, one at the end of each unit | `polyglot/engine/story.py`, `scene_play.py` |
+| **Grammar**: a sentence lab, "How people really say it", a map of all 102 patterns, and "Change one thing" | `polyglot/engine/lab.py`, `grammar_map.py`, `polyglot/everyday.py` |
 | **Write**: short texts about your own days, read over offline and turned around as practice | `polyglot/engine/desk.py`, `proof.py`, `lint.py` |
 | **Read**: a library of real texts, the story so far, and texts of your own | `polyglot/engine/readings.py` |
 | **Dictionary** and **Practice** | `polyglot/dictionary.py`, `polyglot/engine/offline.py` |
@@ -34,7 +34,7 @@ Left out on purpose: voice, accounts, a second language pack.
 
 Everything except the live tutor works with no internet and no API key.
 
-- **Learn**: 1,012 words, phrases and sentence patterns, about three quarters of the running words in a real text. A new word is met in a sentence first and worked out from
+- **Learn**: 1,294 words, phrases and sentence patterns, about three quarters of the running words in a real text. A new word is met in a sentence first and worked out from
   there. Each pattern has a "How it works" lesson: a few sentences side by side and the question what changes
   between them, then the rule, then the learner changes and builds sentences with it. Later lessons bring the
   pattern back with other words. What a learner knows well comes back as a whole sentence to type, checked word by
@@ -44,11 +44,14 @@ Everything except the live tutor works with no internet and no API key.
   check that was missed is mended first, and the second go asks only what slipped. A word that was right today isn't
   asked again in the same day's reviews.
 - **The story**: "Un aña na Otrobanda". The learner is in every scene and has things to say in it. A scene uses
-  only what the course has taught by then, plus a few words that are explained on the spot. A scene that has been
+  only what the course has taught by then, plus a few words that are explained on the spot. Twenty units end with a
+  chat on the phone instead, and from unit 19 on people text there the way they really do. A scene that has been
   read can be played again from memory: the learner types the lines, their own and a few of the others'.
 - **Grammar**: in the lab a sentence stands in its parts, and changing one part (who, when, not, asking) shows what
   else moves. The map has every pattern in ten groups with how well it sits. "Change one thing" is a chain of eight
-  sentences, each the one before with one thing different.
+  sentences, each the one before with one thing different. "How people really say it" shows ten ways in which people
+  shorten things (m'a, mi'n, awo, fo'i), with how often each was found in songs, blogs and the news. Short forms
+  count as right wherever something is typed, with a note on what they stand for.
 - **Write**: 49 questions about the learner's own life, from "Who are you?" to "What did somebody teach you?", each
   also answered by somebody from the story. The text is read over while it is being typed: spelling, accents and
   about 25 common grammar slips. A slip gets a hint first and the answer only on request. A saved text comes back

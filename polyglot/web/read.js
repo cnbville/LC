@@ -69,12 +69,12 @@ function drawShelf() {
 
 function drawChapters(chapters) {
   const box = $("#lib-chapters"); box.innerHTML = "";
-  $("#lib-story-n").textContent = chapters.length ? `${chapters.length} of 63` : "";
-  if (!chapters.length) { box.append(el("p", "st-muted", "Each unit ends with a scene of one story. Once you've been through a scene, you can read it back here like a book, with your own lines in it.")); return; }
+  $("#lib-story-n").textContent = chapters.length ? `${chapters.length} of ${library.data.story_total}` : "";
+  if (!chapters.length) { box.append(el("p", "st-muted", "Each unit ends with a scene of one story, or a chat with the people in it. Once you've been through one, you can read it back here like a book, with your own lines in it.")); return; }
   const ol = el("ol", "lib-chapters");
   chapters.forEach((c) => {
     const li = el("li"), b = el("button"); b.type = "button"; const t = el("b", "", c.title); t.lang = "pap";
-    b.append(el("span", "lib-n", String(c.n)), t, el("small", "", c.en)); b.onclick = () => openChapter(c.unit);
+    b.append(el("span", "lib-n", c.chat ? "···" : String(c.n)), t, el("small", "", c.chat ? `${c.en} (chat)` : c.en)); b.onclick = () => openChapter(c.unit);
     li.append(b); ol.append(li);
   });
   box.append(ol);
@@ -242,11 +242,11 @@ async function finishText() {
 // ------------------------------------------------------------------ the story so far, and texts of the learner's own
 async function openChapter(unit) {
   const c = library.data?.chapters.find((x) => x.unit === unit);
-  openBook(c?.title, c?.en, c ? `Scene ${c.n}` : "");
+  openBook(c?.title, c?.en, c?.label || "");
   let d;
   try { d = await api(`/api/learners/${state.learner.id}/chapters/${unit}`); }
   catch (e) { $("#r-text").textContent = "Could not open this scene: " + e.message; return; }
-  book.doc = d; bookHead(d.title, d.en, `Scene ${d.n}`);
+  book.doc = d; bookHead(d.title, d.en, d.label);
   const box = $("#r-text"); box.innerHTML = "";
   d.lines.forEach((x) => {
     if (x.note) { const n = el("p", "rd-note", x.en); n.lang = "en"; box.append(n); return; }
@@ -255,7 +255,7 @@ async function openChapter(unit) {
   $("#r-all").hidden = false;
   const end = $("#r-end"), copy = el("div"), acts = el("div", "st-actions"); end.hidden = false;
   if (d.next) { const go = el("button", "st-btn primary", `Next: ${d.next.title}`); go.type = "button"; go.onclick = () => openChapter(d.next.unit); acts.append(go); }
-  const again = el("button", "st-btn glass", "Play this scene again"); again.type = "button"; again.onclick = () => startNode(`${unit}.story`);
+  const again = el("button", "st-btn glass", d.chat ? "Play this chat again" : "Play this scene again"); again.type = "button"; again.onclick = () => startNode(`${unit}.story`);
   const say = el("button", "st-btn glass", "Say the lines yourself"); say.type = "button"; say.onclick = () => startNode(`say:${unit}.story`); acts.append(say, again);
   copy.append(acts); end.append(copy);
 }

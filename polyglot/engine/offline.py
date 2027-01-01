@@ -474,6 +474,9 @@ class OfflinePractice:
                 right, note = True, f"“{a}” works here too. The sentence has “{sc['form']}”."
             if not right and _bare(a) == _bare(sc["form"]):
                 right, note = True, f"Right word. Written with its accents it's “{sc['form']}”."
+            every = self.d.everyday
+            if not right and a and every.full(words_of(a))[0] == every.full(words_of(sc["form"]))[0]:  # awo for awor, mi no for mi'n
+                right, note = True, every.note(words_of(a), words_of(sc["form"]))
         if right:
             # Calibrated so one clean success makes the word usable (profile.USABLE), as in the tutor.
             if sc["type"] == "meaning":

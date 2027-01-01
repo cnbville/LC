@@ -30,7 +30,7 @@ from .grammar import load_grammar
 from .mistake import sentence_mistake, tile_mistake, word_mistake
 from .orders import orders, other_order_note
 from .pattern_tasks import BUILD_MAX, PatternTasks
-from .patterns import load_patterns, _orig_words
+from .patterns import Match, load_patterns, _orig_words
 from .proof import Proof
 from .story import load_story
 from .typed import Held, closest
@@ -38,7 +38,8 @@ from .typed import Held, closest
 CHOICE = {"pick", "translate", "fill", "notice", "pfill", "judge"}
 TILES = {"build", "transform"}
 WHOLE = {"build", "say"}  # the learner puts the whole sentence together, so every word in it has been used
-TWO_WORDS = {"ban_lets", "t_contraction", "verb_e_contraction", "imperative", "tin_have"}  # Ban landa! Tin pan?
+TWO_WORDS = {"ban_lets", "t_contraction", "verb_e_contraction", "imperative", "tin_have",  # Ban landa! Tin pan?
+             "ta_it_is", "bin_verb", "strong_ami", "bare_adverb", "numa_soft"}  # Ta bon! Bin kome! Ami tambe! Kore lihé! Bai numa!
 WITH_HELP = {"pick", "meaning", "translate", "gap", "fill", "pfill", "notice"}  # untaught words can be tapped for their meaning
 CREDIT = {"spot": 0.6, "gap": 0.9, "pick": 0.35, "translate": 0.35, "fill": 0.5, "build": 0.8, "notice": 0.5, "pfill": 0.6,
           "judge": 0.5, "transform": 0.8, "write": 0.9, "say": 1.0}
@@ -101,10 +102,11 @@ class Exercises(PatternTasks, OfflinePractice):
         li = self.profile.get(learner, item_id, create=False)
         if not forced and mode in ("review", "use") and li and li.mastery >= SAY_FROM and self.rng.random() < SAY_SHARE:
             kinds = ["say", *kinds]
-        for k in kinds:
-            ep = self._make_kind(learner, it, k, known, avoid, extra)
-            if ep is not None:
-                return ep
+        for within in (True, False):  # first only with sentences they can follow; if that leaves nothing, with any
+            for k in kinds:
+                ep = self._make_kind(learner, it, k, known, avoid, {**extra, "within": within})
+                if ep is not None:
+                    return ep
         return None
 
     def _make_kind(self, learner, it: Item, k: str, known, avoid, extra) -> Episode | None:
@@ -127,6 +129,8 @@ class Exercises(PatternTasks, OfflinePractice):
                           + (0.4 if len(u.at) > len(words_of(u.form)) else 0))
         uses.sort(key=cost)
         u = uses[0]
+        if extra.get("within") and sum(1 for w in u.s.words if not self._is_known(w, known)) > max(2, len(u.s.words) // 4):
+            return None  # most of it would be new: another kind of exercise has an easier sentence
         s, form = u.s, u.form
         scene: dict = {"form": form, "at": list(u.at)}
         if k == "spot":
@@ -170,6 +174,7 @@ class Exercises(PatternTasks, OfflinePractice):
         target_len = 5 + 1.5 * min(level, 6)
         unknown = sum(1 for w in s.words if not self._is_known(w, known))
         c = unknown / max(1, len(s.words)) + 0.05 * max(0, len(s.words) - target_len)
+        c += 0.5 * max(0, unknown - max(1, round(len(s.words) / 6)))  # one new word can be worked out from the rest, three can't: rather a sentence they've had
         if s.level is not None and s.level > level + 1.5:
             c += 0.3
         if not s.authored:
@@ -573,13 +578,14 @@ class Exercises(PatternTasks, OfflinePractice):
         """A learner's own sentence: known words, the pattern in it, and none of the common slips. Offline, no model."""
         words = words_of(text)
         least = 2 if item_id in TWO_WORDS else 3
-        if len(words) < least:
+        if len(words) + sum("'" in w for w in words) < least:  # m'a is mi and a: two words
             return {"ok": False, "why": "short", "text": f"Write a whole sentence: at least {'two' if least == 2 else 'three'} words."}
         rep = self.proof.read(text, names or self.pool.names | self.story_names)
-        s = Sentence(id=f"own:{key}", pap=rep.fixed, en="", source="learner", words=words_of(rep.fixed))
-        self.patterns._orig.pop(s.id, None)
-        m = self.patterns.find_own(item_id, s)
-        self.patterns._orig.pop(s.id, None)
+        m = self._own_match(item_id, rep.fixed, key)
+        if not m:  # "M'a kome" has the a of the past in it: look again with the short forms written out
+            whole, back = self.d.everyday.text(rep.fixed)
+            if whole != rep.fixed and (w := self._own_match(item_id, whole, key)):
+                m = Match(back[w.start], back[w.end - 1] + 1, sorted({back[k] for k in w.keys}))
         if rep.unknown:
             return {"ok": False, "why": "spelling", "unknown": [u["word"] for u in rep.unknown], "tokens": rep.marked(), "text": rep.unknown_text(),
                     "names": [u["word"] for u in rep.unknown if u["name"]]}
@@ -591,6 +597,13 @@ class Exercises(PatternTasks, OfflinePractice):
             return {"ok": False, "why": "pattern", "tokens": self._plain(rep.fixed),
                     "text": f"Nothing wrong with it, but it isn't an example of “{self.pack.items[item_id].form}”."}
         return {"ok": True, "tokens": self._marked({"pap": rep.fixed, "keys": m.keys, "span": [m.start, m.end]}), "accents": rep.accents}
+
+    def _own_match(self, item_id: str, text: str, key: str) -> Match | None:
+        s = Sentence(id=f"own:{key}", pap=text, en="", source="learner", words=words_of(text))
+        self.patterns._orig.pop(s.id, None)
+        m = self.patterns.find_own(item_id, s)
+        self.patterns._orig.pop(s.id, None)
+        return m
 
     def _answer_write(self, learner: Learner, ep: Episode, sc: dict, text: str) -> dict:
         text = text.strip()
@@ -633,15 +646,18 @@ class Exercises(PatternTasks, OfflinePractice):
 
     def _answer_say(self, learner: Learner, ep: Episode, sc: dict, text: str) -> dict:
         text = " ".join(text.split())
-        got = closest(words_of(text), [sc["order"], *(sc.get("orders") or [])], self._same_word)
+        every = self.d.everyday
+        got = closest(words_of(text), [sc["order"], *(sc.get("orders") or [])], self._same_word, every.full)
         sc["tries"] = sc.get("tries", 0) + 1
         sc["yours"], sc["yours_tokens"] = text, got.marked(text)
         ep.scene = sc
         if got.right:
             out = self._reveal(learner, ep, sc, credit=max(0.1, CREDIT["say"] - 0.15 * ep.max_rung - 0.1 * (sc["tries"] - 1)), success=True, verdict="right")
             notes, usual = list(dict.fromkeys(got.notes)), [w.lower() for w in sc["order"]]
-            if got.goal != usual:
-                notes.append(other_order_note(got.goal, sc["order"]) if sorted(got.goal) == sorted(usual) else f"You can also say: {sc['pap']}")
+            if got.back:
+                notes.append(every.note(words_of(text), got.model))
+            if got.model != usual:
+                notes.append(other_order_note(got.model, sc["order"]) if sorted(got.model) == sorted(usual) else f"You can also say: {sc['pap']}")
             if notes:
                 out["note"] = " ".join(notes)
             return out
