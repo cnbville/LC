@@ -238,7 +238,7 @@ def test_whole_sentences_from_the_practice_page(app):
         if x["type"] == "say":
             assert x["english"] and "pap" not in x
         r = client.post(f"/api/lessons/{r['run']['id']}/next").json()
-    assert asked[:6].count("say") >= 5 and r["summary"]["kind"] == "sentences"
+    assert set(asked[:6]) <= {"say", "build"} and asked[:6].count("say") >= 3 and r["summary"]["kind"] == "sentences"
 
 
 def test_the_lab_route(app):

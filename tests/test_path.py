@@ -207,6 +207,31 @@ def test_no_word_is_asked_twice_in_a_row(tmp_path):
     assert asked == [("danki", "intro"), ("mi", "intro"), ("danki", "use"), ("mi", "use")]
 
 
+def test_tiles_never_lie_in_the_right_order(tmp_path):
+    _, _, p = path(tmp_path)
+    for words, extra in ((["bon", "dia"], []), (["bon", "dia", "Tante", "Mira"], []), (["mi", "ta", "bon"], ["bo", "a"])):
+        for _ in range(60):
+            tiles = p.ex._mixed(words, extra)
+            assert sorted(tiles) == sorted(words + extra) and [t for t in tiles if t in words] != words
+    assert p.ex._mixed(["ban"], []) == ["ban"]  # one word has only one order
+
+
+def test_the_same_kind_of_question_comes_twice_in_a_row_at_most(tmp_path):
+    for seed in (1, 2):
+        (tmp_path / str(seed)).mkdir()
+        db, learner, p = path(tmp_path / str(seed), seed)
+        for _ in range(20):  # units 1 to 3
+            node = p.current(learner)
+            if node.endswith(".story"):  # read to the end
+                run = p.start(learner, node)
+                run.pos, run.results = len(run.queue), []
+                p.finish(learner, run)
+                continue
+            run, _ = play(db, learner, p, node)
+            kinds = [r["type"] for r in run.results]
+            assert all(len(set(kinds[i:i + 3])) > 1 for i in range(len(kinds) - 2)), (node, kinds)
+
+
 def test_unit_check_and_jump_ahead(tmp_path):
     db, learner, p = path(tmp_path)
     run, s = play(db, learner, p, "s1u1.check", right=lambda i: False)
