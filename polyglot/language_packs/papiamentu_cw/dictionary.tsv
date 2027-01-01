@@ -6820,7 +6820,7 @@ fònteinnan						fòntein				0	yes
 fòñèkè	noun									0	yes
 foño										0	yes
 foñonan						foño				0	yes
-for	preposition	out, from	course					for	5	7386	yes
+for	preposition	out, from	course							7386	yes
 for di	phrase	from, out of; since	course,gatitos					for_di	3	0	
 for di awor	phrase	from now on	claude							0	
 forbei										14	
@@ -19545,6 +19545,7 @@ salgando										0	yes
 sali	verb	go out, leave; to come out	aruba,course,gatitos	uitgaan; vertrekken; naar buiten gaan	salir			sali	4	1563	yes
 salí	adjective	to go out; to leave; to come out	aruba	uitgaan; vertrekken; naar buiten gaan	salir		sali			12	yes
 sali fo'i panchi, kai den kandela	phrase	out of the frying pan into the fire	course					sali_foi_panchi	10	0	
+sali for di	phrase	leave, get out of	course					for	5	0	
 salida	noun	departure; exit; way out; starting point	aruba,gatitos	uitgang; uitweg; vertrekpunt	salida					116	yes
 salidanan						salida				4	yes
 saliendo		coming out; going out	claude							64	yes

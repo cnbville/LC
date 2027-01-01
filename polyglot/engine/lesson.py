@@ -615,7 +615,7 @@ class Path:
         if len(ids) <= run.pos:
             self.ex.level = self.level(learner, run.node_id)
         while len(ids) <= run.pos:
-            entry = run.queue[len(ids)]
+            entry = self._not_twice(run, len(ids))
             used = self._used_sentences(ids)
             mates = [q["item"] for q in run.queue if q["item"] != entry["item"]]
             met = self._met(learner, run.node_id)
@@ -634,6 +634,18 @@ class Path:
         self.db.flush()
         ep = self.db.get(Episode, ids[run.pos])
         return {"run": self._run_json(run), "exercise": self.ex.public(ep)}
+
+    @staticmethod
+    def _not_twice(run: LessonRun, at: int) -> dict:
+        """The next entry of the queue. What stood between two questions about one word can have dropped out: then another word goes first."""
+        q = list(run.queue)
+        entry = q[at]
+        if run.kind in ("lesson", "review", "check", "jump") and at and entry["mode"] != "retry" and q[at - 1]["item"] == entry["item"]:
+            other = next((i for i in range(at + 1, len(q)) if q[i]["item"] != entry["item"]), None)
+            if other is not None:
+                q.insert(at, q.pop(other))
+                run.queue = q
+        return q[at]
 
     def _used_sentences(self, ids: list[int]) -> set[str]:
         if not ids:

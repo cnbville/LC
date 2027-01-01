@@ -193,6 +193,20 @@ def test_lesson_mistakes_come_back_and_progress_moves_on(tmp_path):
     assert st["sections"][0]["units"][0]["nodes"][0]["state"] == "done"
 
 
+def test_no_word_is_asked_twice_in_a_row(tmp_path):
+    """What stood between two questions about one word can drop out while the lesson runs; then another word goes first."""
+    db, learner, p = path(tmp_path)
+    run = p._new_run(learner, "s1u1.l1", "lesson", [{"item": "danki", "mode": "intro"}, {"item": "danki", "mode": "use"},
+                                                    {"item": "mi", "mode": "intro"}, {"item": "mi", "mode": "use"}])
+    asked, r = [], p.exercise(learner, run)
+    while "exercise" in r:
+        ep = db.get(Episode, r["exercise"]["id"])
+        asked.append((ep.item_id, run.queue[run.pos]["mode"]))
+        p.answer(learner, run, **solve(p.pack, ep))
+        r = p.advance(learner, run)
+    assert asked == [("danki", "intro"), ("mi", "intro"), ("danki", "use"), ("mi", "use")]
+
+
 def test_unit_check_and_jump_ahead(tmp_path):
     db, learner, p = path(tmp_path)
     run, s = play(db, learner, p, "s1u1.check", right=lambda i: False)
