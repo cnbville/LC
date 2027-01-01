@@ -678,11 +678,12 @@ $("#ls-skip").onclick = async () => { if (lesson.result) return nextLesson(); ap
 function showLessonResult(r, body) {
   lesson.result = r;
   const ok = !!r.success;
-  $("#ls-foot").className = "check-bar " + (ok ? "ok" : "no");
+  const listed = r.verdict === "right_with_options";  // right, but picked from a list after a hint: it still comes back
+  $("#ls-foot").className = "check-bar " + (ok || listed ? "ok" : "no");
   $("#ls-verdict").hidden = false; $("#ls-left").hidden = true;
-  $("#ls-mark").textContent = ok ? "✓" : r.verdict === "skipped" ? "→" : "✕";
+  $("#ls-mark").textContent = ok ? "✓" : listed ? "≈" : r.verdict === "skipped" ? "→" : "✕";
   const praise = ["Nice.", "Worked out.", "Exactly.", "That's it.", "Bon!", "Ayo, perfect."];
-  $("#ls-vtitle").textContent = ok ? praise[Math.floor(Math.random() * praise.length)] + " " : r.verdict === "wrong" ? "Not this time. " : "Here it is. ";
+  $("#ls-vtitle").textContent = ok ? praise[Math.floor(Math.random() * praise.length)] + " " : listed ? "Right pick. " : r.verdict === "wrong" ? "Not this time. " : "Here it is. ";
   let txt = "";
   const x = lesson.ex;
   if (x.type === "write") txt = ok ? r.text : `${r.text} One that works: ${r.correct}`;
@@ -694,7 +695,8 @@ function showLessonResult(r, body) {
   else if (x.type === "translate") txt = `“${r.full.en}”`;
   else if (x.type === "build") txt = r.full.pap;
   else txt = `${r.answer.form} = ${stopped(r.answer.gloss)}`;
-  if (!ok && r.verdict !== "skipped" && x.type !== "write") txt += " It comes back at the end, in another sentence.";
+  if (listed) txt += " You had the list to pick from, so it comes back at the end for you to write it yourself.";
+  else if (!ok && r.verdict !== "skipped" && x.type !== "write") txt += " It comes back at the end, in another sentence.";
   if (r.note && (!x.pattern || (x.type === "build" && !ok)) && x.type !== "say") txt += (/[.!?”]$/.test(txt) ? " " : ". ") + r.note;
   // What was wrong in the learner's own answer comes first, before the right one.
   if (!ok && r.mistake) txt = r.mistake + " " + txt;
@@ -703,7 +705,7 @@ function showLessonResult(r, body) {
   const sent = $("#ls-sentence"); sent.innerHTML = ""; sent.hidden = x.type === "notice";
   (x.type === "write" && r.yours_tokens ? r.yours_tokens : r.full?.tokens || []).forEach((t) => sent.append(lessonToken(t)));
   if (x.type === "say" || (x.type === "write" && ok)) $("#ls-hints").innerHTML = "";
-  if (ok || r.mistake) $$("#ls-hints .hint.miss").forEach((old) => old.remove());  // a remark on an earlier try no longer fits what's on screen
+  if (ok || listed || r.mistake) $$("#ls-hints .hint.miss").forEach((old) => old.remove());  // a remark on an earlier try no longer fits what's on screen
   if (x.type === "say" && r.yours_tokens && body.answer) {
     const h = el("div", "hint miss"), p = el("p", "sentence small-s"); p.lang = "pap";
     r.yours_tokens.forEach((t) => p.append(lessonToken(t))); h.append(el("p", "", "You wrote:"), p); $("#ls-hints").append(h);

@@ -109,3 +109,34 @@ def test_a_missed_word_is_explained_by_what_it_does_in_the_sentence(tmp_path):
     assert "this" in text("aki") and "(here)" not in text("aki")
     assert text("mi") == "You left out “mi” (I, me, my)."
     assert text("grandi") == "You left out “grandi” (big)."  # a rule about order doesn't explain a missing word
+
+
+def test_a_right_pick_from_the_hint_list_is_shown_as_right(tmp_path):
+    """Un kòfi, ___ : after the hints, picking the right word from the list is right. The answer marks it as the right
+    one (it comes back later because the list helped) instead of drawing it in red; a wrong pick is named."""
+    from test_path import solve
+    db, learner, p = path(tmp_path)
+    seen = 0
+    for node in list(p.course.nodes)[:40]:
+        run = p.start(learner, node)
+        r = p.exercise(learner, run)
+        while "exercise" in r:
+            ep = db.get(Episode, r["exercise"]["id"])
+            if ep.scene["type"] == "gap":
+                opts = None
+                while not opts:
+                    h = p.hint(learner, run)["hint"]
+                    opts = h.get("options")
+                form = ep.scene["form"]
+                wrong = next(o for o in opts if o != form)
+                a = p.answer(learner, run, option=wrong)
+                assert not a["done"] and f"“{wrong}”" in a["text"], a
+                a = p.answer(learner, run, option=form)
+                assert a["verdict"] == "right_with_options" and a["correct"] == form
+                seen += 1
+            else:
+                p.answer(learner, run, **solve(p.pack, ep, True))
+            r = p.advance(learner, run)
+        if seen >= 2:
+            break
+    assert seen >= 2
