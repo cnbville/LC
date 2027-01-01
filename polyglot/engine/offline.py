@@ -449,13 +449,28 @@ class OfflinePractice:
                 out["note"] = note
             return out
         if sc["tries"] >= 3:
-            return self._reveal(learner, ep, sc, credit=0.0, success=False, verdict="wrong")
+            out = self._reveal(learner, ep, sc, credit=0.0, success=False, verdict="wrong")
+            if sc["type"] in ("spot", "gap"):
+                out["mistake"] = self._what_you_gave(sc, answer, token)
+            return out
         ep.scene = sc
         self.db.flush()
         return {"done": False, "verdict": "not_yet", "tries": sc["tries"],
-                "text": {"spot": "Not that one. Look at where the English word sits in its sentence.",
-                         "meaning": "Not quite. What would make sense in that sentence? A hint can help.",
-                         "gap": "Not that word. Check the English again, or take a hint."}[sc["type"]]}
+                "text": " ".join(x for x in (self._what_you_gave(sc, answer, token), {
+                    "spot": "Look at where the English word sits in its sentence.",
+                    "meaning": "What would make sense in that sentence? A hint can help.",
+                    "gap": "Check the English again, or take a hint."}[sc["type"]]) if x) if sc["type"] != "meaning"
+                else "Not quite. What would make sense in that sentence? A hint can help."}
+
+    def _what_you_gave(self, sc: dict, answer: str | None, token: str | None) -> str:
+        """The learner's own word, and what it means: why it doesn't fit, rather than a general "no"."""
+        from .mistake import word_mistake
+        mine = (token if sc["type"] == "spot" else answer) or ""
+        mine = mine.strip().strip(".!?")
+        said = word_mistake(mine, self.d.lookup_brief, right=sc["form"] if sc["type"] == "gap" else "", known=bool(self.d.resolve(mine)[0]) if mine else True)
+        if said:
+            return said
+        return f"Not “{mine}”." if mine else "Not that one."
 
     def _meaning_matches(self, it: Item, form: str, answer: str) -> bool:
         if not answer.strip():

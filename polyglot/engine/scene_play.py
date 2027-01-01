@@ -15,6 +15,7 @@ import random
 
 from ..dictionary import TOKEN, WORDLIKE, Sentence, words_of
 from .exercises import Exercises
+from .mistake import tile_mistake
 from .orders import fit_case, orders
 from .patterns import _orig_words
 from .story import ACTS, YOU, Scene, Step, Story
@@ -193,8 +194,11 @@ class ScenePlay:
             if fits is None and not give_up and tries + 1 < BUILD_TRIES:
                 # How much of it is right from the start: those tiles can stay.
                 keep = max((sum(1 for _ in _same_start(got_low, [w.lower() for w in v])) for v in valid), default=0)
-                text = "Not quite in that order." + (f" The first {keep} are right." if keep > 1 else " The first one is right." if keep else "")
-                return {"done": False, "keep": keep, "text": text}
+                miss = tile_mistake(order or [], valid, final=False)
+                # Only a slip in the order clears the tiles after the right start; a word left out or one too many
+                # is named where it is, so the line stays as the learner built it.
+                only_order = any(sorted(got_low) == sorted(w.lower() for w in v) for v in valid)
+                return {"done": False, "keep": keep if only_order else None, "text": miss["text"]}
             pap = s.pap if fits is None or fits is words else fit_case(fits) + s.pap[-1:]
             return {"done": True, "ok": fits is not None and not tries, "missed": fits is None,
                     "said": {"tokens": self.tokens(pap, scene, met), "en": s.en}}

@@ -26,6 +26,7 @@ from ..dictionary import Dictionary, Sentence, words_of
 from ..langpack import Item, LanguagePack, _bare
 from .offline import OfflinePractice
 from .grammar import load_grammar
+from .mistake import sentence_mistake, tile_mistake, word_mistake
 from .orders import orders, other_order_note
 from .pattern_tasks import BUILD_MAX, PatternTasks
 from .patterns import load_patterns, _orig_words
@@ -129,7 +130,8 @@ class Exercises(PatternTasks, OfflinePractice):
         if k == "spot":
             scene["cue"] = self._cue(it, s, form)
         elif k == "pick":
-            scene["options"] = self._meaning_options(it, form, known, extra.get("mates", []))
+            scene["option_words"] = {}
+            scene["options"] = self._meaning_options(it, form, known, extra.get("mates", []), scene["option_words"])
             scene["answer"] = it.sense(form)
             second = next((x for x in uses[1:4] if x.form == form and len(x.s.words) > 1), None)
             if second:  # the same word in a second sentence: two contexts to work it out from
@@ -221,8 +223,11 @@ class Exercises(PatternTasks, OfflinePractice):
         self.rng.shuffle(opts)
         return opts
 
-    def _meaning_options(self, it: Item, form: str, known: set[str], mates: list[str]) -> list[str]:
-        opts = list(dict.fromkeys([o.sense(f) for o, f in self._rivals(it, form, 3, known, mates)] + [it.sense(form)]))
+    def _meaning_options(self, it: Item, form: str, known: set[str], mates: list[str], owners: dict | None = None) -> list[str]:
+        rivals = self._rivals(it, form, 3, known, mates)
+        if owners is not None:  # which word each wrong meaning belongs to, to say so after a wrong pick
+            owners.update({f: o.sense(f) for o, f in rivals})
+        opts = list(dict.fromkeys([o.sense(f) for o, f in rivals] + [it.sense(form)]))
         self.rng.shuffle(opts)
         return opts
 
@@ -437,10 +442,20 @@ class Exercises(PatternTasks, OfflinePractice):
             right = got == [w.lower() for w in sc["order"]]
             if not right and any(got == [w.lower() for w in o] for o in sc.get("orders") or []):
                 right, other_order = True, True
-            if not right and sc["tries"] < sc.get("max_tries", 2):
-                self.db.flush()
-                text = "Not quite in that order. Look at the English again." if k == "build" else "Not quite. Which little word changes, and where does it go?"
-                return {"done": False, "verdict": "not_yet", "tries": sc["tries"], "text": text}
+            if not right:
+                goals = [sc["order"], *(sc.get("orders") or [])]
+                last = sc["tries"] >= sc.get("max_tries", 2)
+                miss = tile_mistake(order or [], goals, final=last, gloss=self.d.lookup_brief)
+                if not last:
+                    self.db.flush()
+                    return {"done": False, "verdict": "not_yet", "tries": sc["tries"], "text": miss["text"], "words": miss["words"]}
+                out = self._reveal(learner, ep, sc, credit=0.0, success=False, verdict="wrong")
+                out["mistake"] = miss["text"]
+                # The pattern's rule only helps when the slip was in the pattern's own words.
+                keys = {sc["order"][i].lower() for i in sc.get("keys", []) if i < len(sc["order"])} if k == "build" else set()
+                if sc.get("pattern") and k == "build" and not keys & set(miss["words"]):
+                    out["note"] = None
+                return out
         else:
             right = (option or "").strip() == sc["answer"]
         if right:
@@ -450,7 +465,25 @@ class Exercises(PatternTasks, OfflinePractice):
             return out
         out = self._reveal(learner, ep, sc, credit=0.0, success=False, verdict="wrong")
         out["chosen"] = option
+        out["mistake"] = self._choice_mistake(sc, option or "")
         return out
+
+    def _choice_mistake(self, sc: dict, chosen: str) -> str:
+        """Why the picked option isn't it, said about the pick itself."""
+        k = sc["type"]
+        if not chosen:
+            return ""
+        if k in ("fill", "pfill"):
+            return word_mistake(chosen, self.d.lookup_brief, right=sc["answer"])
+        if k == "judge":
+            return sentence_mistake(chosen, sc["answer"], words_of)
+        if k == "translate":
+            other = next((x for x in self.d.sentences if x.en == chosen), None)
+            return f"That one would be: {other.pap}" if other and other.pap != sc.get("pap") else ""
+        if k == "pick":
+            owner = next((w for w, g in (sc.get("option_words") or {}).items() if g == chosen), None)
+            return f"“{chosen}” is what “{owner}” means." if owner else ""
+        return ""
 
     def _reveal(self, learner: Learner, ep: Episode, sc: dict, *, credit: float, success: bool, verdict: str = "shown") -> dict:
         out = super()._reveal(learner, ep, sc, credit=credit, success=success, verdict=verdict)

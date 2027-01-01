@@ -689,12 +689,15 @@ function showLessonResult(r, body) {
   else if (x.type === "transform") txt = ok ? r.correct : `It goes: ${r.correct}`;
   else if (x.type === "say") txt = (ok ? "" : "It goes: ") + stopped(r.correct) + (r.note ? " " + r.note : "");
   else if (x.type === "judge") txt = (ok ? "" : `It's “${stopped(r.correct)}” `) + (r.note || "");
+  else if (x.type === "build" && !ok) txt = `It goes: ${r.full.pap}`;
   else if (x.pattern) txt = r.note || r.answer.gloss;
   else if (x.type === "translate") txt = `“${r.full.en}”`;
-  else if (x.type === "build") txt = ok ? r.full.pap : `It goes: ${r.full.pap}`;
+  else if (x.type === "build") txt = r.full.pap;
   else txt = `${r.answer.form} = ${stopped(r.answer.gloss)}`;
   if (!ok && r.verdict !== "skipped" && x.type !== "write") txt += " It comes back at the end, in another sentence.";
-  if (r.note && !x.pattern && x.type !== "say") txt += (/[.!?”]$/.test(txt) ? " " : ". ") + r.note;
+  if (r.note && (!x.pattern || (x.type === "build" && !ok)) && x.type !== "say") txt += (/[.!?”]$/.test(txt) ? " " : ". ") + r.note;
+  // What was wrong in the learner's own answer comes first, before the right one.
+  if (!ok && r.mistake) txt = r.mistake + " " + txt;
   $("#ls-vtext").textContent = txt;
   // show the full sentence with the answer in place
   const sent = $("#ls-sentence"); sent.innerHTML = ""; sent.hidden = x.type === "notice";

@@ -688,7 +688,7 @@ function showResult(r) {
   const msg = r.verdict === "right" ? `Worked out. ${r.answer.form} means ${stopped(r.answer.gloss)}`
     : r.verdict === "right_with_options" ? `Right pick. ${r.answer.form} means ${stopped(r.answer.gloss)} It comes back soon so you can get it without the list.`
     : `${r.answer.form} means ${stopped(r.answer.gloss)} It comes back soon in another sentence.`;
-  $("#t-verdict-text").textContent = msg + (r.note ? " " + r.note : "");
+  $("#t-verdict-text").textContent = (!r.success && r.mistake ? r.mistake + " " : "") + msg + (r.note ? " " + r.note : "");
   const top = $("#t-sentence"); top.innerHTML = "";
   r.full.tokens.forEach((t) => top.append(tokenNode(t, "meaning")));
   $("#t-english").textContent = r.full.en || ""; $("#t-english").hidden = !r.full.en;
