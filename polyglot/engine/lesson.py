@@ -620,7 +620,8 @@ class Path:
             mates = [q["item"] for q in run.queue if q["item"] != entry["item"]]
             met = self._met(learner, run.node_id)
             ep = self.ex.make(learner, entry["item"], entry["mode"], met, used,
-                              {"mode": entry["mode"], "mates": mates, "kind": entry.get("kind"), "met": met})
+                              {"mode": entry["mode"], "mates": mates, "kind": entry.get("kind"), "met": met,
+                               "before": [self.db.get(Episode, i).scene["type"] for i in ids[-2:]]})
             if ep is None:  # nothing to build it from: drop it from this run
                 q = list(run.queue)
                 q.pop(len(ids))

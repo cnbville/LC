@@ -98,10 +98,15 @@ class Exercises(PatternTasks, OfflinePractice):
                 self.rng.shuffle(kinds)
             if forced:
                 kinds = [forced, *kinds]
+        if forced == "say":  # whole sentences were asked for: typed, or else put together from tiles
+            kinds = ["say", "build"]
         extra = {**(extra or {}), "shown": self._shown(learner, item_id)}
         li = self.profile.get(learner, item_id, create=False)
         if not forced and mode in ("review", "use") and li and li.mastery >= SAY_FROM and self.rng.random() < SAY_SHARE:
             kinds = ["say", *kinds]
+        last = (extra.get("before") or [])[-2:]
+        if not forced and len(last) == 2 and last[0] == last[1]:  # the same kind of question twice already: another one first
+            kinds.sort(key=lambda k: k == last[0])
         for within in (True, False):  # first only with sentences they can follow; if that leaves nothing, with any
             for k in kinds:
                 ep = self._make_kind(learner, it, k, known, avoid, {**extra, "within": within})
@@ -262,9 +267,16 @@ class Exercises(PatternTasks, OfflinePractice):
         """Tiles for a sentence that isn't in the bank (a changed one): its words plus two wrong markers."""
         words = self._plain_words(text)
         pool = [w for w in dict.fromkeys(extra_pool) if w.lower() not in {x.lower() for x in words}]
-        tiles = words + pool[:2]
-        self.rng.shuffle(tiles)
-        return {"tiles": tiles, "order": words, "orders": orders(text, words)}
+        return {"tiles": self._mixed(words, pool[:2]), "order": words, "orders": orders(text, words)}
+
+    def _mixed(self, words: list[str], extra: list[str]) -> list[str]:
+        """The tiles in any order but the right one: reading them off from left to right would be no question."""
+        tiles = words + extra
+        for _ in range(20):
+            self.rng.shuffle(tiles)
+            if [t for t in tiles if t not in extra] != words:
+                break
+        return tiles
 
     def _tiles(self, s: Sentence, known: set[str] | None = None, it: Item | None = None) -> dict:
         """The sentence's words, plus two that could be mistaken for one of them: another little word, another
@@ -283,9 +295,7 @@ class Exercises(PatternTasks, OfflinePractice):
             if w not in have and not any(self.pool.alike(w, x) for x in have) and len(extra) < (2 if len(words) > 2 else 1):
                 extra.append(w)
         alt = [self._plain_words(a) for a in s.alt]
-        tiles = words + extra
-        self.rng.shuffle(tiles)
-        return {"tiles": tiles, "order": words, "orders": orders(s.pap, words) + alt}
+        return {"tiles": self._mixed(words, extra), "order": words, "orders": orders(s.pap, words) + alt}
 
     # ------------------------------------------------------------------ showing
     def public(self, ep: Episode) -> dict:
