@@ -59,7 +59,7 @@ class PatternTasks:
     def _make_pattern(self, learner, it: Item, k: str, known: set[str], avoid: set[str], extra: dict) -> Episode | None:
         g = self.grammar.get(it.id) or {}
         shown = extra["shown"]
-        level = learner.level or 0
+        level = self._level(learner)
         hits = [((self._cost(s, known, level, k) + shown.cost(s.id) + (1 if s.id in avoid else 0)), n, s, m)
                 for n, (s, m) in enumerate(self.patterns.sentences_for(it.id))
                 if s.en and (s.id not in avoid or k in ("rule", "write"))]  # an example may come back, a task may not

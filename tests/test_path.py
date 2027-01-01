@@ -127,14 +127,15 @@ def test_steps_added_behind_the_learner_are_announced(tmp_path):
 
 
 def test_words_from_the_tutor_are_not_a_place_on_the_path(tmp_path):
-    """A lesson counts as done when its words are known already. That alone doesn't mean they have been there."""
+    """Words that are known from elsewhere don't tick off a lesson nobody has opened, and don't make a unit look begun."""
     db, learner, p = path(tmp_path)
     ahead = next(n for n in p.course.order if n.startswith("s3u1.") and p.course.nodes[n].kind == "lesson")
-    db.add_all([LearnerItem(learner_id=learner.id, item_id=i, mastery=0.8) for i in p.course.nodes[ahead].items])
+    db.add_all([LearnerItem(learner_id=learner.id, item_id=i, mastery=0.8, hint_history=[0]) for i in p.course.nodes[ahead].items])
     db.flush()
     st = p.status(learner)
-    assert ahead in p._done(learner)[0] and st["current"] == "s1u1.l1" and st["added"] is None
-    assert (st["place"]["section"], st["place"]["unit"]) == (1, 1)
+    assert not p._done(learner)[0] and st["current"] == "s1u1.l1" and st["added"] is None and st["place"] is None
+    assert st["totals"]["done_lessons"] == 0 and all(u["steps_done"] == 0 for s in st["sections"] for u in s["units"])
+    assert next(u for u in st["sections"][2]["units"] if u["id"] == "s3u1")["state"] == "locked"
     for n in p.course.order[:p.course.order.index("s1u1.story")]:
         play(db, learner, p, n)
     assert p.current(learner) == "s1u1.story"  # and no scene is left out on the way there
@@ -200,7 +201,8 @@ def test_unit_check_and_jump_ahead(tmp_path):
     assert s["passed"] is True
     assert p.current(learner).startswith("s2u1")
     st = p.status(learner)
-    assert all(u["tested_out"] or u["state"] == "done" for u in st["sections"][0]["units"])
+    assert [u["state"] for u in st["sections"][0]["units"]] == ["skipped"] * len(st["sections"][0]["units"])  # passed over is not the same as done
+    assert (st["totals"]["units_done"], st["totals"]["units_skipped"]) == (0, len(st["sections"][0]["units"]))
 
 
 def test_refresh_takes_due_words(tmp_path):
@@ -358,9 +360,11 @@ def test_the_list_of_learners_says_where_each_one_is(tmp_path):
     assert p.place(learner) is None and p.status(learner)["place"] is None
     play(db, learner, p, "s1u1.l1")
     db.flush()
-    assert p.place(learner) == {"section": 1, "unit": 1, "title": p.course.units["s1u1"].title}
+    here = p.place(learner)
+    assert (here["section"], here["unit"], here["title"], here["step"]) == (1, 1, p.course.units["s1u1"].title, 2)
     learner.preferences = {"tested_out": [u.id for u in p.course.units_in_order()][:-1]}
     assert p.place(learner)["section"] == 10  # the steps left behind in the first units are no reason to call it section 1
+    assert p.place(learner)["unit"] == len(p.course.units)  # units are numbered through the whole course, not from 1 in every section
     learner.preferences = {"tested_out": [u.id for u in p.course.units_in_order()]}
     assert p.place(learner) == {}
 

@@ -47,21 +47,30 @@ class Placement:
             st["failed_once"] = True
             st["step"] = max(0.5, st["step"] / 2)
             st["level"] = max(0.0, st["level"] - st["step"])
-        learner.placement_state = st
-        done = st["probes"] >= self.s.placement_max_probes or (
-            st["failed_once"] and st["step"] <= 0.5 and st["probes"] >= 6
-        )
-        # A total beginner who fails the very first probes is placed at zero quickly.
-        first = st["history"][:3]
-        if len(first) == 3 and not any(h["ok"] for h in first):
+        if self._at_zero(st):
             st["level"] = 0.0
-            done = True
+        learner.placement_state = st
+        done = self.settled(st)
         if done:
             learner.level = round(max(0.0, st["level"]), 1)
             learner.placed = True
         return done
 
+    @staticmethod
+    def _at_zero(st: dict) -> bool:
+        """A total beginner who fails the very first probes is placed at zero quickly."""
+        first = st["history"][:3]
+        return len(first) == 3 and not any(h["ok"] for h in first)
+
+    def settled(self, st: dict) -> bool:
+        return st["probes"] >= self.s.placement_max_probes or (st["failed_once"] and st["step"] <= 0.5 and st["probes"] >= 6) or self._at_zero(st)
+
     def assumed_known(self, learner: Learner) -> list[str]:
-        """Items clearly below the placed level start as 'probably known' and get checked later."""
-        cutoff = learner.level - 1
-        return [i.id for i in self.pack.items_by_difficulty() if i.difficulty <= cutoff]
+        """Items clearly below the level the test found. Probably known, but nobody has asked. The tutor goes by them and
+        asks about a few each session; they are never written down as learned, because a handful of questions is no
+        reason to call a lesson done."""
+        st = learner.placement_state or {}
+        if not st.get("history") or not self.settled(st):
+            return []
+        missed = {h["item"] for h in st["history"] if not h["ok"]}
+        return [i.id for i in self.pack.items_by_difficulty() if i.difficulty <= st["level"] - 1 and i.id not in missed]

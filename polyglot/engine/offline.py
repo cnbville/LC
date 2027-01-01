@@ -34,6 +34,7 @@ from .profile import Profile, puzzle_credit
 SESSION_GAP = timedelta(minutes=20)  # a pause longer than this starts a new offline session
 OPTIONS_CREDIT = 0.2  # picking from a list never counts as knowing it
 CLAIM_CREDIT = 0.4  # "I meant that" after seeing the answer
+SITS_WELL = 0.5  # mastery from which a word waits longer before it comes back
 
 _EN_STEM = re.compile(r"(ing|ed|es|s|ly)$")
 _STOP = {"the", "a", "an", "to", "of", "be", "is", "are", "and", "or", "in", "on", "for", "it", "as", "at", "by",
@@ -87,6 +88,8 @@ class Shown:
 class OfflinePractice:
     def __init__(self, db: Session, pack: LanguagePack, dictionary: Dictionary, settings: Settings, rng: random.Random | None = None,
                  pack_name: str = "papiamentu_cw"):
+        self.level: float | None = None  # how hard the sentences may be, set by the course (Path.level); without one, the learner's own
+        self.coming: list[str] | None = None  # the next new words, in the order of the course; without one, the easiest first
         self.db = db
         self.pack = pack
         self.d = dictionary
@@ -96,6 +99,9 @@ class OfflinePractice:
         self.rng = rng or random.Random()
 
     # ------------------------------------------------------------------ choosing what comes next
+    def _level(self, learner: Learner) -> float:
+        return (learner.level or 0) if self.level is None else self.level
+
     def _session(self, learner: Learner) -> StudySession:
         last = self.db.scalars(
             select(StudySession).where(StudySession.learner_id == learner.id, StudySession.mode == "offline")
@@ -149,13 +155,13 @@ class OfflinePractice:
         ).all()
         return list(rows)
 
-    def _candidates(self, learner: Learner) -> tuple[list[str], list[str], list[str]]:
-        due = [li.item_id for li in self.profile.due(learner) if li.item_id in self.pack.items]
-        offset = self.profile.difficulty_offset(learner)
-        ceiling = max(1, int(learner.level or 0) + 1 + offset)
-        seen = {li.item_id for li in self.profile.all(learner)}
+    def _new_items(self, learner: Learner, seen: set[str]) -> list[str]:
+        """Words to meet for the first time, a dozen at most."""
+        if self.coming is not None:
+            return [i for i in self.coming if i not in seen and self._practisable(self.pack.items[i])][:12]
+        ceiling = max(1, int(learner.level or 0) + 1 + self.profile.difficulty_offset(learner))
         ready = {li.item_id for li in self.profile.usable(learner)}
-        new = []
+        new: list[str] = []
         for it in self.pack.items_by_difficulty():
             if it.difficulty > ceiling and len(new) >= 4:  # past the ceiling only when the level is used up
                 break
@@ -165,18 +171,28 @@ class OfflinePractice:
                 new.append(it.id)
             if len(new) >= 12:
                 break
+        return new
+
+    def _candidates(self, learner: Learner) -> tuple[list[str], list[str], list[str], list[str]]:
+        """What is due, what is new, what was met but hasn't landed, and the rest of what was met."""
+        rows = [li for li in self.profile.all(learner) if li.item_id in self.pack.items]
+        due = [li.item_id for li in self.profile.due(learner) if li.item_id in self.pack.items]
+        new = self._new_items(learner, {li.item_id for li in rows})
         # Words met but not landed yet (failed, or needed many hints): another sentence, before they are due.
-        shaky = [li.item_id for li in sorted(self.profile.all(learner), key=lambda x: x.mastery)
-                 if li.item_id in self.pack.items and li.item_id not in due and li.mastery < 0.25 and not li.assumed_from_placement]
-        return due, new, shaky
+        shaky = [li.item_id for li in sorted(rows, key=lambda x: x.mastery) if li.item_id not in due and li.mastery < 0.25]
+        day = utcnow().date().isoformat()
+        rest = sorted((li for li in rows if li.item_id not in due and li.item_id not in shaky),
+                      key=lambda li: (day in (li.days_correct or []), li.mastery))  # right today already: last
+        return due, new, shaky, [li.item_id for li in rest]
 
     def next_task(self, learner: Learner, kind: str | None = None) -> dict:
-        due, new, shaky = self._candidates(learner)
+        due, new, shaky, rest = self._candidates(learner)
         recent = set(self._recent_targets(learner))
-        order = [i for i in due if i not in recent] + [i for i in new if i not in recent]
+        fresh = lambda ids: [i for i in ids if i not in recent]
+        order = fresh(due) + fresh(shaky) + fresh(new[:4]) + fresh(rest)
         if self.rng.random() < 0.4 and new:
-            order = [i for i in new if i not in recent] + order
-        order += [i for i in shaky if i not in recent] + [i for i in due + new + shaky if i in recent]
+            order = fresh(new) + order
+        order += fresh(new) + [i for i in due + new + shaky + rest if i in recent]
         known = self._known(learner)
         for item_id in dict.fromkeys(order):
             task = self._build(learner, self.pack.items[item_id], known, kind, is_new=item_id in new)
@@ -226,7 +242,7 @@ class OfflinePractice:
         shown = self._shown(learner, it.id)
         kinds = [kind] if kind else self._kind_order(learner, is_new, done_kinds)
         for k in kinds:
-            u = self._pick_sentence(it, known, need_en=(k == "spot"), level=learner.level or 0, shown=shown, cue=(k == "spot"))
+            u = self._pick_sentence(it, known, need_en=(k == "spot"), level=self._level(learner), shown=shown, cue=(k == "spot"))
             if u:
                 return self._create(learner, it, u, k)
         return None
@@ -234,7 +250,7 @@ class OfflinePractice:
     def _kind_order(self, learner: Learner, is_new: bool, done: set[str]) -> list[str]:
         if is_new:
             # Beginners get the translation half the time; later mostly the sentence alone.
-            spot_first = self.rng.random() < (0.5 if (learner.level or 0) < 4 else 0.2)
+            spot_first = self.rng.random() < (0.5 if self._level(learner) < 4 else 0.2)
             base = ["spot", "meaning"] if spot_first else ["meaning", "spot"]
         else:
             base = ["gap", "meaning", "spot"]
@@ -354,7 +370,7 @@ class OfflinePractice:
             out["text"] = "It's one of these: " + ", ".join(out["narrow"])
         elif step == "another":
             u2 = self._pick_sentence(it, self._known(learner), need_en=False, exclude={sc["sentence"]},
-                                     level=learner.level or 0)
+                                     level=self._level(learner))
             if u2:
                 out["sentence"] = {"tokens": self._tokens(u2.s.pap, u2.form, u2.at), "source": u2.s.origin}
                 out["text"] = "Here it is in another sentence."
@@ -556,10 +572,15 @@ class OfflinePractice:
             "can_claim": sc["type"] == "meaning" and not success,
         }
 
+    def _spacing(self, learner: Learner, item_id: str) -> str:
+        """A word that sits well can stay away longer: 3, 7 and 16 days instead of 2, 4 and 8. One that slipped comes back sooner."""
+        li = self.profile.get(learner, item_id, create=False)
+        return "long" if li and li.mastery >= SITS_WELL else "short"
+
     def _record(self, learner: Learner, ep: Episode, credit: float, success: bool):
         sc = ep.scene
         li = self.profile.record(learner, ep.item_id, credit=credit, context=f"offline:{sc['type']}", rungs=ep.max_rung,
-                                 spacing="short", success=success)
+                                 spacing=self._spacing(learner, ep.item_id), success=success)
         skill = "writing" if sc["type"] == "gap" else "reading"
         self.profile.update_skill(learner, skill, {"used_target_correctly": success, "verdict": "correct" if success else "wrong"})
         self.profile.update_level(learner, self.pack)

@@ -62,7 +62,7 @@ def test_a_week_agrees_with_the_lesson_that_was_played(tmp_path):
     assert (today["right"], today["tries"]) == (summary["right"], summary["total"]) and today["xp"] == run.xp and today["lessons"] == 1
     assert {x["id"] for x in w["words"]} == set(p.course.nodes[first].items) and today["new"] == len(w["words"])
     unit = p.course.unit_of(first)
-    assert w["units"] == [{"id": unit.id, "section": 1, "index": 1, "title": unit.title, "goal": unit.goal, "done": 1,
+    assert w["units"] == [{"id": unit.id, "section": 1, "no": 1, "title": unit.title, "goal": unit.goal, "done": 1,
                            "steps": sum(1 for n in unit.nodes if n.kind != "story")}]
     assert w["before"] is None and not w["earlier"] and w["so_far"]["lessons"][0] == 1 and w["so_far"]["at"]["title"] == unit.title
 
